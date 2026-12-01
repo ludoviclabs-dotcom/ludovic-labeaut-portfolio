@@ -282,5 +282,43 @@
       "licence": "Licence Unsplash",
       "licenceUrl": "https://unsplash.com/license"
     }
+  ],
+  "dossiers": [
+    {
+      "slug": "robotique-humanoide",
+      "title": "Main d'un robot humanoïde",
+      "caption": null,
+      "url": "https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?fm=jpg&q=85&w=3840&fit=max",
+      "credit": "Franck V. / Unsplash",
+      "page": "https://unsplash.com/photos/rDxP1tF3CmA",
+      "source": "Unsplash",
+      "licence": "Licence Unsplash",
+      "licenceUrl": "https://unsplash.com/license",
+      "focus": "62% 45%"
+    },
+    {
+      "slug": "quantique",
+      "title": "Étages d'un ordinateur quantique (image de synthèse)",
+      "caption": null,
+      "url": "https://images.unsplash.com/photo-1681908571122-97f349e1ace0?fm=jpg&q=85&w=3840&fit=max",
+      "credit": "Planet Volumes / Unsplash",
+      "page": "https://unsplash.com/photos/7dRmpT3vxV8",
+      "source": "Unsplash",
+      "licence": "Licence Unsplash",
+      "licenceUrl": "https://unsplash.com/license",
+      "focus": "50% 50%"
+    },
+    {
+      "slug": "nutraceutique",
+      "title": "Flacons en verre ambré",
+      "caption": null,
+      "url": "https://images.unsplash.com/photo-1560521166-99f8bed834f5?fm=jpg&q=85&w=3840&fit=max",
+      "credit": "Kelly Sikkema / Unsplash",
+      "page": "https://unsplash.com/photos/E3HAXh7o0hI",
+      "source": "Unsplash",
+      "licence": "Licence Unsplash",
+      "licenceUrl": "https://unsplash.com/license",
+      "focus": "50% 62%"
+    }
   ]
 }

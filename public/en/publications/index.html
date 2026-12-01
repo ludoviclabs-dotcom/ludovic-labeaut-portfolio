@@ -13,417 +13,525 @@
   <script src="/assets/js/lang.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/css/publications.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/assets/js/publications.js" defer></script>
+  <script src="/assets/js/publications-planches.js" defer></script>
 </head>
 <body>
-  <header class="pub-top">
-    <a class="pub-back" href="/en/">← Projects</a>
-    <div class="pub-top__right">
-      <nav class="lang-switch" aria-label="Language">
-        <a href="/publications" hreflang="fr" lang="fr" translate="no" aria-label="Français">FR</a>
-        <span class="lang-switch__sep" aria-hidden="true">/</span>
-        <a href="/en/publications" hreflang="en" lang="en" translate="no" aria-label="English" aria-current="page">EN</a>
-      </nav>
-      <span class="pub-brand">Ludovic Labeaut</span>
-    </div>
+  <a class="skip" href="#catalogue">Skip to publications</a>
+  <header class="top">
+    <a class="top__back" href="/en/">← Projects</a>
+    <span class="top__brand">Ludovic Labeaut</span>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="/publications" hreflang="fr" lang="fr" translate="no" aria-label="Français">FR</a>
+      <span class="lang-switch__sep" aria-hidden="true">/</span>
+      <a href="/en/publications" hreflang="en" lang="en" translate="no" aria-label="English" aria-current="page">EN</a>
+    </nav>
+    <span class="top__progress" aria-hidden="true"></span>
   </header>
   <main>
-    <section class="pub-hero">
-      <p class="pub-hero__eyebrow">06 / 06 · Publications</p>
-      <h1 class="pub-hero__title">Lignes de force</h1>
-      <p class="pub-hero__lede">Analysis notes, in-depth series and interactive dossiers: geopolitics, geoeconomics, central banks, defence tech, AI, robotics, quantum and nutraceuticals. Every publication is sourced and dated; the notes can be downloaded as PDFs.</p>
-      <ul class="pub-hero__axes" aria-label="Themes"><li>Geopolitics</li><li>Geoeconomics</li><li>Central banks &amp; rates</li><li>Defense-Tech</li><li>AI &amp; science</li><li>Robotics &amp; markets</li><li>Quantum &amp; industry</li><li>Nutraceuticals &amp; health</li></ul>
+    <section class="hero" data-scene="globe" data-rail="hero" aria-labelledby="titre">
+      <div class="hero__text">
+        <p class="hero__eyebrow" data-reveal>06 / 06 · Publications</p>
+        <h1 id="titre" class="hero__title" data-reveal>Lignes de force</h1>
+        <p class="hero__lede" data-reveal>Analysis notes, in-depth series and interactive dossiers: geopolitics, geoeconomics, central banks, defence tech, AI, robotics, quantum and nutraceuticals. Every publication is sourced and dated; the notes can be downloaded as PDFs.</p>
+      </div>
+      <figure class="hero__frame" data-reveal aria-hidden="true"><img src="/images/publications/bibliotheque.webp" alt="" width="2226" height="1600" decoding="async" fetchpriority="high"></figure>
+      <ul class="hero__stats" role="list" data-reveal>
+        <li><a href="#dossiers"><b>3</b><span>interactive dossiers</span></a></li>
+        <li><a href="#series"><b>2</b><span>in-depth series</span></a></li>
+        <li><a href="#notes"><b>9</b><span>sourced notes</span></a></li>
+      </ul>
     </section>
-      <section class="bloc" aria-labelledby="bloc-1">
-        <header class="bloc__head">
-          <span class="bloc__num">Section 1</span>
-          <h2 id="bloc-1" class="bloc__title">Geopolitics</h2>
-          <p class="bloc__intro">Straits, conflicts, alliances: what is at stake on the map.</p>
-        </header>
-        <ul class="notes" role="list">
-          <li class="note">
-            <a class="note__link" href="/en/publications/01-ormuz-bab-el-mandeb-deux-detroits-un-seul-risque">
-              <span class="note__head"><span class="note__num">01</span><span class="note__format">Note</span></span>
-              <span class="note__kicker">Straits &amp; shipping lanes</span>
-              <span class="note__title">Hormuz, Bab el-Mandeb: two straits, one risk</span>
-              <span class="note__standfirst">Since February, the crisis can no longer be read strait by strait. The routes that bypass the Gulf have shifted the risk to the Red Sea, where the Houthis now hold Bab el-Mandeb. A map of the chokepoints that matter, of what has given way, and of what markets — and insurers — are already pricing in.</span>
-              <span class="note__meta">26 September 2026 · 9 min read</span>
-              <span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/02-iran-etats-unis-guerre-sans-etat-final">
-              <span class="note__head"><span class="note__num">02</span><span class="note__format">Note</span></span>
-              <span class="note__kicker">Middle East · Conflict</span>
-              <span class="note__title">Iran–United States: anatomy of a war with no end state</span>
-              <span class="note__standfirst">Seven months after the strikes of 28 February, there is neither military victory nor agreement. Why the conflict has settled into a stalemate, who is wearing down fastest, and what could tip it before the end of the year.</span>
-              <span class="note__meta">26 September 2026 · 10 min read</span>
-              <span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/03-groenland-golfe-caucase-geopolitique-du-bail">
-              <span class="note__head"><span class="note__num">03</span><span class="note__format">Note</span></span>
-              <span class="note__kicker">Alliances · Trump 2 doctrine</span>
-              <span class="note__title">Greenland, the Gulf, the Caucasus: the geopolitics of the lease</span>
-              <span class="note__standfirst">In the midst of the war against Iran, Washington is redrawing its alliances at three ends of the map. The common thread is neither conquest nor the classic alliance, but leasing: long-term usage rights, paid for by the host and backed by arms contracts and critical minerals.</span>
-              <span class="note__meta">26 September 2026 · 10 min read</span>
-              <span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <section class="bloc" aria-labelledby="bloc-2">
-        <header class="bloc__head">
-          <span class="bloc__num">Section 2</span>
-          <h2 id="bloc-2" class="bloc__title">Geoeconomics</h2>
-          <p class="bloc__intro">Sanctions, public capital, dependencies: power through economics.</p>
-        </header>
-        <ul class="notes" role="list">
-          <li class="note">
-            <a class="note__link" href="/en/publications/04-sanctions-iran-chine">
-              <span class="note__head"><span class="note__num">04</span><span class="note__format">Note</span></span>
-              
-              <span class="note__title">Sanctions on Iran: dollar power put to the test by China</span>
-              <span class="note__standfirst">Washington wants to cut off the resources that allow Tehran to finance its power. But this strategy runs into a limit: reaching Iran’s main trading partner would force the United States to risk a far broader economic confrontation with China.</span>
-              <span class="note__meta">26 September 2026 · 4 min read</span>
-              <span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/05-etat-americain-actionnaire">
-              <span class="note__head"><span class="note__num">05</span><span class="note__format">Note</span></span>
-              
-              <span class="note__title">The US government becomes a shareholder: financing industrial power</span>
-              <span class="note__standfirst">A strategic plant can be indispensable to national security without offering investors a sufficiently predictable return. To close that gap, Washington takes equity stakes, secures revenues and brings in the banks. The Pentagon now reaches all the way into the financing of its suppliers.</span>
-              <span class="note__meta">26 September 2026 · 4 min read</span>
-              <span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/06-europe-dependante-france">
-              <span class="note__head"><span class="note__num">06</span><span class="note__format">Note</span></span>
-              
-              <span class="note__title">A dependent Europe: what France can really control</span>
-              <span class="note__standfirst">A dependency becomes strategic when a supplier can interrupt, raise the price of, or attach conditions to a capability that is hard to replace. Energy, defence, digital: Europe is not exposed in the same way in these three areas. France has real strengths, but its room for manoeuvre also depends on choices made elsewhere.</span>
-              <span class="note__meta">26 September 2026 · 4 min read</span>
-              <span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <section class="bloc" aria-labelledby="bloc-3">
-        <header class="bloc__head">
-          <span class="bloc__num">Section 3</span>
-          <h2 id="bloc-3" class="bloc__title">Central banks &amp; rates</h2>
-          <p class="bloc__intro">Fed, ECB, Bank of Japan: decisions, inflation, expectations and the yield curve, read with their sources.</p>
-        </header>
-        <div class="serie">
-          <div class="serie__text">
-            <p class="serie__label">Series of 6 articles · State of knowledge as of 31 October 2026</p>
-            <p class="serie__name">“Central Banks: The Return of Tightening”</p>
-          </div>
-          <ol class="serie__track" aria-label="Articles in the series"><li><a href="/en/publications/18-trois-hausses-en-neuf-jours-puis-la-pause" aria-label="Article 1: Three Hikes in Nine Days, Then a Pause: One Move, Three Diagnoses">1</a></li><li><a href="/en/publications/19-quelle-inflation-combattent-elles" aria-label="Article 2: Which Inflation Are They Fighting? One “2%”, Three Indices, an Energy Shock">2</a></li><li><a href="/en/publications/20-l-independance-a-l-epreuve" aria-label="Article 3: Independence Under Strain: What Grounds It, What Protects It, What Weakens It">3</a></li><li><a href="/en/publications/21-de-la-decision-au-credit-immobilier" aria-label="Article 4: From the Decision to the Mortgage: What a 25 Basis Point Hike Really Changes">4</a></li><li><a href="/en/publications/22-ce-que-le-marche-attend" aria-label="Article 5: What “the Market Expects” Means: A Date, an Instrument, Assumptions">5</a></li><li><a href="/en/publications/23-taux-longs-et-prime-de-terme" aria-label="Article 6: The US 10-Year at 5.3%: Rate Expectations or Term Premium? The Answer Depends on the Model">6</a></li></ol>
-          <a class="serie__start" href="/en/publications/18-trois-hausses-en-neuf-jours-puis-la-pause">Start the series <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <div class="cmd-sentinel" aria-hidden="true"></div>
+    <div class="cmd" role="region" aria-label="Filters">
+      <div class="cmd__inner">
+        <div class="cmd__formats" role="group" aria-label="Filter by format">
+          <button type="button" class="tab" data-filter-format="all" aria-pressed="true"><span>All</span><sup>26</sup></button>
+          <button type="button" class="tab" data-filter-format="dossiers" aria-pressed="false"><span>Dossiers</span><sup>3</sup></button>
+          <button type="button" class="tab" data-filter-format="series" aria-pressed="false"><span>Series</span><sup>14</sup></button>
+          <button type="button" class="tab" data-filter-format="notes" aria-pressed="false"><span>Notes</span><sup>9</sup></button>
+          <span class="cmd__rule" aria-hidden="true"></span>
         </div>
-        <ul class="notes" role="list">
-          <li class="note">
-            <a class="note__link" href="/en/publications/18-trois-hausses-en-neuf-jours-puis-la-pause">
-              <span class="note__head"><span class="note__num">18</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 1 of 6</span>
-              <span class="note__title">Three Hikes in Nine Days, Then a Pause: One Move, Three Diagnoses</span>
-              <span class="note__standfirst">On 10 September 2026, the ECB raised its rates by 25 basis points (bp), or 0.25 percentage point. The Fed followed on 16 September, the Bank of Japan (BoJ) on the 18th. From 28 to 30 October, all three held their rates. From a distance, the sequence looks coordinated: joint tightening in the face of an energy shock, then a joint pause. The official documents tell a different story. Votes, choice of words and projections reveal three distinct diagnoses and three ways of talking about what comes next. This article goes back over both sequences, text by text: what each document says, what it does not say, and why the vote count says more than the statement about the December decisions.</span>
-              <span class="note__meta">31 October 2026 · 11 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/19-quelle-inflation-combattent-elles">
-              <span class="note__head"><span class="note__num">19</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 2 of 6</span>
-              <span class="note__title">Which Inflation Are They Fighting? One “2%”, Three Indices, an Energy Shock</span>
-              <span class="note__standfirst">In September 2026, inflation picked up, driven by energy. In the United States, the personal consumption expenditures (PCE) price index rose 3.6% year on year, according to the Bureau of Economic Analysis (29 October). In the euro area, the harmonised index rose 3.8%, with energy up 18.9%, according to Eurostat (16 October). In Japan, the national index rose 2.1%, according to the Statistics Bureau (23 October). All three central banks aim for 2%. But that figure does not mean the same thing at the Fed, the ECB and the Bank of Japan (BoJ): coverage, the weight of housing and formulas differ. This article explains how to read these indices, where inflation comes from, why it persists and why Japan faces the opposite problem.</span>
-              <span class="note__meta">31 October 2026 · 10 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/20-l-independance-a-l-epreuve">
-              <span class="note__head"><span class="note__num">20</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 3 of 6</span>
-              <span class="note__title">Independence Under Strain: What Grounds It, What Protects It, What Weakens It</span>
-              <span class="note__standfirst">On 28 October 2026, Governor Lisa Cook voted for a rate hike that the majority of the Federal Reserve's monetary policy committee rejected. On 29 June, the Supreme Court had rejected, by five votes to four, the government's application in the case arising from the attempt to remove her. Kevin Warsh has chaired the Fed since 22 May; on 29 October the European Central Bank announced Christine Lagarde's early departure. These facts say nothing about anyone's intentions. They raise a question: what grounds a central bank's independence, what protects it, and how can it wear down? The article goes back over the theoretical argument, compares the three legal frameworks and separates what 2026 establishes from what remains to be confirmed.</span>
-              <span class="note__meta">31 October 2026 · 11 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/21-de-la-decision-au-credit-immobilier">
-              <span class="note__head"><span class="note__num">21</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 4 of 6</span>
-              <span class="note__title">From the Decision to the Mortgage: What a 25 Basis Point Hike Really Changes</span>
-              <span class="note__standfirst">Between 10 and 18 September 2026, the ECB, the Fed and the Bank of Japan (BoJ) raised their policy rates by 25 basis points (bp), or 0.25 percentage point, before holding them at the end of October. Money market rates followed within days; household credit runs on a different clock: in the week of 1 October, a 30-year fixed-rate US mortgage cost 7.28%, against 6.34% a year earlier, tracking the 10-year yield more than the policy rate. What does a 25 bp hike change, and what can it do against energy-driven inflation? The article follows the chain down to credit, separating what is observed from what is estimated.</span>
-              <span class="note__meta">31 October 2026 · 10 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/22-ce-que-le-marche-attend">
-              <span class="note__head"><span class="note__num">22</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 5 of 6</span>
-              <span class="note__title">What “the Market Expects” Means: A Date, an Instrument, Assumptions</span>
-              <span class="note__standfirst">On 14 October 2026, the press cited, based on the Chicago exchange's (CME) FedWatch tool, a 41.5% probability that the Federal Reserve (Fed) would raise its rates on 28 October. On the morning of the 28th, the same tool, cited by another source, showed only 7.2%. The Fed held its rates, with two votes for a hike, and a December hike was still priced at about 83% after the press conference. So what did “the market” expect? The phrase means nothing without a date, an instrument and assumptions. This article shows how a price becomes a probability, what the calculation assumes, why European and Japanese figures vary by source, and what separates a price from a survey or a projection, for rates as for inflation.</span>
-              <span class="note__meta">31 October 2026 · 10 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/23-taux-longs-et-prime-de-terme">
-              <span class="note__head"><span class="note__num">23</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 6 of 6</span>
-              <span class="note__title">The US 10-Year at 5.3%: Rate Expectations or Term Premium? The Answer Depends on the Model</span>
-              <span class="note__standfirst">On 5 October 2026, the yield on the 10-year US Treasury note reached 5.31% in the San Francisco Fed's data, 107 basis points (bp), or 1.07 percentage points, more than a year earlier. Two explanations compete: the market expects higher short-term rates, or it demands a larger premium for lending long. This split cannot be observed. It comes out of a model, and two Fed models do not estimate the same premium. This article describes the moves in the US yield curve since the end of 2025, shows what the published decomposition allows us to say, examines the role of central bank balance sheets, and recalls what Japan learned when its central bank set the long-term rate itself.</span>
-              <span class="note__meta">31 October 2026 · 10 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <section class="bloc" aria-labelledby="bloc-4">
-        <header class="bloc__head">
-          <span class="bloc__num">Section 4</span>
-          <h2 id="bloc-4" class="bloc__title">Defense-Tech</h2>
-          <p class="bloc__intro">Munitions, arms procurement, drones: a defence industry in transition.</p>
-        </header>
-        <ul class="notes" role="list">
-          <li class="note">
-            <a class="note__link" href="/en/publications/07-masse-abordable">
-              <span class="note__head"><span class="note__num">07</span><span class="note__format">Note</span></span>
-              <span class="note__kicker">Defense-Tech · Doctrine &amp; munitions</span>
-              <span class="note__title">Affordable mass: the Pentagon learns to count again</span>
-              <span class="note__standfirst">The war against Iran exposed an untenable equation: $4m interceptors to shoot down drones worth a few tens of thousands of dollars. Washington is answering with a doctrine, “affordable mass”, and with unprecedented multi-year contracts. Here is what it promises, what it really costs and where it hits its limits.</span>
-              <span class="note__meta">26 September 2026 · 10 min read</span>
-              <span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/08-qui-possede-les-plans-reforme-des-acquisitions">
-              <span class="note__head"><span class="note__num">08</span><span class="note__format">Note</span></span>
-              <span class="note__kicker">Defense-Tech · Acquisition &amp; industry</span>
-              <span class="note__title">Who owns the blueprints? The reform of US arms procurement</span>
-              <span class="note__standfirst">Behind the “affordable” missiles, the real revolution is legal: the Pentagon wants to take back control of its weapons’ interfaces so that its suppliers compete permanently. Open architectures, fixed-price contracts, venture capital: how the reform redistributes the defence industry’s rents, and where it hits its limits.</span>
-              <span class="note__meta">26 September 2026 · 10 min read</span>
-              <span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/09-ukraine-laboratoire-guerre-des-drones">
-              <span class="note__head"><span class="note__num">09</span><span class="note__format">Note</span></span>
-              <span class="note__kicker">Defense-Tech · Drones &amp; counter-drone</span>
-              <span class="note__title">Ukraine, an open-air laboratory for drone warfare</span>
-              <span class="note__standfirst">In three years, Ukraine has gone from a few thousand drones to several million a year. Along the way, it has invented an air defence costing a few thousand dollars per shot. The Pentagon now comes there for lessons, technologies and, increasingly, suppliers.</span>
-              <span class="note__meta">26 September 2026 · 10 min read</span>
-              <span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <section class="bloc" aria-labelledby="bloc-5">
-        <header class="bloc__head">
-          <span class="bloc__num">Section 5</span>
-          <h2 id="bloc-5" class="bloc__title">AI &amp; science</h2>
-          <p class="bloc__intro">Models, autonomous laboratories, sovereignty: how AI is transforming the production of knowledge.</p>
-        </header>
-        <div class="serie">
-          <div class="serie__text">
-            <p class="serie__label">Series of 8 articles · State of knowledge as of 8 October 2026</p>
-            <p class="serie__name">“AI and the Conquest of Knowledge”</p>
-          </div>
-          <ol class="serie__track" aria-label="Articles in the series"><li><a href="/en/publications/10-frontier-non-frontier-et-open-weights" aria-label="Article 1: Frontier, non-frontier and open weights: who really holds scientific power?">1</a></li><li><a href="/en/publications/11-du-chatbot-au-co-scientifique" aria-label="Article 2: From chatbot to co-scientist: how AI discovery systems work">2</a></li><li><a href="/en/publications/12-chimie-materiaux-et-energie" aria-label="Article 3: Chemistry, materials and energy: predicting, synthesising and validating with autonomous laboratories">3</a></li><li><a href="/en/publications/13-medecine-biologie-et-medicaments" aria-label="Article 4: Medicine, biology and drugs: accelerating discovery without confusing hypothesis, preclinical and clinical evidence">4</a></li><li><a href="/en/publications/14-mathematiques-physique-et-informatique" aria-label="Article 5: Mathematics, physics and computer science: is it a breakthrough when AI finds an algorithm or runs an experiment?">5</a></li><li><a href="/en/publications/15-deployer-l-ia-scientifique" aria-label="Article 6: Deploying scientific AI: API, cloud, VPC, on-premise, HPC, GPUs, governance and security">6</a></li><li><a href="/en/publications/16-la-nouvelle-geopolitique-de-l-ia-pour-la-science" aria-label="Article 7: States, Big Tech, universities and industry: the new geopolitics of AI for science">7</a></li><li><a href="/en/publications/17-le-chercheur-augmente" aria-label="Article 8: The augmented researcher: new professions, risks, reproducibility, ethics and 5–10-year scenarios">8</a></li></ol>
-          <a class="serie__start" href="/en/publications/10-frontier-non-frontier-et-open-weights">Start the series <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <p class="cmd__count" role="status"><b data-total>26</b> <span data-many>publications</span><span data-one hidden>publication</span></p>
+        <button type="button" class="cmd__reset" aria-label="Reset filters" hidden><span>Reset</span> ×</button>
+        <button type="button" class="cmd__themes" aria-expanded="false" aria-controls="themes"><span>Themes</span><b data-theme-current></b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      </div>
+      <div class="themes" id="themes" hidden>
+        <div class="themes__inner">
+          <button type="button" class="themes__all" data-filter-theme="all" aria-pressed="true">All themes</button>
+          <ol class="themes__list">
+            <li><button type="button" class="themes__item" data-filter-theme="geopolitique" aria-pressed="false"><span class="themes__num">01</span><span class="themes__name">Geopolitics</span><span class="themes__count">3</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="geoeconomie" aria-pressed="false"><span class="themes__num">02</span><span class="themes__name">Geoeconomics</span><span class="themes__count">3</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="banques-centrales-taux" aria-pressed="false"><span class="themes__num">03</span><span class="themes__name">Central banks &amp; rates</span><span class="themes__count">6</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="defense-tech" aria-pressed="false"><span class="themes__num">04</span><span class="themes__name">Defense-Tech</span><span class="themes__count">3</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="ia-science" aria-pressed="false"><span class="themes__num">05</span><span class="themes__name">AI &amp; science</span><span class="themes__count">8</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="robotique-marches" aria-pressed="false"><span class="themes__num">06</span><span class="themes__name">Robotics &amp; markets</span><span class="themes__count">1</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="quantique-industrie" aria-pressed="false"><span class="themes__num">07</span><span class="themes__name">Quantum &amp; industry</span><span class="themes__count">1</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="nutraceutique-sante" aria-pressed="false"><span class="themes__num">08</span><span class="themes__name">Nutraceuticals &amp; health</span><span class="themes__count">1</span></button></li>
+          </ol>
         </div>
-        <ul class="notes" role="list">
-          <li class="note">
-            <a class="note__link" href="/en/publications/10-frontier-non-frontier-et-open-weights">
-              <span class="note__head"><span class="note__num">10</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 1 of 8</span>
-              <span class="note__title">Frontier, non-frontier and open weights: who really holds scientific power?</span>
-              <span class="note__standfirst">In September and October 2026, four announcements came in quick succession: Claude Fable 5.1 and Mythos 5.1 at Anthropic, GPT-6 Astra at OpenAI, Gemini 4 Argon at Google and Mistral Large 4 at Mistral AI. Each claims unprecedented scientific capabilities. But scientific power is not just a model's score on a test. It depends on three very unevenly distributed resources: the compute needed to train models, the data and tools that make them useful and, increasingly, the right to access them. This article maps these three powers and what they mean for French and European research.</span>
-              <span class="note__meta">8 October 2026 · 9 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/11-du-chatbot-au-co-scientifique">
-              <span class="note__head"><span class="note__num">11</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 2 of 8</span>
-              <span class="note__title">From chatbot to co-scientist: how AI discovery systems work</span>
-              <span class="note__standfirst">In May 2026, Nature published two systems presented as “co-scientists”: Google's Co-Scientist and Robin, from the non-profit FutureHouse. Both proposed therapeutic leads that were then tested on cells. These results are real, but they do not show a machine doing science on its own. They describe an organisation: several software agents that propose, critique, rank and revise hypotheses, connected to databases and supervised by researchers. Understanding this machinery shows where the added value, the blind spots and the risks lie.</span>
-              <span class="note__meta">8 October 2026 · 8 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/12-chimie-materiaux-et-energie">
-              <span class="note__head"><span class="note__num">12</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 3 of 8</span>
-              <span class="note__title">Chemistry, materials and energy: predicting, synthesising and validating with autonomous laboratories</span>
-              <span class="note__standfirst">In late 2023, two Nature papers made a lasting impression: Google DeepMind announced 2.2 million predicted crystals, 380,000 of them stable, and Berkeley's robotic A-Lab said it had synthesised 41 new compounds in 17 days. Three years on, this work remains a milestone, but also a textbook case of controversy: solid-state chemists dispute the novelty of many of the materials and the quality of the automated analyses. Meanwhile, “autonomous laboratories” have multiplied, funded by start-ups, governments and cloud giants. What is a materials prediction worth until it has been made, characterised and used?</span>
-              <span class="note__meta">8 October 2026 · 9 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/13-medecine-biologie-et-medicaments">
-              <span class="note__head"><span class="note__num">13</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 4 of 8</span>
-              <span class="note__title">Medicine, biology and drugs: accelerating discovery without confusing hypothesis, preclinical and clinical evidence</span>
-              <span class="note__standfirst">The 2024 Nobel Prize in Chemistry, awarded in part to the creators of AlphaFold, enshrined AI as a tool of biology. Two years later, announcements are multiplying: protein binders with “ten times higher affinity”, agents proposing drugs against AMD or leukaemia, the first phase 3 trial of a molecule designed by generative AI. Yet in medicine, the distance between a hypothesis and a treatment is measured in years and thousands of patients. As of this article, no AI-discovered drug has been approved by a regulatory agency, according to the sources consulted. This article puts each result in its place on the ladder of evidence.</span>
-              <span class="note__meta">8 October 2026 · 9 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/14-mathematiques-physique-et-informatique">
-              <span class="note__head"><span class="note__num">14</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 5 of 8</span>
-              <span class="note__title">Mathematics, physics and computer science: is it a breakthrough when AI finds an algorithm or runs an experiment?</span>
-              <span class="note__standfirst">Summer 2026 upended mathematics. In July, an Anthropic researcher published, with Claude's help, a counterexample to the Jacobian conjecture, posed in its modern form in 1939. In September, OpenAI claimed to have solved one of the seven Millennium Prize Problems, Navier–Stokes. In October, the company posted 722 manuscripts on GitHub. Mathematics is the field where verification is sharpest, thanks to proof assistants. It is also where the controversy is fiercest: over credit, over method, and over what it means to understand. This article distinguishes finding, proving and understanding.</span>
-              <span class="note__meta">8 October 2026 · 10 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/15-deployer-l-ia-scientifique">
-              <span class="note__head"><span class="note__num">15</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 6 of 8</span>
-              <span class="note__title">Deploying scientific AI: API, cloud, VPC, on-premise, HPC, GPUs, governance and security</span>
-              <span class="note__standfirst">A laboratory that wants to use AI for research is not just choosing a model. It is choosing where its data travels, who can read it, what happens if the provider cuts off access, and how much each digital experiment will cost. In 2026 the range runs from a simple API key to an open model run on a public supercomputer, via the “trusted” clouds certified by ANSSI. US providers are also inventing hybrid formulas, such as data stored on the customer's premises. This article describes these architectures, their trade-offs and the European rules that govern them.</span>
-              <span class="note__meta">8 October 2026 · 8 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/16-la-nouvelle-geopolitique-de-l-ia-pour-la-science">
-              <span class="note__head"><span class="note__num">16</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 7 of 8</span>
-              <span class="note__title">States, Big Tech, universities and industry: the new geopolitics of AI for science</span>
-              <span class="note__standfirst">In November 2025, the White House launched the Genesis Mission, a plan to transform US federal research through AI. A few weeks earlier, Brussels had published its strategy for AI in science; London followed with its own. Beijing presented a plan for autonomous laboratories in July 2026. Behind these strategies lies a shift in power: the most advanced instruments of discovery now belong to a handful of private companies, which set their prices, their terms of access and sometimes the agenda. This article compares public strategies and describes how much weight France and Europe can really carry.</span>
-              <span class="note__meta">8 October 2026 · 8 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-          <li class="note">
-            <a class="note__link" href="/en/publications/17-le-chercheur-augmente">
-              <span class="note__head"><span class="note__num">17</span><span class="note__format">Series</span></span>
-              <span class="note__kicker">Article 8 of 8</span>
-              <span class="note__title">The augmented researcher: new professions, risks, reproducibility, ethics and 5–10-year scenarios</span>
-              <span class="note__standfirst">A quarter of the researchers surveyed by Nature in spring 2026 use AI every day, and nearly 60% fear falling behind if they do not. Yet almost half hold a broadly negative view of it. This paradox sums up the moment: the tool is taking hold before the rules of the profession have been rewritten. Fabricated citations are multiplying, arXiv is rationing submissions, mathematicians are drafting a declaration of principles, and PhD students are paying for tokens out of their own pockets. This final article in the series examines how researchers' work is changing, which risks threaten the reliability of science, and which scenarios are plausible by 2031–2036.</span>
-              <span class="note__meta">8 October 2026 · 8 min read</span>
-              <span class="note__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <section class="bloc" aria-labelledby="bloc-6">
-        <header class="bloc__head">
-          <span class="bloc__num">Section 6</span>
-          <h2 id="bloc-6" class="bloc__title">Robotics &amp; markets</h2>
-          <p class="bloc__intro">Value chain, volumes, valuations: the data of a market in the making.</p>
+      </div>
+    </div>
+    <div class="catalogue" id="catalogue">
+      <section class="strate" id="dossiers" data-format="dossiers" aria-labelledby="titre-dossiers">
+        <header class="strate__head" data-reveal>
+          <h2 id="titre-dossiers" class="strate__title">Interactive dossiers</h2>
+          <p class="strate__meta">3 dossiers</p>
         </header>
-        <article class="dossier">
-          <a class="dossier__media" href="/dossiers/robotique-humanoide" hreflang="fr" tabindex="-1" aria-hidden="true">
-            <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Range of the global humanoid robot market: $0.5–1 billion in 2024, $4,700–5,000 billion in 2050">
-              <defs><linearGradient id="cover-band" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2c27d" stop-opacity=".34"/><stop offset="1" stop-color="#e2c27d" stop-opacity=".03"/></linearGradient></defs>
-              <text class="cover__cap" x="64" y="52">Global humanoid market, $bn · log scale</text>
-              <g class="cover__grid"><line x1="64" x2="556" y1="272.8" y2="272.8"/><text x="52" y="276.8" text-anchor="end">1</text><line x1="64" x2="556" y1="227.6" y2="227.6"/><text x="52" y="231.6" text-anchor="end">10</text><line x1="64" x2="556" y1="182.4" y2="182.4"/><text x="52" y="186.4" text-anchor="end">100</text><line x1="64" x2="556" y1="137.2" y2="137.2"/><text x="52" y="141.2" text-anchor="end">1,000</text><line x1="64" x2="556" y1="92.0" y2="92.0"/><text x="52" y="96.0" text-anchor="end">10,000</text></g>
-              <polygon class="cover__band" points="64.0,272.8 101.8,244.6 177.5,206.0 272.2,174.4 556.0,105.6 556.0,106.8 272.2,201.4 177.5,219.6 101.8,254.8 64.0,286.4"/>
-              <path class="cover__line" d="M64.0 272.8 L101.8 244.6 L177.5 206.0 L272.2 174.4 L556.0 105.6" pathLength="1"/>
-              <circle class="cover__dot" cx="64.0" cy="272.8" r="4.5"/><circle class="cover__dot" cx="101.8" cy="244.6" r="4.5"/><circle class="cover__dot" cx="177.5" cy="206.0" r="4.5"/><circle class="cover__dot" cx="272.2" cy="174.4" r="4.5"/><circle class="cover__dot" cx="556.0" cy="105.6" r="4.5"/>
-              <circle class="cover__pulse" cx="556.0" cy="105.6" r="4.5"/>
-              <g class="cover__years"><text x="64.0" y="350" text-anchor="middle">2024</text><text x="101.8" y="350" text-anchor="middle">2026</text><text x="177.5" y="350" text-anchor="middle">2030</text><text x="272.2" y="350" text-anchor="middle">2035</text><text x="556.0" y="350" text-anchor="middle">2050</text></g>
-              <text class="cover__big" x="556.0" y="87.6" text-anchor="end">$5,000bn</text>
-            </svg>
-          </a>
-          <div class="dossier__body">
-            <span class="note__format note__format--live">Interactive dossier</span>
-            <h3 class="dossier__title"><a href="/dossiers/robotique-humanoide" hreflang="fr">Humanoid robotics: where the value lies, from 2026 to 2050</a></h3>
-            <p class="dossier__standfirst">Market, actual volumes, cost anatomy, a twelve-layer value chain, geopolitical rivalries and stock-market valuations: an interactive dossier in which every figure links back to its source. In French.</p>
-            <ul class="dossier__kpis" role="list"><li><b>$5,000bn</b><span>potential market in 2050, according to Morgan Stanley</span></li><li><b>~90%</b><span>of humanoids built in China in 2025-2026</span></li><li><b>~60%</b><span>of hardware cost sits in the joints and hands</span></li></ul>
-            <ol class="dossier__chapters" aria-label="Dossier chapters"><li>Market</li><li>2026 reality check</li><li>Cost anatomy</li><li>Value chain</li><li>Geopolitics</li><li>Players &amp; theses</li><li>Valuations</li><li>Risks &amp; opportunities</li></ol>
-            <p class="dossier__meta">Data as of 14 October 2026 · 8 chapters · built with Claude</p>
-            <a class="dossier__cta" href="/dossiers/robotique-humanoide" hreflang="fr">Explore the dossier (in French) <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="bento">
+          <article class="dossier dossier--vedette spot" data-theme="robotique-marches" data-item data-reveal data-scene="robot" data-rail="robotique-marches" aria-labelledby="dossier-robotique-marches">
+            <div class="dossier__media dossier__media--photo">
+              <a class="dossier__cover" href="/dossiers/robotique-humanoide" hreflang="fr" tabindex="-1" aria-hidden="true">
+                <img class="dossier__photo" src="/images/dossiers/robotique-humanoide.webp" alt="" loading="lazy" decoding="async" style="object-position:62% 45%">
+                <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Range of the global humanoid robot market: $0.5–1 billion in 2024, $4,700–5,000 billion in 2050">
+                  <defs><linearGradient id="cover-band" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2c27d" stop-opacity=".34"/><stop offset="1" stop-color="#e2c27d" stop-opacity=".03"/></linearGradient></defs>
+                  <text class="cover__cap" x="64" y="52">Global humanoid market, $bn · log scale</text>
+                  <g class="cover__grid"><line x1="64" x2="556" y1="272.8" y2="272.8"/><text x="52" y="276.8" text-anchor="end">1</text><line x1="64" x2="556" y1="227.6" y2="227.6"/><text x="52" y="231.6" text-anchor="end">10</text><line x1="64" x2="556" y1="182.4" y2="182.4"/><text x="52" y="186.4" text-anchor="end">100</text><line x1="64" x2="556" y1="137.2" y2="137.2"/><text x="52" y="141.2" text-anchor="end">1,000</text><line x1="64" x2="556" y1="92.0" y2="92.0"/><text x="52" y="96.0" text-anchor="end">10,000</text></g>
+                  <polygon class="cover__band" points="64.0,272.8 101.8,244.6 177.5,206.0 272.2,174.4 556.0,105.6 556.0,106.8 272.2,201.4 177.5,219.6 101.8,254.8 64.0,286.4"/>
+                  <path class="cover__line" d="M64.0 272.8 L101.8 244.6 L177.5 206.0 L272.2 174.4 L556.0 105.6" pathLength="1"/>
+                  <circle class="cover__dot" cx="64.0" cy="272.8" r="4.5"/><circle class="cover__dot" cx="101.8" cy="244.6" r="4.5"/><circle class="cover__dot" cx="177.5" cy="206.0" r="4.5"/><circle class="cover__dot" cx="272.2" cy="174.4" r="4.5"/><circle class="cover__dot" cx="556.0" cy="105.6" r="4.5"/>
+                  <circle class="cover__pulse" cx="556.0" cy="105.6" r="4.5"/>
+                  <g class="cover__years"><text x="64.0" y="350" text-anchor="middle">2024</text><text x="101.8" y="350" text-anchor="middle">2026</text><text x="177.5" y="350" text-anchor="middle">2030</text><text x="272.2" y="350" text-anchor="middle">2035</text><text x="556.0" y="350" text-anchor="middle">2050</text></g>
+                  <text class="cover__big" x="556.0" y="87.6" text-anchor="end">$5,000bn</text>
+                </svg>
+              </a>
+              <div class="dossier__view" role="group" aria-label="Dossier cover"><button type="button" data-view="photo" aria-pressed="true">Preview</button><button type="button" data-view="data" aria-pressed="false">Data</button></div>
+              <p class="dossier__credit"><span>Photo</span> <a href="/en/credits">Franck V. / Unsplash</a></p>
+            </div>
+            <div class="dossier__intro">
+              <p class="dossier__flags"><span class="flag flag--live">Interactive dossier</span><span class="flag">8 chapters</span></p>
+              <p class="dossier__theme"><b>Robotics &amp; markets</b><span>Value chain, volumes, valuations: the data of a market in the making.</span></p>
+              <h3 id="dossier-robotique-marches" class="dossier__title"><a href="/dossiers/robotique-humanoide" hreflang="fr">Humanoid robotics: where the value lies, from 2026 to 2050</a></h3>
+              <p class="dossier__standfirst">Market, actual volumes, cost anatomy, a twelve-layer value chain, geopolitical rivalries and stock-market valuations: an interactive dossier in which every figure links back to its source. In French.</p>
+            </div>
+            <ul class="kpis" role="list"><li class="kpi kpi--lead"><b data-count>$5,000bn</b><span>potential market in 2050, according to Morgan Stanley</span></li><li class="kpi"><b data-count>~90%</b><span>of humanoids built in China in 2025-2026</span></li><li class="kpi"><b data-count>~60%</b><span>of hardware cost sits in the joints and hands</span></li></ul>
+            <div class="dossier__foot">
+              <details class="toc" open>
+                <summary><span>Contents</span><b>08</b></summary>
+                <ol aria-label="Dossier chapters"><li>Market</li><li>2026 reality check</li><li>Cost anatomy</li><li>Value chain</li><li>Geopolitics</li><li>Players &amp; theses</li><li>Valuations</li><li>Risks &amp; opportunities</li></ol>
+              </details>
+              <p class="dossier__meta">Data as of 14 October 2026 · 8 chapters · built with Claude</p>
+              <a class="cta" href="/dossiers/robotique-humanoide" hreflang="fr">Explore the dossier (in French) <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </article>
+          <article class="dossier spot" data-theme="quantique-industrie" data-item data-reveal data-scene="quantum" data-rail="quantique-industrie" aria-labelledby="dossier-quantique-industrie">
+            <div class="dossier__media dossier__media--photo">
+              <a class="dossier__cover" href="/dossiers/quantique" hreflang="fr" tabindex="-1" aria-hidden="true">
+                <img class="dossier__photo" src="/images/dossiers/quantique.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
+                <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Timeline of post-quantum transition calendars: NIST final standards in August 2024, the European roadmap (transition under way by end-2026, high-risk uses protected by end-2030), UK NCSC milestones in 2028, 2031 and 2035">
+                  <text class="cover__cap" x="56" y="52">Published post-quantum timelines</text>
+                  <text class="cover__legend" x="56" y="74"><tspan>■ Final standard</tspan><tspan dx="16">● Publication</tspan><tspan dx="16">○ Recommended milestone</tspan></text>
+                  <g class="cover__grid"><line x1="56.0" x2="56.0" y1="118" y2="326"/><line x1="97.7" x2="97.7" y1="118" y2="326"/><line x1="139.3" x2="139.3" y1="118" y2="326"/><line x1="181.0" x2="181.0" y1="118" y2="326"/><line x1="222.7" x2="222.7" y1="118" y2="326"/><line x1="264.3" x2="264.3" y1="118" y2="326"/><line x1="306.0" x2="306.0" y1="118" y2="326"/><line x1="347.7" x2="347.7" y1="118" y2="326"/><line x1="389.3" x2="389.3" y1="118" y2="326"/><line x1="431.0" x2="431.0" y1="118" y2="326"/><line x1="472.7" x2="472.7" y1="118" y2="326"/><line x1="514.3" x2="514.3" y1="118" y2="326"/><line x1="556.0" x2="556.0" y1="118" y2="326"/><line x1="56" x2="556" y1="156" y2="156"/><line x1="56" x2="556" y1="226" y2="226"/><line x1="56" x2="556" y1="296" y2="296"/></g>
+                  <g class="cover__years"><text x="76.8" y="350" text-anchor="middle">2024</text><text x="160.2" y="350" text-anchor="middle">2026</text><text x="243.5" y="350" text-anchor="middle">2028</text><text x="326.8" y="350" text-anchor="middle">2030</text><text x="410.2" y="350" text-anchor="middle">2032</text><text x="493.5" y="350" text-anchor="middle">2034</text></g>
+                  <text class="cover__lane" x="56" y="140">United Kingdom · NCSC</text><path class="cover__line" d="M264.3 156 H556.0" pathLength="1"/><circle class="cover__dot" cx="264.3" cy="156.0" r="4.5"/><circle class="cover__dot" cx="389.3" cy="156.0" r="4.5"/><circle class="cover__dot" cx="556.0" cy="156.0" r="4.5"/><text class="cover__date" x="264.3" y="178" text-anchor="middle">2028</text><text class="cover__date" x="389.3" y="178" text-anchor="middle">2031</text>
+                  <text class="cover__lane" x="56" y="210">European Union</text><path class="cover__line" d="M117.4 226 H347.7" pathLength="1"/><circle class="cover__mark" cx="117.4" cy="226.0" r="4.5"/><circle class="cover__dot" cx="181.0" cy="226.0" r="4.5"/><circle class="cover__dot" cx="347.7" cy="226.0" r="4.5"/><text class="cover__date" x="117.4" y="248" text-anchor="middle">June 2025</text><text class="cover__date" x="181.0" y="248" text-anchor="middle">end-2026</text><text class="cover__date" x="347.7" y="248" text-anchor="middle">end-2030</text>
+                  <text class="cover__lane" x="56" y="280">United States · NIST</text><path class="cover__line" d="M81.7 296 H173.5" pathLength="1"/><rect class="cover__mark" x="77.2" y="291.5" width="9" height="9"/><circle class="cover__mark" cx="173.5" cy="296.0" r="4.5"/><text class="cover__date" x="81.7" y="318" text-anchor="middle">Aug. 2024</text><text class="cover__date" x="173.5" y="318" text-anchor="middle">Oct. 2026</text>
+                  <circle class="cover__pulse" cx="556.0" cy="156" r="4.5"/>
+                  <text class="cover__big" x="556" y="132" text-anchor="end">2035</text>
+                </svg>
+              </a>
+              <div class="dossier__view" role="group" aria-label="Dossier cover"><button type="button" data-view="photo" aria-pressed="true">Preview</button><button type="button" data-view="data" aria-pressed="false">Data</button></div>
+              <p class="dossier__credit"><span>3D render</span> <a href="/en/credits">Planet Volumes / Unsplash</a></p>
+            </div>
+            <div class="dossier__intro">
+              <p class="dossier__flags"><span class="flag flag--live">Interactive dossier</span><span class="flag">11 figures · 3D</span></p>
+              <p class="dossier__theme"><b>Quantum &amp; industry</b><span>Computing, sensing, post-quantum cryptography: what has been proven, what has been promised, and who controls the industry.</span></p>
+              <h3 id="dossier-quantique-industrie" class="dossier__title"><a href="/dossiers/quantique" hreflang="fr">Quantum becomes an industry</a></h3>
+              <p class="dossier__standfirst">Principles, architectures, value chain, evidence of use, post-quantum security, economics and sovereignty: an interactive publication in fourteen chapters, with eleven hands-on figures, including two 3D scenes, and 69 references. In French.</p>
+            </div>
+            <ul class="kpis" role="list"><li class="kpi"><b data-count>$869.9m</b><span>in global quantum computing revenue forecast for 2026 by Gartner</span></li><li class="kpi kpi--lead"><b data-count>$12.6bn</b><span>invested in quantum start-ups in 2025, according to McKinsey</span></li><li class="kpi"><b>end-2030</b><span>to protect high-risk uses, according to the European roadmap</span></li></ul>
+            <div class="dossier__foot">
+              <details class="toc">
+                <summary><span>Contents</span><b>14</b></summary>
+                <ol aria-label="Dossier chapters"><li>Three domains</li><li>Principles</li><li>History</li><li>Architectures</li><li>Value chain</li><li>Uses &amp; evidence</li><li>Measurable advantage</li><li>Post-quantum</li><li>Economics</li><li>Competition</li><li>Sovereignty</li><li>Jobs &amp; skills</li><li>Risks</li><li>Conditions</li></ol>
+              </details>
+              <p class="dossier__meta">State of knowledge as of 10 November 2026 · 14 chapters · 11 interactive figures</p>
+              <a class="cta" href="/dossiers/quantique" hreflang="fr">Explore the dossier (in French) <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </article>
+          <article class="dossier spot" data-theme="nutraceutique-sante" data-item data-reveal data-scene="nutra" data-rail="nutraceutique-sante" aria-labelledby="dossier-nutraceutique-sante">
+            <div class="dossier__media dossier__media--photo">
+              <a class="dossier__cover" href="/dossiers/nutraceutique" hreflang="fr" tabindex="-1" aria-hidden="true">
+                <img class="dossier__photo" src="/images/dossiers/nutraceutique.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 62%">
+                <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Food supplement sales in France in 2025 by channel: pharmacies 55%, online 11%, direct selling 10%, organic stores 8%, supermarkets 6%, specialist nutrition 6%, parapharmacies 5%">
+                  <text class="cover__cap" x="56" y="52">Food supplements in France, 2025</text>
+                  <text class="cover__legend" x="56" y="74"><tspan>Share of sales by channel</tspan><tspan dx="16">year-on-year change</tspan></text>
+                  <text class="cover__big" x="556" y="70" text-anchor="end">55%</text>
+                  <text class="cover__lane" x="56" y="116">Pharmacies</text><rect class="cover__bar cover__bar--hl" style="--i:0" x="246" y="104" width="194.0" height="14"/><text class="cover__value" x="448.0" y="116">55%</text><text class="cover__date" x="556" y="116" text-anchor="end">+ 3.7%</text>
+                  <text class="cover__lane" x="56" y="146">Online</text><rect class="cover__bar" style="--i:1" x="246" y="134" width="38.8" height="14"/><text class="cover__value" x="292.8" y="146">11%</text><text class="cover__date" x="556" y="146" text-anchor="end">+ 5%</text>
+                  <text class="cover__lane" x="56" y="176">Direct selling</text><rect class="cover__bar" style="--i:2" x="246" y="164" width="35.3" height="14"/><text class="cover__value" x="289.3" y="176">10%</text><text class="cover__date" x="556" y="176" text-anchor="end">n/a</text>
+                  <text class="cover__lane" x="56" y="206">Organic stores</text><rect class="cover__bar" style="--i:3" x="246" y="194" width="28.2" height="14"/><text class="cover__value" x="282.2" y="206">8%</text><text class="cover__date" x="556" y="206" text-anchor="end">− 3%</text>
+                  <text class="cover__lane" x="56" y="236">Supermarkets</text><rect class="cover__bar" style="--i:4" x="246" y="224" width="21.2" height="14"/><text class="cover__value" x="275.2" y="236">6%</text><text class="cover__date" x="556" y="236" text-anchor="end">− 3.9%</text>
+                  <text class="cover__lane" x="56" y="266">Specialist nutrition</text><rect class="cover__bar" style="--i:5" x="246" y="254" width="21.2" height="14"/><text class="cover__value" x="275.2" y="266">6%</text><text class="cover__date" x="556" y="266" text-anchor="end">+ 4%</text>
+                  <text class="cover__lane" x="56" y="296">Parapharmacies</text><rect class="cover__bar" style="--i:6" x="246" y="284" width="17.6" height="14"/><text class="cover__value" x="271.6" y="296">5%</text><text class="cover__date" x="556" y="296" text-anchor="end">n/a</text>
+                  <text class="cover__note" x="56" y="336">Rounded shares, total 101% · SYNADIET</text>
+                </svg>
+              </a>
+              <div class="dossier__view" role="group" aria-label="Dossier cover"><button type="button" data-view="photo" aria-pressed="true">Preview</button><button type="button" data-view="data" aria-pressed="false">Data</button></div>
+              <p class="dossier__credit"><span>Photo</span> <a href="/en/credits">Kelly Sikkema / Unsplash</a></p>
+            </div>
+            <div class="dossier__intro">
+              <p class="dossier__flags"><span class="flag flag--live">Interactive dossier</span><span class="flag">Margin simulator</span></p>
+              <p class="dossier__theme"><b>Nutraceuticals &amp; health</b><span>Ingredients, margins, clinical evidence, European rules: an industry worth more than €3 billion, read with its sources.</span></p>
+              <h3 id="dossier-nutraceutique-sante" class="dossier__title"><a href="/dossiers/nutraceutique" hreflang="fr">Nutraceuticals Atlas: the value chain, the evidence and the dependencies of an industry</a></h3>
+              <p class="dossier__standfirst">Where the ingredients of supplements sold in France are made, who captures the margin, who controls the companies, what the large trials show: an interactive dossier in eight chapters, with eleven full articles, a Nutripure / Nutri&amp;Co case study and a margin simulator. In French.</p>
+            </div>
+            <ul class="kpis" role="list"><li class="kpi kpi--lead"><b data-count>&gt; €3bn</b><span>in food supplement sales in France in 2025, according to SYNADIET</span></li><li class="kpi"><b data-count>55%</b><span>of those sales made in pharmacies</span></li><li class="kpi"><b data-count>100%</b><span>EU dependence on imports for vitamins C, B9 and K3 (FEFAC, 2023)</span></li></ul>
+            <div class="dossier__foot">
+              <details class="toc">
+                <summary><span>Contents</span><b>08</b></summary>
+                <ol aria-label="Dossier chapters"><li>Market</li><li>Origins</li><li>Value</li><li>Capital</li><li>Evidence</li><li>Vigilance</li><li>Rules</li><li>Outlook 2035</li></ol>
+              </details>
+              <p class="dossier__meta">Corpus as of 9 November 2026 · 8 chapters · 11 articles</p>
+              <a class="cta" href="/dossiers/nutraceutique" hreflang="fr">Explore the dossier (in French) <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="strate" id="series" data-format="series" data-scene="mesh" data-rail="series" aria-labelledby="titre-series">
+        <header class="strate__head" data-reveal>
+          <h2 id="titre-series" class="strate__title">In-depth series</h2>
+          <p class="strate__meta">2 series · 14 articles</p>
+        </header>
+        <article class="serie" data-theme="banques-centrales-taux" aria-labelledby="serie-banques-centrales-taux">
+          <div class="serie__aside" data-reveal>
+            <p class="serie__label">Series of 6 articles</p>
+            <h3 id="serie-banques-centrales-taux" class="serie__name">“Central Banks: The Return of Tightening”</h3>
+            <p class="serie__theme">Central banks &amp; rates</p>
+            <p class="serie__manifesto">Fed, ECB, Bank of Japan: decisions, inflation, expectations and the yield curve, read with their sources.</p>
+            <p class="serie__state">State of knowledge as of 31 October 2026</p>
+            <ol class="stepper" aria-label="Articles in the series"><li><a href="/en/publications/18-trois-hausses-en-neuf-jours-puis-la-pause" data-step="18" aria-label="Article 1: Three Hikes in Nine Days, Then a Pause: One Move, Three Diagnoses">1</a></li><li><a href="/en/publications/19-quelle-inflation-combattent-elles" data-step="19" aria-label="Article 2: Which Inflation Are They Fighting? One “2%”, Three Indices, an Energy Shock">2</a></li><li><a href="/en/publications/20-l-independance-a-l-epreuve" data-step="20" aria-label="Article 3: Independence Under Strain: What Grounds It, What Protects It, What Weakens It">3</a></li><li><a href="/en/publications/21-de-la-decision-au-credit-immobilier" data-step="21" aria-label="Article 4: From the Decision to the Mortgage: What a 25 Basis Point Hike Really Changes">4</a></li><li><a href="/en/publications/22-ce-que-le-marche-attend" data-step="22" aria-label="Article 5: What “the Market Expects” Means: A Date, an Instrument, Assumptions">5</a></li><li><a href="/en/publications/23-taux-longs-et-prime-de-terme" data-step="23" aria-label="Article 6: The US 10-Year at 5.3%: Rate Expectations or Term Premium? The Answer Depends on the Model">6</a></li></ol>
+            <a class="cta" href="/en/publications/18-trois-hausses-en-neuf-jours-puis-la-pause">Start the series <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
+          <ol class="index" role="list">
+            <li class="index__row" data-item data-num="18" data-reveal>
+              <a class="index__link" href="/en/publications/18-trois-hausses-en-neuf-jours-puis-la-pause">
+                <span class="index__num">18</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 1 of 6</span>
+                  <span class="index__title">Three Hikes in Nine Days, Then a Pause: One Move, Three Diagnoses</span>
+                  <span class="index__standfirst">On 10 September 2026, the ECB raised its rates by 25 basis points (bp), or 0.25 percentage point. The Fed followed on 16 September, the Bank of Japan (BoJ) on the 18th. From 28 to 30 October, all three held their rates. From a distance, the sequence looks coordinated: joint tightening in the face of an energy shock, then a joint pause. The official documents tell a different story. Votes, choice of words and projections reveal three distinct diagnoses and three ways of talking about what comes next. This article goes back over both sequences, text by text: what each document says, what it does not say, and why the vote count says more than the statement about the December decisions.</span>
+                  <span class="index__meta">31 October 2026 · 11 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="19" data-reveal>
+              <a class="index__link" href="/en/publications/19-quelle-inflation-combattent-elles">
+                <span class="index__num">19</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 2 of 6</span>
+                  <span class="index__title">Which Inflation Are They Fighting? One “2%”, Three Indices, an Energy Shock</span>
+                  <span class="index__standfirst">In September 2026, inflation picked up, driven by energy. In the United States, the personal consumption expenditures (PCE) price index rose 3.6% year on year, according to the Bureau of Economic Analysis (29 October). In the euro area, the harmonised index rose 3.8%, with energy up 18.9%, according to Eurostat (16 October). In Japan, the national index rose 2.1%, according to the Statistics Bureau (23 October). All three central banks aim for 2%. But that figure does not mean the same thing at the Fed, the ECB and the Bank of Japan (BoJ): coverage, the weight of housing and formulas differ. This article explains how to read these indices, where inflation comes from, why it persists and why Japan faces the opposite problem.</span>
+                  <span class="index__meta">31 October 2026 · 10 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="20" data-reveal>
+              <a class="index__link" href="/en/publications/20-l-independance-a-l-epreuve">
+                <span class="index__num">20</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 3 of 6</span>
+                  <span class="index__title">Independence Under Strain: What Grounds It, What Protects It, What Weakens It</span>
+                  <span class="index__standfirst">On 28 October 2026, Governor Lisa Cook voted for a rate hike that the majority of the Federal Reserve’s monetary policy committee rejected. On 29 June, the Supreme Court had rejected, by five votes to four, the government’s application in the case arising from the attempt to remove her. Kevin Warsh has chaired the Fed since 22 May; on 29 October the European Central Bank announced Christine Lagarde’s early departure. These facts say nothing about anyone’s intentions. They raise a question: what grounds a central bank’s independence, what protects it, and how can it wear down? The article goes back over the theoretical argument, compares the three legal frameworks and separates what 2026 establishes from what remains to be confirmed.</span>
+                  <span class="index__meta">31 October 2026 · 11 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="21" data-reveal>
+              <a class="index__link" href="/en/publications/21-de-la-decision-au-credit-immobilier">
+                <span class="index__num">21</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 4 of 6</span>
+                  <span class="index__title">From the Decision to the Mortgage: What a 25 Basis Point Hike Really Changes</span>
+                  <span class="index__standfirst">Between 10 and 18 September 2026, the ECB, the Fed and the Bank of Japan (BoJ) raised their policy rates by 25 basis points (bp), or 0.25 percentage point, before holding them at the end of October. Money market rates followed within days; household credit runs on a different clock: in the week of 1 October, a 30-year fixed-rate US mortgage cost 7.28%, against 6.34% a year earlier, tracking the 10-year yield more than the policy rate. What does a 25 bp hike change, and what can it do against energy-driven inflation? The article follows the chain down to credit, separating what is observed from what is estimated.</span>
+                  <span class="index__meta">31 October 2026 · 10 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="22" data-reveal>
+              <a class="index__link" href="/en/publications/22-ce-que-le-marche-attend">
+                <span class="index__num">22</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 5 of 6</span>
+                  <span class="index__title">What “the Market Expects” Means: A Date, an Instrument, Assumptions</span>
+                  <span class="index__standfirst">On 14 October 2026, the press cited, based on the Chicago exchange’s (CME) FedWatch tool, a 41.5% probability that the Federal Reserve (Fed) would raise its rates on 28 October. On the morning of the 28th, the same tool, cited by another source, showed only 7.2%. The Fed held its rates, with two votes for a hike, and a December hike was still priced at about 83% after the press conference. So what did “the market” expect? The phrase means nothing without a date, an instrument and assumptions. This article shows how a price becomes a probability, what the calculation assumes, why European and Japanese figures vary by source, and what separates a price from a survey or a projection, for rates as for inflation.</span>
+                  <span class="index__meta">31 October 2026 · 10 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="23" data-reveal>
+              <a class="index__link" href="/en/publications/23-taux-longs-et-prime-de-terme">
+                <span class="index__num">23</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 6 of 6</span>
+                  <span class="index__title">The US 10-Year at 5.3%: Rate Expectations or Term Premium? The Answer Depends on the Model</span>
+                  <span class="index__standfirst">On 5 October 2026, the yield on the 10-year US Treasury note reached 5.31% in the San Francisco Fed’s data, 107 basis points (bp), or 1.07 percentage points, more than a year earlier. Two explanations compete: the market expects higher short-term rates, or it demands a larger premium for lending long. This split cannot be observed. It comes out of a model, and two Fed models do not estimate the same premium. This article describes the moves in the US yield curve since the end of 2025, shows what the published decomposition allows us to say, examines the role of central bank balance sheets, and recalls what Japan learned when its central bank set the long-term rate itself.</span>
+                  <span class="index__meta">31 October 2026 · 10 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+          </ol>
+        </article>
+        <article class="serie" data-theme="ia-science" aria-labelledby="serie-ia-science">
+          <div class="serie__aside" data-reveal>
+            <p class="serie__label">Series of 8 articles</p>
+            <h3 id="serie-ia-science" class="serie__name">“AI and the Conquest of Knowledge”</h3>
+            <p class="serie__theme">AI &amp; science</p>
+            <p class="serie__manifesto">Models, autonomous laboratories, sovereignty: how AI is transforming the production of knowledge.</p>
+            <p class="serie__state">State of knowledge as of 8 October 2026</p>
+            <ol class="stepper" aria-label="Articles in the series"><li><a href="/en/publications/10-frontier-non-frontier-et-open-weights" data-step="10" aria-label="Article 1: Frontier, non-frontier and open weights: who really holds scientific power?">1</a></li><li><a href="/en/publications/11-du-chatbot-au-co-scientifique" data-step="11" aria-label="Article 2: From chatbot to co-scientist: how AI discovery systems work">2</a></li><li><a href="/en/publications/12-chimie-materiaux-et-energie" data-step="12" aria-label="Article 3: Chemistry, materials and energy: predicting, synthesising and validating with autonomous laboratories">3</a></li><li><a href="/en/publications/13-medecine-biologie-et-medicaments" data-step="13" aria-label="Article 4: Medicine, biology and drugs: accelerating discovery without confusing hypothesis, preclinical and clinical evidence">4</a></li><li><a href="/en/publications/14-mathematiques-physique-et-informatique" data-step="14" aria-label="Article 5: Mathematics, physics and computer science: is it a breakthrough when AI finds an algorithm or runs an experiment?">5</a></li><li><a href="/en/publications/15-deployer-l-ia-scientifique" data-step="15" aria-label="Article 6: Deploying scientific AI: API, cloud, VPC, on-premise, HPC, GPUs, governance and security">6</a></li><li><a href="/en/publications/16-la-nouvelle-geopolitique-de-l-ia-pour-la-science" data-step="16" aria-label="Article 7: States, Big Tech, universities and industry: the new geopolitics of AI for science">7</a></li><li><a href="/en/publications/17-le-chercheur-augmente" data-step="17" aria-label="Article 8: The augmented researcher: new professions, risks, reproducibility, ethics and 5–10-year scenarios">8</a></li></ol>
+            <a class="cta" href="/en/publications/10-frontier-non-frontier-et-open-weights">Start the series <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <ol class="index" role="list">
+            <li class="index__row" data-item data-num="10" data-reveal>
+              <a class="index__link" href="/en/publications/10-frontier-non-frontier-et-open-weights">
+                <span class="index__num">10</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 1 of 8</span>
+                  <span class="index__title">Frontier, non-frontier and open weights: who really holds scientific power?</span>
+                  <span class="index__standfirst">In September and October 2026, four announcements came in quick succession: Claude Fable 5.1 and Mythos 5.1 at Anthropic, GPT-6 Astra at OpenAI, Gemini 4 Argon at Google and Mistral Large 4 at Mistral AI. Each claims unprecedented scientific capabilities. But scientific power is not just a model’s score on a test. It depends on three very unevenly distributed resources: the compute needed to train models, the data and tools that make them useful and, increasingly, the right to access them. This article maps these three powers and what they mean for French and European research.</span>
+                  <span class="index__meta">8 October 2026 · 9 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="11" data-reveal>
+              <a class="index__link" href="/en/publications/11-du-chatbot-au-co-scientifique">
+                <span class="index__num">11</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 2 of 8</span>
+                  <span class="index__title">From chatbot to co-scientist: how AI discovery systems work</span>
+                  <span class="index__standfirst">In May 2026, Nature published two systems presented as “co-scientists”: Google’s Co-Scientist and Robin, from the non-profit FutureHouse. Both proposed therapeutic leads that were then tested on cells. These results are real, but they do not show a machine doing science on its own. They describe an organisation: several software agents that propose, critique, rank and revise hypotheses, connected to databases and supervised by researchers. Understanding this machinery shows where the added value, the blind spots and the risks lie.</span>
+                  <span class="index__meta">8 October 2026 · 8 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="12" data-reveal>
+              <a class="index__link" href="/en/publications/12-chimie-materiaux-et-energie">
+                <span class="index__num">12</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 3 of 8</span>
+                  <span class="index__title">Chemistry, materials and energy: predicting, synthesising and validating with autonomous laboratories</span>
+                  <span class="index__standfirst">In late 2023, two Nature papers made a lasting impression: Google DeepMind announced 2.2 million predicted crystals, 380,000 of them stable, and Berkeley’s robotic A-Lab said it had synthesised 41 new compounds in 17 days. Three years on, this work remains a milestone, but also a textbook case of controversy: solid-state chemists dispute the novelty of many of the materials and the quality of the automated analyses. Meanwhile, “autonomous laboratories” have multiplied, funded by start-ups, governments and cloud giants. What is a materials prediction worth until it has been made, characterised and used?</span>
+                  <span class="index__meta">8 October 2026 · 9 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="13" data-reveal>
+              <a class="index__link" href="/en/publications/13-medecine-biologie-et-medicaments">
+                <span class="index__num">13</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 4 of 8</span>
+                  <span class="index__title">Medicine, biology and drugs: accelerating discovery without confusing hypothesis, preclinical and clinical evidence</span>
+                  <span class="index__standfirst">The 2024 Nobel Prize in Chemistry, awarded in part to the creators of AlphaFold, enshrined AI as a tool of biology. Two years later, announcements are multiplying: protein binders with “ten times higher affinity”, agents proposing drugs against AMD or leukaemia, the first phase 3 trial of a molecule designed by generative AI. Yet in medicine, the distance between a hypothesis and a treatment is measured in years and thousands of patients. As of this article, no AI-discovered drug has been approved by a regulatory agency, according to the sources consulted. This article puts each result in its place on the ladder of evidence.</span>
+                  <span class="index__meta">8 October 2026 · 9 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="14" data-reveal>
+              <a class="index__link" href="/en/publications/14-mathematiques-physique-et-informatique">
+                <span class="index__num">14</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 5 of 8</span>
+                  <span class="index__title">Mathematics, physics and computer science: is it a breakthrough when AI finds an algorithm or runs an experiment?</span>
+                  <span class="index__standfirst">Summer 2026 upended mathematics. In July, an Anthropic researcher published, with Claude’s help, a counterexample to the Jacobian conjecture, posed in its modern form in 1939. In September, OpenAI claimed to have solved one of the seven Millennium Prize Problems, Navier–Stokes. In October, the company posted 722 manuscripts on GitHub. Mathematics is the field where verification is sharpest, thanks to proof assistants. It is also where the controversy is fiercest: over credit, over method, and over what it means to understand. This article distinguishes finding, proving and understanding.</span>
+                  <span class="index__meta">8 October 2026 · 10 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="15" data-reveal>
+              <a class="index__link" href="/en/publications/15-deployer-l-ia-scientifique">
+                <span class="index__num">15</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 6 of 8</span>
+                  <span class="index__title">Deploying scientific AI: API, cloud, VPC, on-premise, HPC, GPUs, governance and security</span>
+                  <span class="index__standfirst">A laboratory that wants to use AI for research is not just choosing a model. It is choosing where its data travels, who can read it, what happens if the provider cuts off access, and how much each digital experiment will cost. In 2026 the range runs from a simple API key to an open model run on a public supercomputer, via the “trusted” clouds certified by ANSSI. US providers are also inventing hybrid formulas, such as data stored on the customer’s premises. This article describes these architectures, their trade-offs and the European rules that govern them.</span>
+                  <span class="index__meta">8 October 2026 · 8 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="16" data-reveal>
+              <a class="index__link" href="/en/publications/16-la-nouvelle-geopolitique-de-l-ia-pour-la-science">
+                <span class="index__num">16</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 7 of 8</span>
+                  <span class="index__title">States, Big Tech, universities and industry: the new geopolitics of AI for science</span>
+                  <span class="index__standfirst">In November 2025, the White House launched the Genesis Mission, a plan to transform US federal research through AI. A few weeks earlier, Brussels had published its strategy for AI in science; London followed with its own. Beijing presented a plan for autonomous laboratories in July 2026. Behind these strategies lies a shift in power: the most advanced instruments of discovery now belong to a handful of private companies, which set their prices, their terms of access and sometimes the agenda. This article compares public strategies and describes how much weight France and Europe can really carry.</span>
+                  <span class="index__meta">8 October 2026 · 8 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="index__row" data-item data-num="17" data-reveal>
+              <a class="index__link" href="/en/publications/17-le-chercheur-augmente">
+                <span class="index__num">17</span>
+                <span class="index__main">
+                  <span class="index__kicker">Article 8 of 8</span>
+                  <span class="index__title">The augmented researcher: new professions, risks, reproducibility, ethics and 5–10-year scenarios</span>
+                  <span class="index__standfirst">A quarter of the researchers surveyed by Nature in spring 2026 use AI every day, and nearly 60% fear falling behind if they do not. Yet almost half hold a broadly negative view of it. This paradox sums up the moment: the tool is taking hold before the rules of the profession have been rewritten. Fabricated citations are multiplying, arXiv is rationing submissions, mathematicians are drafting a declaration of principles, and PhD students are paying for tokens out of their own pockets. This final article in the series examines how researchers’ work is changing, which risks threaten the reliability of science, and which scenarios are plausible by 2031–2036.</span>
+                  <span class="index__meta">8 October 2026 · 8 min read</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Read the article <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+          </ol>
         </article>
       </section>
-      <section class="bloc" aria-labelledby="bloc-7">
-        <header class="bloc__head">
-          <span class="bloc__num">Section 7</span>
-          <h2 id="bloc-7" class="bloc__title">Quantum &amp; industry</h2>
-          <p class="bloc__intro">Computing, sensing, post-quantum cryptography: what has been proven, what has been promised, and who controls the industry.</p>
+      <section class="strate" id="notes" data-format="notes" data-scene="globe" data-rail="notes" aria-labelledby="titre-notes">
+        <header class="strate__head" data-reveal>
+          <h2 id="titre-notes" class="strate__title">Analysis notes</h2>
+          <p class="strate__meta">9 notes</p>
         </header>
-        <article class="dossier">
-          <a class="dossier__media" href="/dossiers/quantique" hreflang="fr" tabindex="-1" aria-hidden="true">
-            <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Timeline of post-quantum transition calendars: NIST final standards in August 2024, the European roadmap (transition under way by end-2026, high-risk uses protected by end-2030), UK NCSC milestones in 2028, 2031 and 2035">
-              <text class="cover__cap" x="56" y="52">Published post-quantum timelines</text>
-              <text class="cover__legend" x="56" y="74"><tspan>■ Final standard</tspan><tspan dx="16">● Publication</tspan><tspan dx="16">○ Recommended milestone</tspan></text>
-              <g class="cover__grid"><line x1="56.0" x2="56.0" y1="118" y2="326"/><line x1="97.7" x2="97.7" y1="118" y2="326"/><line x1="139.3" x2="139.3" y1="118" y2="326"/><line x1="181.0" x2="181.0" y1="118" y2="326"/><line x1="222.7" x2="222.7" y1="118" y2="326"/><line x1="264.3" x2="264.3" y1="118" y2="326"/><line x1="306.0" x2="306.0" y1="118" y2="326"/><line x1="347.7" x2="347.7" y1="118" y2="326"/><line x1="389.3" x2="389.3" y1="118" y2="326"/><line x1="431.0" x2="431.0" y1="118" y2="326"/><line x1="472.7" x2="472.7" y1="118" y2="326"/><line x1="514.3" x2="514.3" y1="118" y2="326"/><line x1="556.0" x2="556.0" y1="118" y2="326"/><line x1="56" x2="556" y1="156" y2="156"/><line x1="56" x2="556" y1="226" y2="226"/><line x1="56" x2="556" y1="296" y2="296"/></g>
-              <g class="cover__years"><text x="76.8" y="350" text-anchor="middle">2024</text><text x="160.2" y="350" text-anchor="middle">2026</text><text x="243.5" y="350" text-anchor="middle">2028</text><text x="326.8" y="350" text-anchor="middle">2030</text><text x="410.2" y="350" text-anchor="middle">2032</text><text x="493.5" y="350" text-anchor="middle">2034</text></g>
-              <text class="cover__lane" x="56" y="140">United Kingdom · NCSC</text><path class="cover__line" d="M264.3 156 H556.0" pathLength="1"/><circle class="cover__dot" cx="264.3" cy="156.0" r="4.5"/><circle class="cover__dot" cx="389.3" cy="156.0" r="4.5"/><circle class="cover__dot" cx="556.0" cy="156.0" r="4.5"/><text class="cover__date" x="264.3" y="178" text-anchor="middle">2028</text><text class="cover__date" x="389.3" y="178" text-anchor="middle">2031</text>
-              <text class="cover__lane" x="56" y="210">European Union</text><path class="cover__line" d="M117.4 226 H347.7" pathLength="1"/><circle class="cover__mark" cx="117.4" cy="226.0" r="4.5"/><circle class="cover__dot" cx="181.0" cy="226.0" r="4.5"/><circle class="cover__dot" cx="347.7" cy="226.0" r="4.5"/><text class="cover__date" x="117.4" y="248" text-anchor="middle">June 2025</text><text class="cover__date" x="181.0" y="248" text-anchor="middle">end-2026</text><text class="cover__date" x="347.7" y="248" text-anchor="middle">end-2030</text>
-              <text class="cover__lane" x="56" y="280">United States · NIST</text><path class="cover__line" d="M81.7 296 H173.5" pathLength="1"/><rect class="cover__mark" x="77.2" y="291.5" width="9" height="9"/><circle class="cover__mark" cx="173.5" cy="296.0" r="4.5"/><text class="cover__date" x="81.7" y="318" text-anchor="middle">Aug. 2024</text><text class="cover__date" x="173.5" y="318" text-anchor="middle">Oct. 2026</text>
-              <circle class="cover__pulse" cx="556.0" cy="156" r="4.5"/>
-              <text class="cover__big" x="556" y="132" text-anchor="end">2035</text>
-            </svg>
-          </a>
-          <div class="dossier__body">
-            <span class="note__format note__format--live">Interactive dossier</span>
-            <h3 class="dossier__title"><a href="/dossiers/quantique" hreflang="fr">Quantum becomes an industry</a></h3>
-            <p class="dossier__standfirst">Principles, architectures, value chain, evidence of use, post-quantum security, economics and sovereignty: an interactive publication in fourteen chapters, with eleven hands-on figures, including two 3D scenes, and 69 references. In French.</p>
-            <ul class="dossier__kpis" role="list"><li><b>$869.9m</b><span>in global quantum computing revenue forecast for 2026 by Gartner</span></li><li><b>$12.6bn</b><span>invested in quantum start-ups in 2025, according to McKinsey</span></li><li><b>end-2030</b><span>to protect high-risk uses, according to the European roadmap</span></li></ul>
-            <ol class="dossier__chapters" aria-label="Dossier chapters"><li>Three domains</li><li>Principles</li><li>History</li><li>Architectures</li><li>Value chain</li><li>Uses &amp; evidence</li><li>Measurable advantage</li><li>Post-quantum</li><li>Economics</li><li>Competition</li><li>Sovereignty</li><li>Jobs &amp; skills</li><li>Risks</li><li>Conditions</li></ol>
-            <p class="dossier__meta">State of knowledge as of 10 November 2026 · 14 chapters · 11 interactive figures</p>
-            <a class="dossier__cta" href="/dossiers/quantique" hreflang="fr">Explore the dossier (in French) <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          </div>
-        </article>
+        <section class="theme" data-theme="geopolitique" aria-labelledby="theme-geopolitique">
+          <header class="theme__head" data-reveal>
+            <h3 id="theme-geopolitique" class="theme__title">Geopolitics</h3>
+            <p class="theme__intro">Straits, conflicts, alliances: what is at stake on the map.</p>
+          </header>
+          <ul class="notes" role="list">
+            <li class="note spot" data-item data-reveal>
+              <a class="note__link" href="/en/publications/01-ormuz-bab-el-mandeb-deux-detroits-un-seul-risque">
+                <span class="note__top"><span class="note__num">01</span><span class="flag">Geopolitics</span></span>
+                <span class="note__kicker">Straits &amp; shipping lanes</span>
+                <span class="note__title">Hormuz, Bab el-Mandeb: two straits, one risk</span>
+                <span class="note__standfirst">Since February, the crisis can no longer be read strait by strait. The routes that bypass the Gulf have shifted the risk to the Red Sea, where the Houthis now hold Bab el-Mandeb. A map of the chokepoints that matter, of what has given way, and of what markets — and insurers — are already pricing in.</span>
+                <span class="note__meta">26 September 2026 · 9 min read</span>
+                <span class="note__foot"><span class="note__pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg><span>Downloadable as PDF</span></span><span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="note spot" data-item data-reveal>
+              <a class="note__link" href="/en/publications/02-iran-etats-unis-guerre-sans-etat-final">
+                <span class="note__top"><span class="note__num">02</span><span class="flag">Geopolitics</span></span>
+                <span class="note__kicker">Middle East · Conflict</span>
+                <span class="note__title">Iran–United States: anatomy of a war with no end state</span>
+                <span class="note__standfirst">Seven months after the strikes of 28 February, there is neither military victory nor agreement. Why the conflict has settled into a stalemate, who is wearing down fastest, and what could tip it before the end of the year.</span>
+                <span class="note__meta">26 September 2026 · 10 min read</span>
+                <span class="note__foot"><span class="note__pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg><span>Downloadable as PDF</span></span><span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="note spot" data-item data-reveal>
+              <a class="note__link" href="/en/publications/03-groenland-golfe-caucase-geopolitique-du-bail">
+                <span class="note__top"><span class="note__num">03</span><span class="flag">Geopolitics</span></span>
+                <span class="note__kicker">Alliances · Trump 2 doctrine</span>
+                <span class="note__title">Greenland, the Gulf, the Caucasus: the geopolitics of the lease</span>
+                <span class="note__standfirst">In the midst of the war against Iran, Washington is redrawing its alliances at three ends of the map. The common thread is neither conquest nor the classic alliance, but leasing: long-term usage rights, paid for by the host and backed by arms contracts and critical minerals.</span>
+                <span class="note__meta">26 September 2026 · 10 min read</span>
+                <span class="note__foot"><span class="note__pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg><span>Downloadable as PDF</span></span><span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section class="theme" data-theme="geoeconomie" aria-labelledby="theme-geoeconomie">
+          <header class="theme__head" data-reveal>
+            <h3 id="theme-geoeconomie" class="theme__title">Geoeconomics</h3>
+            <p class="theme__intro">Sanctions, public capital, dependencies: power through economics.</p>
+          </header>
+          <ul class="notes" role="list">
+            <li class="note spot" data-item data-reveal>
+              <a class="note__link" href="/en/publications/04-sanctions-iran-chine">
+                <span class="note__top"><span class="note__num">04</span><span class="flag">Geoeconomics</span></span>
+                <span class="note__kicker">Sanctions · Dollar &amp; China</span>
+                <span class="note__title">Sanctions on Iran: dollar power put to the test by China</span>
+                <span class="note__standfirst">Washington wants to cut off the resources that allow Tehran to finance its power. But this strategy runs into a limit: reaching Iran’s main trading partner would force the United States to risk a far broader economic confrontation with China.</span>
+                <span class="note__meta">26 September 2026 · 4 min read</span>
+                <span class="note__foot"><span class="note__pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg><span>Downloadable as PDF</span></span><span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="note spot" data-item data-reveal>
+              <a class="note__link" href="/en/publications/05-etat-americain-actionnaire">
+                <span class="note__top"><span class="note__num">05</span><span class="flag">Geoeconomics</span></span>
+                <span class="note__kicker">Public capital · Strategic industry</span>
+                <span class="note__title">The US government becomes a shareholder: financing industrial power</span>
+                <span class="note__standfirst">A strategic plant can be indispensable to national security without offering investors a sufficiently predictable return. To close that gap, Washington takes equity stakes, secures revenues and brings in the banks. The Pentagon now reaches all the way into the financing of its suppliers.</span>
+                <span class="note__meta">26 September 2026 · 4 min read</span>
+                <span class="note__foot"><span class="note__pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg><span>Downloadable as PDF</span></span><span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="note spot" data-item data-reveal>
+              <a class="note__link" href="/en/publications/06-europe-dependante-france">
+                <span class="note__top"><span class="note__num">06</span><span class="flag">Geoeconomics</span></span>
+                <span class="note__kicker">Dependencies · Sovereignty</span>
+                <span class="note__title">A dependent Europe: what France can really control</span>
+                <span class="note__standfirst">A dependency becomes strategic when a supplier can interrupt, raise the price of, or attach conditions to a capability that is hard to replace. Energy, defence, digital: Europe is not exposed in the same way in these three areas. France has real strengths, but its room for manoeuvre also depends on choices made elsewhere.</span>
+                <span class="note__meta">26 September 2026 · 4 min read</span>
+                <span class="note__foot"><span class="note__pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg><span>Downloadable as PDF</span></span><span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section class="theme" data-theme="defense-tech" aria-labelledby="theme-defense-tech">
+          <header class="theme__head" data-reveal>
+            <h3 id="theme-defense-tech" class="theme__title">Defense-Tech</h3>
+            <p class="theme__intro">Munitions, arms procurement, drones: a defence industry in transition.</p>
+          </header>
+          <ul class="notes" role="list">
+            <li class="note spot" data-item data-reveal>
+              <a class="note__link" href="/en/publications/07-masse-abordable">
+                <span class="note__top"><span class="note__num">07</span><span class="flag">Defense-Tech</span></span>
+                <span class="note__kicker">Defense-Tech · Doctrine &amp; munitions</span>
+                <span class="note__title">Affordable mass: the Pentagon learns to count again</span>
+                <span class="note__standfirst">The war against Iran exposed an untenable equation: $4m interceptors to shoot down drones worth a few tens of thousands of dollars. Washington is answering with a doctrine, “affordable mass”, and with unprecedented multi-year contracts. Here is what it promises, what it really costs and where it hits its limits.</span>
+                <span class="note__meta">26 September 2026 · 10 min read</span>
+                <span class="note__foot"><span class="note__pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg><span>Downloadable as PDF</span></span><span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="note spot" data-item data-reveal>
+              <a class="note__link" href="/en/publications/08-qui-possede-les-plans-reforme-des-acquisitions">
+                <span class="note__top"><span class="note__num">08</span><span class="flag">Defense-Tech</span></span>
+                <span class="note__kicker">Defense-Tech · Acquisition &amp; industry</span>
+                <span class="note__title">Who owns the blueprints? The reform of US arms procurement</span>
+                <span class="note__standfirst">Behind the “affordable” missiles, the real revolution is legal: the Pentagon wants to take back control of its weapons’ interfaces so that its suppliers compete permanently. Open architectures, fixed-price contracts, venture capital: how the reform redistributes the defence industry’s rents, and where it hits its limits.</span>
+                <span class="note__meta">26 September 2026 · 10 min read</span>
+                <span class="note__foot"><span class="note__pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg><span>Downloadable as PDF</span></span><span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+            <li class="note spot" data-item data-reveal>
+              <a class="note__link" href="/en/publications/09-ukraine-laboratoire-guerre-des-drones">
+                <span class="note__top"><span class="note__num">09</span><span class="flag">Defense-Tech</span></span>
+                <span class="note__kicker">Defense-Tech · Drones &amp; counter-drone</span>
+                <span class="note__title">Ukraine, an open-air laboratory for drone warfare</span>
+                <span class="note__standfirst">In three years, Ukraine has gone from a few thousand drones to several million a year. Along the way, it has invented an air defence costing a few thousand dollars per shot. The Pentagon now comes there for lessons, technologies and, increasingly, suppliers.</span>
+                <span class="note__meta">26 September 2026 · 10 min read</span>
+                <span class="note__foot"><span class="note__pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg><span>Downloadable as PDF</span></span><span class="note__cta">Read the note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+              </a>
+            </li>
+          </ul>
+        </section>
       </section>
-      <section class="bloc" aria-labelledby="bloc-8">
-        <header class="bloc__head">
-          <span class="bloc__num">Section 8</span>
-          <h2 id="bloc-8" class="bloc__title">Nutraceuticals &amp; health</h2>
-          <p class="bloc__intro">Ingredients, margins, clinical evidence, European rules: an industry worth more than €3 billion, read with its sources.</p>
-        </header>
-        <article class="dossier">
-          <a class="dossier__media" href="/dossiers/nutraceutique" hreflang="fr" tabindex="-1" aria-hidden="true">
-            <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Food supplement sales in France in 2025 by channel: pharmacies 55%, online 11%, direct selling 10%, organic stores 8%, supermarkets 6%, specialist nutrition 6%, parapharmacies 5%">
-              <text class="cover__cap" x="56" y="52">Food supplements in France, 2025</text>
-              <text class="cover__legend" x="56" y="74"><tspan>Share of sales by channel</tspan><tspan dx="16">year-on-year change</tspan></text>
-              <text class="cover__big" x="556" y="70" text-anchor="end">55%</text>
-              <text class="cover__lane" x="56" y="116">Pharmacies</text><rect class="cover__bar cover__bar--hl" x="246" y="104" width="194.0" height="14"/><text class="cover__value" x="448.0" y="116">55%</text><text class="cover__date" x="556" y="116" text-anchor="end">+ 3.7%</text>
-              <text class="cover__lane" x="56" y="146">Online</text><rect class="cover__bar" x="246" y="134" width="38.8" height="14"/><text class="cover__value" x="292.8" y="146">11%</text><text class="cover__date" x="556" y="146" text-anchor="end">+ 5%</text>
-              <text class="cover__lane" x="56" y="176">Direct selling</text><rect class="cover__bar" x="246" y="164" width="35.3" height="14"/><text class="cover__value" x="289.3" y="176">10%</text><text class="cover__date" x="556" y="176" text-anchor="end">n/a</text>
-              <text class="cover__lane" x="56" y="206">Organic stores</text><rect class="cover__bar" x="246" y="194" width="28.2" height="14"/><text class="cover__value" x="282.2" y="206">8%</text><text class="cover__date" x="556" y="206" text-anchor="end">− 3%</text>
-              <text class="cover__lane" x="56" y="236">Supermarkets</text><rect class="cover__bar" x="246" y="224" width="21.2" height="14"/><text class="cover__value" x="275.2" y="236">6%</text><text class="cover__date" x="556" y="236" text-anchor="end">− 3.9%</text>
-              <text class="cover__lane" x="56" y="266">Specialist nutrition</text><rect class="cover__bar" x="246" y="254" width="21.2" height="14"/><text class="cover__value" x="275.2" y="266">6%</text><text class="cover__date" x="556" y="266" text-anchor="end">+ 4%</text>
-              <text class="cover__lane" x="56" y="296">Parapharmacies</text><rect class="cover__bar" x="246" y="284" width="17.6" height="14"/><text class="cover__value" x="271.6" y="296">5%</text><text class="cover__date" x="556" y="296" text-anchor="end">n/a</text>
-              <text class="cover__note" x="56" y="336">Rounded shares, total 101% · SYNADIET</text>
-            </svg>
-          </a>
-          <div class="dossier__body">
-            <span class="note__format note__format--live">Interactive dossier</span>
-            <h3 class="dossier__title"><a href="/dossiers/nutraceutique" hreflang="fr">Nutraceuticals Atlas: the value chain, the evidence and the dependencies of an industry</a></h3>
-            <p class="dossier__standfirst">Where the ingredients of supplements sold in France are made, who captures the margin, who controls the companies, what the large trials show: an interactive dossier in eight chapters, with eleven full articles, a Nutripure / Nutri&amp;Co case study and a margin simulator. In French.</p>
-            <ul class="dossier__kpis" role="list"><li><b>&gt; €3bn</b><span>in food supplement sales in France in 2025, according to SYNADIET</span></li><li><b>55%</b><span>of those sales made in pharmacies</span></li><li><b>100%</b><span>EU dependence on imports for vitamins C, B9 and K3 (FEFAC, 2023)</span></li></ul>
-            <ol class="dossier__chapters" aria-label="Dossier chapters"><li>Market</li><li>Origins</li><li>Value</li><li>Capital</li><li>Evidence</li><li>Vigilance</li><li>Rules</li><li>Outlook 2035</li></ol>
-            <p class="dossier__meta">Corpus as of 9 November 2026 · 8 chapters · 11 articles</p>
-            <a class="dossier__cta" href="/dossiers/nutraceutique" hreflang="fr">Explore the dossier (in French) <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          </div>
-        </article>
-      </section>
+    </div>
   </main>
-  <footer class="pub-foot">
-    <p>Personal analysis based on public sources. It reflects the author's views only and constitutes neither investment advice nor a recommendation.</p>
+  <div class="gutters" aria-hidden="true">
+    <div class="gutter gutter--l">
+      <div class="rail"><span class="rail__mark"></span><p class="rail__label"><span data-rail-label="hero">Lignes de force</span><span data-rail-label="robotique-marches">Robotics &amp; markets</span><span data-rail-label="quantique-industrie">Quantum &amp; industry</span><span data-rail-label="nutraceutique-sante">Nutraceuticals &amp; health</span><span data-rail-label="series">In-depth series</span><span data-rail-label="notes">Analysis notes</span></p></div>
+      <div class="plate" data-scene="globe"><div class="plate__fig"></div><p class="plate__note">Fig. 01 · Orthographic projection · 30° graticule</p></div>
+      <div class="plate" data-scene="robot"><div class="plate__fig"></div><p class="plate__note">Fig. 02 · Harmonic drive actuator · exploded view</p></div>
+      <div class="plate" data-scene="quantum"><div class="plate__fig"></div><p class="plate__note">Fig. 03 · Dilution cryostat · 50 K → 10 mK</p></div>
+      <div class="plate" data-scene="nutra"><div class="plate__fig"></div><p class="plate__note">Fig. 04 · Molecular geometry · C6 rings</p></div>
+      <div class="plate" data-scene="mesh"><div class="plate__fig"></div><p class="plate__note">Fig. 05 · Yield curve · maturity × time</p></div>
+    </div>
+    <div class="gutter gutter--r">
+      <div class="plate" data-scene="globe"><div class="plate__fig"></div><p class="plate__note">Shipping routes · great-circle arcs</p></div>
+      <div class="plate" data-scene="robot"><div class="plate__fig"></div><p class="plate__note">Joint · section A–A · scale 1:2</p></div>
+      <div class="plate" data-scene="quantum"><div class="plate__fig"></div><p class="plate__note">Bloch sphere · state |ψ⟩</p></div>
+      <div class="plate" data-scene="nutra"><div class="plate__fig"></div><p class="plate__note">Capsule · longitudinal section</p></div>
+      <div class="plate" data-scene="mesh"><div class="plate__fig"></div><p class="plate__note">Rank-3 tensor · 3 × 3 × 3 lattice</p></div>
+    </div>
+  </div>
+  <footer class="foot">
+    <p>Personal analysis based on public sources. It reflects the author’s views only and constitutes neither investment advice nor a recommendation.</p>
   </footer>
 </body>
 </html>

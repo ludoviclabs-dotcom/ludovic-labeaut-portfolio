@@ -51,6 +51,8 @@ const THEMES = [
   { id: "finvalstudio", label: "FINVALSTUDIO", match: /^fin-?val/ },
   { id: "kyb-graph", label: "KYB GRAPH", match: /^kyb/ },
   { id: "publications", label: "PUBLICATIONS", match: /^(redaction|publication)/ },
+  // Couvertures des dossiers interactifs de /publications : créditées, mais hors des diaporamas de l'accueil.
+  { id: "dossiers", label: "DOSSIERS", match: /^dossier-/, slideshow: false },
 ];
 
 // Photos Dropbox : légende et recadrage éventuels, par nom de fichier normalisé.
@@ -235,7 +237,7 @@ async function main() {
   let count = 0;
 
   for (const theme of THEMES) {
-    manifest[theme.id] = [];
+    const slides = theme.slideshow === false ? [] : (manifest[theme.id] = []);
     await mkdir(path.join(STAGING, theme.id), { recursive: true });
     const seen = new Set();
 
@@ -263,7 +265,7 @@ async function main() {
         continue;
       }
       const { info } = result;
-      manifest[theme.id].push({
+      slides.push({
         src: `/images/${theme.id}/${entry.slug}.webp`,
         width: info.width,
         height: info.height,
@@ -296,7 +298,7 @@ async function main() {
   await writeFile(OUT_CREDITS, creditsPage(credits), "utf8");
 
   console.log(`\n${count} photo(s) prêtes.`);
-  for (const { id } of THEMES) {
+  for (const id of Object.keys(manifest)) {
     if (manifest[id].length === 0) console.log(`  (aucune photo pour « ${id} » : le panneau garde son visuel par défaut)`);
   }
   if (rejected.length) {

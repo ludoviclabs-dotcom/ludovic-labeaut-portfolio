@@ -4,6 +4,8 @@
  *
  *   npm run articles
  *   npm run articles -- "D:\autre\dossier"
+ *   npm run articles -- --index   régénère seulement la page /publications, à partir des notes
+ *                                 déjà publiées dans public/publications/ (sans le dossier Dropbox)
  *
  * - Les notes HTML (« 01_Titre.html ») sont publiées telles quelles, avec une barre de navigation
  *   (retour aux publications, enregistrement en PDF) visible à l'écran seulement.
@@ -13,14 +15,15 @@
  *   Chaque article devient une note numérotée à la suite (firstNum), avec la même mise en page
  *   et une navigation entre les articles de la série.
  * - Les dossiers interactifs (DOSSIERS) sont des pages autonomes de public/dossiers/ :
- *   la page /publications les présente en carte vedette dans leur bloc.
- * - La page /publications (public/publications/index.html) est régénérée à partir des notes.
+ *   la page /publications les présente en tête, le premier en vedette.
+ * - La page /publications (public/publications/index.html) est régénérée à partir des notes :
+ *   dossiers interactifs, puis séries, puis notes rangées par thème (BLOCKS).
  *
  * Les fichiers sont d'abord générés dans .cache/publications-en-cours, puis remplacent
  * public/publications/ seulement si tout a réussi.
  */
 import { readdir, readFile, mkdir, writeFile, rm, rename, stat } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,12 +34,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "public", "publications");
 const STAGING = path.join(ROOT, ".cache", "publications-en-cours");
 const DEFAULT_SOURCE = path.join(os.homedir(), "Dropbox", "Articles rédigés");
-const SOURCE = path.resolve(process.argv[2] ?? process.env.ARTICLES_DIR ?? DEFAULT_SOURCE);
+const ARGS = process.argv.slice(2);
+const INDEX_ONLY = ARGS.includes("--index");
+const SOURCE = path.resolve(ARGS.find((a) => !a.startsWith("--")) ?? process.env.ARTICLES_DIR ?? DEFAULT_SOURCE);
 
 const AUTHOR = "Ludovic Labeaut";
 const DISCLAIMER =
   "Analyse personnelle fondée sur des sources publiques. Elle n'engage que son auteur et ne constitue ni un conseil en investissement ni une recommandation.";
-// Ordre et intitulé des blocs sur la page /publications.
+// Thèmes de la page /publications : ordre des filtres, des séries et des groupes de notes.
 const BLOCKS = [
   { id: "Géopolitique", intro: "Détroits, conflits, alliances : ce qui se joue sur la carte." },
   { id: "Géoéconomie", intro: "Sanctions, capital public, dépendances : la puissance par l'économie." },
@@ -65,7 +70,11 @@ const SERIES = [
   },
 ];
 
-// Dossiers interactifs : pages autonomes de public/dossiers/, présentées en carte vedette.
+// Dossiers interactifs : pages autonomes de public/dossiers/, présentées en tête de page.
+// badge : repère technique affiché sur la carte ; lead : rang du chiffre clé affiché en grand
+// (le premier par défaut) ; static : chiffre clé qui n'est pas une quantité (pas de décompte animé).
+// photo : image de couverture, déclarée dans scripts/photos-libres.json (groupe « dossiers », npm run photos),
+// qui porte aussi son crédit ; scene : planche filaire affichée dans les marges des grands écrans.
 const DOSSIERS = [
   {
     block: "Robotique & marchés",
@@ -74,6 +83,9 @@ const DOSSIERS = [
     standfirst:
       "Marché, volumes réels, anatomie du coût, chaîne de valeur en douze couches, rivalités géopolitiques et valorisations boursières : un dossier interactif où chaque chiffre renvoie à sa source.",
     meta: "Données au 14 octobre 2026 · 8 chapitres · conçu avec Claude",
+    badge: "8 chapitres",
+    photo: "robotique-humanoide",
+    scene: "robot",
     kpis: [
       { value: "5 000 Md$", label: "de marché potentiel en 2050 selon Morgan Stanley" },
       { value: "~90 %", label: "des humanoïdes produits en Chine en 2025-2026" },
@@ -102,10 +114,15 @@ const DOSSIERS = [
     standfirst:
       "Principes, architectures, chaîne de valeur, preuves d'usage, sécurité post-quantique, économie et souveraineté : une publication interactive en quatorze chapitres, avec onze figures à manipuler, dont deux scènes 3D, et 69 références.",
     meta: "État des connaissances au 10 novembre 2026 · 14 chapitres · 11 figures interactives",
+    badge: "11 figures · 3D",
+    photo: "quantique",
+    photoLabel: "Image de synthèse",
+    scene: "quantum",
+    lead: 1,
     kpis: [
       { value: "869,9 M$", label: "de revenus mondiaux du calcul quantique prévus en 2026 par Gartner" },
       { value: "12,6 Md$", label: "investis dans les jeunes entreprises quantiques en 2025, selon McKinsey" },
-      { value: "fin 2030", label: "pour protéger les usages à haut risque, selon la feuille de route européenne" },
+      { value: "fin 2030", static: true, label: "pour protéger les usages à haut risque, selon la feuille de route européenne" },
     ],
     chapters: [
       "Trois domaines",
@@ -169,6 +186,9 @@ const DOSSIERS = [
     standfirst:
       "Où sont produits les ingrédients des compléments vendus en France, qui capte la marge, qui contrôle les entreprises, ce que démontrent les grands essais : un dossier interactif en huit chapitres, avec onze articles complets, une étude de cas Nutripure / Nutri&Co et un simulateur de marges.",
     meta: "Corpus arrêté au 9 novembre 2026 · 8 chapitres · 11 articles",
+    badge: "Simulateur de marges",
+    photo: "nutraceutique",
+    scene: "nutra",
     kpis: [
       { value: "> 3 Md€", label: "de ventes de compléments alimentaires en France en 2025, selon SYNADIET" },
       { value: "55 %", label: "de ces ventes réalisées en pharmacie" },
@@ -470,20 +490,56 @@ ${nav}
 }
 
 const ARROW = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+const PDF_ICON = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg>`;
 
-/** En-tête d'une série dans son bloc : nom, parcours de lecture article par article. */
-function serieHead(serie, list) {
-  if (!list.length) return "";
-  return `        <div class="serie">
-          <div class="serie__text">
-            <p class="serie__label">Série en ${list[0].total} articles · État des connaissances au ${escapeHtml(list[0].date)}</p>
-            <p class="serie__name">« ${escapeHtml(serie.name)} »</p>
+// Chapeaux affichés sur la page /publications pour les notes Markdown, qui n'en portent pas
+// dans leur source (leur page reprend seulement le nom du bloc).
+const KICKERS = {
+  "04": "Sanctions · Dollar & Chine",
+  "05": "Capital public · Industrie stratégique",
+  "06": "Dépendances · Souveraineté",
+};
+
+const count = (n, one, many) => `${n} ${n > 1 ? many : one}`;
+const noteMeta = (n) => `${escapeHtml(n.date)}${n.reading ? ` · ${escapeHtml(n.reading)} de lecture` : ""}`;
+
+/**
+ * Une série sur la page /publications : à gauche son manifeste (nom, thème, date, parcours
+ * numéroté), qui reste à l'écran pendant le défilement ; à droite ses articles en index de revue.
+ */
+function serieBlock(serie, list, intro) {
+  const theme = slugify(serie.block);
+  return `        <article class="serie" data-theme="${theme}" aria-labelledby="serie-${theme}">
+          <div class="serie__aside" data-reveal>
+            <p class="serie__label">Série en ${list[0].total} articles</p>
+            <h3 id="serie-${theme}" class="serie__name">« ${escapeHtml(serie.name)} »</h3>
+            <p class="serie__theme">${escapeHtml(serie.block)}</p>
+            ${intro ? `<p class="serie__manifesto">${escapeHtml(intro)}</p>` : ""}
+            <p class="serie__state">État des connaissances au ${escapeHtml(list[0].date)}</p>
+            <ol class="stepper" aria-label="Articles de la série">${list
+              .map((n) => `<li><a href="/publications/${n.slug}" data-step="${n.num}" aria-label="Article ${n.index} : ${escapeHtml(n.title)}">${n.index}</a></li>`)
+              .join("")}</ol>
+            <a class="cta" href="/publications/${list[0].slug}">Commencer la série ${ARROW}</a>
           </div>
-          <ol class="serie__track" aria-label="Articles de la série">${list
-            .map((n) => `<li><a href="/publications/${n.slug}" aria-label="Article ${n.index} : ${escapeHtml(n.title)}">${n.index}</a></li>`)
-            .join("")}</ol>
-          <a class="serie__start" href="/publications/${list[0].slug}">Commencer la série ${ARROW}</a>
-        </div>`;
+          <ol class="index" role="list">
+${list
+  .map(
+    (n) => `            <li class="index__row" data-item data-num="${n.num}" data-reveal>
+              <a class="index__link" href="/publications/${n.slug}">
+                <span class="index__num">${n.num}</span>
+                <span class="index__main">
+                  <span class="index__kicker">${escapeHtml(n.kicker)}</span>
+                  <span class="index__title">${escapeHtml(n.title)}</span>
+                  <span class="index__standfirst">${escapeHtml(n.standfirst)}</span>
+                  <span class="index__meta">${noteMeta(n)}</span>
+                </span>
+                <span class="index__go"><span class="slash" aria-hidden="true"></span><span class="index__cta">Lire l'article ${ARROW}</span></span>
+              </a>
+            </li>`,
+  )
+  .join("\n")}
+          </ol>
+        </article>`;
 }
 
 /** Couverture d'un dossier : fourchette min–max sur une échelle logarithmique, dessinée en SVG. */
@@ -576,7 +632,7 @@ function barsSvg({ caption, legend, label, highlight, note, bars }) {
                   const y = rowY(i);
                   return [
                     `<text class="cover__lane" x="${x0}" y="${y + 4}">${escapeHtml(b.label)}</text>`,
-                    `<rect class="cover__bar${b.highlight ? " cover__bar--hl" : ""}" x="${xBar}" y="${y - 8}" width="${f(width(b.share))}" height="14"/>`,
+                    `<rect class="cover__bar${b.highlight ? " cover__bar--hl" : ""}" style="--i:${i}" x="${xBar}" y="${y - 8}" width="${f(width(b.share))}" height="14"/>`,
                     `<text class="cover__value" x="${f(xBar + width(b.share) + 8)}" y="${y + 4}">${b.share} %</text>`,
                     `<text class="cover__date" x="${xEnd}" y="${y + 4}" text-anchor="end">${escapeHtml(b.evo)}</text>`,
                   ].join("");
@@ -588,74 +644,124 @@ function barsSvg({ caption, legend, label, highlight, note, bars }) {
 
 const COVERS = { timeline: timelineSvg, bars: barsSvg, range: coverSvg };
 
-/** Carte vedette d'un dossier interactif (page autonome en français, d'où hreflang="fr"). */
-function dossierCard(d) {
-  return `        <article class="dossier">
-          <a class="dossier__media" href="${d.href}" hreflang="fr" tabindex="-1" aria-hidden="true">
-            ${COVERS[d.cover.kind ?? "range"](d.cover)}
-          </a>
-          <div class="dossier__body">
-            <span class="note__format note__format--live">Dossier interactif</span>
-            <h3 class="dossier__title"><a href="${d.href}" hreflang="fr">${escapeHtml(d.title)}</a></h3>
-            <p class="dossier__standfirst">${escapeHtml(d.standfirst)}</p>
-            <ul class="dossier__kpis" role="list">${d.kpis.map((k) => `<li><b>${escapeHtml(k.value)}</b><span>${escapeHtml(k.label)}</span></li>`).join("")}</ul>
-            <ol class="dossier__chapters" aria-label="Chapitres du dossier">${d.chapters.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ol>
-            <p class="dossier__meta">${escapeHtml(d.meta)}</p>
-            <a class="dossier__cta" href="${d.href}" hreflang="fr">Explorer le dossier ${ARROW}</a>
-          </div>
-        </article>`;
+// Photos de couverture des dossiers et leurs crédits : même source que la page /credits.
+const DOSSIER_PHOTOS = JSON.parse(readFileSync(path.join(ROOT, "scripts", "photos-libres.json"), "utf8")).dossiers ?? [];
+
+// Planches filaires des marges (écrans d'au moins 1400 px) : une scène par section lue, dessinée par
+// /assets/js/publications-planches.js. Ici, seulement leurs légendes (gauche, droite).
+const PLATES = [
+  { scene: "globe", notes: ["Fig. 01 · Projection orthographique · graticule 30°", "Routes maritimes · arcs de grand cercle"] },
+  { scene: "robot", notes: ["Fig. 02 · Actionneur harmonique · vue éclatée", "Articulation · coupe A–A · éch. 1:2"] },
+  { scene: "quantum", notes: ["Fig. 03 · Cryostat à dilution · 50 K → 10 mK", "Sphère de Bloch · état |ψ⟩"] },
+  { scene: "nutra", notes: ["Fig. 04 · Géométrie moléculaire · cycles C6", "Gélule · coupe longitudinale"] },
+  { scene: "mesh", notes: ["Fig. 05 · Courbe des taux · maturité × temps", "Tenseur d'ordre 3 · treillis 3 × 3 × 3"] },
+];
+
+/**
+ * Carte d'un dossier interactif (page autonome en français, d'où hreflang="fr") : couverture
+ * dessinée en code, chiffres clés (kpis[lead] en grand), sommaire repliable.
+ * Le premier dossier est en vedette, sur toute la largeur.
+ */
+function dossierCard(d, featured, intro) {
+  const theme = slugify(d.block);
+  const lead = d.lead ?? 0;
+  const photo = DOSSIER_PHOTOS.find((p) => p.slug === d.photo);
+  if (d.photo && !photo) throw new Error(`Photo « ${d.photo} » absente du groupe « dossiers » de scripts/photos-libres.json.`);
+  const cover = COVERS[d.cover.kind ?? "range"](d.cover).replace(/\n {12}/g, "\n                ");
+  const media = photo
+    ? `<div class="dossier__media dossier__media--photo">
+              <a class="dossier__cover" href="${d.href}" hreflang="fr" tabindex="-1" aria-hidden="true">
+                <img class="dossier__photo" src="/images/dossiers/${photo.slug}.webp" alt="" loading="lazy" decoding="async"${photo.focus ? ` style="object-position:${photo.focus}"` : ""}>
+                ${cover}
+              </a>
+              <div class="dossier__view" role="group" aria-label="Couverture du dossier"><button type="button" data-view="photo" aria-pressed="true">Aperçu</button><button type="button" data-view="data" aria-pressed="false">Données</button></div>
+              <p class="dossier__credit"><span>${escapeHtml(d.photoLabel ?? "Photo")}</span> <a href="/credits">${escapeHtml(photo.credit)}</a></p>
+            </div>`
+    : `<div class="dossier__media">
+              <a class="dossier__cover" href="${d.href}" hreflang="fr" tabindex="-1" aria-hidden="true">
+                ${cover}
+              </a>
+            </div>`;
+  return `          <article class="dossier${featured ? " dossier--vedette" : ""} spot" data-theme="${theme}" data-item data-reveal${d.scene ? ` data-scene="${d.scene}" data-rail="${theme}"` : ""} aria-labelledby="dossier-${theme}">
+            ${media}
+            <div class="dossier__intro">
+              <p class="dossier__flags"><span class="flag flag--live">Dossier interactif</span>${d.badge ? `<span class="flag">${escapeHtml(d.badge)}</span>` : ""}</p>
+              <p class="dossier__theme"><b>${escapeHtml(d.block)}</b>${intro ? `<span>${escapeHtml(intro)}</span>` : ""}</p>
+              <h3 id="dossier-${theme}" class="dossier__title"><a href="${d.href}" hreflang="fr">${escapeHtml(d.title)}</a></h3>
+              <p class="dossier__standfirst">${escapeHtml(d.standfirst)}</p>
+            </div>
+            <ul class="kpis" role="list">${d.kpis
+              .map((k, i) => `<li class="kpi${i === lead ? " kpi--lead" : ""}"><b${k.static ? "" : " data-count"}>${escapeHtml(k.value)}</b><span>${escapeHtml(k.label)}</span></li>`)
+              .join("")}</ul>
+            <div class="dossier__foot">
+              <details class="toc"${featured ? " open" : ""}>
+                <summary><span>Sommaire</span><b>${String(d.chapters.length).padStart(2, "0")}</b></summary>
+                <ol aria-label="Chapitres du dossier">${d.chapters.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ol>
+              </details>
+              <p class="dossier__meta">${escapeHtml(d.meta)}</p>
+              <a class="cta" href="${d.href}" hreflang="fr">Explorer le dossier ${ARROW}</a>
+            </div>
+          </article>`;
 }
 
+/** Carte d'une note autonome, rangée sous son thème. */
+function noteCard(n) {
+  const kicker = n.kicker && n.kicker !== n.block ? n.kicker : KICKERS[n.num];
+  return `            <li class="note spot" data-item data-reveal>
+              <a class="note__link" href="/publications/${n.slug}">
+                <span class="note__top"><span class="note__num">${n.num}</span><span class="flag">${escapeHtml(n.block)}</span></span>
+                ${kicker ? `<span class="note__kicker">${escapeHtml(kicker)}</span>` : ""}
+                <span class="note__title">${escapeHtml(n.title)}</span>
+                <span class="note__standfirst">${escapeHtml(n.standfirst)}</span>
+                <span class="note__meta">${noteMeta(n)}</span>
+                <span class="note__foot"><span class="note__pdf">${PDF_ICON}<span>Téléchargeable en PDF</span></span><span class="note__cta">Lire la note ${ARROW}</span></span>
+              </a>
+            </li>`;
+}
+
+/**
+ * Page /publications en trois strates, par ordre d'impact : dossiers interactifs, séries de fond,
+ * notes d'analyse. La barre de filtres (format, thème) et les animations sont dans
+ * /assets/js/publications.js ; sans JavaScript, tout le contenu reste affiché.
+ */
 function indexPage(notes) {
-  const ids = [...BLOCKS.map((b) => b.id), ...notes.map((n) => n.block)].filter((id, i, all) => all.indexOf(id) === i);
-  const sections = ids
-    .map((id) => ({
-      id,
-      intro: BLOCKS.find((b) => b.id === id)?.intro ?? "",
-      notes: notes.filter((n) => n.block === id),
-      dossiers: DOSSIERS.filter((d) => d.block === id),
-      series: SERIES.filter((s) => s.block === id),
-    }))
-    .filter((s) => s.notes.length || s.dossiers.length);
+  const intro = (id) => BLOCKS.find((b) => b.id === id)?.intro ?? "";
+  const order = [...BLOCKS.map((b) => b.id), ...notes.map((n) => n.block)].filter((id, i, all) => all.indexOf(id) === i);
+  const byOrder = (a, b) => order.indexOf(a) - order.indexOf(b);
+
+  const dossiers = [...DOSSIERS].sort((a, b) => byOrder(a.block, b.block));
+  const series = SERIES.map((serie) => ({ serie, list: notes.filter((n) => n.serie === serie) }))
+    .filter((s) => s.list.length)
+    .sort((a, b) => byOrder(a.serie.block, b.serie.block));
+  const standalone = notes.filter((n) => !n.serie);
+  const groups = order.map((id) => ({ id, list: standalone.filter((n) => n.block === id) })).filter((g) => g.list.length);
+  const themes = order.filter((id) => dossiers.some((d) => d.block === id) || notes.some((n) => n.block === id));
+  const articles = series.reduce((sum, s) => sum + s.list.length, 0);
+  const total = dossiers.length + notes.length;
+
   const dossierWord = ["", "un", "deux", "trois", "quatre", "cinq"][DOSSIERS.length] ?? String(DOSSIERS.length);
   const dossierCount = `${dossierWord} dossier${DOSSIERS.length > 1 ? "s" : ""} interactif${DOSSIERS.length > 1 ? "s" : ""}`;
 
-  const cards = (list) =>
-    list
-      .map(
-        (n) => `          <li class="note">
-            <a class="note__link" href="/publications/${n.slug}">
-              <span class="note__head"><span class="note__num">${n.num}</span><span class="note__format">${n.serie ? "Série" : "Note"}</span></span>
-              ${n.kicker && n.kicker !== n.block ? `<span class="note__kicker">${escapeHtml(n.kicker)}</span>` : ""}
-              <span class="note__title">${escapeHtml(n.title)}</span>
-              <span class="note__standfirst">${escapeHtml(n.standfirst)}</span>
-              <span class="note__meta">${escapeHtml(n.date)}${n.reading ? ` · ${escapeHtml(n.reading)} de lecture` : ""}</span>
-              <span class="note__cta">${n.serie ? "Lire l'article" : "Lire la note"} ${ARROW}</span>
-            </a>
-          </li>`,
-      )
-      .join("\n");
+  const stat = (n, href, one, many) => `<li><a href="${href}"><b>${n}</b><span>${n > 1 ? many : one}</span></a></li>`;
+  const tab = (id, label, n) => `<button type="button" class="tab" data-filter-format="${id}" aria-pressed="${id === "all"}"><span>${label}</span><sup>${n}</sup></button>`;
+  const themeCount = (id) => dossiers.filter((d) => d.block === id).length + notes.filter((n) => n.block === id).length;
+  const themeRow = (id, i) =>
+    `<li><button type="button" class="themes__item" data-filter-theme="${slugify(id)}" aria-pressed="false"><span class="themes__num">${String(i + 1).padStart(2, "0")}</span><span class="themes__name">${escapeHtml(id)}</span><span class="themes__count">${themeCount(id)}</span></button></li>`;
+  const rail = (id, label) => `<span data-rail-label="${id}">${label}</span>`;
+  const plates = (side) =>
+    PLATES.map((p) => `<div class="plate" data-scene="${p.scene}"><div class="plate__fig"></div><p class="plate__note">${escapeHtml(p.notes[side])}</p></div>`).join("\n      ");
+  const strate = (id, title, meta, body, scene) =>
+    body
+      ? `      <section class="strate" id="${id}" data-format="${id}"${scene ? ` data-scene="${scene}" data-rail="${id}"` : ""} aria-labelledby="titre-${id}">
+        <header class="strate__head" data-reveal>
+          <h2 id="titre-${id}" class="strate__title">${title}</h2>
+          <p class="strate__meta">${meta}</p>
+        </header>
+${body}
+      </section>`
+      : "";
 
-  const body = sections
-    .map((s, i) =>
-      [
-        `      <section class="bloc" aria-labelledby="bloc-${i + 1}">
-        <header class="bloc__head">
-          <span class="bloc__num">Bloc ${i + 1}</span>
-          <h2 id="bloc-${i + 1}" class="bloc__title">${escapeHtml(s.id)}</h2>
-          ${s.intro ? `<p class="bloc__intro">${escapeHtml(s.intro)}</p>` : ""}
-        </header>`,
-        ...s.series.map((serie) => serieHead(serie, s.notes.filter((n) => n.serie === serie))),
-        ...s.dossiers.map(dossierCard),
-        s.notes.length ? `        <ul class="notes" role="list">\n${cards(s.notes)}\n        </ul>` : "",
-        `      </section>`,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-    )
-    .join("\n");
-
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
@@ -667,35 +773,171 @@ function indexPage(notes) {
   ${alternates("/publications").split("\n").join("\n  ")}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/css/publications.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/assets/js/publications.js" defer></script>
+  <script src="/assets/js/publications-planches.js" defer></script>
 </head>
 <body>
-  <header class="pub-top">
-    <a class="pub-back" href="/">← Projets</a>
-    <div class="pub-top__right">
-      ${langSwitch("/publications", "      ")}
-      <span class="pub-brand">Ludovic Labeaut</span>
-    </div>
+  <a class="skip" href="#catalogue">Aller aux publications</a>
+  <header class="top">
+    <a class="top__back" href="/">← Projets</a>
+    <span class="top__brand">Ludovic Labeaut</span>
+    ${langSwitch("/publications", "    ")}
+    <span class="top__progress" aria-hidden="true"></span>
   </header>
   <main>
-    <section class="pub-hero">
-      <p class="pub-hero__eyebrow">06 / 06 · Publications</p>
-      <h1 class="pub-hero__title">Lignes de force</h1>
-      <p class="pub-hero__lede">Notes d'analyse, séries de fond et dossiers interactifs : géopolitique, géoéconomie, banques centrales, defense-tech, IA, robotique, quantique et nutraceutique. Chaque publication est sourcée et datée ; les notes se téléchargent en PDF.</p>
-      <ul class="pub-hero__axes" aria-label="Thèmes">${sections.map((s) => `<li>${escapeHtml(s.id)}</li>`).join("")}</ul>
+    <section class="hero" data-scene="globe" data-rail="hero" aria-labelledby="titre">
+      <div class="hero__text">
+        <p class="hero__eyebrow" data-reveal>06 / 06 · Publications</p>
+        <h1 id="titre" class="hero__title" data-reveal>Lignes de force</h1>
+        <p class="hero__lede" data-reveal>Notes d'analyse, séries de fond et dossiers interactifs : géopolitique, géoéconomie, banques centrales, defense-tech, IA, robotique, quantique et nutraceutique. Chaque publication est sourcée et datée ; les notes se téléchargent en PDF.</p>
+      </div>
+      <figure class="hero__frame" data-reveal aria-hidden="true"><img src="/images/publications/bibliotheque.webp" alt="" width="2226" height="1600" decoding="async" fetchpriority="high"></figure>
+      <ul class="hero__stats" role="list" data-reveal>
+        ${[
+          stat(dossiers.length, "#dossiers", "dossier interactif", "dossiers interactifs"),
+          stat(series.length, "#series", "série de fond", "séries de fond"),
+          stat(standalone.length, "#notes", "note sourcée", "notes sourcées"),
+        ].join("\n        ")}
+      </ul>
     </section>
-${body}
+    <div class="cmd-sentinel" aria-hidden="true"></div>
+    <div class="cmd" role="region" aria-label="Filtres">
+      <div class="cmd__inner">
+        <div class="cmd__formats" role="group" aria-label="Filtrer par format">
+          ${[
+            tab("all", "Tout", total),
+            tab("dossiers", "Dossiers", dossiers.length),
+            tab("series", "Séries", articles),
+            tab("notes", "Notes", standalone.length),
+          ].join("\n          ")}
+          <span class="cmd__rule" aria-hidden="true"></span>
+        </div>
+        <p class="cmd__count" role="status"><b data-total>${total}</b> <span data-many>publications</span><span data-one hidden>publication</span></p>
+        <button type="button" class="cmd__reset" aria-label="Réinitialiser les filtres" hidden><span>Réinitialiser</span> ×</button>
+        <button type="button" class="cmd__themes" aria-expanded="false" aria-controls="themes"><span>Thèmes</span><b data-theme-current></b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      </div>
+      <div class="themes" id="themes" hidden>
+        <div class="themes__inner">
+          <button type="button" class="themes__all" data-filter-theme="all" aria-pressed="true">Tous les thèmes</button>
+          <ol class="themes__list">
+            ${themes.map(themeRow).join("\n            ")}
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="catalogue" id="catalogue">
+${[
+  strate(
+    "dossiers",
+    "Dossiers interactifs",
+    count(dossiers.length, "dossier", "dossiers"),
+    dossiers.length ? `        <div class="bento">\n${dossiers.map((d, i) => dossierCard(d, i === 0, intro(d.block))).join("\n")}\n        </div>` : "",
+  ),
+  strate(
+    "series",
+    "Séries de fond",
+    `${count(series.length, "série", "séries")} · ${count(articles, "article", "articles")}`,
+    series.map((s) => serieBlock(s.serie, s.list, intro(s.serie.block))).join("\n"),
+    "mesh",
+  ),
+  strate(
+    "notes",
+    "Notes d'analyse",
+    count(standalone.length, "note", "notes"),
+    groups
+      .map(
+        (g) => `        <section class="theme" data-theme="${slugify(g.id)}" aria-labelledby="theme-${slugify(g.id)}">
+          <header class="theme__head" data-reveal>
+            <h3 id="theme-${slugify(g.id)}" class="theme__title">${escapeHtml(g.id)}</h3>
+            ${intro(g.id) ? `<p class="theme__intro">${escapeHtml(intro(g.id))}</p>` : ""}
+          </header>
+          <ul class="notes" role="list">
+${g.list.map(noteCard).join("\n")}
+          </ul>
+        </section>`,
+      )
+      .join("\n"),
+    "globe",
+  ),
+]
+  .filter(Boolean)
+  .join("\n")}
+    </div>
   </main>
-  <footer class="pub-foot">
+  <div class="gutters" aria-hidden="true">
+    <div class="gutter gutter--l">
+      <div class="rail"><span class="rail__mark"></span><p class="rail__label">${[
+        rail("hero", "Lignes de force"),
+        ...dossiers.filter((d) => d.scene).map((d) => rail(slugify(d.block), escapeHtml(d.block))),
+        rail("series", "Séries de fond"),
+        rail("notes", "Notes d'analyse"),
+      ].join("")}</p></div>
+      ${plates(0)}
+    </div>
+    <div class="gutter gutter--r">
+      ${plates(1)}
+    </div>
+  </div>
+  <footer class="foot">
     <p>${DISCLAIMER}</p>
   </footer>
 </body>
 </html>
 `;
+  // Typographie uniforme sur toute la page, quelle que soit la graphie de la source : apostrophes
+  // typographiques, espaces insécables avant « ; : ? ! % » et à l'intérieur des guillemets.
+  return html
+    .replace(/'/g, "’")
+    .replace(/ ([;:?!%»])/g, " $1")
+    .replace(/« /g, "« ");
+}
+
+/**
+ * Notes déjà publiées, relues dans public/publications/ : de quoi régénérer la page d'index
+ * sans le dossier Dropbox (npm run articles -- --index). Les pages des notes ne sont pas touchées.
+ */
+async function readPublishedNotes() {
+  const files = (await readdir(OUT)).filter((f) => /^\d{2}-.+\.html$/.test(f)).sort();
+  const notes = [];
+  for (const f of files) {
+    const html = await readFile(path.join(OUT, f), "utf8");
+    const pick = (re) => (html.match(re)?.[1] ?? "").trim();
+    const issue = textOf(pick(/<div class="issue">([\s\S]*?)<\/div>/));
+    const issueTitle = textOf(pick(/<div class="issue"><b>([\s\S]*?)<\/b>/));
+    const block = issueTitle.split("·")[0].trim();
+    const kicker = textOf(pick(/<div class="kicker">([\s\S]*?)<\/div>/));
+    const step = kicker.match(/Article (\d+) sur (\d+)$/);
+    const serie = step ? SERIES.find((s) => s.block === block) : undefined;
+    if (step && !serie) throw new Error(`Série introuvable pour la note ${f} (bloc « ${block} »).`);
+    notes.push({
+      num: f.slice(0, 2),
+      slug: f.replace(/\.html$/, ""),
+      title: textOf(pick(/<title>([\s\S]*?)<\/title>/)),
+      block,
+      kicker: step ? step[0] : kicker,
+      standfirst: textOf(pick(/<p class="standfirst">([\s\S]*?)<\/p>/)),
+      date: issue.replace(issueTitle, "").trim(),
+      reading: (textOf(pick(/<div class="byline">([\s\S]*?)<\/div>/)).match(/Lecture\s*:\s*([^A-ZÀ-Ý]+min)/) ?? [])[1]?.trim() ?? "",
+      ...(step ? { serie, index: Number(step[1]), total: Number(step[2]) } : {}),
+    });
+  }
+  if (!notes.length) throw new Error(`Aucune note publiée dans ${OUT}.`);
+  return notes;
 }
 
 async function main() {
+  if (INDEX_ONLY) {
+    const notes = await readPublishedNotes();
+    for (const n of notes) {
+      if (!n.title || !n.block) throw new Error(`Titre ou bloc introuvable pour la note ${n.num} (${n.slug}).`);
+    }
+    await writeFile(path.join(OUT, "index.html"), indexPage(notes), "utf8");
+    console.log(`Page /publications régénérée à partir de ${notes.length} note(s) déjà publiée(s).`);
+    return;
+  }
   if (!existsSync(SOURCE) || !(await stat(SOURCE)).isDirectory()) {
     console.error(`Dossier introuvable : ${SOURCE}`);
     console.error('Indiquez-le en argument : npm run articles -- "C:\\chemin\\vers\\Articles rédigés"');
