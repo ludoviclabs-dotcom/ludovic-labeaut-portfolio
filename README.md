@@ -48,6 +48,7 @@ public/                    site statique servi par Vercel
   dossiers/<nom>/          dossiers interactifs (robotique : page, moteur dash.js, données JSON ;
                            quantique : page, moteur/, figures/, générés par import-quantique.mjs)
   assets/css/publications.css  style de la page /publications
+  assets/js/publications.js    filtres, progression de lecture et animations de la page /publications
   data/fil-rouge.json      textes du fil rouge (FR et EN), source unique
   fil-rouge.html           page /fil-rouge (générée par scripts/build-fil-rouge.mjs)
   assets/css/fil-rouge.css, assets/js/fil-rouge.js  style et animations de la page /fil-rouge
@@ -123,7 +124,28 @@ et un bouton « Enregistrer en PDF » (impression A4). Le bloc (Géopolitique, G
 Defense-Tech) est lu dans la note ; l'ordre suit le numéro. Deux notes ne peuvent pas porter le
 même numéro : garder une seule version (HTML ou Markdown) de chaque note dans le dossier.
 
-La page `/publications` présente trois formats, signalés par un badge sur chaque carte :
+Pour régénérer seulement la page `/publications` (mise en page, textes de `BLOCKS`, `SERIES` ou
+`DOSSIERS`), sans le dossier Dropbox : `npm run articles -- --index`. Le script relit alors les notes
+déjà publiées dans `public/publications/` et ne touche pas à leurs pages. Lancer ensuite `npm run en`.
+
+La page `/publications` est organisée en trois strates, par ordre d'impact :
+
+1. **Dossiers interactifs**, en tête : le premier de `DOSSIERS` en vedette sur toute la largeur, les
+   suivants côte à côte. Chaque carte porte sa couverture dessinée en code, ses chiffres clés (celui
+   de rang `lead` en grand), un repère technique (`badge`) et un sommaire repliable.
+2. **Séries de fond** : à gauche le manifeste de la série (nom, thème, date, parcours numéroté), qui
+   reste à l'écran pendant le défilement ; à droite ses articles, en index de revue.
+3. **Notes d'analyse**, rangées par thème (`BLOCKS`). Les notes Markdown n'ont pas de chapeau dans
+   leur source : celui de la page d'index est dans `KICKERS`.
+
+Sous le héros, une barre collante filtre par format et par thème, avec le nombre de résultats ; le
+filtre actif est repris dans l'adresse (`?format=notes&theme=geopolitique`). Filtres, barre de
+progression, apparitions au défilement, animation des couvertures à l'entrée dans l'écran et lueur
+au curseur sont dans `assets/js/publications.js` ; sans JavaScript, la page reste complète, et les
+mouvements sont coupés si le lecteur a demandé à les réduire (`prefers-reduced-motion`). Le script
+uniformise aussi la typographie de la page : apostrophes typographiques, espaces insécables.
+
+Trois formats de publication alimentent la page :
 
 | Format | Source | Configuration (`scripts/import-articles.mjs`) |
 |---|---|---|
