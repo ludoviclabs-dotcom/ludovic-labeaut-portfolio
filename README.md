@@ -48,7 +48,8 @@ public/                    site statique servi par Vercel
   dossiers/<nom>/          dossiers interactifs (robotique : page, moteur dash.js, données JSON ;
                            quantique : page, moteur/, figures/, générés par import-quantique.mjs)
   assets/css/publications.css  style de la page /publications
-  assets/js/publications.js    filtres, progression de lecture et animations de la page /publications
+  assets/js/publications.js    barre d'index, progression de lecture et animations de la page /publications
+  assets/js/publications-planches.js  planches filaires des marges de /publications (grands écrans)
   data/fil-rouge.json      textes du fil rouge (FR et EN), source unique
   fil-rouge.html           page /fil-rouge (générée par scripts/build-fil-rouge.mjs)
   assets/css/fil-rouge.css, assets/js/fil-rouge.js  style et animations de la page /fil-rouge
@@ -138,12 +139,22 @@ La page `/publications` est organisée en trois strates, par ordre d'impact :
 3. **Notes d'analyse**, rangées par thème (`BLOCKS`). Les notes Markdown n'ont pas de chapeau dans
    leur source : celui de la page d'index est dans `KICKERS`.
 
-Sous le héros, une barre collante filtre par format et par thème, avec le nombre de résultats ; le
-filtre actif est repris dans l'adresse (`?format=notes&theme=geopolitique`). Filtres, barre de
-progression, apparitions au défilement, animation des couvertures à l'entrée dans l'écran et lueur
-au curseur sont dans `assets/js/publications.js` ; sans JavaScript, la page reste complète, et les
-mouvements sont coupés si le lecteur a demandé à les réduire (`prefers-reduced-motion`). Le script
-uniformise aussi la typographie de la page : apostrophes typographiques, espaces insécables.
+Sous le héros, une barre d'index collante, sur une seule ligne : à gauche les formats (filet doré
+glissant, compteurs en exposant), à droite « Thèmes », qui ouvre un sommaire numéroté, et le nombre
+de résultats. Le filtre actif est repris dans l'adresse (`?format=notes&theme=geopolitique`). Barre
+d'index, barre de progression, apparitions au défilement et lueur au curseur sont dans
+`assets/js/publications.js` ; sans JavaScript, la page reste complète, et les mouvements sont coupés
+si le lecteur a demandé à les réduire (`prefers-reduced-motion`). Le script uniformise aussi la
+typographie de la page : apostrophes typographiques, espaces insécables.
+
+- **Couvertures des dossiers** : une photo (champ `photo` de `DOSSIERS`) sous un voile sombre ; le
+  graphique dessiné en code s'y incruste au survol ou avec le bouton « Données ». Les photos sont
+  déclarées dans le groupe `dossiers` de `scripts/photos-libres.json` : `npm run photos` les télécharge
+  dans `public/images/dossiers/` et les ajoute à `/credits`, sans les mettre dans les diaporamas de
+  l'accueil. Après un changement de photo : `npm run photos`, `npm run articles -- --index`, `npm run en`.
+- **Planches des marges** (écrans d'au moins 1400 px) : des objets techniques au trait accompagnent la
+  section lue (champ `scene` des dossiers, légendes dans `PLATES`). Les tracés sont calculés par
+  `assets/js/publications-planches.js`.
 
 Trois formats de publication alimentent la page :
 

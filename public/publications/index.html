@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/css/publications.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="/assets/js/publications.js" defer></script>
+  <script src="/assets/js/publications-planches.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalogue">Aller aux publications</a>
@@ -31,7 +32,7 @@
     <span class="top__progress" aria-hidden="true"></span>
   </header>
   <main>
-    <section class="hero" aria-labelledby="titre">
+    <section class="hero" data-scene="globe" data-rail="hero" aria-labelledby="titre">
       <div class="hero__text">
         <p class="hero__eyebrow" data-reveal>06 / 06 · Publications</p>
         <h1 id="titre" class="hero__title" data-reveal>Lignes de force</h1>
@@ -48,24 +49,29 @@
     <div class="cmd" role="region" aria-label="Filtres">
       <div class="cmd__inner">
         <div class="cmd__formats" role="group" aria-label="Filtrer par format">
-          <button type="button" class="tab" data-filter-format="all" aria-pressed="true">Tout</button>
-          <button type="button" class="tab" data-filter-format="dossiers" aria-pressed="false">Dossiers</button>
-          <button type="button" class="tab" data-filter-format="series" aria-pressed="false">Séries</button>
-          <button type="button" class="tab" data-filter-format="notes" aria-pressed="false">Notes</button>
+          <button type="button" class="tab" data-filter-format="all" aria-pressed="true"><span>Tout</span><sup>26</sup></button>
+          <button type="button" class="tab" data-filter-format="dossiers" aria-pressed="false"><span>Dossiers</span><sup>3</sup></button>
+          <button type="button" class="tab" data-filter-format="series" aria-pressed="false"><span>Séries</span><sup>14</sup></button>
+          <button type="button" class="tab" data-filter-format="notes" aria-pressed="false"><span>Notes</span><sup>9</sup></button>
+          <span class="cmd__rule" aria-hidden="true"></span>
         </div>
-        <div class="cmd__status">
-          <p class="cmd__count" role="status"><b data-total>26</b> <span data-many>publications</span><span data-one hidden>publication</span></p>
-          <button type="button" class="cmd__reset" aria-label="Réinitialiser les filtres" hidden><span>Réinitialiser</span> ×</button>
-        </div>
-        <div class="cmd__themes" role="group" aria-label="Filtrer par thème">
-          <button type="button" class="chip" data-filter-theme="geopolitique" aria-pressed="false">Géopolitique</button>
-          <button type="button" class="chip" data-filter-theme="geoeconomie" aria-pressed="false">Géoéconomie</button>
-          <button type="button" class="chip" data-filter-theme="banques-centrales-taux" aria-pressed="false">Banques centrales &amp; taux</button>
-          <button type="button" class="chip" data-filter-theme="defense-tech" aria-pressed="false">Defense-Tech</button>
-          <button type="button" class="chip" data-filter-theme="ia-science" aria-pressed="false">IA &amp; science</button>
-          <button type="button" class="chip" data-filter-theme="robotique-marches" aria-pressed="false">Robotique &amp; marchés</button>
-          <button type="button" class="chip" data-filter-theme="quantique-industrie" aria-pressed="false">Quantique &amp; industrie</button>
-          <button type="button" class="chip" data-filter-theme="nutraceutique-sante" aria-pressed="false">Nutraceutique &amp; santé</button>
+        <p class="cmd__count" role="status"><b data-total>26</b> <span data-many>publications</span><span data-one hidden>publication</span></p>
+        <button type="button" class="cmd__reset" aria-label="Réinitialiser les filtres" hidden><span>Réinitialiser</span> ×</button>
+        <button type="button" class="cmd__themes" aria-expanded="false" aria-controls="themes"><span>Thèmes</span><b data-theme-current></b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      </div>
+      <div class="themes" id="themes" hidden>
+        <div class="themes__inner">
+          <button type="button" class="themes__all" data-filter-theme="all" aria-pressed="true">Tous les thèmes</button>
+          <ol class="themes__list">
+            <li><button type="button" class="themes__item" data-filter-theme="geopolitique" aria-pressed="false"><span class="themes__num">01</span><span class="themes__name">Géopolitique</span><span class="themes__count">3</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="geoeconomie" aria-pressed="false"><span class="themes__num">02</span><span class="themes__name">Géoéconomie</span><span class="themes__count">3</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="banques-centrales-taux" aria-pressed="false"><span class="themes__num">03</span><span class="themes__name">Banques centrales &amp; taux</span><span class="themes__count">6</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="defense-tech" aria-pressed="false"><span class="themes__num">04</span><span class="themes__name">Defense-Tech</span><span class="themes__count">3</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="ia-science" aria-pressed="false"><span class="themes__num">05</span><span class="themes__name">IA &amp; science</span><span class="themes__count">8</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="robotique-marches" aria-pressed="false"><span class="themes__num">06</span><span class="themes__name">Robotique &amp; marchés</span><span class="themes__count">1</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="quantique-industrie" aria-pressed="false"><span class="themes__num">07</span><span class="themes__name">Quantique &amp; industrie</span><span class="themes__count">1</span></button></li>
+            <li><button type="button" class="themes__item" data-filter-theme="nutraceutique-sante" aria-pressed="false"><span class="themes__num">08</span><span class="themes__name">Nutraceutique &amp; santé</span><span class="themes__count">1</span></button></li>
+          </ol>
         </div>
       </div>
     </div>
@@ -76,20 +82,25 @@
           <p class="strate__meta">3 dossiers</p>
         </header>
         <div class="bento">
-          <article class="dossier dossier--vedette spot" data-theme="robotique-marches" data-item data-reveal aria-labelledby="dossier-robotique-marches">
-            <a class="dossier__media" href="/dossiers/robotique-humanoide" hreflang="fr" tabindex="-1" aria-hidden="true">
-              <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fourchette du marché mondial des robots humanoïdes : 0,5 à 1 Md$ en 2024, 4 700 à 5 000 Md$ en 2050">
-                <defs><linearGradient id="cover-band" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2c27d" stop-opacity=".34"/><stop offset="1" stop-color="#e2c27d" stop-opacity=".03"/></linearGradient></defs>
-                <text class="cover__cap" x="64" y="52">Marché mondial des humanoïdes, en Md$ · échelle logarithmique</text>
-                <g class="cover__grid"><line x1="64" x2="556" y1="272.8" y2="272.8"/><text x="52" y="276.8" text-anchor="end">1</text><line x1="64" x2="556" y1="227.6" y2="227.6"/><text x="52" y="231.6" text-anchor="end">10</text><line x1="64" x2="556" y1="182.4" y2="182.4"/><text x="52" y="186.4" text-anchor="end">100</text><line x1="64" x2="556" y1="137.2" y2="137.2"/><text x="52" y="141.2" text-anchor="end">1 000</text><line x1="64" x2="556" y1="92.0" y2="92.0"/><text x="52" y="96.0" text-anchor="end">10 000</text></g>
-                <polygon class="cover__band" points="64.0,272.8 101.8,244.6 177.5,206.0 272.2,174.4 556.0,105.6 556.0,106.8 272.2,201.4 177.5,219.6 101.8,254.8 64.0,286.4"/>
-                <path class="cover__line" d="M64.0 272.8 L101.8 244.6 L177.5 206.0 L272.2 174.4 L556.0 105.6" pathLength="1"/>
-                <circle class="cover__dot" cx="64.0" cy="272.8" r="4.5"/><circle class="cover__dot" cx="101.8" cy="244.6" r="4.5"/><circle class="cover__dot" cx="177.5" cy="206.0" r="4.5"/><circle class="cover__dot" cx="272.2" cy="174.4" r="4.5"/><circle class="cover__dot" cx="556.0" cy="105.6" r="4.5"/>
-                <circle class="cover__pulse" cx="556.0" cy="105.6" r="4.5"/>
-                <g class="cover__years"><text x="64.0" y="350" text-anchor="middle">2024</text><text x="101.8" y="350" text-anchor="middle">2026</text><text x="177.5" y="350" text-anchor="middle">2030</text><text x="272.2" y="350" text-anchor="middle">2035</text><text x="556.0" y="350" text-anchor="middle">2050</text></g>
-                <text class="cover__big" x="556.0" y="87.6" text-anchor="end">5 000 Md$</text>
-              </svg>
-            </a>
+          <article class="dossier dossier--vedette spot" data-theme="robotique-marches" data-item data-reveal data-scene="robot" data-rail="robotique-marches" aria-labelledby="dossier-robotique-marches">
+            <div class="dossier__media dossier__media--photo">
+              <a class="dossier__cover" href="/dossiers/robotique-humanoide" hreflang="fr" tabindex="-1" aria-hidden="true">
+                <img class="dossier__photo" src="/images/dossiers/robotique-humanoide.webp" alt="" loading="lazy" decoding="async" style="object-position:62% 45%">
+                <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fourchette du marché mondial des robots humanoïdes : 0,5 à 1 Md$ en 2024, 4 700 à 5 000 Md$ en 2050">
+                  <defs><linearGradient id="cover-band" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2c27d" stop-opacity=".34"/><stop offset="1" stop-color="#e2c27d" stop-opacity=".03"/></linearGradient></defs>
+                  <text class="cover__cap" x="64" y="52">Marché mondial des humanoïdes, en Md$ · échelle logarithmique</text>
+                  <g class="cover__grid"><line x1="64" x2="556" y1="272.8" y2="272.8"/><text x="52" y="276.8" text-anchor="end">1</text><line x1="64" x2="556" y1="227.6" y2="227.6"/><text x="52" y="231.6" text-anchor="end">10</text><line x1="64" x2="556" y1="182.4" y2="182.4"/><text x="52" y="186.4" text-anchor="end">100</text><line x1="64" x2="556" y1="137.2" y2="137.2"/><text x="52" y="141.2" text-anchor="end">1 000</text><line x1="64" x2="556" y1="92.0" y2="92.0"/><text x="52" y="96.0" text-anchor="end">10 000</text></g>
+                  <polygon class="cover__band" points="64.0,272.8 101.8,244.6 177.5,206.0 272.2,174.4 556.0,105.6 556.0,106.8 272.2,201.4 177.5,219.6 101.8,254.8 64.0,286.4"/>
+                  <path class="cover__line" d="M64.0 272.8 L101.8 244.6 L177.5 206.0 L272.2 174.4 L556.0 105.6" pathLength="1"/>
+                  <circle class="cover__dot" cx="64.0" cy="272.8" r="4.5"/><circle class="cover__dot" cx="101.8" cy="244.6" r="4.5"/><circle class="cover__dot" cx="177.5" cy="206.0" r="4.5"/><circle class="cover__dot" cx="272.2" cy="174.4" r="4.5"/><circle class="cover__dot" cx="556.0" cy="105.6" r="4.5"/>
+                  <circle class="cover__pulse" cx="556.0" cy="105.6" r="4.5"/>
+                  <g class="cover__years"><text x="64.0" y="350" text-anchor="middle">2024</text><text x="101.8" y="350" text-anchor="middle">2026</text><text x="177.5" y="350" text-anchor="middle">2030</text><text x="272.2" y="350" text-anchor="middle">2035</text><text x="556.0" y="350" text-anchor="middle">2050</text></g>
+                  <text class="cover__big" x="556.0" y="87.6" text-anchor="end">5 000 Md$</text>
+                </svg>
+              </a>
+              <div class="dossier__view" role="group" aria-label="Couverture du dossier"><button type="button" data-view="photo" aria-pressed="true">Aperçu</button><button type="button" data-view="data" aria-pressed="false">Données</button></div>
+              <p class="dossier__credit"><span>Photo</span> <a href="/credits">Franck V. / Unsplash</a></p>
+            </div>
             <div class="dossier__intro">
               <p class="dossier__flags"><span class="flag flag--live">Dossier interactif</span><span class="flag">8 chapitres</span></p>
               <p class="dossier__theme"><b>Robotique &amp; marchés</b><span>Chaîne de valeur, volumes, valorisations : les données d’un marché en formation.</span></p>
@@ -106,20 +117,25 @@
               <a class="cta" href="/dossiers/robotique-humanoide" hreflang="fr">Explorer le dossier <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             </div>
           </article>
-          <article class="dossier spot" data-theme="quantique-industrie" data-item data-reveal aria-labelledby="dossier-quantique-industrie">
-            <a class="dossier__media" href="/dossiers/quantique" hreflang="fr" tabindex="-1" aria-hidden="true">
-              <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Frise des calendriers de transition post-quantique : normes finales du NIST en août 2024, feuille de route européenne (début de transition fin 2026, usages à haut risque protégés d’ici fin 2030), jalons du NCSC britannique en 2028, 2031 et 2035">
-                <text class="cover__cap" x="56" y="52">Calendriers post-quantiques publiés</text>
-                <text class="cover__legend" x="56" y="74"><tspan>■ Norme finale</tspan><tspan dx="16">● Publication</tspan><tspan dx="16">○ Jalon recommandé</tspan></text>
-                <g class="cover__grid"><line x1="56.0" x2="56.0" y1="118" y2="326"/><line x1="97.7" x2="97.7" y1="118" y2="326"/><line x1="139.3" x2="139.3" y1="118" y2="326"/><line x1="181.0" x2="181.0" y1="118" y2="326"/><line x1="222.7" x2="222.7" y1="118" y2="326"/><line x1="264.3" x2="264.3" y1="118" y2="326"/><line x1="306.0" x2="306.0" y1="118" y2="326"/><line x1="347.7" x2="347.7" y1="118" y2="326"/><line x1="389.3" x2="389.3" y1="118" y2="326"/><line x1="431.0" x2="431.0" y1="118" y2="326"/><line x1="472.7" x2="472.7" y1="118" y2="326"/><line x1="514.3" x2="514.3" y1="118" y2="326"/><line x1="556.0" x2="556.0" y1="118" y2="326"/><line x1="56" x2="556" y1="156" y2="156"/><line x1="56" x2="556" y1="226" y2="226"/><line x1="56" x2="556" y1="296" y2="296"/></g>
-                <g class="cover__years"><text x="76.8" y="350" text-anchor="middle">2024</text><text x="160.2" y="350" text-anchor="middle">2026</text><text x="243.5" y="350" text-anchor="middle">2028</text><text x="326.8" y="350" text-anchor="middle">2030</text><text x="410.2" y="350" text-anchor="middle">2032</text><text x="493.5" y="350" text-anchor="middle">2034</text></g>
-                <text class="cover__lane" x="56" y="140">Royaume-Uni · NCSC</text><path class="cover__line" d="M264.3 156 H556.0" pathLength="1"/><circle class="cover__dot" cx="264.3" cy="156.0" r="4.5"/><circle class="cover__dot" cx="389.3" cy="156.0" r="4.5"/><circle class="cover__dot" cx="556.0" cy="156.0" r="4.5"/><text class="cover__date" x="264.3" y="178" text-anchor="middle">2028</text><text class="cover__date" x="389.3" y="178" text-anchor="middle">2031</text>
-                <text class="cover__lane" x="56" y="210">Union européenne</text><path class="cover__line" d="M117.4 226 H347.7" pathLength="1"/><circle class="cover__mark" cx="117.4" cy="226.0" r="4.5"/><circle class="cover__dot" cx="181.0" cy="226.0" r="4.5"/><circle class="cover__dot" cx="347.7" cy="226.0" r="4.5"/><text class="cover__date" x="117.4" y="248" text-anchor="middle">juin 2025</text><text class="cover__date" x="181.0" y="248" text-anchor="middle">fin 2026</text><text class="cover__date" x="347.7" y="248" text-anchor="middle">fin 2030</text>
-                <text class="cover__lane" x="56" y="280">États-Unis · NIST</text><path class="cover__line" d="M81.7 296 H173.5" pathLength="1"/><rect class="cover__mark" x="77.2" y="291.5" width="9" height="9"/><circle class="cover__mark" cx="173.5" cy="296.0" r="4.5"/><text class="cover__date" x="81.7" y="318" text-anchor="middle">août 2024</text><text class="cover__date" x="173.5" y="318" text-anchor="middle">oct. 2026</text>
-                <circle class="cover__pulse" cx="556.0" cy="156" r="4.5"/>
-                <text class="cover__big" x="556" y="132" text-anchor="end">2035</text>
-              </svg>
-            </a>
+          <article class="dossier spot" data-theme="quantique-industrie" data-item data-reveal data-scene="quantum" data-rail="quantique-industrie" aria-labelledby="dossier-quantique-industrie">
+            <div class="dossier__media dossier__media--photo">
+              <a class="dossier__cover" href="/dossiers/quantique" hreflang="fr" tabindex="-1" aria-hidden="true">
+                <img class="dossier__photo" src="/images/dossiers/quantique.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
+                <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Frise des calendriers de transition post-quantique : normes finales du NIST en août 2024, feuille de route européenne (début de transition fin 2026, usages à haut risque protégés d’ici fin 2030), jalons du NCSC britannique en 2028, 2031 et 2035">
+                  <text class="cover__cap" x="56" y="52">Calendriers post-quantiques publiés</text>
+                  <text class="cover__legend" x="56" y="74"><tspan>■ Norme finale</tspan><tspan dx="16">● Publication</tspan><tspan dx="16">○ Jalon recommandé</tspan></text>
+                  <g class="cover__grid"><line x1="56.0" x2="56.0" y1="118" y2="326"/><line x1="97.7" x2="97.7" y1="118" y2="326"/><line x1="139.3" x2="139.3" y1="118" y2="326"/><line x1="181.0" x2="181.0" y1="118" y2="326"/><line x1="222.7" x2="222.7" y1="118" y2="326"/><line x1="264.3" x2="264.3" y1="118" y2="326"/><line x1="306.0" x2="306.0" y1="118" y2="326"/><line x1="347.7" x2="347.7" y1="118" y2="326"/><line x1="389.3" x2="389.3" y1="118" y2="326"/><line x1="431.0" x2="431.0" y1="118" y2="326"/><line x1="472.7" x2="472.7" y1="118" y2="326"/><line x1="514.3" x2="514.3" y1="118" y2="326"/><line x1="556.0" x2="556.0" y1="118" y2="326"/><line x1="56" x2="556" y1="156" y2="156"/><line x1="56" x2="556" y1="226" y2="226"/><line x1="56" x2="556" y1="296" y2="296"/></g>
+                  <g class="cover__years"><text x="76.8" y="350" text-anchor="middle">2024</text><text x="160.2" y="350" text-anchor="middle">2026</text><text x="243.5" y="350" text-anchor="middle">2028</text><text x="326.8" y="350" text-anchor="middle">2030</text><text x="410.2" y="350" text-anchor="middle">2032</text><text x="493.5" y="350" text-anchor="middle">2034</text></g>
+                  <text class="cover__lane" x="56" y="140">Royaume-Uni · NCSC</text><path class="cover__line" d="M264.3 156 H556.0" pathLength="1"/><circle class="cover__dot" cx="264.3" cy="156.0" r="4.5"/><circle class="cover__dot" cx="389.3" cy="156.0" r="4.5"/><circle class="cover__dot" cx="556.0" cy="156.0" r="4.5"/><text class="cover__date" x="264.3" y="178" text-anchor="middle">2028</text><text class="cover__date" x="389.3" y="178" text-anchor="middle">2031</text>
+                  <text class="cover__lane" x="56" y="210">Union européenne</text><path class="cover__line" d="M117.4 226 H347.7" pathLength="1"/><circle class="cover__mark" cx="117.4" cy="226.0" r="4.5"/><circle class="cover__dot" cx="181.0" cy="226.0" r="4.5"/><circle class="cover__dot" cx="347.7" cy="226.0" r="4.5"/><text class="cover__date" x="117.4" y="248" text-anchor="middle">juin 2025</text><text class="cover__date" x="181.0" y="248" text-anchor="middle">fin 2026</text><text class="cover__date" x="347.7" y="248" text-anchor="middle">fin 2030</text>
+                  <text class="cover__lane" x="56" y="280">États-Unis · NIST</text><path class="cover__line" d="M81.7 296 H173.5" pathLength="1"/><rect class="cover__mark" x="77.2" y="291.5" width="9" height="9"/><circle class="cover__mark" cx="173.5" cy="296.0" r="4.5"/><text class="cover__date" x="81.7" y="318" text-anchor="middle">août 2024</text><text class="cover__date" x="173.5" y="318" text-anchor="middle">oct. 2026</text>
+                  <circle class="cover__pulse" cx="556.0" cy="156" r="4.5"/>
+                  <text class="cover__big" x="556" y="132" text-anchor="end">2035</text>
+                </svg>
+              </a>
+              <div class="dossier__view" role="group" aria-label="Couverture du dossier"><button type="button" data-view="photo" aria-pressed="true">Aperçu</button><button type="button" data-view="data" aria-pressed="false">Données</button></div>
+              <p class="dossier__credit"><span>Image de synthèse</span> <a href="/credits">Planet Volumes / Unsplash</a></p>
+            </div>
             <div class="dossier__intro">
               <p class="dossier__flags"><span class="flag flag--live">Dossier interactif</span><span class="flag">11 figures · 3D</span></p>
               <p class="dossier__theme"><b>Quantique &amp; industrie</b><span>Calcul, capteurs, cryptographie post-quantique : ce qui est prouvé, ce qui est promis, et qui contrôle la filière.</span></p>
@@ -136,22 +152,27 @@
               <a class="cta" href="/dossiers/quantique" hreflang="fr">Explorer le dossier <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             </div>
           </article>
-          <article class="dossier spot" data-theme="nutraceutique-sante" data-item data-reveal aria-labelledby="dossier-nutraceutique-sante">
-            <a class="dossier__media" href="/dossiers/nutraceutique" hreflang="fr" tabindex="-1" aria-hidden="true">
-              <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ventes de compléments alimentaires en France en 2025 par circuit : pharmacie 55 %, en ligne 11 %, vente directe 10 %, magasins bio 8 %, grande distribution 6 %, nutrition spécialisée 6 %, parapharmacie 5 %">
-                <text class="cover__cap" x="56" y="52">Compléments alimentaires en France, 2025</text>
-                <text class="cover__legend" x="56" y="74"><tspan>Part des ventes par circuit</tspan><tspan dx="16">évolution sur un an</tspan></text>
-                <text class="cover__big" x="556" y="70" text-anchor="end">55 %</text>
-                <text class="cover__lane" x="56" y="116">Pharmacie</text><rect class="cover__bar cover__bar--hl" style="--i:0" x="246" y="104" width="194.0" height="14"/><text class="cover__value" x="448.0" y="116">55 %</text><text class="cover__date" x="556" y="116" text-anchor="end">+ 3,7 %</text>
-                <text class="cover__lane" x="56" y="146">En ligne</text><rect class="cover__bar" style="--i:1" x="246" y="134" width="38.8" height="14"/><text class="cover__value" x="292.8" y="146">11 %</text><text class="cover__date" x="556" y="146" text-anchor="end">+ 5 %</text>
-                <text class="cover__lane" x="56" y="176">Vente directe</text><rect class="cover__bar" style="--i:2" x="246" y="164" width="35.3" height="14"/><text class="cover__value" x="289.3" y="176">10 %</text><text class="cover__date" x="556" y="176" text-anchor="end">n. c.</text>
-                <text class="cover__lane" x="56" y="206">Magasins bio</text><rect class="cover__bar" style="--i:3" x="246" y="194" width="28.2" height="14"/><text class="cover__value" x="282.2" y="206">8 %</text><text class="cover__date" x="556" y="206" text-anchor="end">− 3 %</text>
-                <text class="cover__lane" x="56" y="236">Grande distribution</text><rect class="cover__bar" style="--i:4" x="246" y="224" width="21.2" height="14"/><text class="cover__value" x="275.2" y="236">6 %</text><text class="cover__date" x="556" y="236" text-anchor="end">− 3,9 %</text>
-                <text class="cover__lane" x="56" y="266">Nutrition spécialisée</text><rect class="cover__bar" style="--i:5" x="246" y="254" width="21.2" height="14"/><text class="cover__value" x="275.2" y="266">6 %</text><text class="cover__date" x="556" y="266" text-anchor="end">+ 4 %</text>
-                <text class="cover__lane" x="56" y="296">Parapharmacie</text><rect class="cover__bar" style="--i:6" x="246" y="284" width="17.6" height="14"/><text class="cover__value" x="271.6" y="296">5 %</text><text class="cover__date" x="556" y="296" text-anchor="end">n. c.</text>
-                <text class="cover__note" x="56" y="336">Parts arrondies, total 101 % · SYNADIET</text>
-              </svg>
-            </a>
+          <article class="dossier spot" data-theme="nutraceutique-sante" data-item data-reveal data-scene="nutra" data-rail="nutraceutique-sante" aria-labelledby="dossier-nutraceutique-sante">
+            <div class="dossier__media dossier__media--photo">
+              <a class="dossier__cover" href="/dossiers/nutraceutique" hreflang="fr" tabindex="-1" aria-hidden="true">
+                <img class="dossier__photo" src="/images/dossiers/nutraceutique.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 62%">
+                <svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ventes de compléments alimentaires en France en 2025 par circuit : pharmacie 55 %, en ligne 11 %, vente directe 10 %, magasins bio 8 %, grande distribution 6 %, nutrition spécialisée 6 %, parapharmacie 5 %">
+                  <text class="cover__cap" x="56" y="52">Compléments alimentaires en France, 2025</text>
+                  <text class="cover__legend" x="56" y="74"><tspan>Part des ventes par circuit</tspan><tspan dx="16">évolution sur un an</tspan></text>
+                  <text class="cover__big" x="556" y="70" text-anchor="end">55 %</text>
+                  <text class="cover__lane" x="56" y="116">Pharmacie</text><rect class="cover__bar cover__bar--hl" style="--i:0" x="246" y="104" width="194.0" height="14"/><text class="cover__value" x="448.0" y="116">55 %</text><text class="cover__date" x="556" y="116" text-anchor="end">+ 3,7 %</text>
+                  <text class="cover__lane" x="56" y="146">En ligne</text><rect class="cover__bar" style="--i:1" x="246" y="134" width="38.8" height="14"/><text class="cover__value" x="292.8" y="146">11 %</text><text class="cover__date" x="556" y="146" text-anchor="end">+ 5 %</text>
+                  <text class="cover__lane" x="56" y="176">Vente directe</text><rect class="cover__bar" style="--i:2" x="246" y="164" width="35.3" height="14"/><text class="cover__value" x="289.3" y="176">10 %</text><text class="cover__date" x="556" y="176" text-anchor="end">n. c.</text>
+                  <text class="cover__lane" x="56" y="206">Magasins bio</text><rect class="cover__bar" style="--i:3" x="246" y="194" width="28.2" height="14"/><text class="cover__value" x="282.2" y="206">8 %</text><text class="cover__date" x="556" y="206" text-anchor="end">− 3 %</text>
+                  <text class="cover__lane" x="56" y="236">Grande distribution</text><rect class="cover__bar" style="--i:4" x="246" y="224" width="21.2" height="14"/><text class="cover__value" x="275.2" y="236">6 %</text><text class="cover__date" x="556" y="236" text-anchor="end">− 3,9 %</text>
+                  <text class="cover__lane" x="56" y="266">Nutrition spécialisée</text><rect class="cover__bar" style="--i:5" x="246" y="254" width="21.2" height="14"/><text class="cover__value" x="275.2" y="266">6 %</text><text class="cover__date" x="556" y="266" text-anchor="end">+ 4 %</text>
+                  <text class="cover__lane" x="56" y="296">Parapharmacie</text><rect class="cover__bar" style="--i:6" x="246" y="284" width="17.6" height="14"/><text class="cover__value" x="271.6" y="296">5 %</text><text class="cover__date" x="556" y="296" text-anchor="end">n. c.</text>
+                  <text class="cover__note" x="56" y="336">Parts arrondies, total 101 % · SYNADIET</text>
+                </svg>
+              </a>
+              <div class="dossier__view" role="group" aria-label="Couverture du dossier"><button type="button" data-view="photo" aria-pressed="true">Aperçu</button><button type="button" data-view="data" aria-pressed="false">Données</button></div>
+              <p class="dossier__credit"><span>Photo</span> <a href="/credits">Kelly Sikkema / Unsplash</a></p>
+            </div>
             <div class="dossier__intro">
               <p class="dossier__flags"><span class="flag flag--live">Dossier interactif</span><span class="flag">Simulateur de marges</span></p>
               <p class="dossier__theme"><b>Nutraceutique &amp; santé</b><span>Ingrédients, marges, preuves cliniques, règles européennes : une industrie de plus de 3 milliards d’euros, lue avec ses sources.</span></p>
@@ -170,7 +191,7 @@
           </article>
         </div>
       </section>
-      <section class="strate" id="series" data-format="series" aria-labelledby="titre-series">
+      <section class="strate" id="series" data-format="series" data-scene="mesh" data-rail="series" aria-labelledby="titre-series">
         <header class="strate__head" data-reveal>
           <h2 id="titre-series" class="strate__title">Séries de fond</h2>
           <p class="strate__meta">2 séries · 14 articles</p>
@@ -370,7 +391,7 @@
           </ol>
         </article>
       </section>
-      <section class="strate" id="notes" data-format="notes" aria-labelledby="titre-notes">
+      <section class="strate" id="notes" data-format="notes" data-scene="globe" data-rail="notes" aria-labelledby="titre-notes">
         <header class="strate__head" data-reveal>
           <h2 id="titre-notes" class="strate__title">Notes d’analyse</h2>
           <p class="strate__meta">9 notes</p>
@@ -492,6 +513,23 @@
       </section>
     </div>
   </main>
+  <div class="gutters" aria-hidden="true">
+    <div class="gutter gutter--l">
+      <div class="rail"><span class="rail__mark"></span><p class="rail__label"><span data-rail-label="hero">Lignes de force</span><span data-rail-label="robotique-marches">Robotique &amp; marchés</span><span data-rail-label="quantique-industrie">Quantique &amp; industrie</span><span data-rail-label="nutraceutique-sante">Nutraceutique &amp; santé</span><span data-rail-label="series">Séries de fond</span><span data-rail-label="notes">Notes d’analyse</span></p></div>
+      <div class="plate" data-scene="globe"><div class="plate__fig"></div><p class="plate__note">Fig. 01 · Projection orthographique · graticule 30°</p></div>
+      <div class="plate" data-scene="robot"><div class="plate__fig"></div><p class="plate__note">Fig. 02 · Actionneur harmonique · vue éclatée</p></div>
+      <div class="plate" data-scene="quantum"><div class="plate__fig"></div><p class="plate__note">Fig. 03 · Cryostat à dilution · 50 K → 10 mK</p></div>
+      <div class="plate" data-scene="nutra"><div class="plate__fig"></div><p class="plate__note">Fig. 04 · Géométrie moléculaire · cycles C6</p></div>
+      <div class="plate" data-scene="mesh"><div class="plate__fig"></div><p class="plate__note">Fig. 05 · Courbe des taux · maturité × temps</p></div>
+    </div>
+    <div class="gutter gutter--r">
+      <div class="plate" data-scene="globe"><div class="plate__fig"></div><p class="plate__note">Routes maritimes · arcs de grand cercle</p></div>
+      <div class="plate" data-scene="robot"><div class="plate__fig"></div><p class="plate__note">Articulation · coupe A–A · éch. 1:2</p></div>
+      <div class="plate" data-scene="quantum"><div class="plate__fig"></div><p class="plate__note">Sphère de Bloch · état |ψ⟩</p></div>
+      <div class="plate" data-scene="nutra"><div class="plate__fig"></div><p class="plate__note">Gélule · coupe longitudinale</p></div>
+      <div class="plate" data-scene="mesh"><div class="plate__fig"></div><p class="plate__note">Tenseur d’ordre 3 · treillis 3 × 3 × 3</p></div>
+    </div>
+  </div>
   <footer class="foot">
     <p>Analyse personnelle fondée sur des sources publiques. Elle n’engage que son auteur et ne constitue ni un conseil en investissement ni une recommandation.</p>
   </footer>

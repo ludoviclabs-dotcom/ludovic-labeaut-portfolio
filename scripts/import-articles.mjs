@@ -23,7 +23,7 @@
  * public/publications/ seulement si tout a réussi.
  */
 import { readdir, readFile, mkdir, writeFile, rm, rename, stat } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -73,6 +73,8 @@ const SERIES = [
 // Dossiers interactifs : pages autonomes de public/dossiers/, présentées en tête de page.
 // badge : repère technique affiché sur la carte ; lead : rang du chiffre clé affiché en grand
 // (le premier par défaut) ; static : chiffre clé qui n'est pas une quantité (pas de décompte animé).
+// photo : image de couverture, déclarée dans scripts/photos-libres.json (groupe « dossiers », npm run photos),
+// qui porte aussi son crédit ; scene : planche filaire affichée dans les marges des grands écrans.
 const DOSSIERS = [
   {
     block: "Robotique & marchés",
@@ -82,6 +84,8 @@ const DOSSIERS = [
       "Marché, volumes réels, anatomie du coût, chaîne de valeur en douze couches, rivalités géopolitiques et valorisations boursières : un dossier interactif où chaque chiffre renvoie à sa source.",
     meta: "Données au 14 octobre 2026 · 8 chapitres · conçu avec Claude",
     badge: "8 chapitres",
+    photo: "robotique-humanoide",
+    scene: "robot",
     kpis: [
       { value: "5 000 Md$", label: "de marché potentiel en 2050 selon Morgan Stanley" },
       { value: "~90 %", label: "des humanoïdes produits en Chine en 2025-2026" },
@@ -111,6 +115,9 @@ const DOSSIERS = [
       "Principes, architectures, chaîne de valeur, preuves d'usage, sécurité post-quantique, économie et souveraineté : une publication interactive en quatorze chapitres, avec onze figures à manipuler, dont deux scènes 3D, et 69 références.",
     meta: "État des connaissances au 10 novembre 2026 · 14 chapitres · 11 figures interactives",
     badge: "11 figures · 3D",
+    photo: "quantique",
+    photoLabel: "Image de synthèse",
+    scene: "quantum",
     lead: 1,
     kpis: [
       { value: "869,9 M$", label: "de revenus mondiaux du calcul quantique prévus en 2026 par Gartner" },
@@ -180,6 +187,8 @@ const DOSSIERS = [
       "Où sont produits les ingrédients des compléments vendus en France, qui capte la marge, qui contrôle les entreprises, ce que démontrent les grands essais : un dossier interactif en huit chapitres, avec onze articles complets, une étude de cas Nutripure / Nutri&Co et un simulateur de marges.",
     meta: "Corpus arrêté au 9 novembre 2026 · 8 chapitres · 11 articles",
     badge: "Simulateur de marges",
+    photo: "nutraceutique",
+    scene: "nutra",
     kpis: [
       { value: "> 3 Md€", label: "de ventes de compléments alimentaires en France en 2025, selon SYNADIET" },
       { value: "55 %", label: "de ces ventes réalisées en pharmacie" },
@@ -635,6 +644,19 @@ function barsSvg({ caption, legend, label, highlight, note, bars }) {
 
 const COVERS = { timeline: timelineSvg, bars: barsSvg, range: coverSvg };
 
+// Photos de couverture des dossiers et leurs crédits : même source que la page /credits.
+const DOSSIER_PHOTOS = JSON.parse(readFileSync(path.join(ROOT, "scripts", "photos-libres.json"), "utf8")).dossiers ?? [];
+
+// Planches filaires des marges (écrans d'au moins 1400 px) : une scène par section lue, dessinée par
+// /assets/js/publications-planches.js. Ici, seulement leurs légendes (gauche, droite).
+const PLATES = [
+  { scene: "globe", notes: ["Fig. 01 · Projection orthographique · graticule 30°", "Routes maritimes · arcs de grand cercle"] },
+  { scene: "robot", notes: ["Fig. 02 · Actionneur harmonique · vue éclatée", "Articulation · coupe A–A · éch. 1:2"] },
+  { scene: "quantum", notes: ["Fig. 03 · Cryostat à dilution · 50 K → 10 mK", "Sphère de Bloch · état |ψ⟩"] },
+  { scene: "nutra", notes: ["Fig. 04 · Géométrie moléculaire · cycles C6", "Gélule · coupe longitudinale"] },
+  { scene: "mesh", notes: ["Fig. 05 · Courbe des taux · maturité × temps", "Tenseur d'ordre 3 · treillis 3 × 3 × 3"] },
+];
+
 /**
  * Carte d'un dossier interactif (page autonome en français, d'où hreflang="fr") : couverture
  * dessinée en code, chiffres clés (kpis[lead] en grand), sommaire repliable.
@@ -643,10 +665,25 @@ const COVERS = { timeline: timelineSvg, bars: barsSvg, range: coverSvg };
 function dossierCard(d, featured, intro) {
   const theme = slugify(d.block);
   const lead = d.lead ?? 0;
-  return `          <article class="dossier${featured ? " dossier--vedette" : ""} spot" data-theme="${theme}" data-item data-reveal aria-labelledby="dossier-${theme}">
-            <a class="dossier__media" href="${d.href}" hreflang="fr" tabindex="-1" aria-hidden="true">
-              ${COVERS[d.cover.kind ?? "range"](d.cover).replace(/\n {12}/g, "\n              ")}
-            </a>
+  const photo = DOSSIER_PHOTOS.find((p) => p.slug === d.photo);
+  if (d.photo && !photo) throw new Error(`Photo « ${d.photo} » absente du groupe « dossiers » de scripts/photos-libres.json.`);
+  const cover = COVERS[d.cover.kind ?? "range"](d.cover).replace(/\n {12}/g, "\n                ");
+  const media = photo
+    ? `<div class="dossier__media dossier__media--photo">
+              <a class="dossier__cover" href="${d.href}" hreflang="fr" tabindex="-1" aria-hidden="true">
+                <img class="dossier__photo" src="/images/dossiers/${photo.slug}.webp" alt="" loading="lazy" decoding="async"${photo.focus ? ` style="object-position:${photo.focus}"` : ""}>
+                ${cover}
+              </a>
+              <div class="dossier__view" role="group" aria-label="Couverture du dossier"><button type="button" data-view="photo" aria-pressed="true">Aperçu</button><button type="button" data-view="data" aria-pressed="false">Données</button></div>
+              <p class="dossier__credit"><span>${escapeHtml(d.photoLabel ?? "Photo")}</span> <a href="/credits">${escapeHtml(photo.credit)}</a></p>
+            </div>`
+    : `<div class="dossier__media">
+              <a class="dossier__cover" href="${d.href}" hreflang="fr" tabindex="-1" aria-hidden="true">
+                ${cover}
+              </a>
+            </div>`;
+  return `          <article class="dossier${featured ? " dossier--vedette" : ""} spot" data-theme="${theme}" data-item data-reveal${d.scene ? ` data-scene="${d.scene}" data-rail="${theme}"` : ""} aria-labelledby="dossier-${theme}">
+            ${media}
             <div class="dossier__intro">
               <p class="dossier__flags"><span class="flag flag--live">Dossier interactif</span>${d.badge ? `<span class="flag">${escapeHtml(d.badge)}</span>` : ""}</p>
               <p class="dossier__theme"><b>${escapeHtml(d.block)}</b>${intro ? `<span>${escapeHtml(intro)}</span>` : ""}</p>
@@ -706,11 +743,16 @@ function indexPage(notes) {
   const dossierCount = `${dossierWord} dossier${DOSSIERS.length > 1 ? "s" : ""} interactif${DOSSIERS.length > 1 ? "s" : ""}`;
 
   const stat = (n, href, one, many) => `<li><a href="${href}"><b>${n}</b><span>${n > 1 ? many : one}</span></a></li>`;
-  const tab = (id, label) => `<button type="button" class="tab" data-filter-format="${id}" aria-pressed="${id === "all"}">${label}</button>`;
-  const chip = (id, label) => `<button type="button" class="chip" data-filter-theme="${id}" aria-pressed="false">${label}</button>`;
-  const strate = (id, title, meta, body) =>
+  const tab = (id, label, n) => `<button type="button" class="tab" data-filter-format="${id}" aria-pressed="${id === "all"}"><span>${label}</span><sup>${n}</sup></button>`;
+  const themeCount = (id) => dossiers.filter((d) => d.block === id).length + notes.filter((n) => n.block === id).length;
+  const themeRow = (id, i) =>
+    `<li><button type="button" class="themes__item" data-filter-theme="${slugify(id)}" aria-pressed="false"><span class="themes__num">${String(i + 1).padStart(2, "0")}</span><span class="themes__name">${escapeHtml(id)}</span><span class="themes__count">${themeCount(id)}</span></button></li>`;
+  const rail = (id, label) => `<span data-rail-label="${id}">${label}</span>`;
+  const plates = (side) =>
+    PLATES.map((p) => `<div class="plate" data-scene="${p.scene}"><div class="plate__fig"></div><p class="plate__note">${escapeHtml(p.notes[side])}</p></div>`).join("\n      ");
+  const strate = (id, title, meta, body, scene) =>
     body
-      ? `      <section class="strate" id="${id}" data-format="${id}" aria-labelledby="titre-${id}">
+      ? `      <section class="strate" id="${id}" data-format="${id}"${scene ? ` data-scene="${scene}" data-rail="${id}"` : ""} aria-labelledby="titre-${id}">
         <header class="strate__head" data-reveal>
           <h2 id="titre-${id}" class="strate__title">${title}</h2>
           <p class="strate__meta">${meta}</p>
@@ -735,6 +777,7 @@ ${body}
   <link rel="stylesheet" href="/assets/css/publications.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="/assets/js/publications.js" defer></script>
+  <script src="/assets/js/publications-planches.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalogue">Aller aux publications</a>
@@ -745,7 +788,7 @@ ${body}
     <span class="top__progress" aria-hidden="true"></span>
   </header>
   <main>
-    <section class="hero" aria-labelledby="titre">
+    <section class="hero" data-scene="globe" data-rail="hero" aria-labelledby="titre">
       <div class="hero__text">
         <p class="hero__eyebrow" data-reveal>06 / 06 · Publications</p>
         <h1 id="titre" class="hero__title" data-reveal>Lignes de force</h1>
@@ -764,14 +807,24 @@ ${body}
     <div class="cmd" role="region" aria-label="Filtres">
       <div class="cmd__inner">
         <div class="cmd__formats" role="group" aria-label="Filtrer par format">
-          ${[tab("all", "Tout"), tab("dossiers", "Dossiers"), tab("series", "Séries"), tab("notes", "Notes")].join("\n          ")}
+          ${[
+            tab("all", "Tout", total),
+            tab("dossiers", "Dossiers", dossiers.length),
+            tab("series", "Séries", articles),
+            tab("notes", "Notes", standalone.length),
+          ].join("\n          ")}
+          <span class="cmd__rule" aria-hidden="true"></span>
         </div>
-        <div class="cmd__status">
-          <p class="cmd__count" role="status"><b data-total>${total}</b> <span data-many>publications</span><span data-one hidden>publication</span></p>
-          <button type="button" class="cmd__reset" aria-label="Réinitialiser les filtres" hidden><span>Réinitialiser</span> ×</button>
-        </div>
-        <div class="cmd__themes" role="group" aria-label="Filtrer par thème">
-          ${themes.map((id) => chip(slugify(id), escapeHtml(id))).join("\n          ")}
+        <p class="cmd__count" role="status"><b data-total>${total}</b> <span data-many>publications</span><span data-one hidden>publication</span></p>
+        <button type="button" class="cmd__reset" aria-label="Réinitialiser les filtres" hidden><span>Réinitialiser</span> ×</button>
+        <button type="button" class="cmd__themes" aria-expanded="false" aria-controls="themes"><span>Thèmes</span><b data-theme-current></b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      </div>
+      <div class="themes" id="themes" hidden>
+        <div class="themes__inner">
+          <button type="button" class="themes__all" data-filter-theme="all" aria-pressed="true">Tous les thèmes</button>
+          <ol class="themes__list">
+            ${themes.map(themeRow).join("\n            ")}
+          </ol>
         </div>
       </div>
     </div>
@@ -788,6 +841,7 @@ ${[
     "Séries de fond",
     `${count(series.length, "série", "séries")} · ${count(articles, "article", "articles")}`,
     series.map((s) => serieBlock(s.serie, s.list, intro(s.serie.block))).join("\n"),
+    "mesh",
   ),
   strate(
     "notes",
@@ -806,12 +860,27 @@ ${g.list.map(noteCard).join("\n")}
         </section>`,
       )
       .join("\n"),
+    "globe",
   ),
 ]
   .filter(Boolean)
   .join("\n")}
     </div>
   </main>
+  <div class="gutters" aria-hidden="true">
+    <div class="gutter gutter--l">
+      <div class="rail"><span class="rail__mark"></span><p class="rail__label">${[
+        rail("hero", "Lignes de force"),
+        ...dossiers.filter((d) => d.scene).map((d) => rail(slugify(d.block), escapeHtml(d.block))),
+        rail("series", "Séries de fond"),
+        rail("notes", "Notes d'analyse"),
+      ].join("")}</p></div>
+      ${plates(0)}
+    </div>
+    <div class="gutter gutter--r">
+      ${plates(1)}
+    </div>
+  </div>
   <footer class="foot">
     <p>${DISCLAIMER}</p>
   </footer>
