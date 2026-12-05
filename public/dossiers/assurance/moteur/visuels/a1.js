@@ -8,6 +8,7 @@
   AS.enregistrer("a1-chiffres-cles", {
     titre: "Le secteur en quatre ordres de grandeur",
     nature: "mixte",
+    genre: "chiffres clés",
     lede: "Chaque chiffre ouvre sa fiche : définition, périmètre, source et page.",
     rendu(corps, f) {
       const pib = f.v("fr.macro.pib_nominal");
@@ -29,74 +30,178 @@
     },
   });
 
-  /* 2. Le trajet d'un euro de prime : diagramme de flux cotisations → prestations / solde */
+  /* 2. Le trajet d'un euro de prime : cotisations → prestations / solde, puis coupure vers le stock de placements */
+  const STOCK = [
+    { k: "souverains", l: "Obligations souveraines", r: "Finance les États et les collectivités publiques." },
+    { k: "dette_financiere", l: "Obligations financières", r: "Finance les banques et les autres sociétés financières." },
+    { k: "dette_snf", l: "Obligations d'entreprises", r: "Finance par la dette les entreprises non financières." },
+    { k: "actions", l: "Actions et participations", r: "Finance en fonds propres les entreprises, filiales comprises." },
+    { k: "opc_residuels", l: "OPC non transparisés", r: "Fonds dont le contenu n'a pas pu être ventilé par classe d'actifs." },
+    { k: "immobilisations", l: "Immobilisations corporelles", r: "Actifs physiques détenus en direct, comme des immeubles." },
+    { k: "autres", l: "Autres placements", r: "Placements qui n'entrent dans aucune des classes précédentes." },
+  ];
   AS.enregistrer("a1-sankey-euro-prime", {
     titre: "Le trajet d'un euro de prime",
     nature: "mixte",
-    lede: "Cotisations 2025 par branche, et ce qui en ressort dans l'année sous forme de prestations. Le solde n'est pas un bénéfice : il couvre les frais, alimente les provisions qui restent placées, puis le résultat.",
-    notePied: "Santé-prévoyance : cotisations des assurances de personnes moins cotisations vie. Prestations santé-prévoyance : total moins vie moins IARD. Les deux sont calculées par différence.",
+    genre: "flux primes → placements",
+    lede: "Ménages et entreprises paient leurs cotisations ; une partie revient dans l'année en prestations, le solde couvre les frais et alimente les provisions, qui restent placées et financent l'économie. Survolez un flux pour suivre son chemin.",
+    notePied: "Santé-prévoyance : cotisations des assurances de personnes moins cotisations vie. Prestations santé-prévoyance : total moins vie moins IARD. Les deux sont calculées par différence. La colonne des placements est un stock, à une autre échelle que les flux de l'année : seules ses proportions sont tracées.",
     rendu(corps, f) {
       const et = f.etat;
       et.mode = et.mode || "md";
       const tot = f.v("fr.marche.cotisations_total");
       const cv = f.v("fr.marche.cotisations_vie"), ci = f.v("fr.marche.cotisations_iard"), cp = f.v("fr.marche.cotisations_personnes");
       const pt = f.v("fr.marche.prestations_total"), pv = f.v("fr.marche.prestations_vie"), pi = f.v("fr.marche.prestations_iard");
+      const plac = f.v("fr.placements.fa_total");
       const br = [
         { n: "Vie et capitalisation", c: cv, p: pv, col: C[0] },
         { n: "Biens et responsabilité", c: ci, p: pi, col: C[3] },
         { n: "Santé et prévoyance", c: cp - cv, p: pt - pv - pi, col: C[2], calc: true },
       ];
+      const stock = STOCK.map((x, i) => ({ ...x, v: f.v("fr.placements.alloc." + x.k), col: C[i] }));
+      const totStock = stock.reduce((a, x) => a + x.v, 0);
       const k = et.mode === "md" ? 1 : 100 / tot;
       const u = et.mode === "md" ? "Md€" : "€";
-      const dec = et.mode === "md" ? 1 : 1;
+      const dec = 1;
       const cmd = h("div", { classe: "as-cmd" }, corps);
-      AS.segment(cmd, "Unité", [{ v: "md", l: "Milliards d'euros" }, { v: "100", l: "Pour 100 € de cotisations" }], et.mode, (v) => { et.mode = v; f.fig.querySelector(".as-fig__corps") && rendreDe(); });
-      function rendreDe() { corps.innerHTML = ""; AS.visuels["a1-sankey-euro-prime"].rendu(corps, f); }
+      AS.segment(cmd, "Unité", [{ v: "md", l: "Milliards d'euros" }, { v: "100", l: "Pour 100 € de cotisations" }], et.mode, (v) => { et.mode = v; corps.innerHTML = ""; AS.visuels["a1-sankey-euro-prime"].rendu(corps, f); });
 
-      const L = f.largeur, H = f.etroit ? 340 : 380, nw = 12, gap = 16;
-      const svg = AS.svg(corps, L, H, "Diagramme de flux : cotisations par branche vers prestations et solde");
+      const L = f.largeur, large = L >= 800;
+      const top = 30, Hs = f.etroit ? 300 : 360, nw = 12, gap = 16;
+      const xL = 0, xR = large ? Math.round(L * 0.53) : L - nw;
+      const xS = large ? Math.round(L * 0.67) : 0;
+      const yCoupure = top + Hs + 22, yBarre = yCoupure + 44, hBarre = 22;
+      const H = large ? top + Hs + 8 : yBarre + hBarre + 6;
+      const svg = AS.svg(corps, L, H, "Diagramme de flux : cotisations par branche vers prestations et solde, puis répartition du stock de placements");
       const bulle = AS.bulle(corps);
-      const sc = (H - gap * (br.length - 1)) / tot;
-      // nœuds gauche
-      let y = 0;
+      const legende = h("p", { classe: "as-note as-flux-legende", "aria-live": "polite" }, corps);
+      const DEFAUT = "Survolez un flux, un nœud ou une classe de placements pour suivre le chemin d'un euro de cotisation.";
+      legende.textContent = DEFAUT;
+      const sc = (Hs - gap * (br.length - 1)) / tot;
+      let y = top;
       br.forEach((b) => { b.y0 = y; b.hh = b.c * sc; y += b.hh + gap; });
       const prest = pt, solde = tot - pt;
-      const dr = [{ n: "Prestations versées dans l'année", v: prest, y0: 0 }, { n: "Solde : frais, provisions, résultat", v: solde, y0: prest * sc + gap * 2 }];
-      dr[1].y0 = Math.min(dr[1].y0, H - solde * sc);
-      const xL = 0, xR = L - nw;
-      let off = [0, 0], offL = {};
+      const dr = [{ n: "Prestations de l'année", v: prest, y0: top }, { n: "Solde : frais, provisions, résultat", v: solde, y0: top + prest * sc + gap * 2 }];
+      dr[1].y0 = Math.min(dr[1].y0, top + Hs - solde * sc);
+      const mono = (x, yy, t, anc) => { const e = s("text", { x, y: yy, class: "t-mono", "text-anchor": anc || "start" }, svg); e.textContent = t; return e; };
+      mono(0, 12, "Cotisations 2025 · flux");
+      mono(xR + nw, 12, "Sorties de l'année", "end");
+
+      // éléments à surligner
+      const flux = br.map(() => []), nL = [], nR = [], segs = [];
+      let conn = null;
+      const tous = () => [...flux.flat(), ...nL, ...nR, ...segs, conn].filter(Boolean);
+      function allumer(actifs, texte) {
+        tous().forEach((e) => {
+          e.style.opacity = actifs ? (actifs.includes(e) ? "1" : "0.16") : "";
+          if (e.tagName === "path" && e !== conn) e.style.fillOpacity = actifs && actifs.includes(e) ? "0.62" : "";
+        });
+        legende.innerHTML = texte || DEFAUT;
+      }
+      const brancher = (el, actifs, html, texte) => {
+        AS.survol(el, bulle, html);
+        const on = () => allumer(actifs(), texte);
+        const off = () => allumer(null);
+        el.addEventListener("mouseenter", on); el.addEventListener("focus", on);
+        el.addEventListener("mouseleave", off); el.addEventListener("blur", off);
+      };
+      const versStock = () => [conn, ...segs, nR[1], ...flux.map((x) => x[1])];
+      const nAnnees = `${fmt(plac / tot, 1)} années de cotisations <span class="as-peda">(calculé)</span>`;
+
       const g = s("g", {}, svg);
       br.forEach((b, ib) => {
-        offL[ib] = 0;
+        let offL = 0;
         [[b.p, 0], [b.c - b.p, 1]].forEach(([v, j]) => {
           const hh = v * sc;
-          const ya = b.y0 + offL[ib], yb = dr[j].y0 + off[j];
-          offL[ib] += hh; off[j] += hh;
+          const ya = b.y0 + offL, yb = dr[j].y0 + (dr[j].off || 0);
+          offL += hh; dr[j].off = (dr[j].off || 0) + hh;
           const x0 = xL + nw, x1 = xR, xm = (x0 + x1) / 2;
           const d = `M${x0},${ya} C${xm},${ya} ${xm},${yb} ${x1},${yb} L${x1},${yb + hh} C${xm},${yb + hh} ${xm},${ya + hh} ${x0},${ya + hh} Z`;
-          const p = s("path", { d, fill: b.col, "fill-opacity": 0.34, stroke: b.col, "stroke-opacity": 0.5, "stroke-width": 0.5 }, g);
-          const lib = j === 0 ? "prestations" : "solde (frais, provisions, résultat)";
-          AS.survol(p, bulle, () => `<b>${esc(b.n)}</b> → ${lib}<br>${fmt(v * k, dec)} ${u}${b.calc ? ' <span class="as-peda">(calculé)</span>' : ""}<br>${fmt((v / b.c) * 100, 0)} % des cotisations de la branche`);
-          p.addEventListener("mouseenter", () => p.setAttribute("fill-opacity", 0.6));
-          p.addEventListener("mouseleave", () => p.setAttribute("fill-opacity", 0.34));
+          const p = s("path", { d, fill: b.col, "fill-opacity": 0.38, stroke: b.col, "stroke-opacity": 0.5, "stroke-width": 0.5, class: "as-surligne" }, g);
+          flux[ib][j] = p;
+          const lib = j === 0 ? "prestations de l'année" : "solde (frais, provisions, résultat)";
+          brancher(p, () => [p, nL[ib], nR[j], ...(j ? versStock() : [])],
+            `<b>${esc(b.n)}</b> → ${lib}<br>${fmt(v * k, dec)} ${u}${b.calc ? ' <span class="as-peda">(calculé)</span>' : ""}<br>${fmt((v / b.c) * 100, 0)} % des cotisations de la branche`,
+            j === 0 ? `<b>${esc(b.n)} → prestations.</b> Charge des prestations de l'année pour la branche : ce qui revient aux assurés et aux victimes.`
+              : `<b>${esc(b.n)} → solde.</b> La part non reversée dans l'année paie les frais et alimente les provisions techniques, qui restent placées${large ? " : suivez le chemin jusqu'au stock, à droite" : " : suivez le chemin jusqu'au stock, en bas"}.`);
         });
-        s("rect", { x: xL, y: b.y0, width: nw, height: b.hh, fill: b.col }, svg);
+        nL[ib] = s("rect", { x: xL, y: b.y0, width: nw, height: b.hh, fill: b.col, class: "as-surligne" }, svg);
+        brancher(nL[ib], () => [nL[ib], ...flux[ib], ...nR], `<b>${esc(b.n)}</b><br>${fmt(b.c * k, dec)} ${u} de cotisations${b.calc ? ' <span class="as-peda">(calculé)</span>' : ""}`,
+          `<b>${esc(b.n)}.</b> Ce que paient ménages et entreprises pour cette branche en 2025, et sa répartition entre prestations et solde.`);
       });
-      dr.forEach((d, j) => s("rect", { x: xR, y: d.y0, width: nw, height: d.v * sc, fill: j ? "#93a3b4" : "#f4f1ea", "fill-opacity": j ? 0.9 : 0.85 }, svg));
-      // étiquettes
+      dr.forEach((d, j) => {
+        nR[j] = s("rect", { x: xR, y: d.y0, width: nw, height: d.v * sc, fill: j ? "#93a3b4" : "#f4f1ea", "fill-opacity": j ? 0.9 : 0.85, class: "as-surligne" }, svg);
+      });
+      brancher(nR[0], () => [nR[0], ...flux.map((x) => x[0])], `<b>Prestations de l'année</b><br>${fmt(prest * k, dec)} ${u}`, "<b>Prestations.</b> Ce qui revient dans l'année aux assurés, toutes branches.");
+
+      // coupure flux / stock et stock de placements (proportions seulement, autre échelle)
       const halo = { "paint-order": "stroke", stroke: "#0b0c0e", "stroke-width": 4, "stroke-linejoin": "round" };
+      const ys = AS.lin(0, totStock, 0, large ? Hs : L);
+      const s0 = dr[1].y0, s1 = dr[1].y0 + solde * sc;
+      if (large) {
+        const xB = Math.round((xR + nw + xS) / 2);
+        s("line", { x1: xB, x2: xB, y1: 2, y2: H, stroke: "rgba(244,241,234,.35)", "stroke-dasharray": "2 4" }, svg);
+        mono(xS, 12, "Placements fin 2025 · stock");
+        s("text", { x: xS, y: 26, class: "t-petit" }, svg).textContent = "autre échelle : seules les proportions comptent";
+        const xa = xR + nw, xb = xS, xm = (xa + xb) / 2;
+        conn = s("path", { d: `M${xa},${s0} C${xm},${s0} ${xm},${top} ${xb},${top} L${xb},${top + Hs} C${xm},${top + Hs} ${xm},${s1} ${xa},${s1} Z`, fill: "#93a3b4", "fill-opacity": 0.1, stroke: "#93a3b4", "stroke-opacity": 0.45, "stroke-dasharray": "3 3", class: "as-surligne" }, svg);
+        let c = 0;
+        stock.forEach((x) => { x.y0 = top + ys(c); x.hh = ys(c + x.v) - ys(c); c += x.v; });
+        // étiquettes : position au centre du segment, puis écartement minimal de 26 px
+        const pos = stock.map((x) => x.y0 + x.hh / 2);
+        for (let it = 0; it < 30; it++) for (let i = 1; i < pos.length; i++) if (pos[i] - pos[i - 1] < 26) { const dlt = (26 - (pos[i] - pos[i - 1])) / 2; pos[i - 1] -= dlt; pos[i] += dlt; }
+        const dec0 = Math.max(0, top + 6 - pos[0]); pos.forEach((_, i) => (pos[i] += dec0));
+        const dec1 = Math.max(0, pos[pos.length - 1] - (top + Hs - 4)); pos.forEach((_, i) => (pos[i] -= dec1));
+        stock.forEach((x, i) => {
+          const r = s("rect", { x: xS, y: x.y0, width: nw, height: Math.max(1, x.hh - 1), fill: x.col, "fill-opacity": 0.88, class: "as-surligne" }, svg);
+          segs.push(r);
+          const xt = xS + nw + 22;
+          s("path", { d: `M${xS + nw + 2},${x.y0 + x.hh / 2} L${xt - 4},${pos[i] - 4}`, fill: "none", stroke: "rgba(244,241,234,.28)" }, svg);
+          s("text", Object.assign({ x: xt, y: pos[i] }, halo), svg).textContent = x.l;
+          s("text", Object.assign({ x: xt, y: pos[i] + 13, class: "t-petit" }, halo), svg).textContent = fmt(x.v, 1) + " %";
+        });
+      } else {
+        s("line", { x1: 0, x2: L, y1: yCoupure, y2: yCoupure, stroke: "rgba(244,241,234,.35)", "stroke-dasharray": "2 4" }, svg);
+        s("text", { x: 0, y: yCoupure + 16, class: "t-mono" }, svg).textContent = "Placements fin 2025 · stock";
+        s("text", { x: 0, y: yCoupure + 32, class: "t-petit" }, svg).textContent = "autre échelle : seules les proportions comptent";
+        // fil du solde vers le stock, le long du bord droit
+        conn = s("path", { d: `M${xR + nw / 2},${s1} V${yBarre - 2}`, fill: "none", stroke: "#93a3b4", "stroke-opacity": 0.6, "stroke-dasharray": "3 3", "stroke-width": 1.5, class: "as-surligne" }, svg);
+        let c = 0;
+        stock.forEach((x) => {
+          const r = s("rect", { x: ys(c), y: yBarre, width: Math.max(1, ys(c + x.v) - ys(c) - 1), height: hBarre, fill: x.col, "fill-opacity": 0.88, class: "as-surligne" }, svg);
+          segs.push(r);
+          c += x.v;
+        });
+      }
+      stock.forEach((x, i) => brancher(segs[i], () => [segs[i], ...versStock()], `<b>${esc(x.l)}</b><br>${fmt(x.v, 1)} % des placements, après transparisation`,
+        `<b>${esc(x.l)} : ${fmt(x.v, 1)} % des placements.</b> ${esc(x.r)} Les placements produisent les revenus et la liquidité qui paieront les prestations des années suivantes.`));
+      brancher(conn, versStock, `<b>Du flux au stock</b><br>Le solde de l'année rejoint des provisions accumulées depuis des années.`,
+        `<b>Coupure flux / stock.</b> Le solde d'une année s'ajoute aux provisions accumulées. Le stock de placements, ${f.chiffre("fr.placements.fa_total")}, représente ${nAnnees}.`);
+      brancher(nR[1], versStock, `<b>Solde : frais, provisions, résultat</b><br>${fmt(solde * k, dec)} ${u}`,
+        `<b>Solde.</b> Il n'est pas un bénéfice : il couvre les frais, alimente les provisions qui restent placées, puis le résultat. Le stock placé représente ${nAnnees}.`);
+
+      // étiquettes des flux
       br.forEach((b) => {
         const t = s("text", Object.assign({ x: nw + 8, y: b.y0 + Math.min(b.hh / 2, 40) + 4, class: "t-fort" }, halo), svg);
         t.textContent = b.n + (b.calc ? " *" : "");
-        s("text", Object.assign({ x: nw + 8, y: b.y0 + Math.min(b.hh / 2, 40) + 20 }, halo), svg).textContent = fmt(b.c * k, dec) + " " + u;
+        s("text", Object.assign({ x: nw + 8, y: b.y0 + Math.min(b.hh / 2, 40) + 20 }, halo), svg).textContent = fmt(b.c * k, dec) + " " + u;
       });
       dr.forEach((d) => {
         const yy = d.y0 + Math.min((d.v * sc) / 2, 40) + 4;
         s("text", Object.assign({ x: xR - 8, y: yy, "text-anchor": "end", class: "t-fort" }, halo), svg).textContent = d.n;
-        s("text", Object.assign({ x: xR - 8, y: yy + 16, "text-anchor": "end" }, halo), svg).textContent = fmt(d.v * k, dec) + " " + u;
+        s("text", Object.assign({ x: xR - 8, y: yy + 16, "text-anchor": "end" }, halo), svg).textContent = fmt(d.v * k, dec) + " " + u;
       });
-      const plac = f.v("fr.placements.fa_total");
-      h("p", { classe: "as-note", html: `<b>L'inversion du cycle en un chiffre.</b> Le stock de placements, ${f.chiffre("fr.placements.fa_total")}, représente ${fmt(plac / tot, 1)} années de cotisations <span class="as-peda">(calculé)</span>. C'est l'argent déjà encaissé qui attend d'être versé, et qui est placé entre-temps. * calculé par différence.` }, corps);
+      if (!large) {
+        const lg = h("div", { classe: "as-legende" }, corps);
+        stock.forEach((x, i) => {
+          const it = h("span", { tabindex: "0", html: `<i style="background:${x.col}"></i>${esc(x.l)} ${fmt(x.v, 1)} %` }, lg);
+          const on = () => allumer([segs[i], ...versStock()], `<b>${esc(x.l)} : ${fmt(x.v, 1)} % des placements.</b> ${esc(x.r)}`);
+          it.addEventListener("mouseenter", on); it.addEventListener("focus", on);
+          it.addEventListener("mouseleave", () => allumer(null)); it.addEventListener("blur", () => allumer(null));
+        });
+        corps.appendChild(legende);
+      }
+      h("p", { classe: "as-note", html: `<b>L'inversion du cycle en un chiffre.</b> Le stock de placements, ${f.chiffre("fr.placements.fa_total")}, représente ${nAnnees}. C'est l'argent déjà encaissé qui attend d'être versé, et qui est placé entre-temps. * calculé par différence.` }, corps);
     },
   });
 
@@ -114,6 +219,7 @@
   AS.enregistrer("a1-allocation-actifs", {
     titre: "Allocation des placements après transparisation, 2024 et 2025",
     nature: "donnee",
+    genre: "barres",
     lede: "Part de chaque classe d'actifs dans les placements des organismes d'assurance, après transparisation des fonds. Les totaux affichés peuvent différer de 100 % à cause des arrondis de la source.",
     rendu(corps, f) {
       const et = f.etat;
@@ -169,6 +275,7 @@
   AS.enregistrer("a1-decomposeur-ratio-combine", {
     titre: "Décomposer un ratio combiné",
     nature: "mixte",
+    genre: "décomposeur",
     lede: "Ratio combiné = sinistres / primes + frais / primes. Faites varier les deux composantes et, en option, le produit financier. Les repères sous l'échelle sont des ratios publiés.",
     notePied: "Le ratio de frais du préréglage « Marché non-vie 2024 » est calculé : ratio combiné 2024 moins ratio sinistres à primes 2024. Le produit financier est un paramètre pédagogique.",
     rendu(corps, f) {

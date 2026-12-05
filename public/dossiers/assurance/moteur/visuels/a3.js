@@ -9,43 +9,84 @@
   AS.enregistrer("a3-cascade-transfert", {
     titre: "Qui paie un sinistre extrême",
     nature: "peda",
-    lede: "Un programme de réassurance fictif, empilé en tranches. Faites varier le coût d'une tempête : chaque tranche ne paie qu'une fois la précédente épuisée.",
-    notePied: "Tous les montants de cette figure sont pédagogiques : ils ne décrivent aucun programme réel.",
+    genre: "tour de réassurance",
+    lede: "Un programme de réassurance fictif, empilé en tranches. Choisissez l'intensité d'une tempête : les tranches déclenchées s'allument, chacune ne payant qu'une fois la précédente épuisée, et le réassureur de la deuxième tranche en rétrocède une part.",
+    notePied: "Tous les montants de cette figure sont pédagogiques : ils ne décrivent aucun programme réel. Un traité proportionnel, comme la quote-part, partagerait au contraire chaque sinistre dès le premier euro : voir le simulateur de traité plus bas.",
     rendu(corps, f) {
       const et = f.etat;
-      et.S = et.S === undefined ? 800 : et.S;
-      // tranches : [bas, haut, payeur, part rétrocédée]
+      const CRANS = [{ v: 30, l: "Courant" }, { v: 380, l: "Sévère" }, { v: 1300, l: "Extrême" }];
+      et.S = et.S === undefined ? 380 : et.S;
+      // tranches : bas, haut, payeur, part rétrocédée
       const tr = [
-        { b: 0, t: 50, n: "Rétention de la cédante", c: "Rétention", p: "ced", col: C[0] },
-        { b: 50, t: 200, n: "Tranche 1 : 150 XS 50", c: "150 XS 50", p: "rea", col: C[3] },
-        { b: 200, t: 500, n: "Tranche 2 : 300 XS 200, rétrocédée à 40 %", c: "300 XS 200 (40 % rétro.)", p: "rea", retro: 0.4, col: C[3] },
-        { b: 500, t: 1000, n: "Obligation catastrophe : 500 XS 500", c: "Cat bond 500 XS 500", p: "mar", col: C[4] },
-        { b: 1000, t: 1600, n: "Au-delà du programme", c: "Non couvert", p: "ced", col: C[0], hors: true },
+        { b: 0, t: 50, n: "Rétention de la cédante", c: "Rétention", cat: "Rétention", terme: "cedante", p: "ced", col: C[0] },
+        { b: 50, t: 200, n: "Excédent de sinistre : 150 XS 50", c: "150 XS 50", cat: "XS", terme: "xs", p: "rea", col: C[3] },
+        { b: 200, t: 500, n: "Excédent de sinistre : 300 XS 200", c: "300 XS 200", cat: "XS", terme: "xs", p: "rea", retro: 0.4, col: C[3] },
+        { b: 500, t: 1000, n: "Obligation catastrophe : 500 XS 500", c: "Cat bond 500 XS 500", cat: "Marchés", terme: "cat-bond", p: "mar", col: C[4] },
+        { b: 1000, t: 1600, n: "Au-delà du programme", c: "Non couvert", cat: "Hors programme", p: "ced", col: C[0], hors: true },
       ];
       const P = { ced: { n: "Cédante (assureur)", col: C[0], v: 0 }, rea: { n: "Réassureurs", col: C[3], v: 0 }, ret: { n: "Rétrocessionnaires", col: C[2], v: 0 }, mar: { n: "Marchés de capitaux", col: C[4], v: 0 } };
+      const cmd = h("div", { classe: "as-cmd" }, corps);
+      h("span", { texte: "Intensité du sinistre" }, cmd);
+      const seg = AS.segment(cmd, "Intensité du sinistre", CRANS.map((c) => ({ v: c.v, l: `${c.l} · ${M(c.v)}` })), et.S, (v) => { curseur.value = v; curseur.dispatchEvent(new Event("input")); });
       const ctr = h("div", {}, corps);
-      const out = h("div", { classe: "as-sortie", "aria-live": "polite" }, corps);
-      const L = f.largeur, H = 330, tw = f.etroit ? 120 : 200;
-      const svg = AS.svg(corps, L, H, "Tour de réassurance et répartition du sinistre");
+      const out = h("div", { classe: "as-sortie as-sortie--peda", "aria-live": "polite" }, corps);
+      const recit = h("p", { classe: "as-note", "aria-live": "polite", style: "min-height:2.6em" }, corps);
+      const L = f.largeur, H = 340, tw = f.etroit ? 112 : 190, rw = f.etroit ? 38 : 58;
+      const xr = tw + 14, xl = xr + rw + 12;
+      const svg = AS.svg(corps, L, H, "Tour de réassurance, rétrocession et répartition du sinistre");
       const g = s("g", {}, svg);
-      const y = AS.lin(0, 1600, H - 20, 10);
+      const y = AS.lin(0, 1600, H - 14, 26);
       function dessiner() {
         g.innerHTML = "";
+        seg.querySelectorAll("button").forEach((bt, i) => bt.setAttribute("aria-pressed", String(CRANS[i].v === et.S)));
         Object.values(P).forEach((p) => (p.v = 0));
+        s("text", { x: 0, y: 12, class: "t-mono" }, g).textContent = f.etroit ? "Cédante" : "Programme de la cédante";
+        s("text", { x: xr, y: 12, class: "t-mono" }, g).textContent = f.etroit ? "Rétro." : "Rétrocession";
+        const declenchees = [];
         tr.forEach((t) => {
           const pris = Math.max(0, Math.min(et.S, t.t) - t.b);
+          if (pris > 0) declenchees.push(t);
           if (t.p === "rea" && t.retro) { P.rea.v += pris * (1 - t.retro); P.ret.v += pris * t.retro; } else P[t.p].v += pris;
-          s("rect", { x: 0, y: y(t.t), width: tw, height: y(t.b) - y(t.t) - 1, fill: "none", stroke: t.hors ? "rgba(229,138,114,.6)" : "rgba(244,241,234,.3)", "stroke-dasharray": t.hors ? "4 3" : null }, g);
+          s("rect", { x: 0, y: y(t.t), width: tw, height: y(t.b) - y(t.t) - 1, fill: "none", stroke: t.hors ? "rgba(229,138,114,.6)" : pris > 0 ? "rgba(244,241,234,.55)" : "rgba(244,241,234,.22)", "stroke-dasharray": t.hors ? "4 3" : null }, g);
           if (pris > 0) s("rect", { x: 0, y: y(t.b + pris), width: tw, height: y(t.b) - y(t.b + pris) - 1, fill: t.col, "fill-opacity": 0.75, class: "anim" }, g);
-          const ty = (y(t.t) + y(t.b)) / 2 + 4;
-          s("text", { x: tw + 10, y: ty, class: pris > 0 ? "t-fort" : "" }, g).textContent = f.etroit ? t.c : t.n;
-          if (!f.etroit) s("text", { x: tw + 10, y: ty + 15, class: "t-petit" }, g).textContent = pris > 0 ? "prend " + M(pris) : "non touchée";
+          if (t.retro) {
+            // colonne de rétrocession, adossée à la tranche : le réassureur cède à son tour une part de ce qu'il paie
+            const hautR = t.b + (t.t - t.b) * t.retro;
+            s("rect", { x: xr, y: y(hautR), width: rw, height: y(t.b) - y(hautR) - 1, fill: "none", stroke: pris > 0 ? "rgba(111,191,168,.7)" : "rgba(244,241,234,.22)", "stroke-dasharray": "3 3" }, g);
+            if (pris > 0) s("rect", { x: xr, y: y(t.b + pris * t.retro), width: rw, height: Math.max(0, y(t.b) - y(t.b + pris * t.retro) - 1), fill: C[2], "fill-opacity": 0.7, class: "anim" }, g);
+            const ym = (y(hautR) + y(t.b)) / 2;
+            s("path", { d: `M${tw + 2},${ym} L${xr - 3},${ym} M${xr - 7},${ym - 3} L${xr - 3},${ym} L${xr - 7},${ym + 3}`, fill: "none", stroke: pris > 0 ? C[2] : "rgba(244,241,234,.3)" }, g);
+            s("text", { x: xr + rw / 2, y: ym + 4, "text-anchor": "middle", class: "t-petit", style: "fill:var(--as-ink);pointer-events:none" }, g).textContent = fmt(t.retro * 100) + " %";
+          }
         });
-        s("line", { x1: 0, x2: tw + 6, y1: y(et.S), y2: y(et.S), stroke: "#f4f1ea", "stroke-width": 2 }, g);
+        // étiquettes : centrées sur leur tranche, puis écartées pour ne jamais se chevaucher
+        const ecart = f.etroit ? 50 : 46;
+        const pos = tr.map((t) => (y(t.t) + y(t.b)) / 2);
+        for (let it = 0; it < 40; it++) for (let i = 1; i < pos.length; i++) if (pos[i - 1] - pos[i] < ecart) { const d = (ecart - (pos[i - 1] - pos[i])) / 2; pos[i - 1] += d; pos[i] -= d; }
+        const bas = Math.max(0, pos[0] - (H - 34)); pos.forEach((_, i) => (pos[i] -= bas));
+        const haut = Math.max(0, 40 - pos[pos.length - 1]); pos.forEach((_, i) => (pos[i] += haut));
+        tr.forEach((t, i) => {
+          const pris = Math.max(0, Math.min(et.S, t.t) - t.b);
+          const yc = (y(t.t) + y(t.b)) / 2, ty = pos[i] - 4;
+          s("path", { d: `M${tw + 3},${yc} L${xl - 14},${yc} L${xl - 6},${ty - 4}`, fill: "none", stroke: pris > 0 ? "rgba(169,154,216,.55)" : "rgba(244,241,234,.18)" }, g);
+          const cat = s("text", { x: xl, y: ty, class: pris > 0 ? "t-mono-v" : "t-mono" }, g);
+          cat.textContent = t.cat + (pris > 0 ? " · déclenchée" : "");
+          if (t.terme) { cat.setAttribute("data-terme", t.terme); cat.setAttribute("tabindex", "0"); cat.setAttribute("role", "button"); cat.style.cursor = "help"; }
+          s("text", { x: xl, y: ty + 15, class: pris > 0 ? "t-fort" : "" }, g).textContent = f.etroit ? t.c : t.n;
+          s("text", { x: xl, y: ty + 29, class: "t-petit", style: pris > 0 ? "fill:var(--as-violet)" : null }, g).textContent = pris > 0 ? "prend " + M(pris) + (t.retro ? (f.etroit ? ` (${M(pris * t.retro)} rétro.)` : `, dont ${M(pris * t.retro)} rétrocédés`) : "") : "non touchée";
+        });
+        s("line", { x1: 0, x2: tw + (et.S > 200 ? rw + 14 : 6), y1: y(et.S), y2: y(et.S), stroke: "#f4f1ea", "stroke-width": 2 }, g);
         s("text", { x: 4, y: y(et.S) - 6, class: "t-fort" }, g).textContent = "Sinistre " + M(et.S);
-        out.innerHTML = Object.values(P).map((p) => `<div><span style="color:${p.col}">■</span> ${esc(p.n)}<strong>${M(Math.round(p.v))}</strong>${et.S ? fmt((p.v / et.S) * 100, 0) + " %" : ""}</div>`).join("");
+        out.innerHTML = Object.values(P).map((p) => `<div><span style="color:${p.col}">■</span> ${esc(p.n)}<strong>${M(Math.round(p.v))}</strong>${et.S ? fmt((p.v / et.S) * 100, 0) + " %" : ""}</div>`).join("");
+        const noms = declenchees.map((t) => t.c);
+        recit.innerHTML = et.S <= 50
+          ? `Sinistre de ${M(et.S)} : il reste dans la rétention, la ${f.terme("cedante", "cédante")} paie seule. La réassurance n'est pas sollicitée.`
+          : `Sinistre de ${M(et.S)} : ${declenchees.length} tranche${declenchees.length > 1 ? "s" : ""} déclenchée${declenchees.length > 1 ? "s" : ""} (${esc(noms.join(", "))}).`
+            + (et.S > 200 ? ` Le réassureur de la deuxième tranche récupère ${fmt(40)} % de sa part auprès de ses rétrocessionnaires : c'est la ${f.terme("retrocession", "rétrocession")}.` : "")
+            + (et.S > 500 ? ` Au-delà de ${M(500)}, les investisseurs de l'${f.terme("cat-bond", "obligation catastrophe")} perdent tout ou partie de leur capital.` : "")
+            + (et.S > 1000 ? ` Au-delà de ${M(1000)}, le programme est épuisé : la cédante paie à nouveau.` : "");
       }
-      AS.curseur(ctr, { label: "Coût de l'événement", min: 0, max: 1600, pas: 10, valeur: et.S, format: M, auChange: (v) => { et.S = v; dessiner(); } });
+      const curseur = AS.curseur(ctr, { label: "Réglage fin du coût", min: 0, max: 1600, pas: 10, valeur: et.S, format: M, auChange: (v) => { et.S = v; dessiner(); } });
       dessiner();
     },
   });
@@ -54,6 +95,7 @@
   AS.enregistrer("a3-simulateur-traite", {
     titre: "Simulateur de traité : part cédée, part conservée",
     nature: "peda",
+    genre: "simulateur de traité",
     lede: "Choisissez un type de traité, réglez ses paramètres et le montant du sinistre. Les valeurs de départ reprennent les exemples de l'article.",
     notePied: "Montants pédagogiques. Les traités réels prévoient aussi des limites de capacité, des reconstitutions et des commissions qui ne sont pas modélisées ici.",
     rendu(corps, f) {
@@ -102,6 +144,7 @@
   AS.enregistrer("a3-schema-catnat", {
     titre: "Les flux du régime CatNat",
     nature: "mixte",
+    genre: "schéma de flux",
     lede: "Quatre éléments font le régime. Parcourez-les dans l'ordre, puis comparez la surprime avant et après 2025.",
     rendu(corps, f) {
       const et = f.etat;
@@ -181,6 +224,7 @@
   AS.enregistrer("a3-courbe-catnat", {
     titre: "Coût annuel moyen du régime CatNat : la rupture des années 2010",
     nature: "mixte",
+    genre: "courbe",
     lede: "La CCR publie des moyennes par période plutôt qu'une série annuelle. La moyenne 1982-2015 se déduit du cumul et de la moyenne 2016-2024.",
     notePied: "Moyenne 1982-2015 calculée : (coût cumulé 1982-2024 − 9 × moyenne 2016-2024) / 34. L'illustration 2050 applique la hausse estimée par la CCR à la moyenne 2016-2024 ; l'étude de la CCR peut retenir une autre base. Ce n'est pas une prévision.",
     rendu(corps, f) {
