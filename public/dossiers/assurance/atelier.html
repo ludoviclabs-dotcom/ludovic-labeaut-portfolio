@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier des figures · Dossier assurance · Ludovic Labeaut</title>
+  <meta name="description" content="Page de relecture des schémas et interactifs du dossier « L'assurance » (lot 3). Non référencée.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/dossiers/assurance/assurance.css">
+  <script src="/dossiers/assurance/moteur/noyau.js"></script>
+  <script src="/dossiers/assurance/moteur/visuels/a1.js" defer></script>
+  <script src="/dossiers/assurance/moteur/visuels/a2.js" defer></script>
+  <script src="/dossiers/assurance/moteur/visuels/a3.js" defer></script>
+  <script src="/dossiers/assurance/moteur/visuels/a4.js" defer></script>
+  <script src="/dossiers/assurance/moteur/visuels/a5.js" defer></script>
+  <script src="/dossiers/assurance/moteur/visuels/a6.js" defer></script>
+  <script src="/dossiers/assurance/moteur/visuels/a7.js" defer></script>
+</head>
+<body>
+  <nav class="dz-bar" aria-label="Navigation">
+    <a href="/publications">← Publications</a>
+    <span class="dz-bar__name">Ludovic Labeaut · Lignes de force</span>
+    <span>Atelier · lot 3</span>
+  </nav>
+  <main class="as-page">
+    <header>
+      <h1>L'assurance : atelier des figures</h1>
+      <p>Les 25 schémas et interactifs du dossier, regroupés par article, avant leur intégration dans les textes. Chaque chiffre vient du référentiel unique (millésime 2025) : cliquez-le pour ouvrir sa fiche. Les exemples pédagogiques et les jugements éditoriaux sont signalés en violet dans l'en-tête de la figure.</p>
+      <div class="as-prose">
+        <p>Démonstration du glossaire contextuel : l'assureur encaisse la prime avant de payer le sinistre, c'est l'<button type="button" class="as-terme" data-terme="inversion-cycle">inversion du cycle de production</button>. Sur grand écran, la définition apparaît en note de marge ; partout, le terme ouvre sa fiche, et le repère « Glossaire » en bas à gauche ouvre l'index.</p>
+      </div>
+      <nav class="as-sommaire" aria-label="Articles">
+        <a href="#art-1">1 · Poids et inversion du cycle</a><a href="#art-2">2 · Acteurs et distribution</a><a href="#art-3">3 · Réassurance</a><a href="#art-4">4 · Régulation</a><a href="#art-5">5 · Détenteurs</a><a href="#art-6">6 · Comparaison</a><a href="#art-7">7 · Synthèse</a>
+      </nav>
+    </header>
+
+    <section class="as-art" id="art-1"><h2><span>1</span>Poids et inversion du cycle</h2>
+      <div data-visuel="a1-chiffres-cles"></div>
+      <div data-visuel="a1-sankey-euro-prime"></div>
+      <div data-visuel="a1-allocation-actifs"></div>
+      <div data-visuel="a1-decomposeur-ratio-combine"></div>
+    </section>
+    <section class="as-art" id="art-2"><h2><span>2</span>Acteurs et distribution</h2>
+      <div data-visuel="a2-familles-juridiques"></div>
+      <div data-visuel="a2-parts-par-famille"></div>
+      <div data-visuel="a2-chaine-valeur-prime"></div>
+    </section>
+    <section class="as-art" id="art-3"><h2><span>3</span>Réassurance</h2>
+      <div data-visuel="a3-cascade-transfert"></div>
+      <div data-visuel="a3-simulateur-traite"></div>
+      <div data-visuel="a3-schema-catnat"></div>
+      <div data-visuel="a3-courbe-catnat"></div>
+    </section>
+    <section class="as-art" id="art-4"><h2><span>4</span>Régulation, prudentiel et comptabilité</h2>
+      <div data-visuel="a4-cartographie-regulateurs"></div>
+      <div data-visuel="a4-bilan-compare"></div>
+      <div data-visuel="a4-simulateur-stress"></div>
+      <div data-visuel="a4-echelle-rbc"></div>
+      <div data-visuel="a4-deroule-csm"></div>
+    </section>
+    <section class="as-art" id="art-5"><h2><span>5</span>Détenteurs et évictions</h2>
+      <div data-visuel="a5-detention-serie"></div>
+      <div data-visuel="a5-detention-filtrable"></div>
+      <div data-visuel="a5-frise-2000-2026"></div>
+      <div data-visuel="a5-comparateur-retraite"></div>
+    </section>
+    <section class="as-art" id="art-6"><h2><span>6</span>Comparaison et risques émergents</h2>
+      <div data-visuel="a6-moteur-comparaison"></div>
+      <div data-visuel="a6-allocations-comparees"></div>
+      <div data-visuel="a6-matrice-risques"></div>
+    </section>
+    <section class="as-art" id="art-7"><h2><span>7</span>Synthèse et perspectives</h2>
+      <div data-visuel="a7-recapitulatif"></div>
+      <div data-visuel="a7-explorateur-scenarios"></div>
+    </section>
+  </main>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      AS.monter().then(function () { AS.repere(); AS.notesMarge(); document.documentElement.setAttribute("data-pret", ""); });
+    });
+  </script>
+</body>
+</html>

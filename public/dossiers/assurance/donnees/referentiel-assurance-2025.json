@@ -1,0 +1,3258 @@
+{
+  "meta": {
+    "titre": "Référentiel de données — dossier « L'assurance »",
+    "millesime": "2025",
+    "date_arrete": "2025-12-31",
+    "date_collecte": "2026-12-04",
+    "version": "0.1.0",
+    "langue": "fr",
+    "statuts": {
+      "vérifié": "Chiffre lu dans le texte de la source primaire citée, à la page indiquée.",
+      "à vérifier": "Chiffre absent, lu seulement dans un résumé, issu d'une source secondaire ou d'une lecture ambiguë. Ne pas publier sans contrôle.",
+      "paramètre pédagogique": "Hypothèse pédagogique pour un simulateur ; jamais présentée comme une donnée observée."
+    },
+    "conventions": [
+      "Montants en milliards (Md€ ou Md$) sauf mention contraire.",
+      "Les clés sont stables : les textes et composants appellent les chiffres par leur clé, jamais en dur.",
+      "valeur = null signifie que le chiffre n'a pas été trouvé sur source primaire.",
+      "Les indicateurs de type « calculé » héritent du statut de leurs entrées.",
+      "Le champ champ_schema_cadrage relie la clé au schéma CountryInsuranceDataset du document de cadrage."
+    ],
+    "avertissement_perimetres": "Les publications ACPR, France Assureurs et Banque de France n'utilisent pas le même périmètre (organismes couverts, affaires directes ou acceptations, transparisation des OPC). Toujours citer le périmètre avec le chiffre."
+  },
+  "sources": {
+    "ACPR_AS181": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°181 — La situation des assureurs en France fin 2025",
+      "date_publication": "2026-06-30",
+      "url": "https://acpr.banque-france.fr/system/files/2026-06/20260630_AS181_assureurs_S2_2025.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_AS179": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°179 — L'assurance-vie en 2025",
+      "date_publication": "2026-05-22",
+      "url": "https://acpr.banque-france.fr/system/files/2026-05/20260522_AS_Assurance_vie_2025.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_RA2025": {
+      "organisme": "ACPR",
+      "titre": "Rapport annuel 2025",
+      "date_publication": "2026-05-21",
+      "url": "https://acpr.banque-france.fr/system/files/2026-05/20260521_ACPR_Rapport_Annuel_2025.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_CH2024": {
+      "organisme": "ACPR",
+      "titre": "Les chiffres du marché français de la banque et de l'assurance 2024",
+      "date_publication": "2025-10-23",
+      "url": "https://acpr.banque-france.fr/system/files/2025-10/20251023_ACPR_Rapport_chiffres_2024_VF.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": "Chapitres assurance (p.120-210) non relus intégralement ; l'édition 2025 est attendue."
+    },
+    "ACPR_FDG": {
+      "organisme": "ACPR",
+      "titre": "Fonds de garantie et passeport européen (page institutionnelle, version anglaise)",
+      "date_publication": "consulté 2026-12-04",
+      "url": "https://acpr.banque-france.fr/en/professionnels/lacpr-vous-accompagne/assurance/faire-evoluer-ma-societe/obtention-du-passeport-europeen/guarantee-funds-insurance-undertaking-failures",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "BDF_B266": {
+      "organisme": "Banque de France",
+      "titre": "Bulletin n°266/3 — Placements des assureurs et fonds de pension en 2025",
+      "date_publication": "2026-09",
+      "url": "https://www.banque-france.fr/system/files/2026-09/BDF266-3_placements_assurances_web.pdf",
+      "type": "banque centrale",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "BDF_STAT_T42025": {
+      "organisme": "Banque de France",
+      "titre": "Stat Info — Placements financiers des sociétés d'assurance et des fonds de pension, T4 2025",
+      "date_publication": "2026-04-15",
+      "url": "https://www.banque-france.fr/system/files/webstats/Placements_societes_dassurances_T42025_annuel_v2_20260429%20%281%29/FR_Stat_Info_Placements_financiers_des_societes_dassurance_et_des_fonds_de_pension_2025Q4.pdf",
+      "type": "banque centrale",
+      "dans_liste_sources_validees": true,
+      "note": "Périmètre comptes financiers, différent du périmètre ACPR."
+    },
+    "BDF_LA_2601": {
+      "organisme": "Banque de France",
+      "titre": "Communiqué — taux du Livret A et du LEP, janvier 2026",
+      "date_publication": "2026-01-15",
+      "url": "https://www.banque-france.fr/system/files/2026-01/Communique_de_presse_Livre_%20A%20_LEP-Janvier%202026.pdf",
+      "type": "banque centrale",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "BDF_LA_2607": {
+      "organisme": "Banque de France",
+      "titre": "Communiqué — taux du Livret A et du LEP, juillet 2026",
+      "date_publication": "2026-07-15",
+      "url": "https://www.banque-france.fr/system/files/2026-07/CP-Livret-A-LEP-Juillet-2026.pdf",
+      "type": "banque centrale",
+      "dans_liste_sources_validees": true,
+      "note": "Recommandation au ministre ; la décision finale n'est pas dans ce document."
+    },
+    "BDF_ER2025": {
+      "organisme": "Banque de France",
+      "titre": "Rapport annuel de l'épargne réglementée 2025 — communiqué",
+      "date_publication": "2026-07-15",
+      "url": "https://www.banque-france.fr/system/files/2026-07/ER-2025-Communique-de-presse.pdf",
+      "type": "banque centrale",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "FA_DC2025": {
+      "organisme": "France Assureurs",
+      "titre": "L'assurance française — Données clés 2025 (données semi-définitives au 30/06/2026)",
+      "date_publication": "2026",
+      "url": "https://www.franceassureurs.fr/wp-content/uploads/lassurance-francaise-donnees-cles-2025.pdf",
+      "type": "fédération professionnelle",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "FA_RA2025": {
+      "organisme": "France Assureurs",
+      "titre": "Rapport annuel 2025",
+      "date_publication": "2026",
+      "url": "https://www.franceassureurs.fr/wp-content/uploads/rapport-annuel-2025.pdf",
+      "type": "fédération professionnelle",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "FA_SP2025": {
+      "organisme": "France Assureurs",
+      "titre": "Le marché des assurances santé et prévoyance en 2025",
+      "date_publication": "2026-07",
+      "url": "https://www.franceassureurs.fr/wp-content/uploads/le-marche-des-assurances-sante-et-prevoyance-en-2025_-version-public.pdf",
+      "type": "fédération professionnelle",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "INSEE_IP2105": {
+      "organisme": "INSEE",
+      "titre": "Insee Première n°2105 — Les comptes de la Nation en 2025",
+      "date_publication": "2026-05",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/version-html/8996855/IP2105.pdf",
+      "type": "institut statistique",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "INSEE_RPM2024": {
+      "organisme": "INSEE",
+      "titre": "Revenus et patrimoine des ménages, éd. 2024 — fiche Taux de détention de patrimoine (enquête Histoire de vie et Patrimoine 2020-2021)",
+      "date_publication": "2024-10-17",
+      "url": "https://www.insee.fr/fr/statistiques/7941419",
+      "type": "institut statistique",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "CCR_RA2025": {
+      "organisme": "CCR",
+      "titre": "Rapport annuel 2025 au ministre (catastrophes naturelles)",
+      "date_publication": "2026",
+      "url": "https://www.vie-publique.fr/files/rapport/pdf/302095.pdf",
+      "type": "réassureur public",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "SENAT_603": {
+      "organisme": "Sénat",
+      "titre": "Rapport d'information n°603 (2023-2024), C. Lavarde — partie III, régime CatNat",
+      "date_publication": "2024-05-15",
+      "url": "https://www.senat.fr/rap/r23-603/r23-6033.html",
+      "type": "rapport parlementaire",
+      "dans_liste_sources_validees": false,
+      "note": "Source publique officielle hors liste ; utilisée pour le cadre juridique de la surprime (arrêté du 28/12/2023)."
+    },
+    "EIOPA_EIO2026": {
+      "organisme": "EIOPA",
+      "titre": "European Insurance Overview 2026 (données 2025)",
+      "date_publication": "2026",
+      "url": "https://www.eiopa.europa.eu/assets/insurance-overview-report/European_Insurance_Overview_2026.html",
+      "type": "superviseur européen",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "EIOPA_RDB2601": {
+      "organisme": "EIOPA",
+      "titre": "Insurance Risk Dashboard, janvier 2026 (EIOPA-BoS-26-013, données T3 2025)",
+      "date_publication": "2026-01",
+      "url": "https://www.eiopa.europa.eu/assets/insurance-risk-dashboard/EIOPA_BoS_026_013_January%202026-Insurance-RDB.html",
+      "type": "superviseur européen",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "DNB_RA2025": {
+      "organisme": "DNB",
+      "titre": "DNB Annual Report 2025",
+      "date_publication": "2026-03",
+      "url": "https://www.dnb.nl/media/d0rdiihe/dnb-annual-report-2025.pdf",
+      "type": "banque centrale / superviseur",
+      "dans_liste_sources_validees": true,
+      "note": "Seule la première partie (~p.1-30) a été lue texte intégral."
+    },
+    "DNB_PA2026": {
+      "organisme": "DNB",
+      "titre": "Dutch insurers and pension funds are investing more and more in private assets",
+      "date_publication": "2026-07-15",
+      "url": "https://www.dnb.nl/en/general-news/news-2026/dutch-insurers-and-pension-funds-are-investing-more-and-more-in-private-assets/",
+      "type": "banque centrale / superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "NAIC_SNAP2025": {
+      "organisme": "NAIC",
+      "titre": "U.S. Insurance Industry Snapshots — year-end 2025",
+      "date_publication": "2026-04",
+      "url": "https://content.naic.org/sites/default/files/2025-ye-snapshot.pdf",
+      "type": "superviseur (association des régulateurs)",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "NAIC_PC2025": {
+      "organisme": "NAIC",
+      "titre": "2025 Annual Property & Casualty and Title Insurance Industries Analysis Report",
+      "date_publication": "2026",
+      "url": "https://content.naic.org/sites/default/files/2025-annual-property-and-casualty-and-title-insurance-industries-analysis-report.pdf",
+      "type": "superviseur (association des régulateurs)",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "NAIC_LIFE2025": {
+      "organisme": "NAIC",
+      "titre": "2025 Annual Life & A&H Industry Commentary",
+      "date_publication": "2026",
+      "url": "https://content.naic.org/sites/default/files/2025-annual-life-industry-commentary.pdf",
+      "type": "superviseur (association des régulateurs)",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "NAIC_LRBC2025": {
+      "organisme": "NAIC",
+      "titre": "2025 Life RBC Statistics (données au 01/06/2026)",
+      "date_publication": "2026-06",
+      "url": "https://content.naic.org/sites/default/files/inline-files/2025lrbc-statistics.pdf",
+      "type": "superviseur (association des régulateurs)",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "NAIC_RBC": {
+      "organisme": "NAIC",
+      "titre": "Insurance Topics — Risk-Based Capital",
+      "date_publication": "2026-06-30",
+      "url": "https://content.naic.org/insurance-topics/risk-based-capital",
+      "type": "superviseur (association des régulateurs)",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "FIO_AR2026": {
+      "organisme": "U.S. Treasury — Federal Insurance Office",
+      "titre": "Annual Report on the Insurance Industry 2026",
+      "date_publication": "2026-09",
+      "url": "https://home.treasury.gov/system/files/311/2026-FIO-AR.pdf",
+      "type": "administration fédérale",
+      "dans_liste_sources_validees": false,
+      "note": "Source fédérale officielle hors liste ; seules les p.1-9 ont été lues texte intégral."
+    },
+    "SWISSRE_S2_2026": {
+      "organisme": "Swiss Re Institute",
+      "titre": "sigma 2/2026 — World insurance in 2026",
+      "date_publication": "2026-06-30",
+      "url": "https://www.swissre.com/dam/jcr:409c0f6b-ae4a-4de3-aec1-9864abb3fa62/2026-07-sri-world-insurance-sigma.pdf",
+      "type": "institut de recherche",
+      "dans_liste_sources_validees": true,
+      "note": "Annexe statistique par pays non trouvée dans le PDF lu."
+    },
+    "SWISSRE_S2_2026_EU": {
+      "organisme": "Swiss Re Institute",
+      "titre": "sigma 2/2026 — Europe insight",
+      "date_publication": "2026-07",
+      "url": "https://www.swissre.com/dam/jcr:7c2c92d2-8d17-43fc-aac1-e3f1111276dc/2026-07-sri-world-insurance-sigma-europe-en.pdf",
+      "type": "institut de recherche",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "GDV_IP2025_2": {
+      "organisme": "GDV",
+      "titre": "Insurance Perspectives 2025/02 — Zukunftsfähiges Deutschland (données 2024, source BaFin)",
+      "date_publication": "2025",
+      "url": "https://www.gdv.de/resource/blob/194846/002c725ee887fe6b2919ddea27ad4228/insurance-perspectives-2025-2-zukunftsfaehiges-deutschland-data.pdf",
+      "type": "fédération professionnelle",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "PKV_2602": {
+      "organisme": "PKV-Verband",
+      "titre": "PKV-Branchenzahlen 2025 (communiqué)",
+      "date_publication": "2026-02-04",
+      "url": "https://www.pkv.de/verband/presse/pressemitteilungen/pkv-branchenzahlen-private-krankenversicherung-auch-2025-mit-stabilem-wachstum/",
+      "type": "fédération professionnelle",
+      "dans_liste_sources_validees": false,
+      "note": "Fédération allemande de la santé privée, hors liste ; équivalent du GDV pour la PKV."
+    },
+    "DIR_SII": {
+      "organisme": "Union européenne",
+      "titre": "Directive 2009/138/CE (Solvabilité II), art. 101 et 129",
+      "date_publication": "2009",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32009L0138",
+      "type": "texte juridique",
+      "dans_liste_sources_validees": false,
+      "note": "URL à confirmer lors de la relecture."
+    }
+  },
+  "indicateurs": {
+    "fr.macro.pib_nominal": {
+      "libelle": "PIB nominal de la France",
+      "valeur": 2991.1,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "France, base 2020",
+      "source": "INSEE_IP2105",
+      "localisation": "tableau 1",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "champ_schema_cadrage": "macro_impact.gdp_nominal_bn"
+    },
+    "fr.macro.pib_croissance_volume": {
+      "libelle": "Croissance du PIB en volume",
+      "valeur": 0.8,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "données brutes (0,9 % CJO)",
+      "source": "INSEE_IP2105",
+      "localisation": "p.1, tableau 1",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ]
+    },
+    "fr.marche.cotisations_total": {
+      "libelle": "Cotisations totales (affaires directes, toutes branches)",
+      "valeur": 308.6,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "entreprises d'assurance (Code des assurances), périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.4",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "+9,0 % sur un an. Le total ACPR « primes » (397 Md€ en 2024) a un périmètre plus large (acceptations, tous codes).",
+      "champ_schema_cadrage": "macro_impact.total_premiums_written_bn"
+    },
+    "fr.marche.cotisations_vie": {
+      "libelle": "Cotisations vie et capitalisation",
+      "valeur": 194.0,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.4, p.25",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        5,
+        6
+      ],
+      "note": "+10,9 % ; dont épargne-retraite 179,1 et décès 14,9.",
+      "champ_schema_cadrage": "macro_impact.life_savings_premiums_bn"
+    },
+    "fr.marche.cotisations_iard": {
+      "libelle": "Cotisations assurances de biens et de responsabilité (IARD)",
+      "valeur": 79.9,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.4",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "+6,6 %"
+    },
+    "fr.marche.cotisations_personnes": {
+      "libelle": "Cotisations assurances de personnes (vie + santé + prévoyance)",
+      "valeur": 228.7,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.4",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ]
+    },
+    "fr.marche.cotisations_auto": {
+      "libelle": "Cotisations automobile",
+      "valeur": 30.2,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.4",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        2
+      ],
+      "note": "+7,5 %"
+    },
+    "fr.marche.cotisations_dab_particuliers": {
+      "libelle": "Cotisations dommages aux biens des particuliers",
+      "valeur": 14.9,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "périmètre France Assureurs ; pas de ligne MRH isolée",
+      "source": "FA_DC2025",
+      "localisation": "p.4",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        2
+      ],
+      "note": "+4,6 %"
+    },
+    "fr.marche.cotisations_catnat_part": {
+      "libelle": "Part des cotisations catastrophes naturelles dans le total",
+      "valeur": 1.2,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.4 (graphique)",
+      "statut": "vérifié",
+      "articles": [
+        3
+      ],
+      "note": "Le montant de 3,7 Md€ (+66,3 %) n'a été vu que dans un résumé : à vérifier."
+    },
+    "fr.marche.prestations_total": {
+      "libelle": "Charge des prestations, toutes branches",
+      "valeur": 223.0,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.6",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "-1,6 %",
+      "champ_schema_cadrage": "macro_impact.total_annual_benefits_paid_bn"
+    },
+    "fr.marche.prestations_vie": {
+      "libelle": "Prestations vie et capitalisation",
+      "valeur": 141.5,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.6",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        5
+      ]
+    },
+    "fr.marche.prestations_iard": {
+      "libelle": "Prestations biens et responsabilité",
+      "valeur": 54.9,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.6",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "La page web France Assureurs indique 54,3 : écart à lever."
+    },
+    "fr.marche.prestations_auto": {
+      "libelle": "Prestations automobile",
+      "valeur": 24.6,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.6",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        2
+      ],
+      "note": "+11,0 %"
+    },
+    "fr.marche.effectifs": {
+      "libelle": "Effectifs salariés des entreprises d'assurance",
+      "valeur": 162646,
+      "unite": "salariés",
+      "date_reference": "2025-12-31",
+      "perimetre": "conventions collectives de l'assurance",
+      "source": "FA_DC2025",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ],
+      "note": "168 897 en NAF 65 ; 280 546 avec les auxiliaires (NAF 66.2)."
+    },
+    "fr.marche.impots_taxes": {
+      "libelle": "Impôts et taxes collectés sur le secteur et les assurés",
+      "valeur": 36,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_RA2025",
+      "localisation": "p.5",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ]
+    },
+    "fr.marche.taux_penetration": {
+      "libelle": "Taux de pénétration (cotisations / PIB)",
+      "valeur": 10.32,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "cotisations périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "calcul",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "champ_schema_cadrage": "macro_impact.penetration_rate_pct",
+      "type": "calculé",
+      "formule": "fr.marche.cotisations_total / fr.macro.pib_nominal × 100",
+      "entrees": [
+        "fr.marche.cotisations_total",
+        "fr.macro.pib_nominal"
+      ]
+    },
+    "fr.organismes.total": {
+      "libelle": "Organismes d'assurance agréés ou dispensés (tous codes)",
+      "valeur": 628,
+      "unite": "organismes",
+      "date_reference": "2025-12-31",
+      "perimetre": "ACPR",
+      "source": "ACPR_RA2025",
+      "localisation": "p.24-25, tableau récapitulatif",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ],
+      "note": "639 fin 2024. France Assureurs compte 569 organismes (périmètre différent, hors mutuelles substituées et FRPS)."
+    },
+    "fr.organismes.code_assurances": {
+      "libelle": "Organismes relevant du Code des assurances",
+      "valeur": 305,
+      "unite": "organismes",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_RA2025",
+      "localisation": "p.24-25",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ],
+      "note": "dont 246 sociétés d'assurance, 21 FRPS, 34 réassureurs, 4 succursales de pays tiers."
+    },
+    "fr.organismes.code_mutualite": {
+      "libelle": "Organismes relevant du Code de la mutualité",
+      "valeur": 291,
+      "unite": "organismes",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_RA2025",
+      "localisation": "p.24-25",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ],
+      "note": "dont 232 mutuelles non substituées et 56 substituées ; 305 fin 2024."
+    },
+    "fr.organismes.institutions_prevoyance": {
+      "libelle": "Organismes relevant du Code de la sécurité sociale (IP)",
+      "valeur": 32,
+      "unite": "organismes",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_RA2025",
+      "localisation": "p.24-25",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ],
+      "note": "31 IP + 1 IRPS."
+    },
+    "fr.placements.acpr_total": {
+      "libelle": "Placements des assureurs et fonds de pension (valeur de marché, avant transparisation, UC incluses)",
+      "valeur": 3109,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "périmètre ACPR, y compris fonds de pension (7 %)",
+      "source": "BDF_B266",
+      "localisation": "p.1-2",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "2 950 Md€ fin 2024 ; +5,4 %.",
+      "champ_schema_cadrage": "macro_impact.total_assets_under_management_bn"
+    },
+    "fr.placements.assureurs_acpr": {
+      "libelle": "Placements des organismes d'assurance (Solvabilité II)",
+      "valeur": 2819,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "organismes soumis aux remises trimestrielles",
+      "source": "ACPR_AS181",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "+5,5 % sur un an."
+    },
+    "fr.placements.fa_total": {
+      "libelle": "Placements des entreprises d'assurance (valeur de marché, normes françaises)",
+      "valeur": 2751.9,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.14",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "dont vie et mixtes 2 459,5 (UC 669,6), non-vie 292,4."
+    },
+    "fr.placements.bdf_compta_nat": {
+      "libelle": "Placements financiers des sociétés d'assurance et fonds de pension (comptes financiers)",
+      "valeur": 2853.4,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "comptes financiers nationaux",
+      "source": "BDF_STAT_T42025",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "Ne pas rapprocher directement des 3 109 Md€ (périmètres différents)."
+    },
+    "fr.placements.alloc.souverains": {
+      "libelle": "Allocation après transparisation — Obligations des administrations publiques",
+      "valeur": 19.3,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "périmètre ACPR",
+      "source": "BDF_B266",
+      "localisation": "p.1 (tableau), p.3",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "19,8 % fin 2024."
+    },
+    "fr.placements.alloc.dette_financiere": {
+      "libelle": "Allocation après transparisation — Obligations du secteur financier",
+      "valeur": 26.0,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "périmètre ACPR",
+      "source": "BDF_B266",
+      "localisation": "p.1 (tableau), p.3",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "26,3 % fin 2024."
+    },
+    "fr.placements.alloc.dette_snf": {
+      "libelle": "Allocation après transparisation — Obligations des sociétés non financières",
+      "valeur": 10.3,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "périmètre ACPR",
+      "source": "BDF_B266",
+      "localisation": "p.1 (tableau), p.3",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "10,5 % fin 2024."
+    },
+    "fr.placements.alloc.opc_residuels": {
+      "libelle": "Allocation après transparisation — OPC résiduels après transparisation",
+      "valeur": 14.6,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "périmètre ACPR",
+      "source": "BDF_B266",
+      "localisation": "p.1 (tableau), p.3",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "14,4 % fin 2024."
+    },
+    "fr.placements.alloc.actions": {
+      "libelle": "Allocation après transparisation — Actions et participations",
+      "valeur": 21.1,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "périmètre ACPR",
+      "source": "BDF_B266",
+      "localisation": "p.1 (tableau), p.3",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "20,6 % fin 2024."
+    },
+    "fr.placements.alloc.immobilisations": {
+      "libelle": "Allocation après transparisation — Immobilisations corporelles",
+      "valeur": 1.2,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "périmètre ACPR",
+      "source": "BDF_B266",
+      "localisation": "p.1 (tableau), p.3",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "1,7 % fin 2024."
+    },
+    "fr.placements.alloc.autres": {
+      "libelle": "Allocation après transparisation — Autres investissements",
+      "valeur": 7.3,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "périmètre ACPR",
+      "source": "BDF_B266",
+      "localisation": "p.1 (tableau), p.3",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "6,8 % fin 2024."
+    },
+    "fr.placements.alloc.obligations_total": {
+      "libelle": "Allocation après transparisation — total obligations",
+      "valeur": 55.7,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "56,6 % fin 2024."
+    },
+    "fr.placements.uc_part": {
+      "libelle": "Part des actifs en représentation des UC",
+      "valeur": 20,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        5
+      ]
+    },
+    "fr.placements.geo.france": {
+      "libelle": "Émetteurs domiciliés en France",
+      "valeur": 48,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.5",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ]
+    },
+    "fr.placements.geo.autres_ue": {
+      "libelle": "Émetteurs domiciliés dans les autres États de l'UE",
+      "valeur": 36,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.5",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ]
+    },
+    "fr.placements.geo.etats_unis": {
+      "libelle": "Émetteurs domiciliés aux États-Unis",
+      "valeur": 6,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.5",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ]
+    },
+    "fr.placements.immobilier": {
+      "libelle": "Actifs immobiliers (avant transparisation)",
+      "valeur": 188.4,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.7",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "-3,6 %"
+    },
+    "fr.placements.infrastructures": {
+      "libelle": "Actifs d'infrastructure",
+      "valeur": 82.2,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.7",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "-8,7 %"
+    },
+    "fr.placements.pe_alternatifs": {
+      "libelle": "Fonds alternatifs et capital-investissement",
+      "valeur": 61,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.7",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "+12,5 %"
+    },
+    "fr.placements.flux_nets": {
+      "libelle": "Acquisitions nettes de placements",
+      "valeur": 91,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "55 Md€ en 2024."
+    },
+    "fr.placements.flux_souverains": {
+      "libelle": "Flux nets vers les obligations publiques",
+      "valeur": 23,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "4 Md€ en 2024."
+    },
+    "fr.placements.pvl_totales": {
+      "libelle": "Plus-values latentes nettes (hors UC)",
+      "valeur": 4.5,
+      "unite": "% des placements",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.8",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        4
+      ]
+    },
+    "fr.placements.pvl_souverains": {
+      "libelle": "Plus ou moins-values latentes sur obligations souveraines détenues en direct",
+      "valeur": -3.6,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_B266",
+      "localisation": "p.8",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        4
+      ],
+      "note": "-2,7 % fin 2024."
+    },
+    "fr.placements.responsables": {
+      "libelle": "Placements responsables (obligations vertes, sociales, durables et OPC labellisés)",
+      "valeur": 324.3,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_STAT_T42025",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        7
+      ],
+      "note": "11,4 % des placements."
+    },
+    "fr.placements.entreprises_francaises": {
+      "libelle": "Placements dans les entreprises françaises",
+      "valeur": 810,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_RA2025",
+      "localisation": "p.5, p.14",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "environ 80 000 entreprises financées."
+    },
+    "fr.prudentiel.scr_ratio": {
+      "libelle": "Taux de couverture du SCR, ensemble du marché",
+      "valeur": 250,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "organismes Solvabilité II, avec correction pour volatilité et mesure transitoire",
+      "source": "ACPR_AS181",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        4,
+        6
+      ],
+      "note": "238 % fin 2024 selon cette publication ; 239 % dans les Chiffres 2024 (écart de périmètre ou de révision). 226 % en 2015 (ACPR, rapport annuel 2025, p.6).",
+      "champ_schema_cadrage": "prudential_and_financial_kpis.solvency_ii.capital_coverage_ratio_pct"
+    },
+    "fr.prudentiel.scr_ratio_2015": {
+      "libelle": "Taux de couverture du SCR en 2015",
+      "valeur": 226,
+      "unite": "%",
+      "date_reference": "2015",
+      "perimetre": "",
+      "source": "ACPR_RA2025",
+      "localisation": "p.6",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ]
+    },
+    "fr.prudentiel.scr_ratio_bancassureurs": {
+      "libelle": "Taux de couverture du SCR — bancassureurs",
+      "valeur": 221,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        2,
+        4
+      ],
+      "note": "en baisse de 3 points sur un an."
+    },
+    "fr.prudentiel.scr_ratio_vie_mixtes": {
+      "libelle": "Taux de couverture du SCR — autres organismes vie et mixtes",
+      "valeur": 240,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ],
+      "note": "223 % fin 2024."
+    },
+    "fr.prudentiel.scr_ratio_non_vie": {
+      "libelle": "Taux de couverture du SCR — organismes non-vie",
+      "valeur": 299,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ],
+      "note": "278 % fin 2024."
+    },
+    "fr.prudentiel.mcr_ratio": {
+      "libelle": "Taux de couverture du MCR, ensemble du marché",
+      "valeur": null,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "absent",
+      "statut": "à vérifier",
+      "articles": [
+        4
+      ],
+      "note": "Absent des publications lues. Le 611,6 % du document de cadrage n'est pas sourcé.",
+      "champ_schema_cadrage": "prudential_and_financial_kpis.solvency_ii.minimum_capital_coverage_ratio_pct"
+    },
+    "fr.prudentiel.fonds_propres_non_vie": {
+      "libelle": "Fonds propres des organismes non-vie",
+      "valeur": 149,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ],
+      "note": "Libellé « fonds propres » sans précision « éligibles »."
+    },
+    "fr.prudentiel.fonds_propres_vie_mixtes": {
+      "libelle": "Fonds propres des organismes vie et mixtes",
+      "valeur": 136,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "p.3",
+      "statut": "à vérifier",
+      "articles": [
+        4
+      ],
+      "note": "Montant surprenant au regard d'un bilan de plus de 2 400 Md€ et d'un ratio de 240 % : relire le tableau source avant usage."
+    },
+    "fr.prudentiel.total_bilan": {
+      "libelle": "Total du bilan prudentiel des organismes d'assurance",
+      "valeur": 3146,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "p.14, tableau 5",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        4
+      ],
+      "note": "2 972 Md€ fin 2024."
+    },
+    "fr.prudentiel.pt_uc": {
+      "libelle": "Provisions techniques — activité en unités de compte",
+      "valeur": 614,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "p.14, tableau 5",
+      "statut": "à vérifier",
+      "articles": [
+        4,
+        5
+      ],
+      "note": "Alignement des lignes du tableau à confirmer sur le PDF rendu (19,5 % du bilan)."
+    },
+    "fr.prudentiel.pt_vie_euros": {
+      "libelle": "Provisions techniques — vie hors UC et hors santé",
+      "valeur": 1395,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "p.14, tableau 5",
+      "statut": "à vérifier",
+      "articles": [
+        4
+      ],
+      "note": "Alignement des lignes à confirmer (44 % du bilan)."
+    },
+    "fr.prudentiel.best_estimate": {
+      "libelle": "Best Estimate agrégé",
+      "valeur": null,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "absent",
+      "statut": "à vérifier",
+      "articles": [
+        4
+      ],
+      "note": "Le 2 360 Md€ du document de cadrage n'est pas sourcé.",
+      "champ_schema_cadrage": "prudential_and_financial_kpis.solvency_ii.balance_sheet.best_estimate_liabilities_bn"
+    },
+    "fr.prudentiel.marge_risque": {
+      "libelle": "Marge de risque agrégée",
+      "valeur": null,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "absent",
+      "statut": "à vérifier",
+      "articles": [
+        4
+      ],
+      "note": "Le 42 Md€ du document de cadrage n'est pas sourcé.",
+      "champ_schema_cadrage": "prudential_and_financial_kpis.solvency_ii.balance_sheet.risk_margin_bn"
+    },
+    "fr.prudentiel.resultat_net_2024": {
+      "libelle": "Résultat net des organismes d'assurance",
+      "valeur": 21,
+      "unite": "Md€",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "ACPR_CH2024",
+      "localisation": "p.11",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "ROE 8,5 %."
+    },
+    "fr.vie.encours": {
+      "libelle": "Encours de l'assurance-vie (provisions mathématiques + PPB)",
+      "valeur": 2088.2,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "périmètre France Assureurs",
+      "source": "FA_DC2025",
+      "localisation": "p.29",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        5
+      ],
+      "note": "+5,2 %"
+    },
+    "fr.vie.provisions_mathematiques": {
+      "libelle": "Provisions mathématiques vie",
+      "valeur": 2036.8,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "FA_DC2025",
+      "localisation": "p.29",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ]
+    },
+    "fr.vie.ppb": {
+      "libelle": "Provision pour participation aux bénéfices (PPB / PPE)",
+      "valeur": 51.4,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "FA_DC2025",
+      "localisation": "p.29",
+      "statut": "vérifié",
+      "articles": [
+        4,
+        5
+      ],
+      "champ_schema_cadrage": "prudential_and_financial_kpis.life_segment.profit_sharing_reserve_pct"
+    },
+    "fr.vie.ppb_ratio_euros": {
+      "libelle": "PPB rapportée à l'encours en euros",
+      "valeur": 3.59,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "FA_DC2025",
+      "localisation": "calcul",
+      "statut": "vérifié",
+      "articles": [
+        4,
+        5
+      ],
+      "note": "Approximation : le dénominateur inclut la PPB.",
+      "type": "calculé",
+      "formule": "fr.vie.ppb / (fr.vie.encours - fr.vie.provisions_uc) × 100",
+      "entrees": [
+        "fr.vie.ppb",
+        "fr.vie.encours",
+        "fr.vie.provisions_uc"
+      ]
+    },
+    "fr.vie.provisions_uc": {
+      "libelle": "Provisions en unités de compte",
+      "valeur": 658.2,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "FA_DC2025",
+      "localisation": "p.30",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "32 % de l'encours."
+    },
+    "fr.vie.cotisations_uc": {
+      "libelle": "Cotisations en unités de compte",
+      "valeur": 75.9,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_DC2025",
+      "localisation": "p.30",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "+14,4 % ; 39 % des cotisations vie."
+    },
+    "fr.vie.part_uc_cotisations_fa": {
+      "libelle": "Part des UC dans les cotisations vie (périmètre France Assureurs)",
+      "valeur": 39,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_DC2025",
+      "localisation": "p.30",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "champ_schema_cadrage": "prudential_and_financial_kpis.life_segment.unit_linked_share_of_premiums_pct"
+    },
+    "fr.vie.part_uc_versements_acpr": {
+      "libelle": "Part des UC dans les versements (contrats rachetables)",
+      "valeur": 38.3,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.8",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "37,9 % en 2024."
+    },
+    "fr.vie.collecte_nette_acpr": {
+      "libelle": "Collecte nette, contrats rachetables",
+      "valeur": 44.0,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "supports rachetables, hors épargne retraite",
+      "source": "ACPR_AS179",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "Plus haut depuis 2011 ; 22,8 Md€ en 2024. France Assureurs publie 52,5 Md€ sur son périmètre.",
+      "champ_schema_cadrage": "prudential_and_financial_kpis.life_segment.net_inflows_bn"
+    },
+    "fr.vie.collecte_nette_euros": {
+      "libelle": "Collecte nette sur supports en euros",
+      "valeur": 6.4,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.3, p.12",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "-2,7 Md€ en 2024."
+    },
+    "fr.vie.collecte_nette_uc": {
+      "libelle": "Collecte nette sur supports UC",
+      "valeur": 37.6,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.3, p.12",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "25,5 Md€ en 2024."
+    },
+    "fr.vie.collecte_nette_euros_2024": {
+      "libelle": "Collecte nette sur supports en euros",
+      "valeur": -2.7,
+      "unite": "Md€",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.12",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ]
+    },
+    "fr.vie.collecte_nette_fa": {
+      "libelle": "Collecte nette assurance-vie (périmètre France Assureurs)",
+      "valeur": 52.5,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_DC2025",
+      "localisation": "p.28",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ]
+    },
+    "fr.vie.collecte_nette_2024": {
+      "libelle": "Collecte nette, contrats rachetables",
+      "valeur": 22.8,
+      "unite": "Md€",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ]
+    },
+    "fr.vie.collecte_nette_bancassureurs": {
+      "libelle": "Collecte nette des bancassureurs",
+      "valeur": 37.8,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.12",
+      "statut": "vérifié",
+      "articles": [
+        2,
+        5
+      ],
+      "note": "Autres organismes : 6,2 Md€."
+    },
+    "fr.vie.primes_rachetables": {
+      "libelle": "Primes, contrats rachetables",
+      "valeur": 159.1,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ]
+    },
+    "fr.vie.rachats": {
+      "libelle": "Rachats, contrats rachetables",
+      "valeur": 71.0,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "euros 50,8 ; UC 20,2."
+    },
+    "fr.vie.taux_rachat_euros": {
+      "libelle": "Taux de rachat sur supports en euros",
+      "valeur": 4.4,
+      "unite": "% des provisions N-1",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.9",
+      "statut": "vérifié",
+      "articles": [
+        4,
+        5
+      ],
+      "note": "4,8 % en 2024.",
+      "champ_schema_cadrage": "prudential_and_financial_kpis.life_segment.surrender_rate_pct"
+    },
+    "fr.vie.taux_rachat_uc": {
+      "libelle": "Taux de rachat sur supports UC",
+      "valeur": 3.9,
+      "unite": "% des provisions N-1",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.9",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "4,5 % en 2024."
+    },
+    "fr.vie.rendement_fonds_euros_acpr": {
+      "libelle": "Taux de revalorisation moyen des supports en euros",
+      "valeur": 2.65,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "net de frais de gestion, brut de prélèvements sociaux",
+      "source": "ACPR_AS179",
+      "localisation": "p.3, p.14",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "Stable par rapport à 2024. Taux réel 1,75 %."
+    },
+    "fr.vie.rendement_fonds_euros_fa": {
+      "libelle": "Rendement moyen des supports en euros",
+      "valeur": 2.6,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "net de chargements de gestion, brut de prélèvements sociaux et fiscaux",
+      "source": "FA_DC2025",
+      "localisation": "p.32",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ]
+    },
+    "fr.vie.collecte_nette_t1_2026": {
+      "libelle": "Collecte nette assurance-vie au T1 2026",
+      "valeur": 19.9,
+      "unite": "Md€",
+      "date_reference": "2026-T1",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        5,
+        7
+      ]
+    },
+    "fr.retraite.per_provisions": {
+      "libelle": "Provisions des PER assurantiels",
+      "valeur": 136,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "contrats non rachetables",
+      "source": "ACPR_AS179",
+      "localisation": "p.11",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "43 % des 313,8 Md€ de provisions des contrats non rachetables. France Assureurs (résumé non vérifié) : 113,6 Md€."
+    },
+    "fr.retraite.per_collecte_nette": {
+      "libelle": "Collecte nette des PER",
+      "valeur": 12.8,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.11",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ]
+    },
+    "fr.retraite.cotisations": {
+      "libelle": "Cotisations retraite (particuliers + entreprises)",
+      "valeur": 20.772,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_DC2025",
+      "localisation": "p.37",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "+13,2 %"
+    },
+    "fr.retraite.per_ouvertures": {
+      "libelle": "PER assurantiels ouverts en 2025",
+      "valeur": 1,
+      "unite": "million",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_RA2025",
+      "localisation": "p.5",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ]
+    },
+    "fr.sante.cotisations": {
+      "libelle": "Cotisations complémentaire santé (tous organismes)",
+      "valeur": 48.8,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "ensemble du marché",
+      "source": "FA_SP2025",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        2,
+        6
+      ],
+      "note": "+4,2 %"
+    },
+    "fr.prevoyance.cotisations": {
+      "libelle": "Cotisations prévoyance (tous organismes)",
+      "valeur": 40.3,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "ensemble du marché",
+      "source": "FA_SP2025",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ],
+      "note": "+2,1 %"
+    },
+    "fr.sante_prevoyance.part_ea": {
+      "libelle": "Part des entreprises d'assurance (santé + prévoyance)",
+      "valeur": 56,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_SP2025",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ]
+    },
+    "fr.sante_prevoyance.part_mutuelles": {
+      "libelle": "Part des mutuelles (santé + prévoyance)",
+      "valeur": 26,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_SP2025",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ]
+    },
+    "fr.sante_prevoyance.part_ip": {
+      "libelle": "Part des institutions de prévoyance (santé + prévoyance)",
+      "valeur": 18,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_SP2025",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ]
+    },
+    "fr.sante_prevoyance.part_collectif": {
+      "libelle": "Part des contrats collectifs",
+      "valeur": 57,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FA_SP2025",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ]
+    },
+    "fr.nonvie.primes_acpr": {
+      "libelle": "Primes non-vie, affaires directes",
+      "valeur": 144.1,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "tous organismes, santé incluse",
+      "source": "ACPR_AS181",
+      "localisation": "p.10, tableau 2",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "+5,6 %",
+      "champ_schema_cadrage": "macro_impact.non_life_premiums_bn"
+    },
+    "fr.vie.primes_acpr": {
+      "libelle": "Primes vie, affaires directes",
+      "valeur": 200.8,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "tous organismes",
+      "source": "ACPR_AS181",
+      "localisation": "p.6, tableau 1",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "+10,2 %"
+    },
+    "fr.nonvie.ratio_combine": {
+      "libelle": "Ratio combiné non-vie",
+      "valeur": 95.3,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS181",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ],
+      "note": "-1,3 point sur un an. France Assureurs (résumé non vérifié) : 97,8 % sur l'IARD.",
+      "champ_schema_cadrage": "prudential_and_financial_kpis.non_life_segment.net_combined_ratio_pct"
+    },
+    "fr.nonvie.ratio_combine_2024": {
+      "libelle": "Ratio combiné non-vie",
+      "valeur": 96,
+      "unite": "%",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "ACPR_CH2024",
+      "localisation": "p.12",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ]
+    },
+    "fr.nonvie.sp_2024": {
+      "libelle": "Ratio sinistres à primes non-vie",
+      "valeur": 77,
+      "unite": "%",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "ACPR_CH2024",
+      "localisation": "p.12",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "champ_schema_cadrage": "prudential_and_financial_kpis.non_life_segment.gross_loss_ratio_pct"
+    },
+    "fr.nonvie.rc_auto_2024": {
+      "libelle": "Ratio combiné automobile",
+      "valeur": 97,
+      "unite": "%",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "ACPR_CH2024",
+      "localisation": "p.12",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "96 % en 2023."
+    },
+    "fr.nonvie.rc_dab_part_2024": {
+      "libelle": "Ratio combiné dommages aux biens des particuliers",
+      "valeur": 92,
+      "unite": "%",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "ACPR_CH2024",
+      "localisation": "p.12",
+      "statut": "vérifié",
+      "articles": [
+        1
+      ],
+      "note": "105 % en 2023."
+    },
+    "fr.catnat.cout_evenements_naturels": {
+      "libelle": "Coût des événements naturels",
+      "valeur": 5.1,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "tous régimes (grêle, tempêtes, CatNat)",
+      "source": "FA_RA2025",
+      "localisation": "p.4, p.7",
+      "statut": "vérifié",
+      "articles": [
+        3,
+        6
+      ],
+      "note": "grêle 2,2 ; sécheresse près de 1 ; cyclone Garance près de 0,4.",
+      "champ_schema_cadrage": "prudential_and_financial_kpis.non_life_segment.catnat_loss_cost_annual_bn"
+    },
+    "fr.catnat.cout_cumule_1982_2024": {
+      "libelle": "Coût cumulé des sinistres CatNat 1982-2024 (hors auto, valeur 2024)",
+      "valeur": 61.2,
+      "unite": "Md€",
+      "date_reference": "1982-2024",
+      "perimetre": "",
+      "source": "CCR_RA2025",
+      "localisation": "p.11",
+      "statut": "vérifié",
+      "articles": [
+        3
+      ]
+    },
+    "fr.catnat.cout_moyen_1982_2024": {
+      "libelle": "Coût annuel moyen CatNat 1982-2024",
+      "valeur": 1.42,
+      "unite": "Md€/an",
+      "date_reference": "1982-2024",
+      "perimetre": "",
+      "source": "CCR_RA2025",
+      "localisation": "p.11",
+      "statut": "vérifié",
+      "articles": [
+        3
+      ]
+    },
+    "fr.catnat.cout_moyen_2016_2024": {
+      "libelle": "Coût annuel moyen CatNat 2016-2024",
+      "valeur": 2.52,
+      "unite": "Md€/an",
+      "date_reference": "2016-2024",
+      "perimetre": "",
+      "source": "CCR_RA2025",
+      "localisation": "p.11",
+      "statut": "vérifié",
+      "articles": [
+        3
+      ]
+    },
+    "fr.catnat.cout_2022": {
+      "libelle": "Coût CatNat 2022 (record)",
+      "valeur": 3.9,
+      "unite": "Md€",
+      "date_reference": "2022",
+      "perimetre": "",
+      "source": "CCR_RA2025",
+      "localisation": "p.11",
+      "statut": "vérifié",
+      "articles": [
+        3
+      ],
+      "note": "dont 3,6 Md€ de sécheresse."
+    },
+    "fr.catnat.sp_2016_2024": {
+      "libelle": "Ratio S/P du régime CatNat 2016-2024",
+      "valeur": 119,
+      "unite": "%",
+      "date_reference": "2016-2024",
+      "perimetre": "",
+      "source": "CCR_RA2025",
+      "localisation": "p.12",
+      "statut": "vérifié",
+      "articles": [
+        3
+      ],
+      "note": "résultat technique déficitaire 8 années sur 9."
+    },
+    "fr.catnat.part_ccr_moyenne": {
+      "libelle": "Part des sinistres CatNat absorbée par la CCR (moyenne)",
+      "valeur": 52,
+      "unite": "%",
+      "date_reference": "2016-2024",
+      "perimetre": "",
+      "source": "CCR_RA2025",
+      "localisation": "p.12",
+      "statut": "vérifié",
+      "articles": [
+        3
+      ],
+      "note": "60 % en 2024."
+    },
+    "fr.catnat.surprime_taux": {
+      "libelle": "Taux de la surprime CatNat (biens hors auto)",
+      "valeur": 20,
+      "unite": "%",
+      "date_reference": "depuis 2025-01-01",
+      "perimetre": "",
+      "source": "SENAT_603",
+      "localisation": "partie III",
+      "statut": "vérifié",
+      "articles": [
+        3
+      ],
+      "note": "relevé de 12 % (depuis 1999) par l'arrêté du 28/12/2023 ; +1,5 Md€ de ressources par an selon la DG Trésor."
+    },
+    "fr.catnat.surprime_taux_avant": {
+      "libelle": "Taux de la surprime CatNat avant 2025",
+      "valeur": 12,
+      "unite": "%",
+      "date_reference": "1999-2024",
+      "perimetre": "",
+      "source": "SENAT_603",
+      "localisation": "partie III",
+      "statut": "vérifié",
+      "articles": [
+        3
+      ]
+    },
+    "fr.catnat.projection_2050": {
+      "libelle": "Hausse projetée du coût des catastrophes naturelles d'ici 2050 (climat seul)",
+      "valeur": 40,
+      "unite": "%",
+      "date_reference": "2050",
+      "perimetre": "",
+      "source": "CCR_RA2025",
+      "localisation": "p.12",
+      "statut": "vérifié",
+      "articles": [
+        3,
+        7
+      ],
+      "note": "jusqu'à +60 % en intégrant l'évolution des enjeux assurés (étude CCR Climat 2023)."
+    },
+    "fr.catnat.maisons_rga": {
+      "libelle": "Maisons individuelles exposées au RGA moyen à fort",
+      "valeur": 10.4,
+      "unite": "millions",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "SENAT_603",
+      "localisation": "partie III",
+      "statut": "vérifié",
+      "articles": [
+        3,
+        7
+      ],
+      "note": "54,2 % de l'habitat individuel. Le rapport CCR mentionne jusqu'à 12 millions (résumé non vérifié)."
+    },
+    "fr.garantie.fgap_plafond": {
+      "libelle": "Plafond FGAP par assuré et par assureur défaillant",
+      "valeur": 70000,
+      "unite": "€",
+      "date_reference": "en vigueur",
+      "perimetre": "",
+      "source": "ACPR_FDG",
+      "localisation": "section FGAP",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ],
+      "champ_schema_cadrage": "regulation_and_safety_nets.protection_schemes[FGAP].coverage_limit_per_policyholder_eur"
+    },
+    "fr.garantie.fgap_plafond_rentes": {
+      "libelle": "Plafond FGAP pour les rentes d'invalidité et rentes issues de contrats décès",
+      "valeur": 90000,
+      "unite": "€",
+      "date_reference": "en vigueur",
+      "perimetre": "",
+      "source": "ACPR_FDG",
+      "localisation": "section FGAP (art. R.423-7)",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ]
+    },
+    "fr.menages.detention_av": {
+      "libelle": "Ménages détenant une assurance-vie",
+      "valeur": 41.0,
+      "unite": "%",
+      "date_reference": "2021 (début)",
+      "perimetre": "France métropolitaine (40,5 % hors Mayotte)",
+      "source": "INSEE_RPM2024",
+      "localisation": "figure 1",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "Le 38,5 % du document de cadrage n'est pas sourcé.",
+      "champ_schema_cadrage": "household_demographics_and_flows.life_insurance_holding_rate_households_pct"
+    },
+    "fr.menages.detention_epargne_retraite": {
+      "libelle": "Ménages détenant une épargne retraite",
+      "valeur": 16.6,
+      "unite": "%",
+      "date_reference": "2021 (début)",
+      "perimetre": "",
+      "source": "INSEE_RPM2024",
+      "localisation": "figure 1",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ]
+    },
+    "fr.menages.patrimoine_financier_av_er": {
+      "libelle": "Patrimoine financier des ménages en assurance-vie et épargne retraite",
+      "valeur": 2153.5,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "ACPR_AS179",
+      "localisation": "p.6",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "32,9 % du patrimoine financier des ménages."
+    },
+    "fr.menages.concentration_top10": {
+      "libelle": "Part de l'encours d'assurance-vie détenue par les 10 % les plus aisés",
+      "valeur": null,
+      "unite": "%",
+      "date_reference": "",
+      "perimetre": "",
+      "source": "INSEE_RPM2024",
+      "localisation": "absent",
+      "statut": "à vérifier",
+      "articles": [
+        5
+      ],
+      "note": "Le 59 % du document de cadrage n'est pas sourcé ; piste : INSEE ou BCE HFCS.",
+      "champ_schema_cadrage": "household_demographics_and_flows.top_10_percent_wealth_concentration_share_pct"
+    },
+    "fr.epargne.livret_a_encours": {
+      "libelle": "Encours du Livret A",
+      "valeur": 440,
+      "unite": "Md€",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "BDF_ER2025",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "près de 950 Md€ pour l'ensemble de l'épargne réglementée."
+    },
+    "eu.prudentiel.scr_median_vie": {
+      "libelle": "Ratio SCR médian — assureurs vie (UE)",
+      "valeur": 238.4,
+      "unite": "%",
+      "date_reference": "2025-T3",
+      "perimetre": "",
+      "source": "EIOPA_RDB2601",
+      "localisation": "Profitability & solvency",
+      "statut": "vérifié",
+      "articles": [
+        4,
+        6
+      ]
+    },
+    "eu.prudentiel.scr_median_non_vie": {
+      "libelle": "Ratio SCR médian — assureurs non-vie (UE)",
+      "valeur": 216.8,
+      "unite": "%",
+      "date_reference": "2025-T3",
+      "perimetre": "",
+      "source": "EIOPA_RDB2601",
+      "localisation": "Profitability & solvency",
+      "statut": "vérifié",
+      "articles": [
+        4,
+        6
+      ]
+    },
+    "eu.prudentiel.scr_median_groupes": {
+      "libelle": "Ratio SCR médian — groupes (UE)",
+      "valeur": 202.6,
+      "unite": "%",
+      "date_reference": "2025-T3",
+      "perimetre": "",
+      "source": "EIOPA_RDB2601",
+      "localisation": "Profitability & solvency",
+      "statut": "vérifié",
+      "articles": [
+        4,
+        6
+      ]
+    },
+    "eu.prudentiel.tier1_median": {
+      "libelle": "Part médiane du Tier 1 dans les fonds propres (UE)",
+      "valeur": 86.1,
+      "unite": "%",
+      "date_reference": "2025-T3",
+      "perimetre": "",
+      "source": "EIOPA_RDB2601",
+      "localisation": "Profitability & solvency",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ]
+    },
+    "eu.nonvie.ratio_combine_median": {
+      "libelle": "Ratio combiné médian non-vie (UE)",
+      "valeur": 94.8,
+      "unite": "%",
+      "date_reference": "2025-T3",
+      "perimetre": "",
+      "source": "EIOPA_RDB2601",
+      "localisation": "Profitability & solvency",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "eu.placements.souverains_median": {
+      "libelle": "Part médiane des obligations souveraines dans le total actif (UE)",
+      "valeur": 26.3,
+      "unite": "% du total actif",
+      "date_reference": "2025-T3",
+      "perimetre": "",
+      "source": "EIOPA_RDB2601",
+      "localisation": "Credit risks",
+      "statut": "vérifié",
+      "articles": [
+        1,
+        6
+      ]
+    },
+    "eu.placements.obligations_median": {
+      "libelle": "Part médiane des obligations dans le total actif (UE)",
+      "valeur": 51.5,
+      "unite": "% du total actif",
+      "date_reference": "2025-T3",
+      "perimetre": "",
+      "source": "EIOPA_RDB2601",
+      "localisation": "Market risks",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "eu.placements.actions_median": {
+      "libelle": "Part médiane des actions dans le total actif (UE)",
+      "valeur": 6,
+      "unite": "% du total actif",
+      "date_reference": "2025-T3",
+      "perimetre": "",
+      "source": "EIOPA_RDB2601",
+      "localisation": "Market risks",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "eu.vie.croissance_primes": {
+      "libelle": "Croissance des primes vie (EEE)",
+      "valeur": 7,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "EIOPA_EIO2026",
+      "localisation": "Life sector",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "eu.prudentiel.scr_median_min_pays": {
+      "libelle": "Ratio SCR médian minimum observé parmi les pays de l'EEE",
+      "valeur": 135,
+      "unite": "% (seuil)",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "EIOPA_EIO2026",
+      "localisation": "Solvency and capitalisation",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ],
+      "note": "formulation : la médiane dépasse 135 % dans tous les pays."
+    },
+    "fr.marche.concentration_top10_nonvie": {
+      "libelle": "Part des 10 premiers assureurs dans les primes non-vie en France",
+      "valeur": 35,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "EIOPA_EIO2026",
+      "localisation": "Non-Life sector",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ],
+      "note": "formulation « autour de 35 % »."
+    },
+    "de.marche.cotisations_total_2024": {
+      "libelle": "Cotisations des assureurs directs (Allemagne)",
+      "valeur": 237.9,
+      "unite": "Md€",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "GDV_IP2025_2",
+      "localisation": "p.4-5 (source BaFin)",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "Millésime 2024 : les chiffres 2025 consolidés n'ont pas encore été trouvés sur source primaire.",
+      "champ_schema_cadrage": "macro_impact.total_premiums_written_bn"
+    },
+    "de.marche.cotisations_vie_2024": {
+      "libelle": "Cotisations vie (Allemagne)",
+      "valeur": 94.6,
+      "unite": "Md€",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "GDV_IP2025_2",
+      "localisation": "p.4-5",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "de.marche.cotisations_pkv_2024": {
+      "libelle": "Cotisations santé privée PKV (Allemagne)",
+      "valeur": 50.7,
+      "unite": "Md€",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "GDV_IP2025_2",
+      "localisation": "p.4-5",
+      "statut": "vérifié",
+      "articles": [
+        5,
+        6
+      ]
+    },
+    "de.marche.cotisations_su_2024": {
+      "libelle": "Cotisations dommages et accidents (Allemagne)",
+      "valeur": 92.5,
+      "unite": "Md€",
+      "date_reference": "2024",
+      "perimetre": "",
+      "source": "GDV_IP2025_2",
+      "localisation": "p.4-5",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "de.placements.total_2024": {
+      "libelle": "Placements des assureurs allemands",
+      "valeur": 1900,
+      "unite": "Md€",
+      "date_reference": "2024",
+      "perimetre": "« rund 1,9 Billionen »",
+      "source": "GDV_IP2025_2",
+      "localisation": "p.3, p.5",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "Le 1 380 Md€ du document de cadrage est contredit."
+    },
+    "de.pkv.vollversicherte": {
+      "libelle": "Assurés en santé privée substitutive (Vollversicherte)",
+      "valeur": 8.79,
+      "unite": "millions",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "PKV_2602",
+      "localisation": "section Stabiles Wachstum",
+      "statut": "vérifié",
+      "articles": [
+        5,
+        6
+      ]
+    },
+    "de.pkv.alterungsrueckstellungen": {
+      "libelle": "Provisions de vieillissement de la PKV",
+      "valeur": 355.4,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "PKV_2602",
+      "localisation": "section Demografie-Vorsorge",
+      "statut": "vérifié",
+      "articles": [
+        5,
+        6
+      ]
+    },
+    "de.climat.ahrtal_2021": {
+      "libelle": "Sinistres assurés des inondations de juillet 2021",
+      "valeur": 10,
+      "unite": "Md€ (plus de)",
+      "date_reference": "2021",
+      "perimetre": "",
+      "source": "GDV_IP2025_2",
+      "localisation": "p.11",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "de.prudentiel.scr_ratio": {
+      "libelle": "Taux de couverture du SCR (Allemagne)",
+      "valeur": null,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "EIOPA_EIO2026",
+      "localisation": "absent",
+      "statut": "à vérifier",
+      "articles": [
+        6
+      ],
+      "note": "Le 302,2 % du document de cadrage n'est pas sourcé ; à chercher dans les statistiques BaFin."
+    },
+    "nl.prudentiel.scr_vie": {
+      "libelle": "Ratio Solvabilité II moyen — assureurs vie (Pays-Bas)",
+      "valeur": 209.2,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "DNB_RA2025",
+      "localisation": "p.34",
+      "statut": "à vérifier",
+      "articles": [
+        5,
+        6
+      ],
+      "note": "lu dans un résumé, pas dans le texte intégral."
+    },
+    "nl.prudentiel.scr_non_vie": {
+      "libelle": "Ratio Solvabilité II moyen — assureurs non-vie (Pays-Bas)",
+      "valeur": 175.9,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "DNB_RA2025",
+      "localisation": "p.34",
+      "statut": "à vérifier",
+      "articles": [
+        6
+      ],
+      "note": "lu dans un résumé."
+    },
+    "nl.pensions.taux_couverture": {
+      "libelle": "Taux de couverture agrégé des fonds de pension (ancien régime)",
+      "valeur": 122.9,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "DNB_RA2025",
+      "localisation": "p.34",
+      "statut": "à vérifier",
+      "articles": [
+        5
+      ],
+      "note": "117,7 % en 2024 ; lu dans un résumé."
+    },
+    "nl.pensions.wtp_fonds_autorises_2025": {
+      "libelle": "Fonds de pension autorisés par la DNB à basculer vers le nouveau système en 2025",
+      "valeur": 27,
+      "unite": "fonds",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "DNB_RA2025",
+      "localisation": "encadré « The great pension transition »",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ]
+    },
+    "nl.pensions.wtp_echeance": {
+      "libelle": "Date limite de la transition Wtp",
+      "valeur": "2028-01-01",
+      "unite": "date",
+      "date_reference": "",
+      "perimetre": "",
+      "source": "DNB_RA2025",
+      "localisation": "p.35",
+      "statut": "à vérifier",
+      "articles": [
+        5
+      ],
+      "note": "lue dans un résumé."
+    },
+    "nl.placements.prives_assureurs": {
+      "libelle": "Part des actifs privés dans les placements des grands assureurs néerlandais",
+      "valeur": 22,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "DNB_PA2026",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "14 % en 2021 ; environ 47 Md€ hors immobilier et prêts hypothécaires."
+    },
+    "nl.placements.credit_prive_assureurs": {
+      "libelle": "Crédit privé détenu par les grands assureurs néerlandais",
+      "valeur": 17.5,
+      "unite": "Md€",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "DNB_PA2026",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "8,3 % des actifs gérés ; 12,8 Md€ en 2021."
+    },
+    "us.marche.primes_vie_pc_total": {
+      "libelle": "Primes directes vie-santé et IARD (hors dépôts et assureurs santé)",
+      "valeur": 2200,
+      "unite": "Md$",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FIO_AR2026",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "us.marche.part_mondiale": {
+      "libelle": "Part des États-Unis dans les primes mondiales",
+      "valeur": 44.4,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FIO_AR2026",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "sur près de 7 200 Md$ de primes mondiales, santé incluse."
+    },
+    "us.pc.primes_directes": {
+      "libelle": "Primes directes IARD (P&C)",
+      "valeur": 1105.3,
+      "unite": "Md$",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "NAIC_PC2025",
+      "localisation": "p.4",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "us.pc.primes_nettes": {
+      "libelle": "Primes nettes émises IARD (P&C)",
+      "valeur": 976.8,
+      "unite": "Md$",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "NAIC_SNAP2025",
+      "localisation": "P&C",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "+4,1 % (le rapport P&C indique aussi +4,6 % p.3 : incohérence interne NAIC).",
+      "champ_schema_cadrage": "macro_impact.non_life_premiums_bn"
+    },
+    "us.pc.ratio_combine": {
+      "libelle": "Ratio combiné IARD (P&C)",
+      "valeur": 92.9,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "NAIC_SNAP2025",
+      "localisation": "P&C",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "S/P 66,5 %, frais 25,8 %, dividendes 0,6 %.",
+      "champ_schema_cadrage": "prudential_and_financial_kpis.non_life_segment.net_combined_ratio_pct"
+    },
+    "us.pc.sp": {
+      "libelle": "Ratio sinistres à primes IARD (P&C)",
+      "valeur": 66.5,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "NAIC_SNAP2025",
+      "localisation": "P&C",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "us.pc.surplus": {
+      "libelle": "Fonds propres statutaires IARD (policyholders' surplus)",
+      "valeur": 1266.1,
+      "unite": "Md$",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_SNAP2025",
+      "localisation": "P&C",
+      "statut": "vérifié",
+      "articles": [
+        4,
+        6
+      ],
+      "note": "+11,9 %"
+    },
+    "us.pc.catnat": {
+      "libelle": "Sinistres assurés des catastrophes naturelles aux États-Unis",
+      "valeur": 100,
+      "unite": "Md$ (environ)",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "NAIC_PC2025",
+      "localisation": "p.5",
+      "statut": "vérifié",
+      "articles": [
+        3,
+        6
+      ],
+      "note": "dont orages convectifs environ 50 Md$."
+    },
+    "us.reass.ratio_combine": {
+      "libelle": "Ratio combiné des réassureurs professionnels américains",
+      "valeur": 97.7,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "NAIC_PC2025",
+      "localisation": "p.12",
+      "statut": "vérifié",
+      "articles": [
+        3
+      ]
+    },
+    "us.vie.primes_directes_total": {
+      "libelle": "Primes directes vie, rentes et A&H (hors dépôts)",
+      "valeur": 1511.0,
+      "unite": "Md$",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "NAIC_SNAP2025",
+      "localisation": "Life/A&H",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "vie 233,4 ; rentes 545,4 ; A&H 235,0 ; autres 73,4 ; dépôts en plus : 423,8."
+    },
+    "us.vie.primes_rentes": {
+      "libelle": "Primes de rentes (annuities)",
+      "valeur": 545.4,
+      "unite": "Md$",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "NAIC_SNAP2025",
+      "localisation": "Life/A&H",
+      "statut": "vérifié",
+      "articles": [
+        5,
+        6
+      ]
+    },
+    "us.vie.actifs_investis": {
+      "libelle": "Actifs investis et trésorerie des assureurs vie",
+      "valeur": 5966.2,
+      "unite": "Md$",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_SNAP2025",
+      "localisation": "Life/A&H",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "5 971,6 dans le rapport vie NAIC.",
+      "champ_schema_cadrage": "macro_impact.total_assets_under_management_bn"
+    },
+    "us.vie.capital_surplus": {
+      "libelle": "Capital et surplus des assureurs vie",
+      "valeur": 539.5,
+      "unite": "Md$",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_SNAP2025",
+      "localisation": "Life/A&H",
+      "statut": "vérifié",
+      "articles": [
+        4,
+        6
+      ]
+    },
+    "us.vie.alloc.obligations": {
+      "libelle": "Allocation des assureurs vie — Obligations",
+      "valeur": 67.0,
+      "unite": "% des actifs investis",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_LIFE2025",
+      "localisation": "p.8, tableau 7",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "us.vie.alloc.prets_hypothecaires": {
+      "libelle": "Allocation des assureurs vie — Prêts hypothécaires",
+      "valeur": 13.9,
+      "unite": "% des actifs investis",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_LIFE2025",
+      "localisation": "p.8, tableau 7",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "us.vie.alloc.schedule_ba": {
+      "libelle": "Allocation des assureurs vie — Actifs Schedule BA (alternatifs, dont crédit privé)",
+      "valeur": 6.9,
+      "unite": "% des actifs investis",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_LIFE2025",
+      "localisation": "p.8, tableau 7",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "us.vie.alloc.actions": {
+      "libelle": "Allocation des assureurs vie — Actions ordinaires",
+      "valeur": 2.0,
+      "unite": "% des actifs investis",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_LIFE2025",
+      "localisation": "p.8, tableau 7",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "us.vie.alloc.immobilier": {
+      "libelle": "Allocation des assureurs vie — Immobilier",
+      "valeur": 0.4,
+      "unite": "% des actifs investis",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_LIFE2025",
+      "localisation": "p.8, tableau 7",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "us.vie.alloc.tresorerie": {
+      "libelle": "Allocation des assureurs vie — Trésorerie et court terme",
+      "valeur": 3.6,
+      "unite": "% des actifs investis",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_LIFE2025",
+      "localisation": "p.8, tableau 7",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "us.vie.alloc.autres": {
+      "libelle": "Allocation des assureurs vie — Autres (dérivés, préférentielles, divers)",
+      "valeur": 6.2,
+      "unite": "% des actifs investis",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_LIFE2025",
+      "localisation": "p.8, tableau 7",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "somme dérivés 2,1 + préférentielles 0,4 + autres 3,7"
+    },
+    "us.vie.abs_part_obligations": {
+      "libelle": "Part des titres adossés (ABS) dans les obligations des assureurs vie",
+      "valeur": 27.2,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_LIFE2025",
+      "localisation": "p.8",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    },
+    "us.rbc.ratio_agrege_vie": {
+      "libelle": "Ratio RBC agrégé des assureurs vie (TAC / ACL)",
+      "valeur": 885,
+      "unite": "%",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_LRBC2025",
+      "localisation": "tableau",
+      "statut": "vérifié",
+      "articles": [
+        4,
+        6
+      ],
+      "note": "médiane 1 016 % ; 868 % fin 2024. Exprimé en % de l'ACL : le seuil d'intervention de l'entreprise est à 200 %.",
+      "champ_schema_cadrage": "prudential_and_financial_kpis.solvency_ii.capital_coverage_ratio_pct"
+    },
+    "us.rbc.societes_niveaux_action": {
+      "libelle": "Assureurs vie à un niveau d'action réglementaire",
+      "valeur": 9,
+      "unite": "sociétés",
+      "date_reference": "2025-12-31",
+      "perimetre": "",
+      "source": "NAIC_LRBC2025",
+      "localisation": "tableau",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ],
+      "note": "1,26 % des 715 déclarants."
+    },
+    "us.rbc.seuil_sans_intervention": {
+      "libelle": "Ratio TAC / ACL au-delà duquel aucune intervention n'est requise",
+      "valeur": 300,
+      "unite": "% de l'ACL",
+      "date_reference": "en vigueur",
+      "perimetre": "",
+      "source": "NAIC_RBC",
+      "localisation": "page RBC",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ],
+      "note": "entre 200 % et 300 % : test de tendance."
+    },
+    "us.rbc.seuil_intervention": {
+      "libelle": "Ratio TAC / ACL sous lequel les interventions commencent (Company Action Level)",
+      "valeur": 200,
+      "unite": "% de l'ACL",
+      "date_reference": "en vigueur",
+      "perimetre": "",
+      "source": "NAIC_RBC",
+      "localisation": "page RBC",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ],
+      "note": "Le nom « Company Action Level » et les seuils 150 % (Regulatory Action) et 100 % (Authorized Control) restent à confirmer dans la loi type NAIC n°312."
+    },
+    "us.rbc.seuil_prise_controle": {
+      "libelle": "Ratio TAC / ACL sous lequel le régulateur doit prendre le contrôle (Mandatory Control Level)",
+      "valeur": 70,
+      "unite": "% de l'ACL",
+      "date_reference": "en vigueur",
+      "perimetre": "",
+      "source": "NAIC_RBC",
+      "localisation": "page RBC",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ]
+    },
+    "monde.croissance_reelle_primes": {
+      "libelle": "Croissance réelle des primes mondiales",
+      "valeur": 3.9,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "SWISSRE_S2_2026",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        6,
+        7
+      ],
+      "note": "prévision 2026 : 1,3 %."
+    },
+    "monde.croissance_reelle_primes_2026p": {
+      "libelle": "Croissance réelle des primes mondiales (prévision)",
+      "valeur": 1.3,
+      "unite": "%",
+      "date_reference": "2026",
+      "perimetre": "",
+      "source": "SWISSRE_S2_2026",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        7
+      ]
+    },
+    "monde.primes_total": {
+      "libelle": "Primes mondiales",
+      "valeur": 7200,
+      "unite": "Md$ (près de)",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "FIO_AR2026",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ],
+      "note": "santé incluse ; les volumes par pays de Swiss Re sigma sont à extraire de l'annexe statistique."
+    },
+    "europe.roe_grands_marches": {
+      "libelle": "ROE agrégé France, Allemagne, Italie, Royaume-Uni",
+      "valeur": 12.8,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "",
+      "source": "SWISSRE_S2_2026_EU",
+      "localisation": "p.2",
+      "statut": "vérifié",
+      "articles": [
+        6
+      ]
+    }
+  },
+  "series": {
+    "fr.menages.detention_av_serie": {
+      "libelle": "Taux de détention de l'assurance-vie par les ménages",
+      "unite": "%",
+      "source": "INSEE_RPM2024",
+      "localisation": "figure 1",
+      "statut": "vérifié",
+      "points": {
+        "1998": 28.9,
+        "2004": 26.2,
+        "2010": 35.3,
+        "2015": 37.7,
+        "2018": 39.6,
+        "2021": 41.0
+      },
+      "articles": [
+        5
+      ]
+    },
+    "fr.menages.detention_av_age": {
+      "libelle": "Détention de l'assurance-vie selon l'âge de la personne de référence",
+      "unite": "%",
+      "date_reference": "2021",
+      "source": "INSEE_RPM2024",
+      "localisation": "figure 2",
+      "statut": "vérifié",
+      "points": {
+        "moins de 30 ans": 22.1,
+        "30-39 ans": 33.4,
+        "40-49 ans": 38.0,
+        "50-59 ans": 42.3,
+        "60-69 ans": 46.4,
+        "70 ans ou plus": 48.2
+      },
+      "articles": [
+        5
+      ]
+    },
+    "fr.menages.detention_er_age": {
+      "libelle": "Détention d'une épargne retraite selon l'âge",
+      "unite": "%",
+      "date_reference": "2021",
+      "source": "INSEE_RPM2024",
+      "localisation": "figure 2",
+      "statut": "vérifié",
+      "points": {
+        "moins de 30 ans": 5.4,
+        "30-39 ans": 13.5,
+        "40-49 ans": 22.6,
+        "50-59 ans": 26.8,
+        "60-69 ans": 16.5,
+        "70 ans ou plus": 10.0
+      },
+      "articles": [
+        5
+      ]
+    },
+    "fr.menages.detention_av_pcs": {
+      "libelle": "Détention de l'assurance-vie selon la PCS de la personne de référence",
+      "unite": "%",
+      "date_reference": "2021",
+      "source": "INSEE_RPM2024",
+      "localisation": "figure 2",
+      "statut": "vérifié",
+      "points": {
+        "agriculteur": 53.3,
+        "artisan, commerçant, chef d'entreprise": 41.1,
+        "profession libérale": 56.8,
+        "cadre": 50.5,
+        "profession intermédiaire": 38.8,
+        "employé": 28.6,
+        "ouvrier": 30.1,
+        "retraité ancien cadre ou prof. libérale": 65.1,
+        "retraité ancien autre salarié": 42.1,
+        "autre inactif": 16.9
+      },
+      "articles": [
+        5
+      ]
+    },
+    "fr.menages.detention_er_pcs": {
+      "libelle": "Détention d'une épargne retraite selon la PCS",
+      "unite": "%",
+      "date_reference": "2021",
+      "source": "INSEE_RPM2024",
+      "localisation": "figure 2",
+      "statut": "vérifié",
+      "points": {
+        "agriculteur": 29.8,
+        "artisan, commerçant, chef d'entreprise": 28.5,
+        "profession libérale": 48.9,
+        "cadre": 34.1,
+        "profession intermédiaire": 19.7,
+        "employé": 10.0,
+        "ouvrier": 12.0,
+        "retraité ancien cadre ou prof. libérale": 20.2,
+        "retraité ancien autre salarié": 8.7,
+        "autre inactif": 1.7
+      },
+      "articles": [
+        5
+      ]
+    },
+    "fr.vie.rendement_fonds_euros_serie": {
+      "libelle": "Rendement moyen des supports en euros",
+      "unite": "%",
+      "source": "FA_DC2025",
+      "localisation": "p.32 (graphique)",
+      "statut": "à vérifier",
+      "note": "Valeurs lues sur les étiquettes d'un graphique à deux séries ; l'attribution des valeurs à la série doit être confirmée sur le PDF. Années 2000-2015 à sourcer (ACPR ou France Assureurs).",
+      "points": {
+        "2016": 1.9,
+        "2017": 1.8,
+        "2018": 1.8,
+        "2019": 1.5,
+        "2020": 1.3,
+        "2021": 1.3,
+        "2022": 1.9,
+        "2023": 2.6,
+        "2024": 2.6,
+        "2025": 2.6
+      },
+      "articles": [
+        5
+      ]
+    },
+    "fr.taux.oat10_serie": {
+      "libelle": "OAT 10 ans (moyenne annuelle, selon France Assureurs)",
+      "unite": "%",
+      "source": "FA_DC2025",
+      "localisation": "p.32 (graphique)",
+      "statut": "à vérifier",
+      "note": "Même réserve que la série précédente ; à recouper avec la Banque de France.",
+      "points": {
+        "2016": 0.5,
+        "2017": 0.8,
+        "2018": 0.8,
+        "2019": 0.1,
+        "2020": -0.1,
+        "2021": 0.0,
+        "2022": 1.7,
+        "2023": 3.0,
+        "2024": 3.0,
+        "2025": 3.4
+      },
+      "articles": [
+        5
+      ]
+    },
+    "fr.epargne.livret_a_taux": {
+      "libelle": "Taux du Livret A (changements récents)",
+      "unite": "%",
+      "source": "BDF_ER2025",
+      "localisation": "p.1",
+      "statut": "vérifié",
+      "note": "Le taux de 1,7 % recommandé en juillet 2026 n'est pas confirmé comme décision ministérielle (BDF_LA_2607). L'historique 2000-2022 est à sourcer.",
+      "points": {
+        "2023-02-01": 3.0,
+        "2025-02-01": 2.4,
+        "2025-08-01": 1.7,
+        "2026-02-01": 1.5
+      },
+      "articles": [
+        5
+      ]
+    },
+    "fr.prudentiel.scr_ratio_serie": {
+      "libelle": "Taux de couverture du SCR, marché français",
+      "unite": "%",
+      "source": "ACPR_AS181",
+      "localisation": "p.3",
+      "statut": "vérifié",
+      "note": "2015 : ACPR_RA2025 p.6. Années 2016-2023 à compléter.",
+      "points": {
+        "2015": 226,
+        "2024": 238,
+        "2025": 250
+      },
+      "articles": [
+        4
+      ]
+    },
+    "fr.placements.alloc_2024": {
+      "libelle": "Allocation après transparisation, fin 2024",
+      "unite": "% des placements",
+      "date_reference": "2024-12-31",
+      "source": "BDF_B266",
+      "localisation": "p.1 (tableau)",
+      "statut": "vérifié",
+      "points": {
+        "souverains": 19.8,
+        "dette_financiere": 26.3,
+        "dette_snf": 10.5,
+        "opc_residuels": 14.4,
+        "actions": 20.6,
+        "immobilisations": 1.7,
+        "autres": 6.8
+      },
+      "articles": [
+        1
+      ]
+    },
+    "fr.menages.detention_av_menage": {
+      "libelle": "Détention de l'assurance-vie selon le type de ménage",
+      "unite": "%",
+      "date_reference": "2021",
+      "source": "INSEE_RPM2024",
+      "localisation": "figure 2",
+      "statut": "vérifié",
+      "points": {
+        "personne seule": 35.7,
+        "famille monoparentale": 29.5,
+        "couple sans enfant": 49.0,
+        "couple avec enfants": 43.8,
+        "autre ménage": 35.1
+      },
+      "articles": [
+        5
+      ]
+    },
+    "fr.menages.detention_er_menage": {
+      "libelle": "Détention d'une épargne retraite selon le type de ménage",
+      "unite": "%",
+      "date_reference": "2021",
+      "source": "INSEE_RPM2024",
+      "localisation": "figure 2",
+      "statut": "vérifié",
+      "points": {
+        "personne seule": 10.0,
+        "famille monoparentale": 13.2,
+        "couple sans enfant": 19.4,
+        "couple avec enfants": 24.0,
+        "autre ménage": 18.5
+      },
+      "articles": [
+        5
+      ]
+    }
+  },
+  "regimes_historiques_fr": [
+    {
+      "periode": "2000-2011",
+      "nom": "L'âge d'or du fonds en euros",
+      "statut": "à vérifier",
+      "note": "Rendements et faits du document de cadrage (4,0 % à 5,3 %) non sourcés : série 2000-2015 à obtenir."
+    },
+    {
+      "periode": "2012-2021",
+      "nom": "Taux zéro et poussée des unités de compte",
+      "statut": "vérifié",
+      "faits": [
+        "Rendement 2021 : 1,3 % (FA_DC2025, p.32, à confirmer)"
+      ]
+    },
+    {
+      "periode": "2022-2024",
+      "nom": "Choc inflationniste et concurrence de l'épargne liquide",
+      "statut": "vérifié",
+      "faits": [
+        "Livret A à 3,0 % à partir du 1er février 2023 (BDF_ER2025)",
+        "Collecte nette sur supports en euros de -2,7 Md€ en 2024 (ACPR_AS179)"
+      ],
+      "note": "La décollecte euros de -27 Md€ en 2023 citée dans le cadrage est à vérifier."
+    },
+    {
+      "periode": "2025-2026",
+      "nom": "Collecte record et montée du PER",
+      "statut": "vérifié",
+      "faits": [
+        "Collecte nette record de 44 Md€ (ACPR_AS179)",
+        "Livret A à 2,4 % puis 1,7 % puis 1,5 % (BDF_ER2025)",
+        "Provisions PER de 136 Md€ (ACPR_AS179)"
+      ]
+    }
+  ],
+  "simulateur_solvabilite_ii": {
+    "avertissement": "Ces paramètres reprennent les hypothèses du document de cadrage. Ils servent à faire comprendre la mécanique d'un choc ; ce ne sont pas des sensibilités publiées par l'ACPR. Le ratio de départ est aligné sur le ratio publié (fr.prudentiel.scr_ratio).",
+    "statut": "paramètre pédagogique",
+    "point_de_depart": {
+      "scr_ratio_cle": "fr.prudentiel.scr_ratio",
+      "eof_base_100": 250,
+      "scr_base_100": 100,
+      "note": "Bilan normalisé (SCR = 100) pour ne pas afficher de montants non sourcés."
+    },
+    "chocs": [
+      {
+        "id": "IR_UP_250BPS",
+        "libelle": "Hausse des taux de 250 pb",
+        "delta_eof_pct_scr": -13.6,
+        "delta_scr_pct": -2.0,
+        "source_hypothese": "cadrage : -14,5 / -2,1 Md€ sur un SCR de 106,5"
+      },
+      {
+        "id": "EQUITY_CRASH_30PCT",
+        "libelle": "Baisse des actions de 30 %",
+        "delta_eof_pct_scr": -21.6,
+        "delta_scr_pct": -4.2,
+        "source_hypothese": "cadrage : -23,0 / -4,5 Md€ ; absorption de 80 % par la participation aux bénéfices"
+      },
+      {
+        "id": "NATCAT_MAJOR",
+        "libelle": "Catastrophe naturelle majeure",
+        "delta_eof_pct_scr": -4.7,
+        "delta_scr_pct": 3.9,
+        "source_hypothese": "cadrage : -5,0 / +4,2 Md€ ; 60 % repris par la réassurance et la CCR"
+      },
+      {
+        "id": "COMBINED_STRESS",
+        "libelle": "Choc combiné",
+        "delta_eof_pct_scr": -36.2,
+        "delta_scr_pct": 6.4,
+        "source_hypothese": "cadrage : -38,5 / +6,8 Md€"
+      }
+    ],
+    "seuils": {
+      "scr_pct": 100,
+      "mcr_note": "Le seuil MCR s'affichera sans valeur de départ tant que le ratio MCR n'est pas sourcé."
+    }
+  },
+  "ecarts_document_cadrage": [
+    {
+      "sujet": "Millésime",
+      "cadrage": "2023 (as_of_date 2023-12-31)",
+      "referentiel": "2025 (exercice clos au 31/12/2025)",
+      "commentaire": "Les données 2025 sont publiées par l'ACPR, la Banque de France et France Assureurs."
+    },
+    {
+      "sujet": "Cotisations totales FR",
+      "cadrage": "254,6 Md€",
+      "referentiel": "308,6 Md€ en 2025 (FA_DC2025)",
+      "commentaire": "Le chiffre du cadrage n'est rattaché à aucune source ; il ne correspond pas non plus à 2023 selon les ordres de grandeur ACPR."
+    },
+    {
+      "sujet": "Cotisations vie / non-vie FR",
+      "cadrage": "172,4 / 82,2 Md€",
+      "referentiel": "194,0 vie, 79,9 IARD, 89,1 santé + prévoyance tous organismes (2025)",
+      "commentaire": "Découpage à revoir : le cadrage ne distingue pas la santé-prévoyance."
+    },
+    {
+      "sujet": "PIB FR",
+      "cadrage": "2 822,5 Md€",
+      "referentiel": "2 991,1 Md€ en 2025 (INSEE)",
+      "commentaire": ""
+    },
+    {
+      "sujet": "Taux de pénétration FR",
+      "cadrage": "9,02 %",
+      "referentiel": "10,32 % (calcul 2025)",
+      "commentaire": ""
+    },
+    {
+      "sujet": "Placements FR",
+      "cadrage": "2 780 Md€",
+      "referentiel": "2 751,9 (FA), 2 819 (ACPR, assureurs), 3 109 (ACPR, avec fonds de pension), 2 853,4 (BdF comptes financiers)",
+      "commentaire": "Quatre périmètres publiés ; le référentiel les distingue."
+    },
+    {
+      "sujet": "Allocation d'actifs FR",
+      "cadrage": "souverains 31,5 %, corporate 34,2 %, actions 13,8 %, immobilier 7,1 %…",
+      "referentiel": "souverains 19,3 %, financier 26,0 %, SNF 10,3 %, actions 21,1 %, OPC résiduels 14,6 % (après transparisation, BdF)",
+      "commentaire": "Catégories du cadrage non conformes aux publications ; le schéma JSON doit adopter la nomenclature BdF."
+    },
+    {
+      "sujet": "Ratio SCR FR",
+      "cadrage": "247 %",
+      "referentiel": "250 % fin 2025, 238 % fin 2024 (ACPR)",
+      "commentaire": ""
+    },
+    {
+      "sujet": "Bilan prudentiel FR (BE, RM, EOF, SCR, MCR)",
+      "cadrage": "2 360 / 42 / 263 / 106,5 / 43 Md€",
+      "referentiel": "non publiés sous cette forme dans les sources lues",
+      "commentaire": "Remplacé par un bilan normalisé (SCR = 100) dans le simulateur."
+    },
+    {
+      "sujet": "Ratio MCR FR",
+      "cadrage": "611,6 %",
+      "referentiel": "non trouvé",
+      "commentaire": "à vérifier"
+    },
+    {
+      "sujet": "Ratio combiné non-vie FR",
+      "cadrage": "96,5 %",
+      "referentiel": "95,3 % en 2025, 96 % en 2024 (ACPR)",
+      "commentaire": ""
+    },
+    {
+      "sujet": "Collecte nette vie FR",
+      "cadrage": "2,4 Md€",
+      "referentiel": "44,0 Md€ en 2025 (ACPR, rachetables) ; 22,8 Md€ en 2024",
+      "commentaire": ""
+    },
+    {
+      "sujet": "Taux de rachat FR",
+      "cadrage": "4,8 %",
+      "referentiel": "4,4 % euros, 3,9 % UC en 2025 ; 4,8 % euros en 2024",
+      "commentaire": "Le 4,8 % du cadrage correspond au taux euros 2024."
+    },
+    {
+      "sujet": "Coût CatNat annuel FR",
+      "cadrage": "3,8 Md€",
+      "referentiel": "5,1 Md€ d'événements naturels en 2025 (FA) ; moyenne CatNat 2,52 Md€ sur 2016-2024 (CCR)",
+      "commentaire": "Distinguer événements naturels (grêle, tempête) et régime CatNat."
+    },
+    {
+      "sujet": "Taux de détention AV",
+      "cadrage": "38,5 %",
+      "referentiel": "41,0 % début 2021 (INSEE)",
+      "commentaire": ""
+    },
+    {
+      "sujet": "Concentration top 10 %",
+      "cadrage": "59 %",
+      "referentiel": "non trouvé",
+      "commentaire": "à vérifier (INSEE / BCE HFCS)"
+    },
+    {
+      "sujet": "Encours PER",
+      "cadrage": "115 Md€ (et 118,5 Md€)",
+      "referentiel": "136 Md€ de provisions PER (ACPR) ; 113,6 Md€ selon France Assureurs (non vérifié)",
+      "commentaire": "Préciser le périmètre."
+    },
+    {
+      "sujet": "Tableaux par décile (détention, encours moyens, allocations types)",
+      "cadrage": "FR / DE / NL",
+      "referentiel": "aucune source primaire identifiée",
+      "commentaire": "Exclus du référentiel."
+    },
+    {
+      "sujet": "FGAO",
+      "cadrage": "plafond 1 000 000 € par assuré ; accidents de la circulation et de la chasse",
+      "referentiel": "Le FGAO couvre, en cas de retrait d'agrément d'un assureur, la RC automobile et l'assurance dommages-ouvrage (ACPR)",
+      "commentaire": "Le cadrage confond l'indemnisation des victimes et la garantie en cas de défaillance."
+    },
+    {
+      "sujet": "Seuil RBC américain",
+      "cadrage": "« Authorized Control Level fixé à 200 % »",
+      "referentiel": "Les ratios RBC s'expriment en % de l'ACL ; les interventions commencent sous 200 %, la prise de contrôle obligatoire sous 70 % (NAIC)",
+      "commentaire": "Erreur de concept dans le cadrage : l'ACL est la base (100 %), pas le seuil."
+    },
+    {
+      "sujet": "Ratio RBC US",
+      "cadrage": "425,2 %",
+      "referentiel": "885 % agrégé vie, médiane 1 016 % (NAIC, 2025)",
+      "commentaire": "Ratios TAC/ACL."
+    },
+    {
+      "sujet": "Placements Allemagne",
+      "cadrage": "1 380 Md€",
+      "referentiel": "environ 1 900 Md€ en 2024 (GDV, d'après BaFin)",
+      "commentaire": ""
+    },
+    {
+      "sujet": "Cotisations Allemagne",
+      "cadrage": "224,2 Md€",
+      "referentiel": "237,9 Md€ en 2024 (GDV, d'après BaFin)",
+      "commentaire": ""
+    },
+    {
+      "sujet": "Ratio SCR Allemagne",
+      "cadrage": "302,2 %",
+      "referentiel": "non trouvé",
+      "commentaire": "à vérifier (BaFin)"
+    },
+    {
+      "sujet": "Pays-Bas : encours 1 810 Md€ incluant fonds de pension",
+      "cadrage": "175,8 % du PIB",
+      "referentiel": "non trouvé",
+      "commentaire": "Mélange de périmètres assureurs / fonds de pension ; à reconstruire depuis la DNB."
+    },
+    {
+      "sujet": "Garantie Pays-Bas (Opvangregeling, 200 000 €)",
+      "cadrage": "—",
+      "referentiel": "non vérifié",
+      "commentaire": "Le schéma de garantie néerlandais est à vérifier."
+    },
+    {
+      "sujet": "Garantie Allemagne « Medikamenten-Garantiefonds »",
+      "cadrage": "—",
+      "referentiel": "dénomination non retrouvée",
+      "commentaire": "Le fonds de sécurité de la PKV est Medicator AG ; à vérifier."
+    },
+    {
+      "sujet": "Classements de groupes FR / DE / NL / US",
+      "cadrage": "parts de marché par groupe",
+      "referentiel": "non vérifiés",
+      "commentaire": "À reconstruire depuis les SFCR / rapports annuels des groupes ou l'ACPR."
+    },
+    {
+      "sujet": "Sinistralité climatique US",
+      "cadrage": "112 Md$",
+      "referentiel": "environ 100 Md$ en 2025 (NAIC)",
+      "commentaire": ""
+    }
+  ]
+}
