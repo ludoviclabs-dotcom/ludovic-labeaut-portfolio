@@ -29,7 +29,7 @@ Les écarts entre catégories socioprofessionnelles sont plus marqués encore. L
 
 L'épargne retraite est encore plus sélective : très répandue chez les professions libérales et les indépendants, qui ont longtemps bénéficié des contrats « Madelin », elle reste marginale chez les employés et les ouvriers.
 
-### Une concentration des encours à documenter
+### Ce que la détention ne dit pas
 
 La détention dit qui possède un contrat, pas combien il y a dessus. Les encours sont nettement plus concentrés que la détention : les contrats des ménages modestes servent d'épargne de précaution, ceux des ménages aisés d'instrument de placement et de transmission, grâce à la fiscalité de l'[[990i|article 990 I du Code général des impôts]].
 

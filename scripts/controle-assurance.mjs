@@ -26,7 +26,7 @@ const DOS = path.join(ROOT, "public", "dossiers", "assurance");
 const SRC = path.join(ROOT, "contenu", "assurance", "articles");
 
 /** Mentions de travail qui ne doivent jamais atteindre le lecteur. */
-export const INTERDITS = /à vérifier|a verifier|à sourcer|à confirmer|à compléter|à extraire|à recouper|non sourcé|pas encore sourcé|lu dans un résumé|lue dans un résumé|URL à confirmer|AVerifier/i;
+export const INTERDITS = /à vérifier|a verifier|à sourcer|à confirmer|à compléter|à extraire|à recouper|à documenter|à préciser|à définir|à rédiger|TODO|TBD|non sourcé|pas encore sourcé|lu dans un résumé|lue dans un résumé|URL à confirmer|AVerifier/i;
 
 const REF = JSON.parse(await readFile(path.join(DOS, "donnees", "referentiel-assurance-2025.json"), "utf8"));
 const GLO = JSON.parse(await readFile(path.join(DOS, "donnees", "glossaire.json"), "utf8"));
