@@ -51,6 +51,7 @@ const BLOCKS = [
   { id: "Robotique & marchés", intro: "Chaîne de valeur, volumes, valorisations : les données d'un marché en formation." },
   { id: "Quantique & industrie", intro: "Calcul, capteurs, cryptographie post-quantique : ce qui est prouvé, ce qui est promis, et qui contrôle la filière." },
   { id: "Nutraceutique & santé", intro: "Ingrédients, marges, preuves cliniques, règles européennes : une industrie de plus de 3 milliards d'euros, lue avec ses sources." },
+  { id: "Assurance & épargne", intro: "Bilans, règles prudentielles, réassurance, épargnants : l'assurance lue comme un investisseur, un auditeur ou un régulateur." },
 ];
 
 // Séries d'articles : un dossier Dropbox par série, fichiers « Article N — Titre.md ».
@@ -75,6 +76,31 @@ const SERIES = [
 // (le premier par défaut) ; static : chiffre clé qui n'est pas une quantité (pas de décompte animé).
 // photo : image de couverture, déclarée dans scripts/photos-libres.json (groupe « dossiers », npm run photos),
 // qui porte aussi son crédit ; scene : planche filaire affichée dans les marges des grands écrans.
+// Dossier « L'assurance » : chiffres clés et couverture lus dans son référentiel unique, pour ne jamais diverger de la page.
+const AS_REF = JSON.parse(readFileSync(path.join(ROOT, "public", "dossiers", "assurance", "donnees", "referentiel-assurance-2025.json"), "utf8"));
+const asVal = (cle) => {
+  const i = AS_REF.indicateurs[cle];
+  if (!i || i.statut !== "vérifié" || i.valeur == null) throw new Error(`Référentiel assurance : ${cle} absent ou non vérifié.`);
+  return i.valeur;
+};
+const asFmt = (v, unite = "") =>
+  new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(v).replace(/[\u00a0\u202f ]/g, "\u202f") + (unite ? `\u202f${unite}` : "");
+const AS_ALLOC = [
+  ["Dette financière", "dette_financiere"],
+  ["Actions", "actions"],
+  ["Dette souveraine", "souverains"],
+  ["OPC non transparisés", "opc_residuels"],
+  ["Dette non financière", "dette_snf"],
+  ["Autres", "autres"],
+  ["Immobilier", "immobilisations"],
+].map(([label, k], i) => ({
+  label,
+  share: asVal(`fr.placements.alloc.${k}`),
+  shareLabel: asFmt(asVal(`fr.placements.alloc.${k}`)),
+  evo: asFmt(AS_REF.series["fr.placements.alloc_2024"].points[k], "%"),
+  highlight: i === 0,
+}));
+
 const DOSSIERS = [
   {
     block: "Robotique & marchés",
@@ -213,6 +239,33 @@ const DOSSIERS = [
         { label: "Nutrition spécialisée", share: 6, evo: "+ 4 %" },
         { label: "Parapharmacie", share: 5, evo: "n. c." },
       ],
+    },
+  },
+  {
+    // Dossier assemblé par scripts/build-assurance.mjs (npm run assurance) depuis contenu/assurance/.
+    block: "Assurance & épargne",
+    href: "/dossiers/assurance",
+    title: "L'assurance en France : poids, règles et risques",
+    standfirst:
+      "Inversion du cycle, placements, acteurs, réassurance et CatNat, Solvabilité II, RBC et IFRS 17, détenteurs de l'assurance-vie, comparaison France, Allemagne, États-Unis, perspectives : sept articles et vingt-cinq figures, où chaque chiffre ouvre sa source primaire.",
+    meta: `Millésime ${AS_REF.meta.millesime} · 7 articles · 25 figures · conçu avec Claude`,
+    badge: "25 figures",
+    scene: "mesh",
+    kpis: [
+      { value: asFmt(asVal("fr.prudentiel.scr_ratio"), "%"), label: "de taux de couverture du SCR pour le marché français fin 2025, selon l'ACPR" },
+      { value: asFmt(asVal("fr.placements.fa_total"), "Md€"), label: "de placements gérés par les assureurs fin 2025, selon France Assureurs" },
+      { value: asFmt(asVal("fr.vie.collecte_nette_acpr"), "Md€"), label: "de collecte nette en assurance-vie en 2025, au plus haut de la série de l'ACPR" },
+    ],
+    chapters: ["Poids économique", "Acteurs & distribution", "Réassurance", "Règles prudentielles", "Épargnants", "Comparaison internationale", "Perspectives"],
+    // Couverture dessinée en code : allocation des placements après transparisation (figure de l'article 1).
+    cover: {
+      kind: "bars",
+      caption: "Placements des assureurs après transparisation",
+      legend: ["Part fin 2025", "fin 2024"],
+      label: `Allocation des placements des assureurs français après transparisation, fin 2025 : ${AS_ALLOC.map((b) => `${b.label.replace(/^(\p{Lu})(?!\p{Lu})/u, (c) => c.toLowerCase())} ${b.shareLabel} %`).join(", ")}`,
+      highlight: asFmt(asVal("fr.placements.alloc.obligations_total"), "%"),
+      note: `Obligations : ${asFmt(asVal("fr.placements.alloc.obligations_total"), "%")} des placements · Banque de France, Bulletin n°266/3`,
+      bars: AS_ALLOC,
     },
   },
 ];
@@ -633,7 +686,7 @@ function barsSvg({ caption, legend, label, highlight, note, bars }) {
                   return [
                     `<text class="cover__lane" x="${x0}" y="${y + 4}">${escapeHtml(b.label)}</text>`,
                     `<rect class="cover__bar${b.highlight ? " cover__bar--hl" : ""}" style="--i:${i}" x="${xBar}" y="${y - 8}" width="${f(width(b.share))}" height="14"/>`,
-                    `<text class="cover__value" x="${f(xBar + width(b.share) + 8)}" y="${y + 4}">${b.share} %</text>`,
+                    `<text class="cover__value" x="${f(xBar + width(b.share) + 8)}" y="${y + 4}">${b.shareLabel ?? b.share} %</text>`,
                     `<text class="cover__date" x="${xEnd}" y="${y + 4}" text-anchor="end">${escapeHtml(b.evo)}</text>`,
                   ].join("");
                 })
@@ -767,7 +820,7 @@ ${body}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publications — Ludovic Labeaut</title>
-  <meta name="description" content="Lignes de force : ${notes.length} notes d'analyse et ${dossierCount} de Ludovic Labeaut — géopolitique, géoéconomie, banques centrales, defense-tech, IA, robotique, quantique et nutraceutique, sourcés et datés.">
+  <meta name="description" content="Lignes de force : ${notes.length} notes d'analyse et ${dossierCount} de Ludovic Labeaut — géopolitique, géoéconomie, banques centrales, defense-tech, IA, robotique, quantique, nutraceutique et assurance, sourcés et datés.">
   <meta name="theme-color" content="#0b0c0e">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   ${alternates("/publications").split("\n").join("\n  ")}

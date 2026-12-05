@@ -1,0 +1,1183 @@
+{
+  "meta": {
+    "titre": "Glossaire du dossier « L'assurance »",
+    "version": "0.1.0",
+    "date": "2026-12-04",
+    "nb_termes": 81,
+    "usage": "Les chiffres sont écrits sous la forme {{clé}} et résolus depuis le référentiel à l'affichage. Chaque entrée alimente une note de marge. Les entrées dotées d'une fiche_decryptage alimentent aussi le tiroir KPI (format en 3 lignes du document de cadrage). Les chiffres cités dans les fiches doivent être appelés par les cles_referentiel, pas recopiés.",
+    "avertissement": "Les définitions relèvent de la connaissance réglementaire et technique."
+  },
+  "categories": [
+    "Acteurs et distribution",
+    "Assurance-vie et épargne",
+    "Comptabilité",
+    "International",
+    "Prudentiel et supervision",
+    "Risques",
+    "Réassurance et catastrophes",
+    "Technique et rentabilité",
+    "Économie de l'assurance"
+  ],
+  "termes": [
+    {
+      "id": "inversion-cycle",
+      "terme": "Inversion du cycle de production",
+      "categorie": "Économie de l'assurance",
+      "definition": "L'assureur encaisse la prime avant de connaître, et a fortiori de payer, le coût du risque qu'il couvre. Il vend donc un produit dont le prix de revient n'est connu qu'après coup, parfois des années plus tard.",
+      "articles": [
+        1
+      ],
+      "equivalents": {
+        "en": "Inverted production cycle"
+      },
+      "voir_aussi": [
+        "provisions-techniques",
+        "float"
+      ]
+    },
+    {
+      "id": "float",
+      "terme": "Trésorerie technique (float)",
+      "categorie": "Économie de l'assurance",
+      "definition": "Somme des primes encaissées et pas encore reversées en sinistres ou prestations. L'assureur la place en attendant ; c'est la source de son rôle d'investisseur institutionnel.",
+      "articles": [
+        1
+      ],
+      "equivalents": {
+        "en": "Float"
+      },
+      "voir_aussi": [
+        "inversion-cycle"
+      ]
+    },
+    {
+      "id": "prime-emise-acquise",
+      "terme": "Prime émise, prime acquise",
+      "categorie": "Économie de l'assurance",
+      "definition": "La prime émise est facturée sur l'exercice ; la prime acquise correspond à la part de couverture effectivement écoulée. La différence alimente la provision pour primes non acquises.",
+      "articles": [
+        1
+      ],
+      "equivalents": {
+        "en": "Written / earned premium"
+      }
+    },
+    {
+      "id": "taux-penetration",
+      "terme": "Taux de pénétration",
+      "categorie": "Économie de l'assurance",
+      "definition": "Rapport entre les cotisations collectées dans un pays et son PIB. Il mesure le poids de l'assurance dans l'économie.",
+      "articles": [
+        1,
+        6
+      ],
+      "equivalents": {
+        "en": "Insurance penetration"
+      },
+      "fiche_decryptage": {
+        "ce_que_ca_mesure": "Les cotisations d'une année rapportées au PIB de la même année.",
+        "comment_l_interpreter": "Plus il est élevé, plus l'assurance occupe une place importante dans la dépense des ménages et des entreprises ; en France, l'assurance-vie, qui est surtout un produit d'épargne, le tire vers le haut.",
+        "point_de_vigilance": "Le chiffre dépend du périmètre des cotisations retenu (France Assureurs, ACPR) et ne se compare entre pays que sur une source homogène."
+      },
+      "cles_referentiel": [
+        "fr.marche.taux_penetration",
+        "fr.marche.cotisations_total",
+        "fr.macro.pib_nominal"
+      ]
+    },
+    {
+      "id": "densite",
+      "terme": "Densité d'assurance",
+      "categorie": "Économie de l'assurance",
+      "definition": "Cotisations par habitant. Elle complète le taux de pénétration en neutralisant la taille de l'économie.",
+      "articles": [
+        6
+      ],
+      "equivalents": {
+        "en": "Insurance density"
+      }
+    },
+    {
+      "id": "transparisation",
+      "terme": "Transparisation (mise en transparence)",
+      "categorie": "Économie de l'assurance",
+      "definition": "Méthode qui remplace la détention d'un fonds (OPC) par les titres que ce fonds détient. Elle révèle l'exposition réelle d'un portefeuille, par exemple aux actions ou à la dette souveraine.",
+      "articles": [
+        1
+      ],
+      "equivalents": {
+        "en": "Look-through"
+      },
+      "cles_referentiel": [
+        "fr.placements.alloc.opc_residuels"
+      ]
+    },
+    {
+      "id": "plus-value-latente",
+      "terme": "Plus ou moins-value latente",
+      "categorie": "Économie de l'assurance",
+      "definition": "Écart entre la valeur de marché d'un actif et sa valeur comptable, tant que l'actif n'est pas vendu. La remontée des taux a créé des moins-values latentes sur les obligations achetées à taux bas.",
+      "articles": [
+        1,
+        4
+      ],
+      "equivalents": {
+        "en": "Unrealised gain / loss"
+      },
+      "fiche_decryptage": {
+        "ce_que_ca_mesure": "L'écart entre ce que vaut aujourd'hui le portefeuille et ce qu'il a coûté.",
+        "comment_l_interpreter": "Une moins-value latente sur obligations n'est une perte que si le titre est vendu avant l'échéance.",
+        "point_de_vigilance": "Des rachats massifs forceraient des ventes et transformeraient ces moins-values en pertes."
+      },
+      "cles_referentiel": [
+        "fr.placements.pvl_totales",
+        "fr.placements.pvl_souverains"
+      ]
+    },
+    {
+      "id": "investisseur-institutionnel",
+      "terme": "Investisseur institutionnel",
+      "categorie": "Économie de l'assurance",
+      "definition": "Organisme qui place pour compte de tiers des montants importants sur longue période : assureurs, fonds de pension, caisses de retraite. Les assureurs français figurent parmi les premiers détenteurs de dette publique et d'entreprise.",
+      "articles": [
+        1
+      ],
+      "equivalents": {
+        "en": "Institutional investor"
+      },
+      "cles_referentiel": [
+        "fr.placements.acpr_total"
+      ]
+    },
+    {
+      "id": "provisions-techniques",
+      "terme": "Provisions techniques",
+      "categorie": "Technique et rentabilité",
+      "definition": "Montants inscrits au passif pour faire face aux engagements envers les assurés : sinistres à payer, primes non acquises, provisions mathématiques en vie. Elles représentent l'essentiel du passif d'un assureur.",
+      "articles": [
+        1,
+        4
+      ],
+      "equivalents": {
+        "en": "Technical provisions"
+      },
+      "voir_aussi": [
+        "best-estimate",
+        "provision-mathematique"
+      ]
+    },
+    {
+      "id": "provision-mathematique",
+      "terme": "Provision mathématique",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "En assurance-vie, valeur actuelle des engagements de l'assureur diminuée de celle des engagements de l'assuré. Pour un contrat d'épargne, elle correspond pour l'essentiel à l'épargne acquise.",
+      "articles": [
+        5
+      ],
+      "equivalents": {
+        "en": "Mathematical reserve"
+      },
+      "cles_referentiel": [
+        "fr.vie.provisions_mathematiques"
+      ]
+    },
+    {
+      "id": "sp",
+      "terme": "Ratio sinistres à primes (S/P)",
+      "categorie": "Technique et rentabilité",
+      "definition": "Charge des sinistres rapportée aux primes acquises. C'est le cœur de la rentabilité technique en assurance dommages.",
+      "articles": [
+        1
+      ],
+      "sigle": "S/P",
+      "equivalents": {
+        "en": "Loss ratio"
+      },
+      "fiche_decryptage": {
+        "ce_que_ca_mesure": "La part de chaque euro de prime consommée par les sinistres.",
+        "comment_l_interpreter": "Il doit laisser assez de place aux frais : avec 25 points de frais, un S/P au-delà de 75 % rend la branche déficitaire avant produits financiers.",
+        "point_de_vigilance": "Les sinistres longs (responsabilité, corporel) rendent le S/P de l'année provisoire : il est révisé à mesure que les dossiers se clôturent."
+      },
+      "cles_referentiel": [
+        "fr.nonvie.sp_2024",
+        "us.pc.sp"
+      ],
+      "voir_aussi": [
+        "ratio-combine"
+      ]
+    },
+    {
+      "id": "ratio-frais",
+      "terme": "Ratio de frais",
+      "categorie": "Technique et rentabilité",
+      "definition": "Frais d'acquisition et d'administration rapportés aux primes. Il dépend fortement du canal de distribution.",
+      "articles": [
+        1,
+        2
+      ],
+      "equivalents": {
+        "en": "Expense ratio"
+      }
+    },
+    {
+      "id": "ratio-combine",
+      "terme": "Ratio combiné",
+      "categorie": "Technique et rentabilité",
+      "definition": "Somme du ratio sinistres à primes et du ratio de frais. Sous 100 %, l'activité d'assurance est bénéficiaire avant produits financiers ; au-dessus, elle perd de l'argent sur la souscription.",
+      "articles": [
+        1,
+        6
+      ],
+      "equivalents": {
+        "en": "Combined ratio"
+      },
+      "fiche_decryptage": {
+        "ce_que_ca_mesure": "Ce que coûtent sinistres et frais pour 100 € de primes.",
+        "comment_l_interpreter": "Sous 100 % : bénéfice technique. Au-dessus : perte technique, que seuls les produits financiers peuvent compenser.",
+        "point_de_vigilance": "Comparer des ratios nets ou bruts de réassurance, sur un même périmètre ; la médiane européenne et l'agrégat national ne se lisent pas de la même façon."
+      },
+      "cles_referentiel": [
+        "fr.nonvie.ratio_combine",
+        "eu.nonvie.ratio_combine_median",
+        "us.pc.ratio_combine"
+      ],
+      "voir_aussi": [
+        "sp",
+        "ratio-frais"
+      ]
+    },
+    {
+      "id": "resultat-technique",
+      "terme": "Résultat technique",
+      "categorie": "Technique et rentabilité",
+      "definition": "Résultat de l'activité d'assurance proprement dite (primes moins sinistres, frais et variations de provisions), avant le résultat des placements non affectés.",
+      "articles": [
+        1
+      ]
+    },
+    {
+      "id": "mutualisation",
+      "terme": "Mutualisation",
+      "categorie": "Technique et rentabilité",
+      "definition": "Principe de partage du coût des sinistres de quelques-uns entre tous les assurés d'un même portefeuille. La loi des grands nombres rend le coût total prévisible même si chaque sinistre ne l'est pas.",
+      "articles": [
+        1,
+        7
+      ],
+      "equivalents": {
+        "en": "Risk pooling"
+      },
+      "voir_aussi": [
+        "demutualisation"
+      ]
+    },
+    {
+      "id": "fonds-euros",
+      "terme": "Fonds en euros",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "Support d'assurance-vie dont le capital est garanti par l'assureur. Il est investi surtout en obligations et revalorisé chaque année ; les intérêts acquis le sont définitivement (effet cliquet).",
+      "articles": [
+        5
+      ],
+      "equivalents": {
+        "en": "Euro fund (capital-guaranteed)"
+      },
+      "fiche_decryptage": {
+        "ce_que_ca_mesure": "Le rendement servi aux épargnants sur l'épargne garantie.",
+        "comment_l_interpreter": "Il suit avec retard les taux obligataires, car le portefeuille se renouvelle lentement ; la PPB permet de lisser.",
+        "point_de_vigilance": "Quand les taux montent vite, le fonds en euros rend moins que les placements neufs : risque d'arbitrages et de rachats."
+      },
+      "cles_referentiel": [
+        "fr.vie.rendement_fonds_euros_acpr",
+        "fr.vie.rendement_fonds_euros_serie"
+      ],
+      "voir_aussi": [
+        "effet-cliquet",
+        "ppb",
+        "unite-de-compte"
+      ]
+    },
+    {
+      "id": "unite-de-compte",
+      "terme": "Unité de compte (UC)",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "Support d'assurance-vie adossé à des actifs financiers (fonds, actions, immobilier). La valeur n'est pas garantie : l'épargnant porte le risque de marché.",
+      "articles": [
+        5
+      ],
+      "sigle": "UC",
+      "equivalents": {
+        "en": "Unit-linked"
+      },
+      "cles_referentiel": [
+        "fr.vie.part_uc_cotisations_fa",
+        "fr.vie.provisions_uc"
+      ]
+    },
+    {
+      "id": "effet-cliquet",
+      "terme": "Effet cliquet",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "Mécanisme par lequel les intérêts crédités sur un fonds en euros sont définitivement acquis et ne peuvent plus être repris.",
+      "articles": [
+        5
+      ]
+    },
+    {
+      "id": "ppb",
+      "terme": "Provision pour participation aux bénéfices (PPB / PPE)",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "Réserve dans laquelle l'assureur met de côté une part des bénéfices dus aux assurés, qu'il doit leur redistribuer dans un délai fixé par la réglementation. Elle sert à lisser le rendement des fonds en euros et absorbe une partie des chocs. Dans les publications, PPB et PPE désignent la même réserve.",
+      "articles": [
+        4,
+        5
+      ],
+      "sigle": "PPB",
+      "equivalents": {
+        "en": "Policyholder profit-sharing reserve"
+      },
+      "fiche_decryptage": {
+        "ce_que_ca_mesure": "Le « coussin » de rendement déjà gagné mais pas encore distribué.",
+        "comment_l_interpreter": "Plus elle est élevée par rapport aux encours en euros, plus l'assureur peut soutenir ses taux servis si les marchés se retournent.",
+        "point_de_vigilance": "Elle appartient aux assurés : la puiser n'est pas gratuit, et Solvabilité II ne la reconnaît comme fonds propres que partiellement."
+      },
+      "cles_referentiel": [
+        "fr.vie.ppb",
+        "fr.vie.ppb_ratio_euros"
+      ]
+    },
+    {
+      "id": "rachat",
+      "terme": "Rachat",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "Retrait de tout ou partie de l'épargne d'un contrat d'assurance-vie avant son terme. Le taux de rachat rapporte les rachats de l'année aux provisions du début d'année.",
+      "articles": [
+        4,
+        5
+      ],
+      "equivalents": {
+        "en": "Surrender"
+      },
+      "fiche_decryptage": {
+        "ce_que_ca_mesure": "La part de l'épargne retirée dans l'année.",
+        "comment_l_interpreter": "Un taux stable autour de 4 à 5 % reflète les besoins courants des épargnants ; une hausse brutale signale des arbitrages vers des placements concurrents.",
+        "point_de_vigilance": "Un mouvement de rachats massif est le risque de liquidité central des assureurs-vie."
+      },
+      "cles_referentiel": [
+        "fr.vie.taux_rachat_euros",
+        "fr.vie.taux_rachat_uc"
+      ]
+    },
+    {
+      "id": "collecte-nette",
+      "terme": "Collecte nette",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "Cotisations encaissées moins prestations versées (rachats, décès, échéances). Elle mesure l'argent frais qui entre réellement dans les contrats.",
+      "articles": [
+        5
+      ],
+      "equivalents": {
+        "en": "Net inflows"
+      },
+      "cles_referentiel": [
+        "fr.vie.collecte_nette_acpr",
+        "fr.vie.collecte_nette_euros",
+        "fr.vie.collecte_nette_uc"
+      ]
+    },
+    {
+      "id": "arbitrage",
+      "terme": "Arbitrage",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "Transfert d'épargne d'un support à un autre au sein d'un même contrat (par exemple du fonds en euros vers les UC), sans sortie d'argent du contrat.",
+      "articles": [
+        5
+      ]
+    },
+    {
+      "id": "per",
+      "terme": "Plan d'épargne retraite (PER)",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "Produit d'épargne retraite créé par la loi Pacte de 2019, dont les versements volontaires sont déductibles du revenu imposable dans certaines limites. La version assurantielle est un contrat d'assurance de groupe.",
+      "articles": [
+        5
+      ],
+      "sigle": "PER",
+      "equivalents": {
+        "en": "Retirement savings plan"
+      },
+      "cles_referentiel": [
+        "fr.retraite.per_provisions",
+        "fr.retraite.per_collecte_nette"
+      ]
+    },
+    {
+      "id": "990i",
+      "terme": "Article 990 I du CGI",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "Régime fiscal des capitaux d'assurance-vie transmis au décès pour les versements effectués avant 70 ans, avec un abattement par bénéficiaire. Il fait de l'assurance-vie un outil de transmission.",
+      "articles": [
+        5
+      ],
+      "reference_juridique": "Code général des impôts, art. 990 I"
+    },
+    {
+      "id": "livret-a",
+      "terme": "Livret A",
+      "categorie": "Assurance-vie et épargne",
+      "definition": "Livret d'épargne réglementée, liquide, défiscalisé et garanti par l'État, dont le taux est fixé par le ministre sur recommandation de la Banque de France. Il est le principal concurrent du fonds en euros pour l'épargne de précaution.",
+      "articles": [
+        5
+      ],
+      "cles_referentiel": [
+        "fr.epargne.livret_a_taux",
+        "fr.epargne.livret_a_encours"
+      ]
+    },
+    {
+      "id": "cedante",
+      "terme": "Cédante",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Assureur qui transfère (cède) une partie de ses risques à un réassureur.",
+      "articles": [
+        3
+      ],
+      "equivalents": {
+        "en": "Ceding company"
+      }
+    },
+    {
+      "id": "retrocession",
+      "terme": "Rétrocession",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Réassurance des réassureurs : un réassureur cède à son tour une partie des risques qu'il a acceptés.",
+      "articles": [
+        3
+      ],
+      "equivalents": {
+        "en": "Retrocession"
+      }
+    },
+    {
+      "id": "quote-part",
+      "terme": "Quote-part",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Traité proportionnel par lequel l'assureur cède un pourcentage fixe de toutes ses primes et de tous ses sinistres d'un portefeuille. Le réassureur reverse une commission pour couvrir les frais d'acquisition.",
+      "articles": [
+        3
+      ],
+      "equivalents": {
+        "en": "Quota share"
+      },
+      "voir_aussi": [
+        "excedent-de-plein"
+      ]
+    },
+    {
+      "id": "excedent-de-plein",
+      "terme": "Excédent de plein",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Traité proportionnel où l'assureur conserve chaque risque jusqu'à un montant (le plein) et cède le surplus, dans une proportion qui varie selon la taille du risque.",
+      "articles": [
+        3
+      ],
+      "equivalents": {
+        "en": "Surplus treaty"
+      }
+    },
+    {
+      "id": "xs",
+      "terme": "Excédent de sinistre (XS)",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Traité non proportionnel : le réassureur paie la part de chaque sinistre (ou de chaque événement) qui dépasse un seuil, la priorité, dans la limite d'un plafond, la portée.",
+      "articles": [
+        3
+      ],
+      "sigle": "XS",
+      "equivalents": {
+        "en": "Excess of loss"
+      },
+      "voir_aussi": [
+        "priorite-portee",
+        "stop-loss"
+      ]
+    },
+    {
+      "id": "priorite-portee",
+      "terme": "Priorité et portée",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Dans un traité en excédent de sinistre, la priorité est le montant que l'assureur garde à sa charge ; la portée est le montant maximal que le réassureur prend en charge au-delà. On écrit par exemple « 50 XS 10 » : 50 de portée au-delà d'une priorité de 10.",
+      "articles": [
+        3
+      ],
+      "equivalents": {
+        "en": "Retention and limit"
+      }
+    },
+    {
+      "id": "stop-loss",
+      "terme": "Stop-loss (excédent de perte annuelle)",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Traité non proportionnel qui protège le résultat annuel d'un portefeuille : le réassureur intervient si le ratio sinistres à primes de l'année dépasse un seuil.",
+      "articles": [
+        3
+      ],
+      "equivalents": {
+        "en": "Stop loss"
+      }
+    },
+    {
+      "id": "reconstitution",
+      "terme": "Reconstitution de garantie",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Rétablissement de la portée d'un traité en excédent de sinistre après un sinistre, en général contre une prime supplémentaire.",
+      "articles": [
+        3
+      ],
+      "equivalents": {
+        "en": "Reinstatement"
+      }
+    },
+    {
+      "id": "catnat",
+      "terme": "Régime des catastrophes naturelles (CatNat)",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Garantie obligatoire, incluse dans les contrats dommages, qui couvre les dommages matériels dus à un événement naturel d'intensité anormale reconnu par arrêté interministériel. Elle est financée par une surprime à taux unique et réassurée par la CCR avec la garantie de l'État.",
+      "articles": [
+        3
+      ],
+      "equivalents": {
+        "en": "French natural catastrophe scheme"
+      },
+      "fiche_decryptage": {
+        "ce_que_ca_mesure": "Le coût des sinistres reconnus catastrophe naturelle et l'équilibre du régime.",
+        "comment_l_interpreter": "Le régime repose sur la solidarité nationale : même taux de surprime partout, quelle que soit l'exposition.",
+        "point_de_vigilance": "La sécheresse (retrait-gonflement des argiles) a fait dériver les coûts ; la surprime est passée de {{fr.catnat.surprime_taux_avant}} % à {{fr.catnat.surprime_taux}} % en 2025."
+      },
+      "cles_referentiel": [
+        "fr.catnat.surprime_taux",
+        "fr.catnat.cout_moyen_2016_2024",
+        "fr.catnat.sp_2016_2024"
+      ],
+      "reference_juridique": "Code des assurances, art. L.125-1 et suivants"
+    },
+    {
+      "id": "surprime-catnat",
+      "terme": "Surprime CatNat",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Pourcentage appliqué à la prime des garanties dommages pour financer le régime des catastrophes naturelles.",
+      "articles": [
+        3
+      ],
+      "cles_referentiel": [
+        "fr.catnat.surprime_taux",
+        "fr.catnat.surprime_taux_avant"
+      ]
+    },
+    {
+      "id": "ccr",
+      "terme": "Caisse centrale de réassurance (CCR)",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Réassureur public détenu par l'État, qui offre aux assureurs une réassurance des catastrophes naturelles illimitée grâce à la garantie de l'État.",
+      "articles": [
+        3
+      ],
+      "sigle": "CCR",
+      "cles_referentiel": [
+        "fr.catnat.part_ccr_moyenne"
+      ]
+    },
+    {
+      "id": "rga",
+      "terme": "Retrait-gonflement des argiles (RGA)",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Mouvements des sols argileux qui se rétractent en période sèche et gonflent en période humide, fissurant les maisons. C'est la première cause de coût du régime CatNat lors des années de sécheresse.",
+      "articles": [
+        3,
+        7
+      ],
+      "sigle": "RGA",
+      "equivalents": {
+        "en": "Clay shrink-swell (subsidence)"
+      },
+      "cles_referentiel": [
+        "fr.catnat.maisons_rga",
+        "fr.catnat.cout_2022"
+      ]
+    },
+    {
+      "id": "cat-bond",
+      "terme": "Obligation catastrophe (cat bond)",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Obligation dont le remboursement du capital est annulé, en tout ou partie, si une catastrophe définie à l'avance se produit. Elle transfère le risque vers les investisseurs des marchés financiers.",
+      "articles": [
+        3
+      ],
+      "equivalents": {
+        "en": "Catastrophe bond"
+      },
+      "voir_aussi": [
+        "ils"
+      ]
+    },
+    {
+      "id": "ils",
+      "terme": "Insurance-linked securities (ILS)",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Ensemble des instruments financiers qui transfèrent un risque d'assurance vers les marchés de capitaux : cat bonds, réassurance collatéralisée, side-cars.",
+      "articles": [
+        3
+      ],
+      "sigle": "ILS"
+    },
+    {
+      "id": "captive",
+      "terme": "Captive",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Société d'assurance ou de réassurance détenue par un groupe non assureur (ou par un assureur) pour couvrir ses propres risques.",
+      "articles": [
+        3
+      ]
+    },
+    {
+      "id": "parametrique",
+      "terme": "Assurance paramétrique",
+      "categorie": "Réassurance et catastrophes",
+      "definition": "Assurance qui verse un montant convenu dès qu'un indice objectif franchit un seuil (vitesse du vent, hauteur de pluie, magnitude), sans expertise du dommage réel.",
+      "articles": [
+        3,
+        7
+      ],
+      "equivalents": {
+        "en": "Parametric insurance"
+      }
+    },
+    {
+      "id": "protection-gap",
+      "terme": "Écart de protection (protection gap)",
+      "categorie": "Risques",
+      "definition": "Part des pertes économiques qui n'est pas couverte par l'assurance. Il est particulièrement élevé pour les catastrophes naturelles.",
+      "articles": [
+        6,
+        7
+      ],
+      "equivalents": {
+        "en": "Protection gap"
+      }
+    },
+    {
+      "id": "acpr",
+      "terme": "Autorité de contrôle prudentiel et de résolution (ACPR)",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Autorité adossée à la Banque de France qui agrée et contrôle les banques et les organismes d'assurance, y compris leurs pratiques commerciales, et dispose de pouvoirs de résolution.",
+      "articles": [
+        4
+      ],
+      "sigle": "ACPR"
+    },
+    {
+      "id": "eiopa",
+      "terme": "EIOPA",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Autorité européenne des assurances et des pensions professionnelles. Elle rédige les normes techniques de Solvabilité II, coordonne les superviseurs nationaux et publie des statistiques et des analyses de risques.",
+      "articles": [
+        4,
+        6
+      ],
+      "sigle": "EIOPA",
+      "equivalents": {
+        "en": "European Insurance and Occupational Pensions Authority"
+      }
+    },
+    {
+      "id": "solvabilite-ii",
+      "terme": "Solvabilité II",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Régime prudentiel européen des assureurs, en vigueur depuis 2016. Il repose sur trois piliers : exigences quantitatives (bilan économique, capital requis), gouvernance et gestion des risques, transparence et reporting.",
+      "articles": [
+        4
+      ],
+      "equivalents": {
+        "en": "Solvency II",
+        "de": "Solvabilität II"
+      },
+      "reference_juridique": "Directive 2009/138/CE"
+    },
+    {
+      "id": "bilan-prudentiel",
+      "terme": "Bilan prudentiel (économique)",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Bilan où actifs et passifs sont évalués à leur valeur économique (valeur de marché ou modèle), et non au coût historique. Les fonds propres en sont le solde.",
+      "articles": [
+        4
+      ],
+      "equivalents": {
+        "en": "Solvency II balance sheet"
+      },
+      "cles_referentiel": [
+        "fr.prudentiel.total_bilan"
+      ]
+    },
+    {
+      "id": "best-estimate",
+      "terme": "Best Estimate (meilleure estimation)",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Valeur actuelle probable des flux futurs dus aux assurés (prestations, frais, moins primes futures), actualisés avec la courbe de taux réglementaire. C'est l'essentiel des provisions techniques prudentielles.",
+      "articles": [
+        4
+      ],
+      "sigle": "BE",
+      "equivalents": {
+        "en": "Best estimate liabilities"
+      },
+      "voir_aussi": [
+        "marge-risque"
+      ]
+    },
+    {
+      "id": "marge-risque",
+      "terme": "Marge de risque",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Supplément ajouté au Best Estimate pour qu'un repreneur accepte de porter les engagements. Elle se calcule par le coût du capital qu'il devrait immobiliser.",
+      "articles": [
+        4
+      ],
+      "equivalents": {
+        "en": "Risk margin"
+      }
+    },
+    {
+      "id": "fonds-propres-eligibles",
+      "terme": "Fonds propres éligibles",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Fonds propres admis pour couvrir le SCR et le MCR, classés en trois niveaux (tiers) selon leur capacité à absorber les pertes.",
+      "articles": [
+        4
+      ],
+      "equivalents": {
+        "en": "Eligible own funds"
+      },
+      "voir_aussi": [
+        "tier1"
+      ]
+    },
+    {
+      "id": "tier1",
+      "terme": "Tier 1",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Niveau de fonds propres de la meilleure qualité, disponible en permanence pour absorber les pertes.",
+      "articles": [
+        4
+      ],
+      "cles_referentiel": [
+        "eu.prudentiel.tier1_median"
+      ]
+    },
+    {
+      "id": "scr",
+      "terme": "Capital de solvabilité requis (SCR)",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Montant de fonds propres qui permet d'absorber les pertes d'une année défavorable telle qu'elle ne se produit en moyenne qu'une fois tous les 200 ans (VaR à 99,5 % à un an).",
+      "articles": [
+        4,
+        6
+      ],
+      "sigle": "SCR",
+      "equivalents": {
+        "en": "Solvency capital requirement"
+      },
+      "fiche_decryptage": {
+        "ce_que_ca_mesure": "Les fonds propres éligibles rapportés au capital requis.",
+        "comment_l_interpreter": "100 % est le minimum réglementaire ; le marché français se situe à {{fr.prudentiel.scr_ratio}} %. Au-dessous de 100 %, l'assureur doit présenter un plan de rétablissement.",
+        "point_de_vigilance": "Le ratio dépend des mesures de long terme (correction pour volatilité, mesure transitoire) et ne se compare pas directement avec un ratio RBC américain."
+      },
+      "cles_referentiel": [
+        "fr.prudentiel.scr_ratio",
+        "eu.prudentiel.scr_median_vie"
+      ],
+      "reference_juridique": "Directive 2009/138/CE, art. 101"
+    },
+    {
+      "id": "mcr",
+      "terme": "Minimum de capital requis (MCR)",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Seuil plancher de fonds propres sous lequel l'autorité peut retirer l'agrément. Il est calibré sur la valeur en risque des fonds propres de base à 85 % sur un an, et encadré entre 25 % et 45 % du SCR.",
+      "articles": [
+        4
+      ],
+      "sigle": "MCR",
+      "equivalents": {
+        "en": "Minimum capital requirement"
+      },
+      "reference_juridique": "Directive 2009/138/CE, art. 129"
+    },
+    {
+      "id": "formule-standard",
+      "terme": "Formule standard et modèle interne",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Deux façons de calculer le SCR : une formule commune à tous, par modules de risques agrégés avec des corrélations, ou un modèle propre à l'assureur, approuvé par le superviseur.",
+      "articles": [
+        4
+      ],
+      "equivalents": {
+        "en": "Standard formula / internal model"
+      }
+    },
+    {
+      "id": "correction-volatilite",
+      "terme": "Correction pour volatilité",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Ajustement de la courbe d'actualisation qui limite l'effet sur le bilan des écarts de crédit temporaires. Elle fait partie des mesures dites de long terme.",
+      "articles": [
+        4
+      ],
+      "equivalents": {
+        "en": "Volatility adjustment"
+      }
+    },
+    {
+      "id": "orsa",
+      "terme": "ORSA",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Évaluation interne des risques et de la solvabilité : exercice par lequel l'assureur mesure lui-même ses besoins de capital au regard de sa stratégie.",
+      "articles": [
+        4
+      ],
+      "sigle": "ORSA",
+      "equivalents": {
+        "en": "Own risk and solvency assessment"
+      }
+    },
+    {
+      "id": "sfcr",
+      "terme": "SFCR",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Rapport public annuel sur la solvabilité et la situation financière que chaque assureur soumis à Solvabilité II doit publier.",
+      "articles": [
+        2,
+        4
+      ],
+      "sigle": "SFCR",
+      "equivalents": {
+        "en": "Solvency and financial condition report"
+      }
+    },
+    {
+      "id": "rbc",
+      "terme": "Risk-Based Capital (RBC)",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Régime de capital des assureurs américains, défini par la NAIC et adopté par chaque État. Le capital requis est calculé par facteurs appliqués aux actifs, aux primes et aux réserves.",
+      "articles": [
+        4,
+        6
+      ],
+      "sigle": "RBC",
+      "fiche_decryptage": {
+        "ce_que_ca_mesure": "Le capital ajusté total (TAC) rapporté au niveau de contrôle autorisé (ACL).",
+        "comment_l_interpreter": "Au-delà de 300 % de l'ACL, aucune intervention ; entre 200 % et 300 %, un test de tendance ; sous 200 %, des interventions graduées ; sous 70 %, prise de contrôle obligatoire.",
+        "point_de_vigilance": "Les ratios agrégés publiés ({{us.rbc.ratio_agrege_vie}} % pour le vie) ne se comparent pas aux ratios Solvabilité II : bases comptables et calibrages diffèrent."
+      },
+      "cles_referentiel": [
+        "us.rbc.ratio_agrege_vie",
+        "us.rbc.seuil_intervention",
+        "us.rbc.seuil_prise_controle"
+      ],
+      "voir_aussi": [
+        "acl"
+      ]
+    },
+    {
+      "id": "acl",
+      "terme": "Authorized Control Level (ACL)",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Niveau de capital RBC qui sert de base de calcul : les ratios RBC sont exprimés en pourcentage de l'ACL, et les seuils d'intervention aussi.",
+      "articles": [
+        4
+      ],
+      "sigle": "ACL"
+    },
+    {
+      "id": "statutory",
+      "terme": "Comptabilité statutaire (statutory accounting)",
+      "categorie": "Comptabilité",
+      "definition": "Normes comptables prudentielles américaines (SAP), conservatrices, utilisées pour les états réglementaires et le calcul RBC.",
+      "articles": [
+        4,
+        6
+      ],
+      "equivalents": {
+        "en": "Statutory accounting principles"
+      }
+    },
+    {
+      "id": "naic",
+      "terme": "NAIC",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Association des commissaires aux assurances des États américains. Elle élabore les lois types et les standards (dont le RBC) que chaque État adopte, la supervision restant étatique.",
+      "articles": [
+        4,
+        6
+      ],
+      "sigle": "NAIC"
+    },
+    {
+      "id": "fgap",
+      "terme": "Fonds de garantie des assurances de personnes (FGAP)",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Fonds qui indemnise les assurés en cas de défaillance d'un assureur de personnes, dans la limite de {{fr.garantie.fgap_plafond}} € par assuré et par assureur, ou {{fr.garantie.fgap_plafond_rentes}} € pour certaines rentes.",
+      "articles": [
+        4
+      ],
+      "sigle": "FGAP",
+      "cles_referentiel": [
+        "fr.garantie.fgap_plafond",
+        "fr.garantie.fgap_plafond_rentes"
+      ],
+      "reference_juridique": "Code des assurances, art. L.423-1 et R.423-7"
+    },
+    {
+      "id": "fgao",
+      "terme": "FGAO",
+      "categorie": "Prudentiel et supervision",
+      "definition": "Fonds de garantie des assurances obligatoires de dommages. En cas de retrait d'agrément d'un assureur, il prend en charge les sinistres de responsabilité civile automobile et d'assurance dommages-ouvrage.",
+      "articles": [
+        4
+      ],
+      "sigle": "FGAO"
+    },
+    {
+      "id": "zzr",
+      "terme": "Zinszusatzreserve (ZZR)",
+      "categorie": "International",
+      "definition": "Réserve complémentaire imposée aux assureurs-vie allemands pour financer les taux garantis élevés accordés par le passé lorsque les taux de marché baissent.",
+      "articles": [
+        4,
+        5,
+        6
+      ],
+      "sigle": "ZZR",
+      "equivalents": {
+        "de": "Zinszusatzreserve"
+      }
+    },
+    {
+      "id": "ifrs17",
+      "terme": "IFRS 17",
+      "categorie": "Comptabilité",
+      "definition": "Norme comptable internationale des contrats d'assurance, appliquée depuis 2023 par les groupes cotés. Elle évalue les contrats par groupes et fait apparaître le profit futur sous forme de marge sur services contractuels.",
+      "articles": [
+        4
+      ],
+      "equivalents": {
+        "en": "IFRS 17"
+      },
+      "voir_aussi": [
+        "csm"
+      ]
+    },
+    {
+      "id": "csm",
+      "terme": "Marge sur services contractuels (CSM)",
+      "categorie": "Comptabilité",
+      "definition": "Profit attendu d'un groupe de contrats, non encore gagné, qui est reconnu au résultat au fil de la durée de couverture. Une perte attendue est en revanche constatée immédiatement.",
+      "articles": [
+        4
+      ],
+      "sigle": "CSM",
+      "equivalents": {
+        "en": "Contractual service margin"
+      }
+    },
+    {
+      "id": "vfa-paa",
+      "terme": "VFA et PAA",
+      "categorie": "Comptabilité",
+      "definition": "Variantes du modèle IFRS 17 : la VFA (approche des honoraires variables) pour les contrats d'épargne avec participation, la PAA (approche simplifiée par répartition des primes) pour les contrats courts, surtout en dommages.",
+      "articles": [
+        4
+      ],
+      "equivalents": {
+        "en": "Variable fee approach / premium allocation approach"
+      }
+    },
+    {
+      "id": "sa",
+      "terme": "Société anonyme d'assurance",
+      "categorie": "Acteurs et distribution",
+      "definition": "Société de capitaux régie par le Code des assurances, détenue par des actionnaires.",
+      "articles": [
+        2
+      ]
+    },
+    {
+      "id": "sam",
+      "terme": "Société d'assurance mutuelle (SAM)",
+      "categorie": "Acteurs et distribution",
+      "definition": "Société sans capital social, régie par le Code des assurances, appartenant à ses sociétaires.",
+      "articles": [
+        2
+      ],
+      "sigle": "SAM"
+    },
+    {
+      "id": "mutuelle-livre-ii",
+      "terme": "Mutuelle du livre II",
+      "categorie": "Acteurs et distribution",
+      "definition": "Organisme à but non lucratif régi par le Code de la mutualité, présent surtout en santé et en prévoyance.",
+      "articles": [
+        2
+      ],
+      "cles_referentiel": [
+        "fr.organismes.code_mutualite"
+      ]
+    },
+    {
+      "id": "ip",
+      "terme": "Institution de prévoyance (IP)",
+      "categorie": "Acteurs et distribution",
+      "definition": "Organisme à gestion paritaire (employeurs et salariés) régi par le Code de la sécurité sociale, centré sur la prévoyance et la santé collectives.",
+      "articles": [
+        2
+      ],
+      "sigle": "IP",
+      "cles_referentiel": [
+        "fr.organismes.institutions_prevoyance",
+        "fr.sante_prevoyance.part_ip"
+      ]
+    },
+    {
+      "id": "sgam",
+      "terme": "SGAM",
+      "categorie": "Acteurs et distribution",
+      "definition": "Société de groupe d'assurance mutuelle : structure qui unit des mutuelles par des liens de solidarité financière sans liens de capital.",
+      "articles": [
+        2
+      ],
+      "sigle": "SGAM"
+    },
+    {
+      "id": "bancassurance",
+      "terme": "Bancassurance",
+      "categorie": "Acteurs et distribution",
+      "definition": "Distribution de produits d'assurance par les réseaux bancaires, souvent par une filiale d'assurance du groupe bancaire. Elle domine la collecte d'assurance-vie en France.",
+      "articles": [
+        2,
+        5
+      ],
+      "cles_referentiel": [
+        "fr.vie.collecte_nette_bancassureurs",
+        "fr.prudentiel.scr_ratio_bancassureurs"
+      ]
+    },
+    {
+      "id": "courtier-agent",
+      "terme": "Courtier et agent général",
+      "categorie": "Acteurs et distribution",
+      "definition": "Le courtier représente le client et place ses risques chez plusieurs assureurs ; l'agent général représente un assureur sur un territoire. Tous deux sont immatriculés à l'ORIAS.",
+      "articles": [
+        2
+      ]
+    },
+    {
+      "id": "dda",
+      "terme": "Directive sur la distribution d'assurances (DDA)",
+      "categorie": "Acteurs et distribution",
+      "definition": "Directive européenne qui encadre la vente d'assurance : devoir de conseil, prévention des conflits d'intérêts, gouvernance des produits.",
+      "articles": [
+        2
+      ],
+      "sigle": "DDA",
+      "reference_juridique": "Directive (UE) 2016/97"
+    },
+    {
+      "id": "contrat-collectif",
+      "terme": "Contrat collectif / individuel",
+      "categorie": "Acteurs et distribution",
+      "definition": "Le contrat collectif est souscrit par un employeur ou une association au profit d'un groupe ; le contrat individuel par une personne pour elle-même.",
+      "articles": [
+        2
+      ],
+      "cles_referentiel": [
+        "fr.sante_prevoyance.part_collectif"
+      ]
+    },
+    {
+      "id": "alm",
+      "terme": "Gestion actif-passif (ALM)",
+      "categorie": "Risques",
+      "definition": "Pilotage conjoint des placements et des engagements pour en aligner les durées, les flux et les sensibilités aux taux.",
+      "articles": [
+        4,
+        6
+      ],
+      "sigle": "ALM",
+      "equivalents": {
+        "en": "Asset-liability management"
+      }
+    },
+    {
+      "id": "credit-prive",
+      "terme": "Crédit privé",
+      "categorie": "Risques",
+      "definition": "Prêts et titres de dette non cotés, accordés directement aux entreprises par des investisseurs non bancaires. Les assureurs y cherchent un surcroît de rendement en échange d'une liquidité et d'une transparence moindres.",
+      "articles": [
+        6
+      ],
+      "equivalents": {
+        "en": "Private credit"
+      },
+      "cles_referentiel": [
+        "nl.placements.credit_prive_assureurs",
+        "us.vie.alloc.schedule_ba"
+      ]
+    },
+    {
+      "id": "reassurance-offshore",
+      "terme": "Réassurance offshore",
+      "categorie": "Risques",
+      "definition": "Cession de portefeuilles, souvent de rentes, à des réassureurs affiliés ou liés à des gestionnaires d'actifs dans des juridictions comme les Bermudes. Le sujet préoccupe les superviseurs américains.",
+      "articles": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "demutualisation",
+      "terme": "Démutualisation",
+      "categorie": "Risques",
+      "definition": "Tarification si fine que les mauvais risques deviennent trop chers ou inassurables, ce qui affaiblit le principe de mutualisation.",
+      "articles": [
+        7
+      ]
+    },
+    {
+      "id": "pkv",
+      "terme": "Private Krankenversicherung (PKV)",
+      "categorie": "International",
+      "definition": "Assurance maladie privée allemande, qui peut se substituer entièrement à l'assurance publique pour certaines catégories (indépendants, fonctionnaires, hauts revenus). Elle constitue des provisions de vieillissement.",
+      "articles": [
+        5,
+        6
+      ],
+      "sigle": "PKV",
+      "cles_referentiel": [
+        "de.pkv.vollversicherte",
+        "de.pkv.alterungsrueckstellungen"
+      ]
+    },
+    {
+      "id": "wtp",
+      "terme": "Wet toekomst pensioenen (Wtp)",
+      "categorie": "International",
+      "definition": "Réforme néerlandaise des retraites qui fait passer les fonds de pension d'engagements à prestations définies à un système à cotisations définies avec comptes individualisés.",
+      "articles": [
+        5
+      ],
+      "sigle": "Wtp",
+      "cles_referentiel": [
+        "nl.pensions.wtp_fonds_autorises_2025",
+        "nl.pensions.wtp_echeance"
+      ]
+    }
+  ]
+}
