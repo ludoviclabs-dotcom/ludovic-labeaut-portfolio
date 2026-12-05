@@ -13,8 +13,8 @@
     { id: "sante", l: "Santé privée", r: [["FR", "fr.sante.cotisations"], ["DE", "de.marche.cotisations_pkv_2024"]], n: "France : complémentaire santé, tous organismes. Allemagne : santé privée PKV, en grande partie substitutive au régime public. États-Unis : industrie à part, non couverte ici." },
     { id: "plac", l: "Placements", r: [["FR", "fr.placements.fa_total"], ["DE", "de.placements.total_2024"], ["US", "us.vie.actifs_investis"]], n: "États-Unis : assureurs vie seulement, actifs investis et trésorerie." },
     { id: "rc", l: "Ratio combiné non-vie", r: [["FR", "fr.nonvie.ratio_combine"], ["UE", "eu.nonvie.ratio_combine_median"], ["US", "us.pc.ratio_combine"]], comp: true, n: "Indicateur comparable en tendance ; la médiane européenne porte sur le troisième trimestre 2025." },
-    { id: "solv", l: "Solvabilité publiée", r: [["FR", "fr.prudentiel.scr_ratio"], ["UE", "eu.prudentiel.scr_median_vie"], ["NL", "nl.prudentiel.scr_vie"], ["DE", "de.prudentiel.scr_ratio"], ["US", "us.rbc.ratio_agrege_vie", true]], comp: true, n: "Ratios Solvabilité II (% du SCR) comparables entre eux. Le ratio RBC américain (% de l'ACL) ne se compare pas en niveau : il n'est pas tracé." },
-    { id: "pen", l: "Taux de pénétration", r: [["FR", "fr.marche.taux_penetration"]], n: "Les taux de pénétration homogènes par pays (Swiss Re sigma) restent à extraire." },
+    { id: "solv", l: "Solvabilité publiée", r: [["FR", "fr.prudentiel.scr_ratio"], ["UE", "eu.prudentiel.scr_median_vie"], ["US", "us.rbc.ratio_agrege_vie", true]], comp: true, n: "Ratios Solvabilité II (% du SCR) comparables entre eux. Le ratio RBC américain (% de l'ACL) ne se compare pas en niveau : il n'est pas tracé. Le taux de couverture agrégé du marché allemand n'est pas publié dans les sources retenues." },
+    { id: "pen", l: "Taux de pénétration", r: [["FR", "fr.marche.taux_penetration"]], n: "Primes rapportées au PIB, France seulement : les sources retenues ne publient pas de taux de pénétration homogène pour les autres pays." },
   ];
   AS.enregistrer("a6-moteur-comparaison", {
     titre: "Comparer les trois marchés, indicateur par indicateur",
@@ -31,7 +31,8 @@
       INDIC.forEach((x) => { const o = h("option", { value: x.id, texte: x.l }, sel); if (x.id === et.i) o.selected = true; });
       sel.addEventListener("change", () => { et.i = sel.value; re(); });
       const fp = h("div", { role: "group", "aria-label": "Pays", style: "display:flex;gap:.8rem;flex-wrap:wrap" }, cmd);
-      Object.keys(PAYS).forEach((k) => {
+      const presents = new Set(INDIC.flatMap((x) => x.r.map((r) => r[0])));
+      Object.keys(PAYS).filter((k) => presents.has(k)).forEach((k) => {
         const l = h("label", { style: "display:inline-flex;gap:.3rem;align-items:center;cursor:pointer" }, fp);
         const c = h("input", { type: "checkbox" }, l);
         c.checked = et.p[k];

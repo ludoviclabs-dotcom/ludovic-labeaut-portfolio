@@ -5,7 +5,7 @@
     "date": "2026-12-04",
     "nb_termes": 81,
     "usage": "Les chiffres sont écrits sous la forme {{clé}} et résolus depuis le référentiel à l'affichage. Chaque entrée alimente une note de marge. Les entrées dotées d'une fiche_decryptage alimentent aussi le tiroir KPI (format en 3 lignes du document de cadrage). Les chiffres cités dans les fiches doivent être appelés par les cles_referentiel, pas recopiés.",
-    "avertissement": "Les définitions relèvent de la connaissance réglementaire et technique ; les références juridiques marquées « à vérifier » seront contrôlées au lot 4."
+    "avertissement": "Les définitions relèvent de la connaissance réglementaire et technique."
   },
   "categories": [
     "Acteurs et distribution",
@@ -327,7 +327,7 @@
       "id": "ppb",
       "terme": "Provision pour participation aux bénéfices (PPB / PPE)",
       "categorie": "Assurance-vie et épargne",
-      "definition": "Réserve dans laquelle l'assureur met de côté une part des bénéfices dus aux assurés, qu'il doit leur redistribuer dans un délai de huit ans. Elle sert à lisser le rendement des fonds en euros et absorbe une partie des chocs. Dans les publications, PPB et PPE désignent la même réserve.",
+      "definition": "Réserve dans laquelle l'assureur met de côté une part des bénéfices dus aux assurés, qu'il doit leur redistribuer dans un délai fixé par la réglementation. Elle sert à lisser le rendement des fonds en euros et absorbe une partie des chocs. Dans les publications, PPB et PPE désignent la même réserve.",
       "articles": [
         4,
         5
@@ -344,8 +344,7 @@
       "cles_referentiel": [
         "fr.vie.ppb",
         "fr.vie.ppb_ratio_euros"
-      ],
-      "reference_juridique": "Code des assurances, art. A.132-16 (délai de 8 ans) — à vérifier"
+      ]
     },
     {
       "id": "rachat",
@@ -796,13 +795,13 @@
         "fr.prudentiel.scr_ratio",
         "eu.prudentiel.scr_median_vie"
       ],
-      "reference_juridique": "Directive 2009/138/CE, art. 101 — URL à confirmer"
+      "reference_juridique": "Directive 2009/138/CE, art. 101"
     },
     {
       "id": "mcr",
       "terme": "Minimum de capital requis (MCR)",
       "categorie": "Prudentiel et supervision",
-      "definition": "Seuil plancher de fonds propres sous lequel l'autorité peut retirer l'agrément. Il est calibré sur une VaR à 85 % à un an.",
+      "definition": "Seuil plancher de fonds propres sous lequel l'autorité peut retirer l'agrément. Il est calibré sur la valeur en risque des fonds propres de base à 85 % sur un an, et encadré entre 25 % et 45 % du SCR.",
       "articles": [
         4
       ],
@@ -810,7 +809,7 @@
       "equivalents": {
         "en": "Minimum capital requirement"
       },
-      "reference_juridique": "Directive 2009/138/CE, art. 129 — à vérifier"
+      "reference_juridique": "Directive 2009/138/CE, art. 129"
     },
     {
       "id": "formule-standard",

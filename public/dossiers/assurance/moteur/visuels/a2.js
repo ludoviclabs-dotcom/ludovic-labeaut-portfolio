@@ -118,35 +118,29 @@
 
   /* 3. Où va une prime de 100 euros */
   AS.enregistrer("a2-chaine-valeur-prime", {
-    titre: "Où va une prime de 100 euros",
+    titre: "Où va une prime de 100 euros, et qui la collecte",
     nature: "mixte",
-    lede: "Structure moyenne d'une prime non-vie en 2024. La ventilation des frais entre acquisition et gestion, et son niveau par canal de distribution, ne sont pas encore sourcés : le schéma n'affiche que leur nature.",
-    notePied: "Frais : ratio combiné 2024 moins ratio sinistres à primes 2024. Marge technique : 100 moins ratio combiné 2024.",
+    lede: "En haut, la structure moyenne d'une prime non-vie en 2024, déduite des ratios publiés par l'ACPR. En bas, la part des bancassureurs dans les primes d'assurance-vie en 2025 : c'est la seule répartition par réseau publiée par les sources retenues.",
+    notePied: "Frais : ratio combiné 2024 moins ratio sinistres à primes 2024. Marge technique : 100 moins ratio combiné 2024. Autres organismes : 100 moins la part des bancassureurs. La ventilation des frais entre acquisition et gestion, et par canal de distribution, n'est pas publiée par les sources retenues : elle n'est pas représentée.",
     rendu(corps, f) {
-      const et = f.etat;
-      et.canal = et.canal === undefined ? 0 : et.canal;
       const sp = f.v("fr.nonvie.sp_2024"), rc = f.v("fr.nonvie.ratio_combine_2024");
-      barre(corps, f, "100 € de primes non-vie, marché français 2024 (€)", [
+      const bulle = barre(corps, f, "100 € de primes non-vie, marché français 2024 (€)", [
         { l: "Sinistres", v: sp, col: C[1], cle: "fr.nonvie.sp_2024" },
-        { l: "Frais d'acquisition et de gestion", v: rc - sp, col: C[3], calc: true, hachure: true },
+        { l: "Frais d'acquisition et de gestion", v: rc - sp, col: C[3], calc: true },
         { l: "Marge technique", v: 100 - rc, col: "#7cc4a0", calc: true },
-      ], { u: " €", dec: 0 });
-      const canaux = [
-        { n: "Agents généraux", r: "Mandataires exclusifs d'un assureur, rémunérés à la commission sur les primes.", c: "Commission versée à l'agent, comprise dans les frais d'acquisition." },
-        { n: "Courtiers", r: "Intermédiaires indépendants qui mettent plusieurs assureurs en concurrence, surtout pour les entreprises.", c: "Commission de courtage, parfois honoraires ; part des frais d'acquisition." },
-        { n: "Bancassurance", r: "Réseau d'agences d'une banque qui distribue les contrats de sa filiale d'assurance.", c: "Rémunération intragroupe du réseau bancaire ; coût d'acquisition mutualisé avec la banque." },
-        { n: "Réseaux salariés et mutuelles sans intermédiaires", r: "Conseillers salariés, agences en propre, vente à distance.", c: "Coût de structure (salaires, agences) plutôt que commission." },
-        { n: "En ligne et comparateurs", r: "Vente directe sur internet ou par l'intermédiaire de comparateurs, surtout en automobile et habitation.", c: "Dépenses de marketing et rémunération du comparateur par contrat apporté." },
-      ];
-      const pas = h("div", { classe: "as-pas", role: "group", "aria-label": "Canal de distribution" }, corps);
-      const fiche = h("div", { classe: "as-sortie", "aria-live": "polite", style: "display:block" }, corps);
-      const montrer = () => {
-        const c = canaux[et.canal];
-        fiche.innerHTML = `<p style="margin:0 0 .3rem;color:var(--as-ink);font-weight:500">${esc(c.n)}</p><p style="margin:0 0 .3rem;font-size:.86rem;color:var(--as-ink-2)">${esc(c.r)}</p><p style="margin:0;font-size:.86rem;color:var(--as-ink-2)"><span style="color:var(--as-ink-3)">Où se loge le coût.</span> ${esc(c.c)}</p><p style="margin:.4rem 0 0;font-size:.8rem">Part des frais d'acquisition pour ce canal <span class="as-av">à sourcer</span></p>`;
-        pas.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === et.canal)));
-      };
-      canaux.forEach((c, i) => h("button", { type: "button", texte: c.n }, pas).addEventListener("click", () => { et.canal = i; montrer(); }));
-      montrer();
+      ], { u: " €", dec: 0 });
+      const pe = f.v("fr.vie.part_bancassureurs_primes_euros"), pu = f.v("fr.vie.part_bancassureurs_primes_uc");
+      h("div", { style: "height:1.4rem" }, corps);
+      barre(corps, f, "Primes d'assurance-vie sur supports en euros, 2025 (%)", [
+        { l: "Bancassureurs", v: pe, col: C[0], cle: "fr.vie.part_bancassureurs_primes_euros" },
+        { l: "Autres organismes", v: 100 - pe, col: C[4], calc: true },
+      ], { dec: 0, bulle });
+      h("div", { style: "height:0.8rem" }, corps);
+      barre(corps, f, "Primes d'assurance-vie sur supports en unités de compte, 2025 (%)", [
+        { l: "Bancassureurs", v: pu, col: C[0], cle: "fr.vie.part_bancassureurs_primes_uc" },
+        { l: "Autres organismes", v: 100 - pu, col: C[4], calc: true },
+      ], { dec: 0, bulle });
+      h("p", { classe: "as-note", html: `Contrats rachetables. Les bancassureurs sont des organismes d'assurance filiales de groupes bancaires : ils distribuent l'essentiel de leurs contrats par le réseau d'agences de leur maison mère. Les autres organismes distribuent par les autres réseaux : agents généraux, courtiers, réseaux salariés, vente directe.` }, corps);
     },
   });
 })();

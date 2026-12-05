@@ -100,13 +100,12 @@
   AS.enregistrer("a4-simulateur-stress", {
     titre: "Simulateur : un bilan Solvabilité II sous stress",
     nature: "peda",
-    lede: "Bilan normalisé : SCR = 100, fonds propres éligibles = 250, soit le taux de couverture publié du marché. Chaque curseur applique une fraction du choc de référence ; les effets s'additionnent.",
-    notePied: "Les sensibilités sont des paramètres pédagogiques repris du document de cadrage, pas des résultats publiés par l'ACPR. Aucun paramètre de choc immobilier n'est disponible : ce choc n'est pas simulé. Le seuil MCR n'est pas affiché tant que le ratio MCR du marché n'est pas sourcé.",
+    lede: "Bilan normalisé : SCR = 100, fonds propres éligibles = 250, soit le taux de couverture publié du marché. Trois chocs sont modélisés : hausse des taux, baisse des actions, catastrophe naturelle majeure. Chaque curseur applique une fraction du choc de référence ; les effets s'additionnent.",
+    notePied: "Les sensibilités sont des paramètres pédagogiques, pas des résultats publiés par l'ACPR. Le simulateur ne modélise ni choc immobilier ni minimum de capital requis (MCR).",
     rendu(corps, f) {
       const et = f.etat;
       const sim = AS.ref.simulateur_solvabilite_ii;
       const ratio0 = f.v(sim.point_de_depart.scr_ratio_cle);
-      f.ind("fr.prudentiel.mcr_ratio");
       const ch = {};
       sim.chocs.forEach((c) => (ch[c.id] = c));
       const E0 = sim.point_de_depart.eof_base_100 * (ratio0 / 250), S0 = sim.point_de_depart.scr_base_100;
@@ -118,7 +117,7 @@
       ];
       const pres = h("div", { classe: "as-pas", role: "group", "aria-label": "Scénarios" }, corps);
       const bRaz = h("button", { type: "button", texte: "Aucun choc" }, pres);
-      const bComb = h("button", { type: "button", texte: "Choc combiné du cadrage", "aria-pressed": String(et.comb) }, pres);
+      const bComb = h("button", { type: "button", texte: "Choc combiné", "aria-pressed": String(et.comb) }, pres);
       bRaz.addEventListener("click", () => { et.k = { taux: 0, act: 0, cat: 0 }; et.comb = false; corps.innerHTML = ""; AS.visuels["a4-simulateur-stress"].rendu(corps, f); });
       bComb.addEventListener("click", () => { et.comb = !et.comb; corps.innerHTML = ""; AS.visuels["a4-simulateur-stress"].rendu(corps, f); });
       const ctr = h("div", { style: et.comb ? "opacity:.35;pointer-events:none" : "" }, corps);
@@ -162,11 +161,10 @@
           s("text", { x: xs(100), y: 70, "text-anchor": "middle", class: "t-petit" }, g).textContent = "seuil 100 % du SCR";
           s("line", { x1: xs(ratio0), x2: xs(ratio0), y1: 30, y2: 52, stroke: "#f4f1ea", "stroke-dasharray": "2 2" }, g);
           s("text", { x: xs(ratio0), y: 86, "text-anchor": "middle", class: "t-petit" }, g).textContent = "départ " + fmt(ratio0) + " %";
-          s("text", { x: xg0, y: 112, class: "t-petit" }, g).textContent = "MCR : seuil non affiché, ratio non sourcé";
         }
       }
       def.forEach((d) => AS.curseur(ctr, { label: d.label, min: 0, max: d.max, pas: d.pas, valeur: et.k[d.k], format: d.unit, auChange: (v) => { et.k[d.k] = v; dessiner(); } }));
-      if (et.comb) h("p", { classe: "as-note", html: "Le choc combiné du cadrage n'est pas la somme des chocs isolés : il suppose des effets croisés sur le SCR. Désactivez-le pour revenir aux curseurs." }, corps);
+      if (et.comb) h("p", { classe: "as-note", html: "Le choc combiné n'est pas la somme des chocs isolés : il suppose des effets croisés sur le SCR. Désactivez-le pour revenir aux curseurs." }, corps);
       dessiner();
     },
   });
@@ -176,35 +174,40 @@
     titre: "L'échelle des seuils RBC",
     nature: "donnee",
     lede: "Le ratio RBC rapporte le capital ajusté total (TAC) au capital de référence (ACL). Les deux échelles ci-dessous ne se comparent pas : chaque ratio se lit par rapport à ses propres seuils.",
-    notePied: "Les seuils intermédiaires entre 200 % et 70 % de l'ACL (niveaux d'action réglementaire et de contrôle autorisé) ne sont pas encore dans le référentiel ; ils ne sont pas affichés.",
+    notePied: "Seuils de la loi type #312 de la NAIC, adoptée par chaque État. Entre 200 % et 300 % de l'ACL, un test de tendance peut déclencher le premier niveau d'action. L'échelle RBC est coupée à 400 % : le ratio agrégé se lit au-delà.",
     rendu(corps, f) {
-      const agg = f.v("us.rbc.ratio_agrege_vie"), s300 = f.v("us.rbc.seuil_sans_intervention"), s200 = f.v("us.rbc.seuil_intervention"), s70 = f.v("us.rbc.seuil_prise_controle");
+      const agg = f.v("us.rbc.ratio_agrege_vie"), s300 = f.v("us.rbc.seuil_sans_intervention"), cal = f.v("us.rbc.seuil_intervention"), ral = f.v("us.rbc.seuil_regulatory_action"), acl = f.v("us.rbc.seuil_authorized_control"), mcl = f.v("us.rbc.seuil_prise_controle");
       const sii = f.v("fr.prudentiel.scr_ratio");
-      const L = f.largeur, H = 250, ml = f.etroit ? 0 : 150;
-      const svg = AS.svg(corps, L, H, "Échelle des seuils RBC et échelle Solvabilité II");
+      const L = f.largeur, H = 270, ml = 0;
+      const svg = AS.svg(corps, L, H, "Échelle des quatre seuils RBC et échelle Solvabilité II");
       const bulle = AS.bulle(corps);
       const echelle = (y0, max, titre, zones, marques) => {
         const x = AS.lin(0, max, ml, L - 12);
         if (ml) s("text", { x: 0, y: y0 + 16, class: "t-fort" }, svg).textContent = titre;
         else s("text", { x: 0, y: y0 - 8, class: "t-fort" }, svg).textContent = titre;
         zones.forEach((z) => {
-          const r = s("rect", { x: x(z.a), y: y0, width: x(z.b) - x(z.a), height: 24, fill: z.col, "fill-opacity": 0.55 }, svg);
+          const r = s("rect", { x: x(z.a), y: y0, width: x(Math.min(z.b, max)) - x(z.a), height: 24, fill: z.col, "fill-opacity": 0.55 }, svg);
           AS.survol(r, bulle, `<b>${esc(z.l)}</b><br>${esc(z.d)}`);
+          if (z.sigle && x(z.b) - x(z.a) > 26) s("text", { x: (x(z.a) + x(z.b)) / 2, y: y0 + 16, "text-anchor": "middle", style: "fill:#16130b;font-size:10.5px;font-weight:600;pointer-events:none" }, svg).textContent = z.sigle;
         });
         marques.forEach((m) => {
-          s("line", { x1: x(m.v), x2: x(m.v), y1: y0 - 4, y2: y0 + 30, stroke: m.col || "#f4f1ea", "stroke-width": m.fort ? 2.5 : 1 }, svg);
-          s("text", { x: x(m.v), y: y0 + 44 + (m.bas || 0), "text-anchor": x(m.v) > L - 60 ? "end" : "middle", class: m.fort ? "t-fort" : "t-petit" }, svg).textContent = m.l;
+          const hors = m.v > max, xv = x(Math.min(m.v, max));
+          s("line", { x1: xv, x2: xv, y1: y0 - 4, y2: y0 + 30, stroke: m.col || "#f4f1ea", "stroke-width": m.fort ? 2.5 : 1 }, svg);
+          s("text", { x: xv, y: y0 + 44 + (m.bas || 0), "text-anchor": xv > L - 60 ? "end" : "middle", class: m.fort ? "t-fort" : "t-petit" }, svg).textContent = m.l + (hors ? " →" : "");
         });
       };
-      echelle(28, 1000, "RBC, assureurs vie (% de l'ACL)", [
-        { a: 0, b: s70, col: "#e58a72", l: "Prise de contrôle obligatoire", d: `Sous ${fmt(s70)} % de l'ACL, le régulateur doit prendre le contrôle de l'assureur.` },
-        { a: s70, b: s200, col: "#e2c27d", l: "Niveaux d'action", d: `Entre ${fmt(s70)} % et ${fmt(s200)} % : interventions graduées, de plan de redressement à contrôle autorisé.` },
-        { a: s200, b: s300, col: "#93a3b4", l: "Zone intermédiaire", d: `Entre ${fmt(s200)} % et ${fmt(s300)} % de l'ACL.` },
-        { a: s300, b: 1000, col: "#6fbfa8", l: "Aucune intervention", d: `Au-delà de ${fmt(s300)} % de l'ACL, aucune intervention n'est requise.` },
-      ], [{ v: s70, l: fmt(s70) }, { v: s200, l: fmt(s200) }, { v: s300, l: fmt(s300) }, { v: agg, l: `Agrégé ${fmt(agg)} %`, fort: true, col: C[0] }]);
-      echelle(150, 300, "Solvabilité II, France (% du SCR)", [
-        { a: 0, b: 100, col: "#e58a72", l: "Sous le SCR", d: "Plan de rétablissement exigé par le superviseur ; sous le MCR, retrait d'agrément possible." },
-        { a: 100, b: 300, col: "#6fbfa8", l: "Au-dessus du SCR", d: "Exigence de capital couverte." },
+      const z = (a, b, col, sigle, l, d) => ({ a, b, col, sigle, l, d });
+      echelle(28, 400, "RBC, assureurs vie (% de l'ACL)", [
+        z(0, mcl, "#c9604a", "MCL", "Mandatory Control Level", `Sous ${fmt(mcl)} % de l'ACL, le régulateur doit placer l'assureur sous son contrôle.`),
+        z(mcl, acl, "#e58a72", "ACL", "Authorized Control Level", `Entre ${fmt(mcl)} % et ${fmt(acl)} % : le régulateur peut placer l'assureur sous son contrôle.`),
+        z(acl, ral, "#e2a56f", "RAL", "Regulatory Action Level", `Entre ${fmt(acl)} % et ${fmt(ral)} % : le régulateur exige un plan et peut imposer des mesures correctrices.`),
+        z(ral, cal, "#e2c27d", "CAL", "Company Action Level", `Entre ${fmt(ral)} % et ${fmt(cal)} % : l'assureur doit présenter un plan de redressement.`),
+        z(cal, s300, "#93a3b4", "", "Test de tendance", `Entre ${fmt(cal)} % et ${fmt(s300)} % : un test de tendance peut déclencher le premier niveau d'action.`),
+        z(s300, 400, "#6fbfa8", "", "Aucune intervention", `Au-delà de ${fmt(s300)} % de l'ACL, aucune intervention n'est requise.`),
+      ], [{ v: mcl, l: fmt(mcl) }, { v: acl, l: fmt(acl), bas: 13 }, { v: ral, l: fmt(ral) }, { v: cal, l: fmt(cal), bas: 13 }, { v: s300, l: fmt(s300) }, { v: agg, l: `Agrégé ${fmt(agg)} %`, fort: true, col: C[0], bas: 30 }]);
+      echelle(160, 300, "Solvabilité II, France (% du SCR)", [
+        z(0, 100, "#e58a72", "", "Sous le SCR", "Plan de rétablissement exigé par le superviseur ; sous le MCR, retrait d'agrément possible."),
+        z(100, 300, "#6fbfa8", "", "Au-dessus du SCR", "Exigence de capital couverte."),
       ], [{ v: 100, l: "100" }, { v: sii, l: `Marché ${fmt(sii)} %`, fort: true, col: C[0] }]);
       h("p", { classe: "as-note", html: `${f.chiffre("us.rbc.societes_niveaux_action", { unite: "sociétés" })} d'assurance vie se trouvent à un niveau d'action réglementaire fin 2025. Le dénominateur RBC n'est pas calibré sur un choc bicentenaire : un ratio de ${fmt(agg)} % ne signifie pas une capitalisation trois fois supérieure à celle d'un marché à ${fmt(sii)} % du SCR.` }, corps);
     },

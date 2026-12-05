@@ -101,35 +101,37 @@
 
   /* 3. La frise 2000-2026 */
   AS.enregistrer("a5-frise-2000-2026", {
-    titre: "Fonds en euros, Livret A, collecte : la frise 2000-2026",
+    titre: "Fonds en euros, taux à 10 ans, Livret A : la frise 2007-2025",
     nature: "mixte",
-    lede: "Quatre régimes de taux. Choisissez une période pour zoomer. Les courbes en pointillé sont encore « à vérifier » ; avant 2016, la série des rendements reste à sourcer.",
+    lede: "Quatre régimes de taux. Choisissez une période pour zoomer ; survolez un point pour lire sa valeur, cliquez pour ouvrir sa fiche. Les séries de l'ACPR commencent en 2007.",
+    notePied: "Taux de revalorisation : un rapport annuel de l'ACPR par point, cité dans la fiche de chaque point. Taux à 10 ans : valeurs citées par l'ACPR d'après la Banque de France ; 2017 et 2018 ne sont pas chiffrés dans ces rapports, la courbe est interrompue.",
     rendu(corps, f) {
       const et = f.etat;
       et.per = et.per || "tout";
       const reg = AS.ref.regimes_historiques_fr;
-      const bornes = { tout: [2000, 2026.6] };
-      reg.forEach((r) => { const [a, b] = r.periode.split("-").map(Number); bornes[r.periode] = [a, b + 1]; });
+      const D0 = 2007;
+      const bornes = { tout: [D0, 2026.6] };
+      reg.forEach((r) => { const [a, b] = r.periode.split("-").map(Number); bornes[r.periode] = [Math.max(a, D0), b + 1]; });
       const cmd = h("div", { classe: "as-cmd" }, corps);
-      AS.segment(cmd, "Période", [{ v: "tout", l: "2000-2026" }].concat(reg.map((r) => ({ v: r.periode, l: r.periode }))), et.per, (v) => { et.per = v; corps.innerHTML = ""; AS.visuels["a5-frise-2000-2026"].rendu(corps, f); });
+      AS.segment(cmd, "Période", [{ v: "tout", l: "2007-2025" }].concat(reg.map((r) => ({ v: r.periode, l: r.periode.replace(/^2000/, String(D0)) }))), et.per, (v) => { et.per = v; corps.innerHTML = ""; AS.visuels["a5-frise-2000-2026"].rendu(corps, f); });
       const [x0, x1] = bornes[et.per];
       const fe = f.serie("fr.vie.rendement_fonds_euros_serie"), oat = f.serie("fr.taux.oat10_serie"), la = f.serie("fr.epargne.livret_a_taux");
-      const feAcpr = f.ind("fr.vie.rendement_fonds_euros_acpr");
       const L = f.largeur, H = 330, ml = 34, mt = 44;
-      const svg = AS.svg(corps, L, H, "Frise des taux 2000-2026");
+      const svg = AS.svg(corps, L, H, "Frise des taux 2007-2025 : taux de revalorisation des fonds en euros, taux à 10 ans et Livret A");
       const bulle = AS.bulle(corps);
       const clip = "cl-frise-" + Math.random().toString(36).slice(2, 7);
       s("rect", { x: ml, y: 0, width: L - ml - 8, height: H }, s("clipPath", { id: clip }, s("defs", {}, svg)));
-      const x = AS.lin(x0, x1, ml, L - 8), y = AS.lin(-0.5, 4, H - 26, mt);
+      const x = AS.lin(x0, x1, ml, L - 8), y = AS.lin(-0.5, 4.6, H - 26, mt);
       const gc = s("g", { "clip-path": `url(#${clip})` }, svg);
       reg.forEach((r, i) => {
         const [a, b] = r.periode.split("-").map(Number);
         const band = s("rect", { x: x(a), y: mt - 4, width: x(b + 1) - x(a), height: H - 26 - mt + 4, fill: i % 2 ? "rgba(244,241,234,.035)" : "rgba(226,194,125,.05)" }, gc);
-        AS.survol(band, bulle, `<b>${esc(r.periode)} · ${esc(r.nom)}</b>${r.faits ? "<br>" + r.faits.map(esc).join("<br>") : ""}${r.statut === "à vérifier" ? '<br><span class="as-av">série à sourcer</span>' : ""}`);
+        AS.survol(band, bulle, `<b>${esc(r.periode)} · ${esc(r.nom)}</b>${r.faits ? "<br>" + r.faits.map(esc).join("<br>") : ""}`);
         const xm = (Math.max(x(a), ml) + Math.min(x(b + 1), L - 8)) / 2;
         if (x(b + 1) > ml && x(a) < L - 8) {
           const t = s("text", { x: xm, y: 14, "text-anchor": "middle", class: "t-petit", style: "fill:#e2c27d" }, svg);
-          t.textContent = f.etroit || (x(b + 1) - x(a) < 150) ? r.periode : r.periode + " · " + r.nom;
+          const per = r.periode.replace(/^2000/, String(D0));
+          t.textContent = f.etroit || (Math.min(x(b + 1), L - 8) - Math.max(x(a), ml) < 170) ? per : per + " · " + r.nom;
         }
       });
       [0, 1, 2, 3, 4].forEach((v) => {
@@ -138,34 +140,31 @@
       });
       s("text", { x: 0, y: mt - 10, class: "t-petit" }, svg).textContent = "%";
       const pas = x1 - x0 > 12 ? 5 : x1 - x0 > 6 ? 2 : 1;
-      for (let a = Math.ceil(x0 / pas) * pas; a <= x1; a += pas) s("text", { x: x(a), y: H - 8, "text-anchor": "middle", class: "t-petit" }, svg).textContent = a;
-      const courbe = (pts, col, dash, nom, base) => {
-        const d = "M" + pts.map((p) => x(p[0]) + "," + y(p[1])).join(" L");
-        s("path", { d, fill: "none", stroke: col, "stroke-width": 2.2, "stroke-dasharray": dash || null }, gc);
-        pts.forEach((p) => {
+      for (let a = Math.ceil(x0 / pas) * pas; a <= x1; a += pas) s("text", { x: x(a), y: H - 8, "text-anchor": x(a) > L - 24 ? "end" : "middle", class: "t-petit" }, svg).textContent = a;
+      // Courbe interrompue là où la source ne publie pas de valeur (null).
+      const courbe = (pts, col, nom, base) => {
+        let d = "", lever = true;
+        pts.forEach((p) => { if (p[1] === null) { lever = true; return; } d += (lever ? "M" : "L") + x(p[0]) + "," + y(p[1]) + " "; lever = false; });
+        s("path", { d, fill: "none", stroke: col, "stroke-width": 2.2 }, gc);
+        pts.filter((p) => p[1] !== null).forEach((p) => {
           const c = s("circle", { cx: x(p[0]), cy: y(p[1]), r: 3.5, fill: col }, gc);
-          AS.survol(c, bulle, `<b>${esc(nom)}</b><br>${esc(p[2])} : ${fmt(p[1])} %${dash ? ' <span class="as-av">à vérifier</span>' : ""}`, () => AS.ficheKpi(base + "@" + p[2]));
+          AS.survol(c, bulle, `<b>${esc(nom)}</b><br>${esc(p[2])} : ${fmt(p[1])} %`, () => AS.ficheKpi(base + "@" + p[2]));
         });
       };
-      courbe(Object.entries(oat.points).map(([a, v]) => [+a + 0.5, v, a]), C[3], oat.statut === "à vérifier" ? "5 4" : null, "OAT 10 ans", "fr.taux.oat10_serie");
-      courbe(Object.entries(fe.points).map(([a, v]) => [+a + 0.5, v, a]), C[0], fe.statut === "à vérifier" ? "5 4" : null, "Rendement moyen des fonds en euros", "fr.vie.rendement_fonds_euros_serie");
+      courbe(Object.entries(oat.points).map(([a, v]) => [+a + 0.5, v, a]), C[3], "Taux de l'emprunt d'État à 10 ans", "fr.taux.oat10_serie");
+      courbe(Object.entries(fe.points).map(([a, v]) => [+a + 0.5, v, a]), C[0], "Taux de revalorisation moyen des fonds en euros", "fr.vie.rendement_fonds_euros_serie");
       // Livret A : escalier à partir du premier changement connu
       const lp = Object.entries(la.points).map(([d, v]) => [an(d), v, d]);
       let d = "";
       lp.forEach((p, i) => { const xe = i < lp.length - 1 ? lp[i + 1][0] : 2026.6; d += `${i ? "L" : "M"}${x(p[0])},${y(p[1])} L${x(xe)},${y(p[1])} `; });
       s("path", { d, fill: "none", stroke: C[2], "stroke-width": 2.2 }, gc);
       lp.forEach((p) => { const c = s("circle", { cx: x(p[0]), cy: y(p[1]), r: 3.5, fill: C[2] }, gc); AS.survol(c, bulle, `<b>Livret A</b><br>à compter du ${fmt(p[2])} : ${fmt(p[1])} %`, () => AS.ficheKpi("fr.epargne.livret_a_taux@" + p[2])); });
-      const cA = s("rect", { x: x(2025.5) - 5, y: y(feAcpr.valeur) - 5, width: 10, height: 10, fill: "none", stroke: C[0], "stroke-width": 2, transform: `rotate(45 ${x(2025.5)} ${y(feAcpr.valeur)})` }, gc);
-      AS.survol(cA, bulle, `<b>Rendement moyen 2025, ACPR</b><br>${fmt(feAcpr.valeur)} % (vérifié)`, () => AS.ficheKpi("fr.vie.rendement_fonds_euros_acpr"));
-      if (x0 < 2016) {
-        const xa = x(x0), xb = x(2016);
-        s("text", { x: (xa + xb) / 2, y: y(2), "text-anchor": "middle", class: "t-petit" }, svg).textContent = "série 2000-2015 à sourcer";
-      }
       const lg = h("div", { classe: "as-legende" }, corps);
-      lg.innerHTML = `<span><i style="background:${C[0]}"></i>Rendement des fonds en euros ${AS.badge(fe)}</span><span><i style="background:${C[3]}"></i>OAT 10 ans ${AS.badge(oat)}</span><span><i style="background:${C[2]}"></i>Livret A (depuis février 2023)</span><span>◇ Rendement 2025 publié par l'ACPR</span>`;
+      lg.innerHTML = `<span><i style="background:${C[0]}"></i>Taux de revalorisation moyen des fonds en euros (ACPR)</span><span><i style="background:${C[3]}"></i>Emprunt d'État à 10 ans, moyenne annuelle</span><span><i style="background:${C[2]}"></i>Livret A (changements depuis février 2023)</span>`;
       // collecte nette
       const out = h("div", { classe: "as-sortie" }, corps);
-      out.innerHTML = `<div>Collecte nette 2024<strong>${f.chiffre("fr.vie.collecte_nette_2024", { unite: "Md€" })}</strong>dont euros ${f.chiffre("fr.vie.collecte_nette_euros_2024", { unite: "Md€" })}</div>
+      out.innerHTML = `<div>Supports en euros, 2023<strong>${f.chiffre("fr.vie.collecte_nette_euros_2023", { unite: "Md€" })}</strong>collecte nette, au creux du cycle</div>
+        <div>Collecte nette 2024<strong>${f.chiffre("fr.vie.collecte_nette_2024", { unite: "Md€" })}</strong>dont euros ${f.chiffre("fr.vie.collecte_nette_euros_2024", { unite: "Md€" })}</div>
         <div>Collecte nette 2025<strong>${f.chiffre("fr.vie.collecte_nette_acpr", { unite: "Md€" })}</strong>dont euros ${f.chiffre("fr.vie.collecte_nette_euros", { unite: "Md€" })}</div>
         <div>Premier trimestre 2026<strong>${f.chiffre("fr.vie.collecte_nette_t1_2026", { unite: "Md€" })}</strong>tous supports</div>`;
     },
@@ -181,8 +180,8 @@
       et.p = et.p || "tous";
       const pays = [
         { k: "fr", n: "France", base: "Régimes publics et complémentaires obligatoires par répartition.", pro: "Plans d'épargne retraite d'entreprise et retraite supplémentaire, facultatifs.", ind: "Assurance-vie et PER individuel : le cœur de l'épargne longue.", risque: "L'épargnant arbitre entre fonds en euros garanti et unités de compte.", chiffres: [["fr.retraite.per_provisions", "provisions des PER assurantiels"], ["fr.menages.detention_epargne_retraite", "des ménages détiennent une épargne retraite"]] },
-        { k: "de", n: "Allemagne", base: "Assurance retraite légale par répartition.", pro: "Retraite d'entreprise, encouragée fiscalement.", ind: "Assurance-vie à taux garanti et épargne retraite subventionnée, dont la réforme est annoncée.", risque: "L'assureur, qui garantit un taux sur toute la durée du contrat ; la ZZR a absorbé le coût des garanties anciennes.", chiffres: [["de.marche.cotisations_vie_2024", "de cotisations vie en 2024"], ["de.pkv.alterungsrueckstellungen", "de provisions de vieillissement en santé privée"]] },
-        { k: "nl", n: "Pays-Bas", base: "Pension de base forfaitaire, financée par l'impôt et les cotisations.", pro: "Fonds de pension collectifs, quasi obligatoires par branche : l'essentiel de l'épargne retraite.", ind: "Rôle secondaire de l'assurance-vie individuelle.", risque: "Hier le fonds (prestations définies), demain le participant (cotisations définies, comptes individualisés).", chiffres: [["nl.pensions.wtp_fonds_autorises_2025", "fonds autorisés à basculer en 2025"], ["nl.pensions.wtp_echeance", "échéance de la transition"]] },
+        { k: "de", n: "Allemagne", base: "Assurance retraite légale par répartition.", pro: "Retraite d'entreprise, encouragée fiscalement.", ind: "Assurance-vie à taux garanti et épargne retraite subventionnée (Riester).", risque: "L'assureur, qui garantit un taux sur toute la durée du contrat ; la ZZR a absorbé le coût des garanties anciennes.", chiffres: [["de.marche.cotisations_vie_2024", "de cotisations vie en 2024"], ["de.pkv.alterungsrueckstellungen", "de provisions de vieillissement en santé privée"]] },
+        { k: "nl", n: "Pays-Bas", base: "Pension de base forfaitaire, financée par l'impôt et les cotisations.", pro: "Fonds de pension collectifs, quasi obligatoires par branche : l'essentiel de l'épargne retraite.", ind: "Rôle secondaire de l'assurance-vie individuelle.", risque: "Hier le fonds (prestations définies), demain le participant (cotisations définies, comptes individualisés).", chiffres: [["nl.pensions.wtp_fonds_convertis_2026q3", "fonds passés au nouveau système au 30 septembre 2026"], ["nl.pensions.wtp_echeance", "échéance de la transition"]] },
       ];
       const lignes = [["base", "Socle public"], ["pro", "Pilier professionnel"], ["ind", "Épargne individuelle"], ["risque", "Qui porte le risque"]];
       const cmd = h("div", { classe: "as-cmd" }, corps);

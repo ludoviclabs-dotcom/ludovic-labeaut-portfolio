@@ -3,8 +3,8 @@
     "titre": "Référentiel de données — dossier « L'assurance »",
     "millesime": "2025",
     "date_arrete": "2025-12-31",
-    "date_collecte": "2026-12-04",
-    "version": "0.1.0",
+    "date_collecte": "2026-12-05",
+    "version": "0.2.0",
     "langue": "fr",
     "statuts": {
       "vérifié": "Chiffre lu dans le texte de la source primaire citée, à la page indiquée.",
@@ -255,6 +255,24 @@
       "dans_liste_sources_validees": true,
       "note": ""
     },
+    "NAIC_ML312": {
+      "organisme": "NAIC",
+      "titre": "Risk-Based Capital (RBC) for Insurers Model Act (#312)",
+      "date_publication": "2012-01",
+      "url": "https://content.naic.org/sites/default/files/model-law-312.pdf",
+      "type": "superviseur (association des régulateurs)",
+      "dans_liste_sources_validees": true,
+      "note": "Loi type ; chaque État l'adopte dans sa législation."
+    },
+    "ACPR_AS157": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°157 — Le marché de l'assurance-vie en 2023",
+      "date_publication": "2024-03-19",
+      "url": "https://cclrf.banque-france.fr/sites/default/files/medias/documents/20240319_as_157_assurance_vie.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
     "FIO_AR2026": {
       "organisme": "U.S. Treasury — Federal Insurance Office",
       "titre": "Annual Report on the Insurance Industry 2026",
@@ -307,7 +325,115 @@
       "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32009L0138",
       "type": "texte juridique",
       "dans_liste_sources_validees": false,
-      "note": "URL à confirmer lors de la relecture."
+      "note": "Art. 129 : MCR calibré sur la VaR des fonds propres de base à 85 % sur un an, entre 25 % et 45 % du SCR."
+    },
+    "ACP_2011": {
+      "organisme": "ACP",
+      "titre": "Enquête sur les taux de revalorisation des contrats individuels d'assurance-vie au titre de 2010",
+      "date_publication": "2011-06",
+      "url": "https://acpr.banque-france.fr/system/files/import/acpr/medias/documents/201106-acp-enquete-sur-les-taux-de-revalorisation-en-assurance-vie.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_AS47": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°47 — Taux de revalorisation des contrats individuels d'assurance-vie au titre de 2014",
+      "date_publication": "2015-06",
+      "url": "https://acpr.banque-france.fr/system/files/import/acpr/medias/documents/201506-as47-taux-revalorisation-contrats-individuels-assurance-vie-titre-2014.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_AS70": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°70 — Analyse des taux de revalorisation des contrats individuels en 2015",
+      "date_publication": "2016-07",
+      "url": "https://acpr.banque-france.fr/system/files/import/acpr/medias/documents/201607_as70_taux-revalo_contrats-individuels.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_AS84": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°84 — Revalorisation 2016 des contrats d'assurance-vie et de capitalisation",
+      "date_publication": "2017",
+      "url": "https://acpr.banque-france.fr/system/files/import/acpr/medias/documents/20170928-as84_taux-revalo_contrats-epargne.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_AS94": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°94 — Revalorisation 2017 des contrats d'assurance-vie et de capitalisation",
+      "date_publication": "2018-07",
+      "url": "https://acpr.banque-france.fr/system/files/import/acpr/medias/documents/as_taux-revalo_contrats-epargne_2018_v11.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_AS105": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°105 — Revalorisation 2018 des contrats d'assurance-vie et de capitalisation",
+      "date_publication": "2019-07",
+      "url": "https://acpr.banque-france.fr/system/files/import/acpr/medias/documents/20190717_as105_revalorisation_2018_contrats_individuels.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_AS115": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°115 — Revalorisation 2019 des contrats d'assurance-vie et de capitalisation",
+      "date_publication": "2020-10",
+      "url": "https://acpr.banque-france.fr/system/files/import/acpr/medias/documents/20201013_as_115_revalorisation_2019_contrats_individuels.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_AS140": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°140 — Revalorisation 2021 des contrats d'assurance-vie",
+      "date_publication": "2022-07-13",
+      "url": "https://acpr.banque-france.fr/system/files/import/acpr/medias/documents/20220713_as140_revalorisation_2021_contrats_individuels.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_AS163": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°163 — Revalorisation 2023 des contrats d'assurance-vie et de capitalisation",
+      "date_publication": "2024-07-23",
+      "url": "https://acpr.banque-france.fr/sites/default/files/medias/documents/20240723_as_revalorisation_2023_contrats_assurance-vie_vf.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "ACPR_AS180": {
+      "organisme": "ACPR",
+      "titre": "Analyses et synthèses n°180 — Revalorisation 2025 des contrats d'assurance-vie",
+      "date_publication": "2026-06-30",
+      "url": "https://acpr.banque-france.fr/system/files/2026-06/20260630_AS180_revalorisation_2025.pdf",
+      "type": "superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "DNB_WTP": {
+      "organisme": "DNB",
+      "titre": "Towards the new pension system",
+      "date_publication": "2026",
+      "url": "https://www.dnb.nl/en/current-economic-issues/pensions/towards-the-new-pension-system/",
+      "type": "banque centrale / superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
+    },
+    "DNB_PT2026Q3": {
+      "organisme": "DNB",
+      "titre": "News update: pension transition and pension fund funding ratios, 2026 Q3",
+      "date_publication": "2026-10-27",
+      "url": "https://www.dnb.nl/en/general-news/news-2026/news-update-pension-transition-and-pension-fund-funding-ratios-2026q3/",
+      "type": "banque centrale / superviseur",
+      "dans_liste_sources_validees": true,
+      "note": ""
     }
   },
   "indicateurs": {
@@ -1347,6 +1473,20 @@
         5
       ]
     },
+    "fr.vie.collecte_nette_euros_2023": {
+      "libelle": "Collecte nette sur supports en euros",
+      "valeur": -33.4,
+      "unite": "Md€",
+      "date_reference": "2023",
+      "perimetre": "contrats rachetables, hors épargne retraite",
+      "source": "ACPR_AS157",
+      "localisation": "p.2, p.3, p.8",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "UC : +31,1 Md€ ; total : -2,3 Md€."
+    },
     "fr.vie.collecte_nette_fa": {
       "libelle": "Collecte nette assurance-vie (périmètre France Assureurs)",
       "valeur": 52.5,
@@ -1387,6 +1527,34 @@
         5
       ],
       "note": "Autres organismes : 6,2 Md€."
+    },
+    "fr.vie.part_bancassureurs_primes_euros": {
+      "libelle": "Part des bancassureurs dans les primes sur supports en euros",
+      "valeur": 71,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "contrats rachetables",
+      "source": "ACPR_AS179",
+      "localisation": "p.14",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ],
+      "note": "69,4 Md€ de collecte brute sur les supports en euros."
+    },
+    "fr.vie.part_bancassureurs_primes_uc": {
+      "libelle": "Part des bancassureurs dans les primes sur supports UC",
+      "valeur": 66,
+      "unite": "%",
+      "date_reference": "2025",
+      "perimetre": "contrats rachetables",
+      "source": "ACPR_AS179",
+      "localisation": "p.14",
+      "statut": "vérifié",
+      "articles": [
+        2
+      ],
+      "note": "40,4 Md€ de collecte brute sur les supports UC, un niveau inédit depuis 2011."
     },
     "fr.vie.primes_rachetables": {
       "libelle": "Primes, contrats rachetables",
@@ -2291,7 +2459,7 @@
       "note": "117,7 % en 2024 ; lu dans un résumé."
     },
     "nl.pensions.wtp_fonds_autorises_2025": {
-      "libelle": "Fonds de pension autorisés par la DNB à basculer vers le nouveau système en 2025",
+      "libelle": "Fonds de pension informés par la DNB qu'ils pouvaient basculer vers le nouveau système en 2025",
       "valeur": 27,
       "unite": "fonds",
       "date_reference": "2025",
@@ -2307,15 +2475,29 @@
       "libelle": "Date limite de la transition Wtp",
       "valeur": "2028-01-01",
       "unite": "date",
-      "date_reference": "",
+      "date_reference": "en vigueur",
       "perimetre": "",
-      "source": "DNB_RA2025",
-      "localisation": "p.35",
-      "statut": "à vérifier",
+      "source": "DNB_WTP",
+      "localisation": "page web",
+      "statut": "vérifié",
       "articles": [
         5
       ],
-      "note": "lue dans un résumé."
+      "note": "« Pension funds transitioning to the new system must comply with the new rules by 1 January 2028 at the latest. »"
+    },
+    "nl.pensions.wtp_fonds_convertis_2026q3": {
+      "libelle": "Fonds de pension passés au nouveau système au 30 septembre 2026",
+      "valeur": 42,
+      "unite": "fonds",
+      "date_reference": "2026-09-30",
+      "perimetre": "",
+      "source": "DNB_PT2026Q3",
+      "localisation": "page web",
+      "statut": "vérifié",
+      "articles": [
+        5
+      ],
+      "note": "34 à la fin du trimestre précédent ; la DNB attend « well over 100 » conversions."
     },
     "nl.placements.prives_assureurs": {
       "libelle": "Part des actifs privés dans les placements des grands assureurs néerlandais",
@@ -2664,45 +2846,75 @@
       "note": "1,26 % des 715 déclarants."
     },
     "us.rbc.seuil_sans_intervention": {
-      "libelle": "Ratio TAC / ACL au-delà duquel aucune intervention n'est requise",
+      "libelle": "Ratio TAC / ACL à partir duquel aucune intervention n'est requise",
       "valeur": 300,
       "unite": "% de l'ACL",
       "date_reference": "en vigueur",
       "perimetre": "",
       "source": "NAIC_RBC",
-      "localisation": "page RBC",
+      "localisation": "page RBC, « Background »",
       "statut": "vérifié",
       "articles": [
         4
       ],
-      "note": "entre 200 % et 300 % : test de tendance."
+      "note": "Entre 200 % et 300 %, un assureur vie est soumis au test de tendance (Model Act #312, sec. 3A(1)(b))."
     },
     "us.rbc.seuil_intervention": {
-      "libelle": "Ratio TAC / ACL sous lequel les interventions commencent (Company Action Level)",
+      "libelle": "Company Action Level (CAL) : l'assureur doit présenter un plan de redressement",
       "valeur": 200,
       "unite": "% de l'ACL",
       "date_reference": "en vigueur",
       "perimetre": "",
-      "source": "NAIC_RBC",
-      "localisation": "page RBC",
+      "source": "NAIC_ML312",
+      "localisation": "sec. 1K(1), 3B, 3C",
+      "statut": "vérifié",
+      "articles": [
+        4,
+        6
+      ],
+      "note": "2,0 × l'ACL RBC ; plan RBC à déposer sous 45 jours."
+    },
+    "us.rbc.seuil_regulatory_action": {
+      "libelle": "Regulatory Action Level (RAL) : le commissaire exige un plan et prend des mesures correctrices",
+      "valeur": 150,
+      "unite": "% de l'ACL",
+      "date_reference": "en vigueur",
+      "perimetre": "",
+      "source": "NAIC_ML312",
+      "localisation": "sec. 1K(2), 4B",
       "statut": "vérifié",
       "articles": [
         4
       ],
-      "note": "Le nom « Company Action Level » et les seuils 150 % (Regulatory Action) et 100 % (Authorized Control) restent à confirmer dans la loi type NAIC n°312."
+      "note": "1,5 × l'ACL RBC ; plan RBC, examen et ordonnance corrective."
+    },
+    "us.rbc.seuil_authorized_control": {
+      "libelle": "Authorized Control Level (ACL) : le commissaire peut placer l'assureur sous contrôle",
+      "valeur": 100,
+      "unite": "% de l'ACL",
+      "date_reference": "en vigueur",
+      "perimetre": "",
+      "source": "NAIC_ML312",
+      "localisation": "sec. 1K(3), 5A, 5B",
+      "statut": "vérifié",
+      "articles": [
+        4
+      ],
+      "note": "L'ACL RBC est la base du ratio : 100 % par définition."
     },
     "us.rbc.seuil_prise_controle": {
-      "libelle": "Ratio TAC / ACL sous lequel le régulateur doit prendre le contrôle (Mandatory Control Level)",
+      "libelle": "Mandatory Control Level (MCL) : le commissaire doit placer l'assureur sous contrôle",
       "valeur": 70,
       "unite": "% de l'ACL",
       "date_reference": "en vigueur",
       "perimetre": "",
-      "source": "NAIC_RBC",
-      "localisation": "page RBC",
+      "source": "NAIC_ML312",
+      "localisation": "sec. 1K(4), 6B",
       "statut": "vérifié",
       "articles": [
         4
-      ]
+      ],
+      "note": "0,70 × l'ACL RBC ; report possible jusqu'à 90 jours pour un assureur vie."
     },
     "monde.croissance_reelle_primes": {
       "libelle": "Croissance réelle des primes mondiales",
@@ -2744,7 +2956,7 @@
       "articles": [
         6
       ],
-      "note": "santé incluse ; les volumes par pays de Swiss Re sigma sont à extraire de l'annexe statistique."
+      "note": "santé incluse."
     },
     "europe.roe_grands_marches": {
       "libelle": "ROE agrégé France, Allemagne, Italie, Royaume-Uni",
@@ -2864,46 +3076,214 @@
       ]
     },
     "fr.vie.rendement_fonds_euros_serie": {
-      "libelle": "Rendement moyen des supports en euros",
+      "libelle": "Taux de revalorisation moyen des contrats individuels d'assurance-vie (supports en euros)",
       "unite": "%",
-      "source": "FA_DC2025",
-      "localisation": "p.32 (graphique)",
-      "statut": "à vérifier",
-      "note": "Valeurs lues sur les étiquettes d'un graphique à deux séries ; l'attribution des valeurs à la série doit être confirmée sur le PDF. Années 2000-2015 à sourcer (ACPR ou France Assureurs).",
+      "source": "ACPR_AS180",
+      "localisation": "rapports annuels de revalorisation de l'ACPR",
+      "statut": "vérifié",
+      "perimetre": "contrats individuels ; net de chargements sur encours, avant prélèvements sociaux ; moyenne pondérée par les provisions mathématiques",
+      "note": "Série reconstituée à partir des rapports annuels de l'ACPR sur la revalorisation, un rapport par point. Les définitions varient légèrement d'un rapport à l'autre. Pas de série ACPR comparable avant 2007.",
       "points": {
-        "2016": 1.9,
-        "2017": 1.8,
-        "2018": 1.8,
-        "2019": 1.5,
-        "2020": 1.3,
-        "2021": 1.3,
-        "2022": 1.9,
+        "2007": 4.1,
+        "2008": 3.9,
+        "2009": 3.65,
+        "2010": 3.4,
+        "2011": 3.02,
+        "2012": 2.91,
+        "2013": 2.8,
+        "2014": 2.54,
+        "2015": 2.27,
+        "2016": 1.93,
+        "2017": 1.83,
+        "2018": 1.83,
+        "2019": 1.46,
+        "2020": 1.28,
+        "2021": 1.28,
+        "2022": 1.91,
         "2023": 2.6,
-        "2024": 2.6,
-        "2025": 2.6
+        "2024": 2.63,
+        "2025": 2.63
+      },
+      "sources_points": {
+        "2007": [
+          "ACPR_AS47",
+          "p.2"
+        ],
+        "2008": [
+          "ACP_2011",
+          "p.3"
+        ],
+        "2009": [
+          "ACP_2011",
+          "p.3"
+        ],
+        "2010": [
+          "ACP_2011",
+          "p.3"
+        ],
+        "2011": [
+          "ACPR_AS47",
+          "p.9, graphique"
+        ],
+        "2012": [
+          "ACPR_AS47",
+          "p.9, graphique"
+        ],
+        "2013": [
+          "ACPR_AS47",
+          "p.2"
+        ],
+        "2014": [
+          "ACPR_AS47",
+          "p.2"
+        ],
+        "2015": [
+          "ACPR_AS70",
+          "p.3"
+        ],
+        "2016": [
+          "ACPR_AS84",
+          "p.4"
+        ],
+        "2017": [
+          "ACPR_AS94",
+          "p.3"
+        ],
+        "2018": [
+          "ACPR_AS105",
+          "p.2"
+        ],
+        "2019": [
+          "ACPR_AS115",
+          "p.2"
+        ],
+        "2020": [
+          "ACPR_AS140",
+          "p.4"
+        ],
+        "2021": [
+          "ACPR_AS140",
+          "p.2"
+        ],
+        "2022": [
+          "ACPR_AS163",
+          "p.4"
+        ],
+        "2023": [
+          "ACPR_AS163",
+          "p.2"
+        ],
+        "2024": [
+          "ACPR_AS180",
+          "p.2"
+        ],
+        "2025": [
+          "ACPR_AS180",
+          "p.2"
+        ]
       },
       "articles": [
         5
       ]
     },
     "fr.taux.oat10_serie": {
-      "libelle": "OAT 10 ans (moyenne annuelle, selon France Assureurs)",
+      "libelle": "Taux de l'emprunt d'État à 10 ans (moyenne annuelle, cité par l'ACPR d'après la Banque de France)",
       "unite": "%",
-      "source": "FA_DC2025",
-      "localisation": "p.32 (graphique)",
-      "statut": "à vérifier",
-      "note": "Même réserve que la série précédente ; à recouper avec la Banque de France.",
+      "source": "ACPR_AS180",
+      "localisation": "rapports annuels de revalorisation de l'ACPR",
+      "statut": "vérifié",
+      "perimetre": "emprunt phare à 10 ans / OAT 10 ans, moyenne annuelle",
+      "note": "Valeurs citées dans les rapports de revalorisation de l'ACPR, qui reprennent les données de la Banque de France. 2017 et 2018 ne sont pas chiffrés dans ces rapports : la série est interrompue. 2015 : 0,85 % dans le rapport n°70, révisé à 0,84 % dans le rapport n°84.",
       "points": {
-        "2016": 0.5,
-        "2017": 0.8,
-        "2018": 0.8,
-        "2019": 0.1,
-        "2020": -0.1,
-        "2021": 0.0,
+        "2007": 4.3,
+        "2008": 4.24,
+        "2009": 3.65,
+        "2010": 3.11,
+        "2011": 3.32,
+        "2012": 2.54,
+        "2013": 2.21,
+        "2014": 1.66,
+        "2015": 0.84,
+        "2016": 0.47,
+        "2017": null,
+        "2018": null,
+        "2019": 0.13,
+        "2020": -0.15,
+        "2021": 0.03,
         "2022": 1.7,
         "2023": 3.0,
         "2024": 3.0,
         "2025": 3.4
+      },
+      "sources_points": {
+        "2007": [
+          "ACPR_AS47",
+          "graphique 5"
+        ],
+        "2008": [
+          "ACPR_AS47",
+          "graphique 5"
+        ],
+        "2009": [
+          "ACPR_AS47",
+          "graphique 5"
+        ],
+        "2010": [
+          "ACPR_AS47",
+          "graphique 5"
+        ],
+        "2011": [
+          "ACPR_AS47",
+          "graphique 5"
+        ],
+        "2012": [
+          "ACPR_AS47",
+          "graphique 5"
+        ],
+        "2013": [
+          "ACPR_AS47",
+          "p.2 et graphique 5"
+        ],
+        "2014": [
+          "ACPR_AS47",
+          "p.2 et graphique 5"
+        ],
+        "2015": [
+          "ACPR_AS84",
+          "p.4"
+        ],
+        "2016": [
+          "ACPR_AS84",
+          "p.4"
+        ],
+        "2019": [
+          "ACPR_AS115",
+          "p.10"
+        ],
+        "2020": [
+          "ACPR_AS140",
+          "p.5"
+        ],
+        "2021": [
+          "ACPR_AS140",
+          "p.5"
+        ],
+        "2022": [
+          "ACPR_AS163",
+          "p.5"
+        ],
+        "2023": [
+          "ACPR_AS163",
+          "p.5"
+        ],
+        "2024": [
+          "ACPR_AS180",
+          "p.5"
+        ],
+        "2025": [
+          "ACPR_AS180",
+          "p.5"
+        ]
       },
       "articles": [
         5
@@ -2915,7 +3295,7 @@
       "source": "BDF_ER2025",
       "localisation": "p.1",
       "statut": "vérifié",
-      "note": "Le taux de 1,7 % recommandé en juillet 2026 n'est pas confirmé comme décision ministérielle (BDF_LA_2607). L'historique 2000-2022 est à sourcer.",
+      "note": "Changements de taux depuis février 2023.",
       "points": {
         "2023-02-01": 3.0,
         "2025-02-01": 2.4,
@@ -3003,15 +3383,20 @@
     {
       "periode": "2000-2011",
       "nom": "L'âge d'or du fonds en euros",
-      "statut": "à vérifier",
-      "note": "Rendements et faits du document de cadrage (4,0 % à 5,3 %) non sourcés : série 2000-2015 à obtenir."
+      "statut": "vérifié",
+      "faits": [
+        "Taux de revalorisation moyen de 4,1 % en 2007 et 3,02 % en 2011 (ACPR_AS47)",
+        "Emprunt d'État à 10 ans à 4,30 % en 2007 et 3,32 % en 2011 (ACPR_AS47)"
+      ],
+      "note": "Pas de série ACPR comparable avant 2007."
     },
     {
       "periode": "2012-2021",
       "nom": "Taux zéro et poussée des unités de compte",
       "statut": "vérifié",
       "faits": [
-        "Rendement 2021 : 1,3 % (FA_DC2025, p.32, à confirmer)"
+        "Taux de revalorisation moyen de 1,28 % en 2020 et 2021 (ACPR_AS140)",
+        "Emprunt d'État à 10 ans à −0,15 % en 2020 (ACPR_AS140)"
       ]
     },
     {
@@ -3020,9 +3405,9 @@
       "statut": "vérifié",
       "faits": [
         "Livret A à 3,0 % à partir du 1er février 2023 (BDF_ER2025)",
+        "Collecte nette sur supports en euros de -33,4 Md€ en 2023 (ACPR_AS157)",
         "Collecte nette sur supports en euros de -2,7 Md€ en 2024 (ACPR_AS179)"
-      ],
-      "note": "La décollecte euros de -27 Md€ en 2023 citée dans le cadrage est à vérifier."
+      ]
     },
     {
       "periode": "2025-2026",
@@ -3076,7 +3461,7 @@
     ],
     "seuils": {
       "scr_pct": 100,
-      "mcr_note": "Le seuil MCR s'affichera sans valeur de départ tant que le ratio MCR n'est pas sourcé."
+      "mcr_note": "Le ratio MCR du marché n'est pas publié dans les sources retenues ; le simulateur ne l'affiche pas."
     }
   },
   "ecarts_document_cadrage": [

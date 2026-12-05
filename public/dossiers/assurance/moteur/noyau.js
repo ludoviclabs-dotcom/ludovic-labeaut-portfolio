@@ -41,7 +41,9 @@
       const [sk, pt] = cle.split("@");
       const s = ref.series[sk];
       if (!s || !(pt in s.points)) throw new Error("[assurance] point de série inconnu : " + cle);
-      return Object.assign({}, s, { cle, serie: sk, point: pt, valeur: s.points[pt], date_reference: pt, points: undefined });
+      const sp = s.sources_points && s.sources_points[pt];
+      return Object.assign({}, s, { cle, serie: sk, point: pt, valeur: s.points[pt], date_reference: pt, points: undefined, sources_points: undefined },
+        sp ? { source: sp[0], localisation: sp[1] } : {});
     }
     const i = ref.indicateurs[cle];
     if (!i) throw new Error("[assurance] clé inconnue : " + cle);
@@ -62,7 +64,7 @@
   /** Format français : espace fine insécable pour les milliers, virgule décimale, signe moins typographique. */
   AS.fmt = function (v, dec) {
     if (v === null || v === undefined || Number.isNaN(v)) return "n.d.";
-    if (typeof v === "string") return /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : v;
+    if (typeof v === "string") return /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }).replace(/^1 /, "1er ") : v;
     const d = dec === undefined ? decimales(v) : dec;
     return new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d })
       .format(v)
@@ -218,10 +220,13 @@
     let av = 0;
     f.cles.forEach((i) => {
       if (i.statut === "à vérifier") av++;
-      const sid = i.source;
-      if (!sid) return;
-      if (!parSource.has(sid)) parSource.set(sid, new Set());
-      if (i.localisation) parSource.get(sid).add(i.localisation);
+      const ajoute = (sid, loc) => {
+        if (!sid) return;
+        if (!parSource.has(sid)) parSource.set(sid, new Set());
+        if (loc) parSource.get(sid).add(loc);
+      };
+      if (i.sources_points) Object.values(i.sources_points).forEach(([sid, loc]) => ajoute(sid, loc));
+      else ajoute(i.source, i.localisation);
     });
     const parts = [];
     parSource.forEach((locs, sid) => {
@@ -260,7 +265,7 @@
       if (!def) { console.error("[assurance] visuel non enregistré : " + id); return; }
       const fig = AS.h("figure", { classe: "as-fig as-rev", id: "fig-" + id, "aria-labelledby": "t-" + id });
       const tete = AS.h("div", { classe: "as-fig__tete" }, fig);
-      AS.h("h3", { classe: "as-fig__titre", id: "t-" + id, texte: hote.getAttribute("data-titre") || def.titre }, tete);
+      AS.h("h3", { classe: "as-fig__titre", id: "t-" + id, texte: (hote.getAttribute("data-titre") || def.titre).replace(/ ([:;!?])/g, "\u202f$1") }, tete);
       AS.h("span", { classe: "as-fig__etiq" + (def.nature === "peda" || def.nature === "editorial" ? " as-fig__etiq--peda" : ""), texte: ETIQ[def.nature] || "" }, tete);
       const lede = def.lede ? AS.h("p", { classe: "as-fig__lede" }, fig) : null;
       const corps = AS.h("div", { classe: "as-fig__corps" }, fig);
@@ -390,7 +395,7 @@
     let dl = "";
     if (t.equivalents && t.equivalents.en) dl += `<dt>En anglais</dt><dd>${AS.esc(t.equivalents.en)}</dd>`;
     if (t.reference_juridique) dl += `<dt>Référence</dt><dd>${AS.esc(t.reference_juridique)}</dd>`;
-    if (t.cles_referentiel && t.cles_referentiel.length) dl += `<dt>Chiffres</dt><dd>${t.cles_referentiel.filter((k) => { try { AS.ind(k); return true; } catch (e) { return false; } }).map((k) => `<button type="button" class="as-chiffre" data-cle="${AS.esc(k)}">${AS.esc(AS.ind(k).libelle)}</button>`).join("<br>")}</dd>`;
+    if (t.cles_referentiel && t.cles_referentiel.length) dl += `<dt>Chiffres</dt><dd>${t.cles_referentiel.filter((k) => { try { return AS.ind(k).statut === "vérifié"; } catch (e) { return false; } }).map((k) => `<button type="button" class="as-chiffre" data-cle="${AS.esc(k)}">${AS.esc(AS.ind(k).libelle)}</button>`).join("<br>")}</dd>`;
     if (t.voir_aussi && t.voir_aussi.length) dl += `<dt>Voir aussi</dt><dd>${t.voir_aussi.filter((v) => AS.termes[v]).map((v) => `<button type="button" class="as-terme" data-terme="${v}">${AS.esc(AS.termes[v].terme)}</button>`).join(", ")}</dd>`;
     if (dl) html += `<dl>${dl}</dl>`;
     ouvrir(html);
