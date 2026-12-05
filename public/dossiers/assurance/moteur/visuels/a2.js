@@ -31,46 +31,87 @@
   AS.enregistrer("a2-familles-juridiques", {
     titre: "Trois codes, trois gouvernances",
     nature: "mixte",
-    lede: "Nombre d'organismes agréés ou dispensés relevant de chaque code fin 2025. Survolez ou sélectionnez une famille pour en lire la gouvernance.",
+    genre: "schéma comparatif",
+    lede: "Nombre d'organismes agréés ou dispensés relevant de chaque code fin 2025, puis leur architecture en quatre strates. Survolez une strate pour comparer les trois régimes ligne à ligne ; sélectionnez un code pour l'isoler.",
     rendu(corps, f) {
       const et = f.etat;
       const fam = [
-        { cle: "fr.organismes.code_assurances", n: "Code des assurances", qui: "Sociétés anonymes et sociétés d'assurance mutuelles", gouv: "Actionnaires pour les sociétés anonymes ; sociétaires, à la fois assurés et propriétaires, pour les mutuelles d'assurance.", marche: "Toutes les branches : vie, IARD, santé, réassurance. Les grands groupes et les bancassureurs y sont regroupés.", col: C[0] },
-        { cle: "fr.organismes.code_mutualite", n: "Code de la mutualité", qui: "Mutuelles et unions (livre II)", gouv: "Organismes à but non lucratif, gouvernés par leurs adhérents réunis en assemblée générale.", marche: "Surtout la complémentaire santé individuelle, et une part de la prévoyance.", col: C[2] },
-        { cle: "fr.organismes.institutions_prevoyance", n: "Code de la sécurité sociale", qui: "Institutions de prévoyance", gouv: "Gestion paritaire : représentants des employeurs et des salariés à parts égales.", marche: "Contrats collectifs d'entreprise ou de branche : prévoyance, santé, retraite supplémentaire.", col: C[3] },
+        { cle: "fr.organismes.code_assurances", n: "Code des assurances", court: "Assurances", qui: `${f.terme("sa", "Sociétés anonymes")} et ${f.terme("sam", "sociétés d'assurance mutuelles")}`, col: C[0] },
+        { cle: "fr.organismes.code_mutualite", n: "Code de la mutualité", court: "Mutualité", qui: `${f.terme("mutuelle-livre-ii", "Mutuelles et unions")} (livre II)`, col: C[2] },
+        { cle: "fr.organismes.institutions_prevoyance", n: "Code de la sécurité sociale", court: "Sécurité sociale", qui: f.terme("ip", "Institutions de prévoyance"), col: C[3] },
+      ];
+      // Quatre strates, mêmes questions posées aux trois régimes
+      const strates = [
+        { n: "Détenteurs et membres", t: [
+          "Actionnaires pour les sociétés anonymes ; sociétaires, à la fois assurés et propriétaires, pour les mutuelles d'assurance.",
+          "Adhérents : membres participants, qui bénéficient des garanties, et membres honoraires. Aucun actionnaire.",
+          "Membres adhérents, les employeurs, et membres participants, les salariés couverts. Aucun actionnaire.",
+        ] },
+        { n: "Organe de gouvernance", t: [
+          "Conseil d'administration, ou directoire et conseil de surveillance ; les administrateurs sont élus par l'assemblée générale des actionnaires ou des sociétaires.",
+          "Assemblée générale des adhérents ou de leurs délégués, qui élit le conseil d'administration : un membre, une voix.",
+          "Gestion paritaire : conseil d'administration composé à parts égales de représentants des employeurs et des salariés.",
+        ] },
+        { n: "Statut du capital", t: [
+          "Capital social rémunéré par des dividendes pour les sociétés anonymes ; pas de capital social pour les mutuelles d'assurance.",
+          "Organisme à but non lucratif, sans capital social : les excédents restent dans la mutuelle, au service des adhérents.",
+          "Personne morale de droit privé à but non lucratif, sans capital social ni dividende.",
+        ] },
+        { n: "Partage du risque", t: [
+          "Mutualisation entre assurés sur toutes les branches : vie, IARD, santé, réassurance. Les grands groupes et les bancassureurs y sont regroupés.",
+          "Solidarité entre adhérents, surtout en complémentaire santé individuelle et pour une part de la prévoyance.",
+          "Mutualisation au sein d'une entreprise ou d'une branche, par des contrats collectifs : prévoyance, santé, retraite supplémentaire.",
+        ] },
       ];
       const tot = f.v("fr.organismes.total");
       fam.forEach((x) => (x.v = f.v(x.cle)));
+
+      // 1. Barre des effectifs (données sourcées)
       const L = f.largeur, H = 64;
       const svg = AS.svg(corps, L, H, "Répartition des organismes par code");
       const bulle = AS.bulle(corps);
       const xs = AS.lin(0, tot, 0, L - 2);
       let c = 0;
-      const cols = h("div", { classe: "as-cols" });
-      const choisir = (i) => {
-        et.sel = et.sel === i ? undefined : i;
-        cols.querySelectorAll(":scope > div").forEach((d, j) => (et.sel === undefined || et.sel === j ? d.removeAttribute("data-eteint") : d.setAttribute("data-eteint", "")));
-        svg.querySelectorAll("rect").forEach((r, j) => r.setAttribute("fill-opacity", et.sel === undefined || et.sel === j ? 0.9 : 0.25));
-      };
       fam.forEach((x, i) => {
         const w = xs(c + x.v) - xs(c) - 2;
-        const r = s("rect", { x: xs(c), y: 6, width: Math.max(2, w), height: 30, fill: x.col, "fill-opacity": 0.9 }, svg);
+        const r = s("rect", { x: xs(c), y: 6, width: Math.max(2, w), height: 30, fill: x.col, "fill-opacity": 0.9, "data-col": i }, svg);
         AS.survol(r, bulle, `<b>${esc(x.n)}</b><br>${fmt(x.v)} organismes sur ${fmt(tot)}`, () => choisir(i));
         if (w > 40) s("text", { x: xs(c) + 6, y: 25, style: "fill:#16130b;font-size:12px;pointer-events:none" }, svg).textContent = fmt(x.v);
         c += x.v;
       });
       s("text", { x: 0, y: 56, class: "t-petit" }, svg).textContent = `Total : ${fmt(tot)} organismes`;
-      corps.appendChild(cols);
+
+      // 2. Architecture : trois colonnes alignées, quatre strates
+      const grille = h("div", { classe: "as-strates", role: "table", "aria-label": "Architecture comparée des trois codes" }, corps);
+      const tete = h("div", { classe: "as-strate as-strate--tete", role: "row" }, grille);
+      h("div", { classe: "as-strate__nom", role: "columnheader", html: '<span class="as-mono">Strate</span>' }, tete);
       fam.forEach((x, i) => {
-        const d = h("div", {}, cols);
-        d.innerHTML = `<h4 style="border-top:3px solid ${x.col};padding-top:.5rem">${esc(x.n)}</h4>
-          <p style="font-size:1.6rem;font-family:var(--as-serif);color:var(--as-ink);margin:.1rem 0">${f.chiffre(x.cle, { unite: "organismes" })}</p>
-          <p><b style="color:var(--as-ink);font-weight:500">${esc(x.qui)}</b></p>
-          <p><span style="color:var(--as-ink-3)">Gouvernance.</span> ${esc(x.gouv)}</p>
-          <p><span style="color:var(--as-ink-3)">Marché.</span> ${esc(x.marche)}</p>`;
-        d.addEventListener("mouseenter", () => d.style.background = "rgba(244,241,234,.02)");
-        d.addEventListener("mouseleave", () => d.style.background = "");
+        const d = h("div", { classe: "as-strate__cel", role: "columnheader", "data-col": i, style: `--c:${x.col}` }, tete);
+        d.innerHTML = `<button type="button" class="as-strate__code" aria-pressed="false">${esc(x.n)}</button>
+          <span class="as-strate__compte">${f.chiffre(x.cle, { unite: "organismes" })}</span>
+          <span class="as-strate__qui">${x.qui}</span>`;
+        d.querySelector(".as-strate__code").addEventListener("click", () => choisir(i));
       });
+      strates.forEach((st, k) => {
+        const ligne = h("div", { classe: "as-strate", role: "row", tabindex: "0", "aria-label": st.n }, grille);
+        h("div", { classe: "as-strate__nom", role: "rowheader", html: `<span class="as-mono">${String(k + 1).padStart(2, "0")}</span> ${esc(st.n)}` }, ligne);
+        fam.forEach((x, i) => {
+          const d = h("div", { classe: "as-strate__cel", role: "cell", "data-col": i, style: `--c:${x.col}` }, ligne);
+          d.innerHTML = `<span class="as-strate__prefixe">${esc(x.court)}</span>${esc(st.t[i])}`;
+        });
+        const allumer = () => { grille.setAttribute("data-survol", ""); ligne.setAttribute("data-actif", ""); };
+        const eteindre = () => { grille.removeAttribute("data-survol"); ligne.removeAttribute("data-actif"); };
+        ligne.addEventListener("mouseenter", allumer);
+        ligne.addEventListener("mouseleave", eteindre);
+        ligne.addEventListener("focus", allumer);
+        ligne.addEventListener("blur", eteindre);
+      });
+      function choisir(i) {
+        et.sel = et.sel === i ? undefined : i;
+        grille.querySelectorAll("[data-col]").forEach((d) => (et.sel === undefined || et.sel === +d.getAttribute("data-col") ? d.removeAttribute("data-eteint") : d.setAttribute("data-eteint", "")));
+        grille.querySelectorAll(".as-strate__code").forEach((b, j) => b.setAttribute("aria-pressed", String(et.sel === j)));
+        svg.querySelectorAll("rect").forEach((r, j) => r.setAttribute("fill-opacity", et.sel === undefined || et.sel === j ? 0.9 : 0.25));
+      }
       h("p", { classe: "as-note", texte: "Les trois familles sont contrôlées par le même superviseur, l'ACPR, et soumises à Solvabilité II au-delà des seuils de taille." }, corps);
       if (et.sel !== undefined) { const k = et.sel; et.sel = undefined; choisir(k); }
     },
@@ -80,6 +121,7 @@
   AS.enregistrer("a2-parts-par-famille", {
     titre: "Qui détient quel marché",
     nature: "mixte",
+    genre: "barres",
     lede: "Trois marchés, trois structures. Les parts proviennent de sources différentes ; elles ne s'additionnent pas d'un onglet à l'autre.",
     rendu(corps, f) {
       const et = f.etat;
@@ -120,6 +162,7 @@
   AS.enregistrer("a2-chaine-valeur-prime", {
     titre: "Où va une prime de 100 euros, et qui la collecte",
     nature: "mixte",
+    genre: "chaîne de valeur",
     lede: "En haut, la structure moyenne d'une prime non-vie en 2024, déduite des ratios publiés par l'ACPR. En bas, la part des bancassureurs dans les primes d'assurance-vie en 2025 : c'est la seule répartition par réseau publiée par les sources retenues.",
     notePied: "Frais : ratio combiné 2024 moins ratio sinistres à primes 2024. Marge technique : 100 moins ratio combiné 2024. Autres organismes : 100 moins la part des bancassureurs. La ventilation des frais entre acquisition et gestion, et par canal de distribution, n'est pas publiée par les sources retenues : elle n'est pas représentée.",
     rendu(corps, f) {

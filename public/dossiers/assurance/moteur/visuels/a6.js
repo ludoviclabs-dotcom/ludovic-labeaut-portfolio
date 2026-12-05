@@ -19,6 +19,7 @@
   AS.enregistrer("a6-moteur-comparaison", {
     titre: "Comparer les trois marchés, indicateur par indicateur",
     nature: "donnee",
+    genre: "comparateur FR/DE/US",
     lede: "Choisissez un indicateur et les pays à afficher. Les barres ne sont tracées qu'entre valeurs de même unité ; chaque ligne rappelle son année et son périmètre.",
     rendu(corps, f) {
       const et = f.etat;
@@ -66,6 +67,7 @@
   AS.enregistrer("a6-allocations-comparees", {
     titre: "Trois manières de placer l'argent des assurés",
     nature: "donnee",
+    genre: "barres",
     lede: "Les trois colonnes n'ont pas la même base : placements après transparisation en France, médianes du total actif dans l'Union européenne, actifs investis des assureurs vie américains. Les médianes européennes ne s'additionnent pas.",
     rendu(corps, f) {
       const cols = [
@@ -110,6 +112,7 @@
   AS.enregistrer("a6-matrice-risques", {
     titre: "Matrice probabilité × impact, par pays",
     nature: "editorial",
+    genre: "matrice des risques",
     lede: "Positions qualitatives sur une échelle de 1 à 5, fondées sur les sources citées dans l'article. Ce sont des jugements éditoriaux, pas des mesures. Sélectionnez un risque pour lire la justification.",
     notePied: "Positions : jugement éditorial de l'auteur, révisable. Les chiffres cités dans les justifications viennent du référentiel.",
     rendu(corps, f) {
