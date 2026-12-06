@@ -57,6 +57,8 @@ scripts/site.mjs             domaine de production (liens hreflang des pages, en
 scripts/build-fil-rouge.mjs  écrit les textes du fil rouge dans les pages (npm run fil-rouge)
 scripts/test-fil-rouge.mjs   tests du fil rouge, fichiers et navigateur (npm test)
 scripts/import-photos.mjs    import des photos (liste libre de droits + Dropbox)
+scripts/build-carte-ormuz.mjs  carte de la figure 2 de la note n° 01 (npm run carte-ormuz ;
+                             rappelé par npm run articles), fond Natural Earth projeté en SVG statique
 scripts/photos-libres.json   photos Unsplash / DVIDS avec auteur et licence
 scripts/import-articles.mjs  publication des notes depuis Dropbox « Articles rédigés »
 scripts/import-quantique.mjs dossier quantique : déballe la publication Claude Design (npm run quantique)

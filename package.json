@@ -14,11 +14,15 @@
     "nutraceutique": "node scripts/import-nutraceutique.mjs",
     "dev": "npx --yes serve@14 public -l 3000",
     "assurance": "node scripts/build-assurance.mjs",
-    "controle:assurance": "node scripts/controle-assurance.mjs"
+    "controle:assurance": "node scripts/controle-assurance.mjs",
+    "carte-ormuz": "node scripts/build-carte-ormuz.mjs"
   },
   "devDependencies": {
+    "d3-geo": "^3.1.2",
     "marked": "^18.0.14",
     "parse5": "^7.3.0",
-    "sharp": "^0.35.4"
+    "sharp": "^0.35.4",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }
