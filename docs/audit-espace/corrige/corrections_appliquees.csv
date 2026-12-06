@@ -1,0 +1,191 @@
+fichier,ligne_source,colonne,avant,apres,regle,anomalie
+economy_metrics.csv,25,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,26,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,33,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,40,(ligne),CLASSIFIE,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,47,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,48,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,49,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+actors_5countries.csv,6,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,7,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,8,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,9,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,10,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,12,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,16,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,19,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,20,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,21,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,22,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,23,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,24,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,25,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,26,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,27,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,28,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,29,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,30,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,31,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,32,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,33,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,36,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,38,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,40,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,41,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,42,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,43,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,44,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,45,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,46,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,47,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,48,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,49,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,50,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,51,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,53,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,55,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,56,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,57,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,60,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,61,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,62,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,63,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,65,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,68,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,69,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,71,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,72,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,18,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,23,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,34,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,35,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,43,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,49,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,53,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,59,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,70,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,6,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,7,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,8,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,9,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,10,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,11,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,12,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,13,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,14,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,15,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,16,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,17,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,18,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,19,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,20,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,21,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,22,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,23,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,24,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,25,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,26,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,27,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,28,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,29,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,30,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,31,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,32,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,33,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,34,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,35,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,36,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,38,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,39,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,40,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,41,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,42,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,43,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,44,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,45,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,46,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,47,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,48,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,49,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,50,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,51,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,52,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,53,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,55,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,56,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,57,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,58,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,59,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,60,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,61,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,62,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,63,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,65,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,66,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,67,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,68,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,69,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,70,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,71,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,72,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,23,sous_categorie,,Militaire,arbitrage éditorial : rattachement organique à l'APL,A-ACT-02
+actors_5countries.csv,52,pays,France/Allemagne,Allemagne,arbitrage éditorial : siège social GmbH à Munich ; comptage sur la seule colonne pays,A-ACT-01
+actors_5countries.csv,52,pays_secondaire,,France,arbitrage éditorial : établissement majeur à Mérignac,A-ACT-01
+counterspace_matrix.csv,32,(ligne),Inde (hors perimetre des 5 pays),déplacée vers counterspace_contexte.csv,ligne hors périmètre des cinq pays,A-CS-06
+counterspace_matrix.csv,33,(ligne),Monde,déplacée vers counterspace_contexte.csv,ligne hors périmètre des cinq pays,A-CS-06
+counterspace_matrix.csv,23,type_effet,Destructif,Sans_objet,un renoncement n'a pas d'effet,A-CS-01
+counterspace_matrix.csv,20,evenement_parent,,CS-19,effet rattaché à l'événement KA-SAT,A-CS-05
+counterspace_matrix.csv,5,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,6,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,7,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,12,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,18,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,24,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,26,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,29,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,31,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,5,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,6,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,7,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,12,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,18,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,24,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,26,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,29,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,31,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,6,type_effet,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,12,type_effet,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,18,type_effet,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,28,type_effet,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+layers_orbits.csv,16,altitude_max_km,SANS_BORNE,,borne ouverte -> borne_max_ouverte = true,A-LAY-02
+layers_orbits.csv,17,altitude_max_km,SANS_BORNE,,borne ouverte -> borne_max_ouverte = true,A-LAY-02
+layers_orbits.csv,9,altitude_min_km,0,,régime orbital : pas de borne basse de périgée,A-LAY-03
+layers_orbits.csv,15,altitude_min_km,0,,régime orbital : pas de borne basse de périgée,A-LAY-03
+layers_orbits.csv,16,altitude_min_km,0,,régime orbital : pas de borne basse de périgée,A-LAY-03
+layers_orbits.csv,8,altitude_min_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,altitude_min_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,13,altitude_min_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,18,altitude_min_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,altitude_min_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,8,altitude_max_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,altitude_max_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,13,altitude_max_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,18,altitude_max_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,altitude_max_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,8,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,13,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,18,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,8,milieu_physique,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,milieu_physique,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,13,milieu_physique,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,contraintes_principales,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,contraintes_principales,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,8,types_satellites,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,16,types_satellites,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,types_satellites,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,3,exemples_concrets,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,8,exemples_concrets,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,exemples_concrets,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,exemples_concrets,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
