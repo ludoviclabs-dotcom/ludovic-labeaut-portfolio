@@ -1,0 +1,1851 @@
+{
+  "meta": {
+    "titre": "Module éditorial Espace : texte des chapitres",
+    "langue": "fr",
+    "version": "0.2",
+    "etat": "Six chapitres rédigés ; ton validé sur les chapitres 1 à 3",
+    "date_coupure_dossier": "2026-12-06",
+    "genere_le": "2026-12-07",
+    "donnees": [
+      "docs/audit-espace/patch/fichiers/layers_orbits.csv",
+      "docs/audit-espace/patch/fichiers/timeline_1957_2026.csv",
+      "docs/audit-espace/patch/fichiers/economy_metrics.csv",
+      "docs/audit-espace/patch/fichiers/dependencies.csv",
+      "docs/audit-espace/patch/fichiers/glossary.json",
+      "data/sources_registry.json"
+    ],
+    "balises": {
+      "{{term:id|texte}}": "Premier emploi, dans le chapitre, d'un terme du glossaire ; id = identifiant de glossary.json.",
+      "{{note:N}}": "Renvoi à la note marginale N du même chapitre (margin_notes[].id) ; un même numéro peut être appelé plusieurs fois.",
+      "{{fig:X.Y}}": "Point d'insertion d'une figure, seul dans son paragraphe. fig:2.2 désigne le comparateur de périmètres économiques."
+    },
+    "statuts_des_notes": {
+      "verified": "Les faits cités dans le texte principal reposent sur des sources toutes vérifiées au registre.",
+      "to_verify": "Au moins un fait cité repose sur une ligne ou une source à vérifier ; la réserve figure dans le texte de la note.",
+      "editorial": "Choix ou calcul du dossier, sans source externe."
+    },
+    "typographie": "Espaces insécables (U+00A0) et fines insécables (U+202F) déjà posées dans les textes ; les balises ne sont pas modifiées."
+  },
+  "chapters": [
+    {
+      "chapter_id": "du-sol-a-l-espace-cislunaire",
+      "numero": "01",
+      "titre": "Du sol à l'espace cislunaire",
+      "chapo": "L'espace ne commence nulle part : l'air s'efface par degrés, et la frontière des 100 km est une convention. Au-dessus, chaque altitude impose sa physique, donc ses usages.",
+      "sections": [
+        {
+          "section_id": "1.1",
+          "titre": "Une frontière tracée par convention",
+          "paragraphes": [
+            "À 415 km au-dessus de nos têtes, la Station spatiale internationale vole encore dans l'atmosphère{{note:1}}. Rien n'y ressemble à l'air que l'on respire, et pourtant il reste là-haut assez de gaz pour freiner tout ce qui s'y déplace. L'atmosphère n'a pas de bord net.",
+            "Les météorologues découpent cette dilution en couches. La première, la troposphère, est celle du temps qu'il fait. Son sommet n'est pas fixe : environ 6 km aux pôles, 18 à 20 km à l'équateur{{note:2}}. Les avions de ligne y croisent entre 10 et 12 km{{note:3}}. Au-dessus, la stratosphère abrite la couche d'ozone et monte jusqu'à 50 km. C'est le domaine des {{term:haps|plateformes à haute altitude}}, que le droit des radiocommunications situe entre 20 et 50 km{{note:4}} : plus haut qu'un avion, bien trop bas pour un satellite. Vient ensuite la mésosphère, jusqu'à 85 km, où se consument les météores{{note:2}}.",
+            "C'est dans la couche suivante que passe la frontière la plus citée et la moins physique : la {{term:ligne-de-karman|ligne de Kármán}}, fixée à 100 km par la Fédération aéronautique internationale{{note:5}}. Aucun instrument ne la détecte. C'est une convention, pas un seuil de la nature, et certains plaident pour la ramener à 80 km.",
+            "Cette couche, la thermosphère, s'étend de 85 à 600 km. Le gaz y est très rare et sa température varie de −120 à 2 000 °C. Au-delà commence l'exosphère, que l'agence météorologique américaine prolonge jusqu'à 10 000 km{{note:6}} : la transition vers le vide.",
+            "{{fig:1.1}}",
+            "La figure superpose deux cartes qui ne coïncident pas. Celle des physiciens de l'atmosphère décrit un milieu, couche après couche. Celle des agences spatiales décrit des trajectoires, et c'est elle qui organise l'activité humaine au-dessus de 100 km. Un satellite peut ainsi être classé en orbite basse tout en volant au-dessus du sommet de la thermosphère : les deux grilles ne répondent pas à la même question."
+          ]
+        },
+        {
+          "section_id": "1.2",
+          "titre": "L'orbite basse : tout près, donc très convoitée",
+          "paragraphes": [
+            "Un satellite ne flotte pas. Il tombe sans cesse vers la Terre et la manque, parce qu'il file assez vite sur le côté. Plus son orbite est basse, plus il doit aller vite, et plus les restes d'atmosphère le ralentissent. Ce freinage, la {{term:trainee-atmospherique|traînée atmosphérique}}, gouverne tout le bas de l'espace.",
+            "Il est maximal en {{term:vleo|très basse orbite}}, sous 450 km selon l'Agence spatiale européenne (ESA), et le plus souvent entre 250 et 350 km{{note:7}}. L'intérêt d'y voler est simple : à instrument égal, on observe mieux de près. Le prix l'est tout autant : sans moteur pour compenser, un engin y perd rapidement de l'altitude. Le satellite européen GOCE a été exploité à 254 km, puis jusqu'à 224 km{{note:8}}.",
+            "Au-dessus s'étend l'{{term:leo|orbite terrestre basse}}. L'ESA la définit par deux points de la trajectoire : le périgée, au plus près de la Terre, et l'apogée, au plus loin, tous deux inférieurs à 2 000 km. C'est la région la plus fréquentée. La bande la plus dense en satellites actifs se situe entre 400 et 600 km, et environ un quart des charges utiles de {{term:constellation|constellations}} évoluent sous 500 km{{note:9}}. La proximité fait l'attrait de cette zone. Elle en fait aussi l'encombrement, avec ce qu'il implique : le risque de collision et l'accumulation de {{term:debris-spatial|débris}}.",
+            "Une famille d'orbites basses mérite une mention à part : l'{{term:sso|orbite héliosynchrone}}. Presque polaire, elle est réglée pour que le satellite survole chaque région à la même heure solaire locale. L'éclairage est alors comparable d'une image à l'autre, ce qui permet de mesurer un changement au sol plutôt qu'un changement de lumière. Ces orbites se situent d'ordinaire entre 600 et 800 km ; le satellite européen Sentinel-2 vole à 786 km et passe à 10 h 30{{note:10}}.",
+            "Pourquoi arrêter l'orbite basse à 2 000 km ? Parce qu'au-dessus commencent les {{term:ceintures-de-van-allen|ceintures de Van Allen}}, des zones où le champ magnétique terrestre piège des particules énergétiques. L'ESA y voit la raison de cette limite{{note:11}} : un satellite qui les traverse doit être conçu pour encaisser les radiations."
+          ]
+        },
+        {
+          "section_id": "1.3",
+          "titre": "Vingt mille kilomètres pour l'heure, trente-six mille pour l'immobilité",
+          "paragraphes": [
+            "Un téléphone connaît sa position parce que des satellites lui donnent l'heure depuis quelque 20 000 km d'altitude. Les {{term:gnss|systèmes de navigation par satellite}} diffusent en continu des signaux de temps et de position, que le récepteur combine pour se situer. Ils occupent l'{{term:meo|orbite terrestre moyenne}}, que l'ESA borne entre 2 000 et 31 570 km{{note:12}}.",
+            "Les quatre systèmes mondiaux s'y étagent : le russe GLONASS à 19 100 km, le GPS américain à 20 200 km, réparti sur six plans orbitaux, le chinois BeiDou à 21 528 km et l'européen Galileo à 23 222 km{{note:13}}. Leurs signaux ne trient pas leurs destinataires : ils servent les usages civils comme les usages militaires.",
+            "Plus haut se trouve l'orbite la plus singulière. À 35 786 km au-dessus de l'équateur, un satellite met exactement le temps d'une rotation de la Terre pour boucler son tour{{note:14}}. Vu du sol, il paraît immobile. C'est l'{{term:geo|orbite géostationnaire}} : une antenne fixe suffit pour le viser, et il couvre en permanence la même région, d'où son usage pour les télécommunications et la météorologie. La place y est comptée : positions et fréquences font l'objet d'une coordination à l'{{term:uit|Union internationale des télécommunications}}{{note:15}}.",
+            "On n'y monte pas directement. Le lanceur dépose le satellite sur une {{term:gto|orbite de transfert}}, une ellipse dont le point bas est sous 2 000 km et le point haut à l'altitude visée. Arrivé là-haut, le satellite allume son propre moteur pour arrondir sa trajectoire{{note:16}}.",
+            "D'autres ellipses sont une fin en soi. Sur une {{term:heo|orbite fortement elliptique}}, un satellite passe l'essentiel de son temps près de son point haut et couvre donc longtemps la même région. L'orbite Molniya, bouclée en 12 h, en est l'exemple classique{{note:17}}. Plus loin encore, l'{{term:hao|orbite terrestre haute}} commence à 40 002 km : la mission TESS de la NASA y décrit une boucle de 13,7 jours{{note:18}}."
+          ]
+        },
+        {
+          "section_id": "1.4",
+          "titre": "Après le géostationnaire, la Lune",
+          "paragraphes": [
+            "La Lune tourne à 384 400 km en moyenne{{note:19}}, plus de dix fois plus loin que les satellites géostationnaires. Entre les deux s'ouvre un volume que les agences nomment {{term:espace-cislunaire|espace cislunaire}}. La NASA le définit comme ce qui s'étend au-delà de l'orbite géosynchrone, là où dominent l'attraction de la Terre et celle de la Lune{{note:20}}.",
+            "L'endroit où figure cette définition en dit long. Ce n'est pas un traité d'astronomie, mais un manuel de 2026 consacré à l'{{term:evitement-de-collision|évaluation des conjonctions et à l'évitement des collisions}} : un document sur la manière de ne pas se percuter. Le champ de la surveillance ne s'arrête donc plus à l'orbite géostationnaire.",
+            "Bien au-delà, à environ 1,5 million de km, se trouvent deux adresses très recherchées : les {{term:points-de-lagrange|points de Lagrange}} L1 et L2 du système Soleil-Terre{{note:21}}. L'attraction des deux astres s'y équilibre avec le mouvement de l'engin, si bien qu'un satellite peut s'y maintenir avec peu de corrections. Le télescope James Webb observe depuis les parages de L2.",
+            "Reste une question que la physique ne tranche pas : à quoi sert chaque altitude ? Le même signal de navigation guide un agriculteur et une armée. La même orbite basse porte des satellites scientifiques, commerciaux et militaires. Dans ce dossier, neuf des dix-huit couches et régimes de la figure sont classés « dual »{{note:22}}. Ce classement est le nôtre : aucune agence ne le publie.",
+            "Cette géographie était vide il y a moins de soixante-dix ans. Elle s'est peuplée lentement, puis d'un coup, dans un ordre qui doit moins à la physique qu'à la rivalité des puissances."
+          ]
+        }
+      ],
+      "margin_notes": [
+        {
+          "id": 1,
+          "titre_court": "Altitude de l'ISS",
+          "texte": "La NASA situe la station à environ 415 km (257 miles) dans sa foire aux questions de 2024 sur le plan de transition ; sa page d'accueil ISS indique environ 250 miles. Le rattachement de l'ISS à la thermosphère vient d'une page de la NASA sur les couches de l'atmosphère. Repère à vérifier : sources lues, non recoupées par l'audit.",
+          "source_ids": [
+            "NASA-ISSFAQ-2024",
+            "NASA-ATMOSLAYERS-2019"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 2,
+          "titre_court": "Bornes des couches",
+          "texte": "Bornes retenues : NOAA (JetStream). Sommet de la troposphère : environ 6 km aux pôles, 9 km à 50 degrés de latitude, 18 à 20 km à l'équateur. Stratosphère jusqu'à 50 km, mésosphère de 50 à 85 km. Le plan initial mélangeait couches physiques et régimes orbitaux : le dossier retient NOAA pour les couches et l'ESA pour les orbites (arbitrage D17).",
+          "source_ids": [
+            "NOAA-LAYERS-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 3,
+          "titre_court": "Altitude de croisière",
+          "texte": "Niveau de vol le plus demandé en septembre 2021 selon EUROCONTROL : FL380, soit 38 000 pieds ou environ 11,6 km (conversion du dossier). La NASA situe l'essentiel de l'aviation dans la troposphère, vers 12 km. Repère à vérifier.",
+          "source_ids": [
+            "EUROCONTROL-CRUISELEVELS-2021",
+            "NASA-ATMOSLAYERS-2019"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 4,
+          "titre_court": "Définition des HAPS",
+          "texte": "Règlement des radiocommunications de l'UIT, édition 2024, n° 1.66A (p. 24 de la copie de la bibliothèque de l'UIT) : station située sur un objet à une altitude de 20 à 50 km, en un point fixe nominal par rapport à la Terre.",
+          "source_ids": [
+            "ITU-RR-2024"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 5,
+          "titre_court": "Ligne de Kármán",
+          "texte": "Déclaration de la FAI sur la ligne de Kármán (date probable vers 2018, à confirmer) : 100 km, limite conventionnelle. Le débat sur une limite à 80 km n'a entraîné aucun changement formel.",
+          "source_ids": [
+            "FAI-KARMAN"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 6,
+          "titre_court": "Thermosphère et exosphère",
+          "texte": "NOAA : thermosphère de 85 à 600 km, températures de −120 à 2 000 °C ; exosphère de 600 à 10 000 km. L'orbite basse au sens de l'ESA (moins de 2 000 km) dépasse donc le sommet de la thermosphère.",
+          "source_ids": [
+            "NOAA-LAYERS-2026",
+            "ESA-ORBITS-2020"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 7,
+          "titre_court": "Très basse orbite",
+          "texte": "ESA : altitudes inférieures à 450 km (article de 2024) ; de 100 à environ 450 km, le plus souvent de 250 à 350 km (appel à idées de 2023). Ce sont des articles de l'agence, pas une norme.",
+          "source_ids": [
+            "ESA-VLEO-2024",
+            "ESA-VLEO-2023"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 8,
+          "titre_court": "GOCE",
+          "texte": "Page d'archive de l'ESA sur les opérations de GOCE : 254 km, puis des altitudes abaissées jusqu'à 224 km. Repère à vérifier : source lue, non recoupée.",
+          "source_ids": [
+            "ESA-GOCEOPS-2010"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 9,
+          "titre_court": "Orbite basse (ESA)",
+          "texte": "Rapport annuel de l'ESA sur l'environnement spatial, édition 2026, données arrêtées au 31 décembre 2025 : périgée et apogée inférieurs à 2 000 km ; bande active la plus dense entre 400 et 600 km ; environ un quart des charges utiles de constellations sous 500 km. Deux révisions existent (1er mai et 8 septembre 2026).",
+          "source_ids": [
+            "ESA-SENV-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 10,
+          "titre_court": "Orbite héliosynchrone",
+          "texte": "Altitude usuelle de 600 à 800 km : ESA, page sur les types d'orbites. Sentinel-2 : altitude moyenne de 786 km, inclinaison de 98,62 degrés, passage à 10 h 30, heure solaire locale moyenne. C'est l'exemple d'une mission, pas une valeur générique.",
+          "source_ids": [
+            "ESA-ORBITS-2020",
+            "ESA-SENTINEL2-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 11,
+          "titre_court": "Ceintures de Van Allen",
+          "texte": "L'ESA attribue aux ceintures la limite haute de l'orbite basse, à 2 000 km. Leurs bornes en altitude varient d'un document de la NASA à l'autre : le dossier n'en retient aucune.",
+          "source_ids": [
+            "NASA-RADBELTS-2013",
+            "ESA-ORBITS-2020"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 12,
+          "titre_court": "Orbite moyenne (ESA)",
+          "texte": "Classification de l'ESA (statistiques de l'environnement spatial, page dynamique relevée le 17 novembre 2026) : périgée et apogée entre 2 000 et 31 570 km. L'ESA isole aussi des orbites de navigation, de 18 100 à 24 300 km, inclinées de 50 à 70 degrés.",
+          "source_ids": [
+            "ESA-SDUP-2026",
+            "ESA-ORBITS-2020"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 13,
+          "titre_court": "Altitudes des GNSS",
+          "texte": "GPS : 20 200 km, 55 degrés, six plans orbitaux (gps.gov, 2026). Galileo : 23 222 km (ESA). GLONASS : 19 100 km nominal (ONU, ST/SPACE/75/Rev.1, p. 60). BeiDou en orbite moyenne : 21 528 km (CSNO, document de contrôle d'interface B1I, p. 6).",
+          "source_ids": [
+            "GPS-CGSIC-2026",
+            "ESA-GALILEO-2026",
+            "UNOOSA-STSPACE75-2021",
+            "CSNO-BDSICD-2019"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 14,
+          "titre_court": "Altitude géostationnaire",
+          "texte": "35 786 km : ESA (page sur les types d'orbites) et NASA (norme NASA-STD-8719.14C, p. 14). L'ESA classe en GEO les orbites de 35 586 à 35 986 km inclinées de moins de 25 degrés. Le Règlement de l'UIT définit l'orbite géostationnaire sans altitude : il n'est pas la source du chiffre (arbitrage D18).",
+          "source_ids": [
+            "ESA-ORBITS-2020",
+            "NASA-ODSTD-2021",
+            "ESA-SDUP-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 15,
+          "titre_court": "Coordination à l'UIT",
+          "texte": "Règlement des radiocommunications, édition 2024. Les règles de coordination (premier arrivé, premier servi ; jalons de déploiement) sont traitées au chapitre 6.",
+          "source_ids": [
+            "ITU-RR-2024"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 16,
+          "titre_court": "Orbite de transfert",
+          "texte": "Définition de l'ESA : périgée inférieur à 2 000 km, apogée entre 31 570 et 40 002 km. Apogée à l'altitude géostationnaire, puis circularisation : ESA, page sur les types d'orbites.",
+          "source_ids": [
+            "ESA-SDUP-2026",
+            "ESA-ORBITS-2020"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 17,
+          "titre_court": "Molniya classée en HEO",
+          "texte": "HEO au sens de l'ESA : périgée inférieur à 31 570 km, apogée supérieur à 40 002 km. Molniya (inclinaison de 63,4 degrés, excentricité de 0,722, période de 12 h) est rangée par la NASA parmi les orbites moyennes ; son classement en HEO est un arbitrage du dossier. À vérifier.",
+          "source_ids": [
+            "ESA-SDUP-2026",
+            "NASA-ORBITCAT-2009"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 18,
+          "titre_court": "TESS",
+          "texte": "Article de la NASA de 2013, antérieur au lancement : orbite prévue de 13,7 jours, nettement au-dessus de l'orbite géosynchrone. HAO au sens de l'ESA : périgée et apogée supérieurs à 40 002 km. Repère à vérifier.",
+          "source_ids": [
+            "NASA-TESSORBIT-2013",
+            "ESA-SDUP-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 19,
+          "titre_court": "Distance de la Lune",
+          "texte": "NASA, page « Moon Facts » : 384 400 km en moyenne. Le rapport avec l'altitude géostationnaire (environ 10,7) est un calcul du dossier. Repère à vérifier : source lue, non recoupée.",
+          "source_ids": [
+            "NASA-MOONFACTS-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 20,
+          "titre_court": "Espace cislunaire",
+          "texte": "NASA, manuel de bonnes pratiques sur l'évaluation des conjonctions et l'évitement des collisions, volume 1 (2026), annexe B, p. 60 du PDF (p. 54 imprimée).",
+          "source_ids": [
+            "NASA-CAHB-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 21,
+          "titre_court": "Points de Lagrange",
+          "texte": "Environ 1,5 million de km : NASA (page du télescope Webb) et ESA. Il s'agit des points L1 et L2 du système Soleil-Terre, non du système Terre-Lune.",
+          "source_ids": [
+            "NASA-WEBBL2-2021",
+            "ESA-ORBITS-2020"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 22,
+          "titre_court": "Classement « dual »",
+          "texte": "Colonne usage_editorial de layers_orbits.csv : 9 entrées « Dual », 1 « Militaire_Dual », 2 « Civil_Commercial », 6 sans usage orbital. Classement éditorial du dossier, absent des nomenclatures de l'ESA et de l'UNOOSA.",
+          "source_ids": [],
+          "statut": "editorial"
+        }
+      ],
+      "a_retenir": [
+        "La limite des 100 km, dite ligne de Kármán, est une convention de la Fédération aéronautique internationale, pas une frontière physique{{note:5}}.",
+        "L'ESA classe les orbites d'après leur périgée et leur apogée : orbite basse sous 2 000 km, orbite moyenne jusqu'à 31 570 km, orbite géostationnaire à 35 786 km{{note:12}}{{note:14}}.",
+        "La bande la plus dense en satellites actifs se situe entre 400 et 600 km d'altitude{{note:9}}."
+      ]
+    },
+    {
+      "chapter_id": "de-spoutnik-a-2026",
+      "numero": "02",
+      "titre": "De Spoutnik à 2026 : quatre âges et l'accélération actuelle",
+      "chapo": "Il a fallu plus de soixante ans pour installer deux mille satellites actifs en orbite, et six pour en ajouter dix mille. Entre-temps, l'espace est passé des mains des États à celles des industriels, puis sous le regard des états-majors.",
+      "sections": [
+        {
+          "section_id": "2.1",
+          "titre": "L'âge des États (1957-1967)",
+          "paragraphes": [
+            "Le 4 octobre 1957, depuis le polygone de Tyuratam, que l'on appellera Baïkonour, l'Union soviétique place en orbite Spoutnik 1{{note:1}}. Le premier satellite artificiel est d'abord une preuve : une fusée capable de mettre un objet en orbite peut aussi porter une charge à l'autre bout du globe. L'espace naît comme une démonstration de puissance, et il naît entre États.",
+            "Ceux-ci s'organisent en conséquence. La France crée son agence, le Centre national d'études spatiales, dès 1961. L'établissement est aujourd'hui placé sous la tutelle de trois ministères, dont celui des Armées{{note:2}}. Le mélange du civil et du militaire n'a rien d'une dérive récente : il se lit dans les organigrammes.",
+            "{{fig:2.1}}",
+            "Le droit arrive dans la foulée. En décembre 1961, l'Assemblée générale des Nations unies pose le principe d'un registre des objets lancés{{note:3}}. Puis, le 27 janvier 1967, le {{term:traite-de-l-espace|Traité de l'espace}} est ouvert à la signature à Londres, Moscou et Washington. Il entre en vigueur le 10 octobre de la même année{{note:4}}. Ses principes tiennent en peu de mots : chacun peut explorer l'espace, personne ne peut se l'approprier.",
+            "Le texte contient aussi une interdiction et une lacune. Il proscrit le placement d'armes nucléaires en orbite. Il ne dit rien des armes conventionnelles{{note:5}}. Près de soixante ans plus tard, tout le débat sur les armes antisatellites se loge dans ce silence.",
+            "Ce premier âge dure une décennie. Trois autres suivent : celui des infrastructures, celui de l'industrie, celui de la confrontation{{note:6}}. Ils se chevauchent plus qu'ils ne se succèdent, et la frise les montre sur deux pistes : en haut la conquête et l'industrie, en bas la militarisation et le droit. La seconde n'a jamais été vide."
+          ]
+        },
+        {
+          "section_id": "2.2",
+          "titre": "L'âge des infrastructures (1974-2016)",
+          "paragraphes": [
+            "Une fois l'orbite atteinte, il faut la rendre utile, et d'abord savoir qui s'y trouve. La {{term:convention-immatriculation|Convention sur l'immatriculation}}, adoptée le 12 novembre 1974 et entrée en vigueur le 15 septembre 1976, oblige chaque État à enregistrer les objets qu'il lance et à les déclarer à l'ONU{{note:7}}. C'est l'état civil de l'espace.",
+            "Vient ensuite le temps long des grands systèmes. Le 22 février 1978, les États-Unis lancent NAVSTAR 1, premier satellite du GPS. La pleine capacité opérationnelle n'est atteinte que le 27 avril 1995{{note:8}}. Dix-sept ans : c'est le délai qu'il a fallu pour compléter une {{term:constellation|constellation}} de {{term:gnss|navigation}}, car un tel service ne vaut que s'il est disponible partout et tout le temps. Le système est exploité par les militaires américains, aujourd'hui par l'US Space Force{{note:9}}.",
+            "L'Europe, elle, commence par la clé de tout le reste : le lanceur. Le 24 décembre 1979, à 14 h 14, heure de Kourou, Ariane 1 décolle pour son premier vol, neuf jours après une tentative avortée{{note:10}}. Disposer de sa propre fusée, c'est pouvoir lancer ses satellites sans demander la permission, ni le calendrier, d'un autre.",
+            "Il faudra bien plus longtemps pour la navigation. Le 15 décembre 2016, la Commission européenne, propriétaire du système, déclare l'ouverture des services initiaux de Galileo{{note:11}}. Trente-huit ans se sont écoulés depuis le premier satellite GPS. Bruxelles présente Galileo comme un système sous contrôle civil, conçu pour ne pas dépendre d'un autre continent{{note:12}}.",
+            "Cet âge produit ce dont nous dépendons sans y penser : l'heure, la position, la météo, les liaisons. Il avance au rythme des programmes d'État, qui se comptent en décennies. Le suivant va changer d'horloge."
+          ]
+        },
+        {
+          "section_id": "2.3",
+          "titre": "L'âge de l'industrie (2015-2026)",
+          "paragraphes": [
+            "Le 21 décembre 2015, à Cap Canaveral, le premier étage d'une fusée Falcon 9 revient se poser après avoir envoyé sa charge vers l'orbite. Jusque-là, un lanceur était un consommable : chaque vol détruisait la machine. Le 30 mars 2017, un étage déjà utilisé repart{{note:13}}. Le {{term:lanceur-reutilisable|lanceur réutilisable}} change la nature du métier : on ne fabrique plus une fusée par mission, on exploite une flotte.",
+            "L'effet se lit sur un compteur. Le 30 septembre 2019, le catalogue tenu par Jonathan McDowell recense 2 181 satellites actifs. Le 1er octobre 2025, il en compte 12 910. Le 26 novembre 2026, 17 317{{note:14}}. Six ans ont suffi pour ajouter plus de dix mille satellites, quand il avait fallu six décennies pour atteindre les deux premiers milliers.",
+            "Cette croissance porte un nom. Au 1er octobre 2025, un autre décompte attribue à la seule constellation Starlink, de SpaceX, 8 366 satellites actifs sur 13 026, soit environ 64 %{{note:15}}. L'entreprise qui récupère ses fusées est aussi celle qui remplit l'orbite basse : le lanceur et la constellation appartiennent au même groupe, et l'un nourrit l'autre.",
+            "L'Europe traverse la même décennie à contretemps. Le 26 février 2022, l'agence russe Roscosmos suspend les lancements de Soyouz depuis la Guyane, après 27 lancements{{note:16}}. Le dernier vol d'Ariane 5 a lieu le 5 juillet 2023. Le premier d'Ariane 6 intervient le 9 juillet 2024, et une anomalie de l'étage supérieur y empêche le dernier allumage prévu. Entre ces deux dates, pendant un an, le continent n'a plus de lanceur lourd{{note:17}}.",
+            "Le paysage bouge pourtant. Le 5 septembre 2026, le lanceur Spectrum de la société allemande Isar Aerospace atteint l'orbite. C'est, selon l'ESA, le premier lancement orbital réussi depuis l'Europe continentale{{note:18}}."
+          ]
+        },
+        {
+          "section_id": "2.4",
+          "titre": "L'âge de la confrontation (2007-2025)",
+          "paragraphes": [
+            "En 2007, la Chine détruit l'un de ses propres satellites météorologiques, FY-1C, avec un missile tiré du sol{{note:19}}. La technique porte un nom, {{term:da-asat|arme antisatellite à ascension directe}}, et un défaut majeur : l'impact pulvérise la cible en fragments qui restent en orbite. En 2021, la Russie fait de même contre son satellite Kosmos 1408, avec un missile Nudol : plus de 1 500 {{term:debris-spatial|débris}} traçables, et vraisemblablement des centaines de milliers de plus petits, selon le commandement spatial américain{{note:20}}.",
+            "Les armées, elles, se réorganisent. La France crée son {{term:commandement-de-l-espace|Commandement de l'espace}} par un arrêté du 3 septembre 2019. Les États-Unis fondent l'{{term:us-space-force|US Space Force}} par une loi promulguée le 20 décembre de la même année. L'Allemagne installe son {{term:weltraumkommando|Weltraumkommando}} le 13 juillet 2021{{note:21}}. Ces textes créent des organisations, pas des armes.",
+            "La guerre, quand elle arrive, emprunte une autre voie. En 2022, une {{term:cyberattaque-spatiale|cyberattaque}} contre le réseau KA-SAT de l'opérateur Viasat accompagne l'invasion russe de l'Ukraine{{note:22}}. Aucun débris, aucun missile : une attaque informatique suffit à atteindre un service spatial.",
+            "C'est dans ce contexte que certains États renoncent. Le 18 avril 2022, les États-Unis s'engagent à ne plus mener d'essais destructeurs de missiles antisatellites. Le 7 décembre, l'Assemblée générale de l'ONU appelle tous les États à les imiter{{note:23}}. Ce {{term:moratoire-da-asat|moratoire}} est un engagement sur les essais, non un désarmement. Et le consensus s'arrête là : le 24 avril 2024, la Russie oppose son veto à un projet de résolution du Conseil de sécurité sur l'espace, soutenu par 13 membres sur 15{{note:24}}.",
+            "L'année 2025 ajoute deux signaux. Aux États-Unis, un décret du 27 janvier ordonne un bouclier antimissile doté d'intercepteurs spatiaux ; le 20 mai, le président en annonce l'architecture, le {{term:golden-dome|Golden Dome}}, pour 175 milliards de dollars{{note:25}}. En Chine, les satellites SJ-21 et SJ-25 mènent au second semestre ce que les observateurs tiennent pour un probable ravitaillement en orbite, sans annonce officielle{{note:26}}. Le premier est un projet chiffré. Le second est une manœuvre observée, dont l'intention reste ouverte. Séparer le démontré, l'annoncé, l'organisé et le renoncé : c'est la première règle de lecture de cette histoire."
+          ]
+        }
+      ],
+      "margin_notes": [
+        {
+          "id": 1,
+          "titre_court": "Spoutnik 1",
+          "texte": "Service historique de la NASA : lancement le 4 octobre 1957 depuis le site d'essais de Tyuratam. Page non datée, lue mais non recoupée par l'audit : à vérifier.",
+          "source_ids": [
+            "NASA-SPUTNIK-ORIGINS"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 2,
+          "titre_court": "Tutelle du CNES",
+          "texte": "CNES, page « Le CNES en bref » : création en 1961 ; établissement public à caractère industriel et commercial sous la tutelle conjointe de trois ministères (Économie et Finances, Armées, Enseignement supérieur, Recherche et Espace). La tutelle décrite est celle d'aujourd'hui, non celle de 1961.",
+          "source_ids": [
+            "CNES-ENBREF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 3,
+          "titre_court": "Registre de l'ONU",
+          "texte": "Résolution 1721 B (XVI) de l'Assemblée générale, décembre 1961 : base juridique du registre. Une note initiale donnait 1962 : date non retenue (arbitrage D3).",
+          "source_ids": [
+            "UNOOSA-REGCONV"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 4,
+          "titre_court": "Dates du Traité de l'espace",
+          "texte": "État des accords internationaux relatifs à l'espace au 1er janvier 2025 (UNOOSA) : ouverture à la signature le 27 janvier 1967 à Londres, Moscou et Washington ; entrée en vigueur le 10 octobre 1967. Source lue, non recoupée : à vérifier.",
+          "source_ids": [
+            "UNOOSA-STATUTTRAITES-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 5,
+          "titre_court": "Portée du traité",
+          "texte": "Interdiction de placer des armes nucléaires en orbite, silence sur les armes conventionnelles : lecture du recueil des traités et principes des Nations unies sur l'espace. L'entrée correspondante du glossaire reste à vérifier.",
+          "source_ids": [
+            "UN-ST-SPACE-11",
+            "UNOOSA-STATUTTRAITES-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 6,
+          "titre_court": "Les quatre âges",
+          "texte": "Découpage éditorial. Les bornes des âges ne figurent pas dans les données : la frise ne porte que 24 jalons datés, répartis sur deux pistes (9 pour la conquête et l'industrie, 15 pour la militarisation et le droit). Ce déséquilibre reflète le choix des jalons, pas une mesure de l'histoire.",
+          "source_ids": [],
+          "statut": "editorial"
+        },
+        {
+          "id": 7,
+          "titre_court": "Convention sur l'immatriculation",
+          "texte": "UNOOSA : adoption le 12 novembre 1974 (résolution 3235 (XXIX)), ouverture à la signature le 14 janvier 1975, entrée en vigueur le 15 septembre 1976. Certaines sources donnent 1975 pour l'adoption : confusion avec la signature (arbitrage D2).",
+          "source_ids": [
+            "UNOOSA-REGCONV"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 8,
+          "titre_court": "Dates du GPS",
+          "texte": "Premier lancement du Block I le 22 février 1978 (US Space Force, base de Los Angeles). Pleine capacité opérationnelle le 27 avril 1995, annoncée le 17 juillet 1995 (norme de performance du GPS, 5e édition, p. C-2). Une page de la NASA indiquant 1993 confond avec la capacité initiale : non retenue. Le délai de dix-sept ans est un calcul du dossier. À vérifier.",
+          "source_ids": [
+            "USSF-LOSANGELES-NAVSTAR-2008",
+            "DOD-GPS-SPS-PS-2020"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 9,
+          "titre_court": "Exploitant du GPS",
+          "texte": "Présentation de l'US Space Force (Mission Delta 31) au comité CGSIC, 13 avril 2026, publiée sur gps.gov. L'affirmation reprend la ligne DEP-10 du fichier des dépendances, qui reste à vérifier.",
+          "source_ids": [
+            "GPS-CGSIC-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 10,
+          "titre_court": "Premier vol d'Ariane",
+          "texte": "ESA, page historique sur le vol L01 : décollage le 24 décembre 1979 à 14 h 14, heure locale, après une tentative avortée le 15 décembre. Source lue, non recoupée : à vérifier.",
+          "source_ids": [
+            "ESA-ARIANE-L01-2011"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 11,
+          "titre_court": "Services initiaux de Galileo",
+          "texte": "ESA, 15 décembre 2016 : la Commission européenne, propriétaire du système, annonce le début des services initiaux. La Commission déclare, l'ESA publie. L'intervalle de trente-huit ans avec le premier satellite GPS est un calcul du dossier. À vérifier.",
+          "source_ids": [
+            "ESA-GALILEO-IS-2016"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 12,
+          "titre_court": "Galileo, système civil",
+          "texte": "Commission européenne, page de présentation de Galileo (6 mars 2025) : système sous contrôle civil, conçu pour éviter la dépendance envers un autre continent. Le GPS n'y est pas nommé. À vérifier.",
+          "source_ids": [
+            "CE-GALILEO-INTRO-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 13,
+          "titre_court": "Récupération et revol",
+          "texte": "Pages de mission de SpaceX : ORBCOMM-2 (21 décembre 2015), première récupération d'un lanceur orbital ; SES-10 (30 mars 2017), premier revol d'un étage, déjà utilisé en avril 2016. Sources d'entreprise, lues mais non recoupées : à vérifier.",
+          "source_ids": [
+            "SPACEX-ORBCOMM2-2015",
+            "SPACEX-SES10-2017"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 14,
+          "titre_court": "Satellites actifs",
+          "texte": "Série quotidienne des charges utiles actives du catalogue de Jonathan McDowell : 2 181 au 30 septembre 2019, 12 910 au 1er octobre 2025, 14 048 au 31 décembre 2025, 17 317 au 26 novembre 2026. La définition d'« actif » n'est pas détaillée sur la page. D'autres méthodes donnent d'autres totaux (ESA : environ 15 700 satellites en fonctionnement au 17 novembre 2026) : une ligne par source, jamais de mélange (arbitrage D10). À vérifier.",
+          "source_ids": [
+            "MCDOWELL-ACTIVE-2026",
+            "ESA-SDUP-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 15,
+          "titre_court": "Part de Starlink",
+          "texte": "Baromètre Look Up Space et Le Point, source secondaire : 13 026 satellites actifs au 1er octobre 2025, dont 8 366 Starlink. Ce décompte diffère de celui de McDowell à la même date (12 910) : les deux séries ne se combinent pas. Selon la date et le périmètre, la part de Starlink varie de 48 à 70 %. À vérifier.",
+          "source_ids": [
+            "LOOKUP-BAROMETRE-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 16,
+          "titre_court": "Fin des Soyouz à Kourou",
+          "texte": "CNES, histoire du Centre spatial guyanais, pour la date du 26 février 2022 et les 27 lancements ; l'ESA prend acte du retrait des personnels de Roscosmos le 28 février 2022, sans dater la décision. À vérifier.",
+          "source_ids": [
+            "CNES-CSG-HISTOIRE",
+            "ESA-RUSSIE-2022"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 17,
+          "titre_court": "D'Ariane 5 à Ariane 6",
+          "texte": "Dernier vol d'Ariane 5 (VA261) le 5 juillet 2023 à 22 h UTC, soit le 6 juillet à Paris. Vol inaugural d'Ariane 6 (VA262) le 9 juillet 2024 ; le point de l'ESA du 31 juillet décrit une anomalie du groupe auxiliaire de puissance de l'étage supérieur, qui empêche le troisième allumage du moteur Vinci. L'absence de lanceur lourd entre les deux dates correspond à la ligne DEP-09 du fichier des dépendances. À vérifier.",
+          "source_ids": [
+            "ESA-ARIANE5-LAST-2023",
+            "ESA-ARIANE6-VA262-2024",
+            "ESA-ARIANE6-UPDATE-2024"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 18,
+          "titre_court": "Isar Aerospace",
+          "texte": "ESA, 5 septembre 2026. La source établit l'atteinte de l'orbite par le lanceur Spectrum d'une société allemande ; elle ne dit rien de sa forme juridique ni de son actionnariat.",
+          "source_ids": [
+            "ESA-ISAR-SPECTRUM-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 19,
+          "titre_court": "Essai chinois de 2007",
+          "texte": "Secure World Foundation, rapport 2026 sur les capacités de contre-espace, données arrêtées au 28 février 2026. Le jalon reste à vérifier, comme la ligne correspondante de la matrice du chapitre 5.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 20,
+          "titre_court": "Essai russe de 2021",
+          "texte": "Communiqué de l'US Space Command du 15 novembre 2021 : plus de 1 500 débris traçables et, vraisemblablement, des centaines de milliers de débris plus petits. Selon la Secure World Foundation, l'ensemble des essais antisatellites destructeurs a produit 6 904 débris catalogués, dont 2 773 encore en orbite.",
+          "source_ids": [
+            "USSPACECOM-2021",
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 21,
+          "titre_court": "Trois commandements",
+          "texte": "France : arrêté du 3 septembre 2019, publié au Journal officiel du 7 septembre (à vérifier). États-Unis : loi P.L. 116-92, section 952, promulguée le 20 décembre 2019 (à vérifier). Allemagne : communiqué du ministère fédéral de la Défense du 13 juillet 2021 (vérifié).",
+          "source_ids": [
+            "LEGIFRANCE-CDE-2019",
+            "US-PL116-92-2019",
+            "BMVG-WRKDO-2021"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 22,
+          "titre_court": "Attaque contre KA-SAT",
+          "texte": "La Secure World Foundation range l'attaque parmi les capacités cyber documentées de la Russie. L'attribution est celle de la source.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 23,
+          "titre_court": "Moratoire sur les essais",
+          "texte": "Engagement américain : fiche de la Maison-Blanche du 18 avril 2022. Résolution 77/41 de l'Assemblée générale, adoptée le 7 décembre 2022 par 155 voix contre 9, avec 9 abstentions. Un moratoire est un renoncement, pas une capacité. À vérifier.",
+          "source_ids": [
+            "WH-ASAT-2022",
+            "ONU-AGNU-RES77-41-2022"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 24,
+          "titre_court": "Veto du 24 avril 2024",
+          "texte": "Projet de résolution S/2024/302 : 13 voix pour, 1 contre (Russie), 1 abstention (Chine). Source : débat de l'Assemblée générale sur ce veto.",
+          "source_ids": [
+            "UN-A78-PV78"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 25,
+          "titre_court": "Golden Dome",
+          "texte": "Décret EO 14186, signé le 27 janvier 2025 et publié le 3 février. Annonce du 20 mai 2025 : 175 Md USD, montant que reprend le Congressional Research Service. D'autres montants circulent dans des sources secondaires (185 Md USD ; 1 200 Md USD sur vingt ans) : non retenus (arbitrage D14). C'est un projet, pas une capacité. Le jalon reste à vérifier.",
+          "source_ids": [
+            "FR-EO14186-2025",
+            "DCPD-GOLDENDOME-2025",
+            "CRS-IF13115"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 26,
+          "titre_court": "SJ-21 et SJ-25",
+          "texte": "Secure World Foundation, rapport 2026 : expérience « probable » de ravitaillement en orbite, non annoncée par la Chine. La qualification est celle de la source ; les mêmes manœuvres servent des usages pacifiques.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        }
+      ],
+      "a_retenir": [
+        "Le catalogue de Jonathan McDowell compte 2 181 satellites actifs au 30 septembre 2019 et 12 910 au 1er octobre 2025{{note:14}}.",
+        "Le premier étage d'une Falcon 9 s'est posé pour la première fois le 21 décembre 2015 ; un étage déjà utilisé a revolé le 30 mars 2017{{note:13}}.",
+        "L'essai antisatellite russe de 2021 a créé plus de 1 500 débris traçables{{note:20}} ; les États-Unis ont renoncé à ce type d'essai le 18 avril 2022{{note:23}}."
+      ]
+    },
+    {
+      "chapter_id": "economie-rd-couts-alliances",
+      "numero": "03",
+      "titre": "Économie, R&D, coûts et architectures d'alliances",
+      "chapo": "L'économie spatiale pèse 686 milliards de dollars, ou 626, ou 630 : tout dépend de ce que l'on range dedans. Sous ces totaux, une constante : plus de la moitié de l'argent public mondial vient d'un seul pays.",
+      "sections": [
+        {
+          "section_id": "3.1",
+          "titre": "Trois instituts, trois périmètres",
+          "paragraphes": [
+            "Le 21 juillet 2026, la Space Foundation publie son estimation de l'{{term:economie-spatiale|économie spatiale}} mondiale pour 2025 : 686 milliards de dollars{{note:1}}. Six mois plus tôt, le cabinet Novaspace avait donné la sienne : 626,4 milliards{{note:2}}. Près de soixante milliards d'écart, pour la même année et le même secteur.",
+            "Aucun des deux ne se trompe : ils ne comptent pas la même chose. Pour le comprendre, il faut couper le secteur en deux. L'{{term:segment-amont-aval|amont}} fabrique et lance les satellites et les fusées. L'aval vend ce que les satellites rendent possible : une image, une connexion, un signal de navigation. L'amont se laisse compter. L'aval n'a pas de bord net : faut-il y ranger le chiffre d'affaires d'une application de livraison qui ne fonctionnerait pas sans GPS ?",
+            "Chaque institut répond à sa façon. La Space Foundation additionne les revenus commerciaux, 544,3 milliards de dollars, soit 79 % de son total, et 53 budgets publics{{note:1}}. Novaspace réunit un marché spatial au sens strict, 236 milliards, et les solutions qui en dérivent{{note:2}}. Le Forum économique mondial et McKinsey, sur l'année 2023, distinguent un socle de 330 milliards, le {{term:backbone-reach|backbone}}, et 300 milliards de revenus réalisés dans d'autres secteurs grâce à l'espace, le reach{{note:3}}.",
+            "{{fig:2.2}}",
+            "Ces totaux ne s'additionnent pas, ne se moyennent pas et ne se lisent pas comme une série. Passer de 630 à 686 milliards ne dit rien d'une croissance, puisque l'objet mesuré a changé. La seule évolution que l'on puisse citer est celle qu'un institut calcule sur son propre périmètre : la Space Foundation annonce 12 % de hausse sur un an{{note:1}}.",
+            "La même prudence vaut pour l'avenir. Novaspace projette 1 010 milliards de dollars en 2034 ; le Forum économique mondial, 1 790 milliards en 2035, corrigés de l'inflation{{note:4}}. Ce sont des scénarios, bâtis sur des périmètres différents. Ils indiquent une direction, pas une mesure."
+          ]
+        },
+        {
+          "section_id": "3.2",
+          "titre": "L'argent public : d'abord américain, majoritairement militaire",
+          "paragraphes": [
+            "Avant d'être un marché, l'espace est une dépense d'État. Lanceurs, navigation, météorologie : les grands systèmes ont d'abord été commandés par des administrations. Le {{term:budget-spatial-public|budget spatial public}} additionne ces crédits, civils et militaires.",
+            "Là encore, trois comptables donnent trois totaux pour 2025 : 141 milliards de dollars selon la Space Foundation, en hausse de 7,4 % ; 138 milliards de dollars selon Novaspace ; 119 milliards d'euros selon l'ESA, en baisse de 3 %{{note:5}}. Une hausse ici, une baisse là : les devises et les périmètres diffèrent, et le dossier conserve trois lignes distinctes.",
+            "Un trait ressort pourtant de tous les décomptes : le poids des États-Unis. La Space Foundation chiffre leur financement public à 78,3 milliards de dollars, soit 57 % du total mondial{{note:6}}. La Chine vient loin derrière, avec 19 milliards, mais ce montant est une estimation de l'institut, fondée sur le PIB : aucun budget spatial officiel n'a été trouvé{{note:7}}. L'Europe se situe à 15,7 milliards de dollars dans ce décompte ; l'ESA, avec sa propre méthode, lui attribue 13,5 milliards d'euros{{note:8}}.",
+            "Seconde constante : l'uniforme. Sur le périmètre de l'ESA, la défense représente 53 % des budgets spatiaux institutionnels dans le monde{{note:9}}.",
+            "Un piège guette le lecteur de budgets américains : confondre ce qui est demandé et ce qui est voté. Pour chaque {{term:exercice-federal|exercice fédéral}}, l'exécutif propose et le Congrès décide. Pour 2026, la NASA a reçu 24,438 milliards de dollars. Pour 2027, l'exécutif en demande 18,829, soit 23 % de moins ; la commission des crédits de la Chambre propose, elle, de reconduire le montant de 2026{{note:10}}. Ce total stable cache un arbitrage. Le compte consacré à la science passerait de 7,25 à 6 milliards, quand l'exécutif n'en demandait que 3,894{{note:11}}. C'est sur cette ligne, plus que sur le total, que se joue l'effort de recherche."
+          ]
+        },
+        {
+          "section_id": "3.3",
+          "titre": "Le prix de l'accès : réutiliser, lancer souvent, commander gros",
+          "paragraphes": [
+            "En 2025, sur 325 tentatives de lancement orbital dans le monde, 165 ont été le fait d'une seule entreprise, SpaceX, qui a mis en orbite 85 % des satellites lancés cette année-là{{note:12}}.",
+            "Le mécanisme tient en une phrase : un étage qui revient peut repartir. Tant qu'une fusée était perdue à chaque vol, la cadence dépendait de la vitesse des usines. Avec un {{term:lanceur-reutilisable|lanceur réutilisable}}, elle dépend du temps de remise en état{{note:13}}. Les sources de ce dossier ne donnent pas de prix au kilogramme. Elles documentent en revanche la cadence, et c'est elle qui se voit dans les chiffres{{note:14}}.",
+            "Le capital a suivi. L'ESA mesure 11,7 milliards d'euros d'investissement privé dans le spatial en 2025, en hausse de 60 % sur un an. C'est le carburant du {{term:newspace|NewSpace}}, ces entreprises récentes financées d'abord par des fonds privés. La somme reste modeste à l'échelle du secteur : le seul marché amont, fabrication et lancement, pèse 75 milliards d'euros selon la même source{{note:15}}.",
+            "Car le premier client reste l'État, et d'abord l'État militaire. Pour 2027, l'{{term:us-space-force|US Space Force}} demande 71,1 milliards de dollars, soit 124 % de plus que sa demande de l'année précédente{{note:16}}. Les documents budgétaires inscrivent 19,1 milliards pour les achats d'équipements spatiaux{{note:17}} et 4,2 milliards pour le programme {{term:nssl|NSSL}}, qui achète les lancements des satellites de sécurité nationale{{note:18}}.",
+            "À cette échelle, la commande publique oriente toute une industrie, des {{term:maitre-d-oeuvre|maîtres d'œuvre}} historiques aux nouveaux entrants. Elle peut aussi changer d'ordre de grandeur sur une annonce. Le {{term:golden-dome|Golden Dome}}, bouclier antimissile à composante spatiale, a été présenté en mai 2025 pour 175 milliards de dollars{{note:19}}. Un coût annoncé n'est pas un crédit voté."
+          ]
+        },
+        {
+          "section_id": "3.4",
+          "titre": "Alliances : payer ensemble, dépendre moins",
+          "paragraphes": [
+            "Le 28 avril 2024, deux satellites Galileo partent en orbite sur une Falcon 9 de SpaceX{{note:20}}. Le système de navigation que l'Europe a voulu pour ne dépendre de personne est lancé par une fusée américaine. Le communiqué de l'ESA ne dit pas pourquoi. Le calendrier, lui, est public : les missions sur Soyouz sont suspendues depuis mars 2022, Ariane 5 a volé pour la dernière fois en juillet 2023, Ariane 6 ne décollera qu'en juillet 2024{{note:21}}. Le 17 décembre 2025, Galileo repart sur un lanceur européen{{note:22}}.",
+            "L'épisode résume une condition : en Europe, l'espace se finance à plusieurs. Le budget spatial européen que calcule l'ESA, 13,5 milliards d'euros en 2025, en hausse de 12 %, est un empilement : programmes nationaux, contributions à l'agence, Eumetsat pour la météorologie, programme spatial de l'Union{{note:8}}.",
+            "Les capitales réarment aussi chacune pour soi. La France a inscrit 6 milliards d'euros pour le spatial de défense dans sa {{term:lpm|loi de programmation militaire}} 2024-2030, puis ajouté 4,2 milliards sur 2026-2030{{note:23}}. Sa {{term:strategie-nationale-spatiale|stratégie nationale spatiale}} prévoit par ailleurs plus de 16 milliards pour le civil et le dual d'ici 2030{{note:24}}. L'Allemagne annonce 35 milliards d'euros de crédits militaires spatiaux d'ici 2030{{note:25}}. Ce sont des enveloppes sur plusieurs années, à ne pas confondre avec des budgets annuels.",
+            "Reste à choisir avec qui opérer. Deux architectures se dessinent, et les mêmes pays appartiennent aux deux. La première s'adosse à Washington : l'Allemagne rejoint le 11 octobre 2024 l'opération multinationale Olympic Defender, pilotée par le commandement spatial américain, et l'adhésion de la France est reconnue trois jours plus tard{{note:26}}. La seconde se construit à Bruxelles : quinze États membres signent le 11 novembre 2022 un partenariat de {{term:ssa|surveillance de l'espace}}, EU SST{{note:27}}, et l'Union attribue le 16 décembre 2024 la concession d'IRIS², une {{term:constellation|constellation}} de connectivité sécurisée d'environ 290 satellites, attendue en service en 2030{{note:28}}.",
+            "S'allier permet de partager la facture. Cela lie aussi au calendrier du partenaire, comme l'épisode Galileo l'a montré."
+          ]
+        }
+      ],
+      "margin_notes": [
+        {
+          "id": 1,
+          "titre_court": "Space Foundation : 686 Md USD",
+          "texte": "Global Space Economy Report, publié le 21 juillet 2026 (PDF de 69 pages ; pages imprimées = pages PDF moins 2). 686 Md USD est l'arrondi de 685,6. Revenus commerciaux : 544,3 Md USD, soit 79 % du total. La croissance de 12 % est calculée par la source sur son propre périmètre.",
+          "source_ids": [
+            "SF-GSE-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 2,
+          "titre_court": "Novaspace : 626,4 Md USD",
+          "texte": "Communiqué du 29 janvier 2026 sur la 12e édition du Space Economy Report ; le rapport complet, payant, n'a pas été consulté. Source secondaire : chiffres à vérifier. Méthodologie distincte de celle de la Space Foundation : ne jamais agréger les deux totaux ni lire l'écart comme une croissance (arbitrage D4).",
+          "source_ids": [
+            "NOVA-SER12-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 3,
+          "titre_court": "Backbone et reach",
+          "texte": "Forum économique mondial et McKinsey, rapport d'avril 2024, données 2023 : 630 Md USD, dont 330 de backbone (satellites, lanceurs, services comme la télévision ou la navigation) et 300 de reach (revenus d'autres secteurs permis par le spatial).",
+          "source_ids": [
+            "WEF-MCK-2024"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 4,
+          "titre_court": "Deux projections",
+          "texte": "Novaspace : 1 010 Md USD en 2034 (à vérifier). Deux taux de croissance annuels circulent pour cette projection, 12 % et 5,5 % ; passer de 626,4 à 1 010 Md USD en neuf ans correspond à environ 5,5 % (arbitrage D7, à confirmer dans le rapport). Forum économique mondial et McKinsey : 1 790 Md USD en 2035, corrigé de l'inflation (vérifié).",
+          "source_ids": [
+            "NOVA-SER12-2026",
+            "WEF-MCK-2024"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 5,
+          "titre_court": "Budgets publics : trois lignes",
+          "texte": "Space Foundation : 141 Md USD pour 53 budgets (p. 2 ; 140,866 Md USD au tableau de la p. 38), soit +7,4 % par rapport aux 131 Md USD de 2024 (p. 37). Novaspace : 138 Md USD (source secondaire, à vérifier). ESA : 119 Md EUR, −3 % sur un an. Tendances de signe opposé : trois lignes séparées, sans conversion (arbitrage D5).",
+          "source_ids": [
+            "SF-GSE-2026",
+            "NOVA-SER12-2026",
+            "ESA-SER-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 6,
+          "titre_court": "Part des États-Unis",
+          "texte": "57 % : valeur publiée par la Space Foundation (p. 1), en une seule occurrence, sans note ni méthode. Le tableau des budgets publics du même rapport (p. 38) donne 78,344 Md USD sur 140,866 Md USD, soit un ratio de 55,6 %. La source n'explique pas l'écart ; la valeur publiée est conservée.",
+          "source_ids": [
+            "SF-GSE-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 7,
+          "titre_court": "Budget chinois : une estimation",
+          "texte": "Space Foundation, p. 37 et tableau p. 38 : 19 Md USD, +10,3 % sur un an, estimation de l'institut fondée sur le PIB. Aucun chiffre officiel chinois n'a été trouvé : la ligne correspondante est exclue des données.",
+          "source_ids": [
+            "SF-GSE-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 8,
+          "titre_court": "Europe : deux périmètres",
+          "texte": "Space Foundation : 15,7 Md USD. ESA : 13,5 Md EUR, +12 %, somme des programmes nationaux, de l'ESA (y compris ses activités pour compte de tiers), d'Eumetsat et du programme spatial de l'Union (dont une part d'Horizon Europe). Devises et périmètres différents : aucune conversion n'est faite.",
+          "source_ids": [
+            "SF-GSE-2026",
+            "ESA-SER-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 9,
+          "titre_court": "Part de la défense",
+          "texte": "ESA, Report on the Space Economy 2026 : 53 % des budgets institutionnels, sur le périmètre de l'agence. Le rapport a été consulté sur un hébergeur tiers ; sa date exacte de publication reste à confirmer.",
+          "source_ids": [
+            "ESA-SER-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 10,
+          "titre_court": "NASA : demandé, voté",
+          "texte": "Crédits votés pour l'exercice 2026 (loi P.L. 119-74) : 24 438 M USD (CRS, 22 juin 2026). Demande pour 2027 : 18 829 M USD, soit −23 % par rapport au voté 2026 (justification budgétaire de la NASA). Commission des crédits de la Chambre : 24 438,336 M USD, niveau égal au voté 2026 (rapport H. Rept. 119-652, p. 94). Aucun crédit 2027 n'était voté au 6 décembre 2026. La demande 2026, connue par une seule source secondaire, n'est pas citée (arbitrage D9).",
+          "source_ids": [
+            "CRS-R43419",
+            "NASA-FY27-CBJ",
+            "HOUSE-HRPT119-652"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 11,
+          "titre_court": "Le compte Science",
+          "texte": "7 250 M USD votés pour 2026 et 3 894 M USD demandés pour 2027 (CRS) ; 6 000 M USD proposés par la commission de la Chambre, soit 1 250 M USD sous le voté (H. Rept. 119-652, p. 95). La reconduction du total masque cette baisse.",
+          "source_ids": [
+            "CRS-R43419",
+            "HOUSE-HRPT119-652"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 12,
+          "titre_court": "Part de SpaceX dans les lancements",
+          "texte": "Rapport BryceTech sur les lancements orbitaux de 2025, connu par un article de Via Satellite (source secondaire) : 325 tentatives, dont 165 par SpaceX, soit environ 51 % ; 85 % des satellites lancés. Le rapport lui-même n'a pas été ouvert. À vérifier.",
+          "source_ids": [
+            "VIASAT-BRYCE-LAUNCH-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 13,
+          "titre_court": "Réutilisation",
+          "texte": "Premier retour d'un étage de Falcon 9 le 21 décembre 2015, premier revol le 30 mars 2017 : pages de mission de SpaceX, à vérifier (voir le chapitre 2). Le lien entre réutilisation et cadence est une lecture du dossier.",
+          "source_ids": [
+            "SPACEX-ORBCOMM2-2015",
+            "SPACEX-SES10-2017"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 14,
+          "titre_court": "Pas de prix au kilogramme",
+          "texte": "Aucun fichier du dossier ne contient de coût de lancement sourcé. Le texte s'en tient donc à la cadence.",
+          "source_ids": [],
+          "statut": "editorial"
+        },
+        {
+          "id": 15,
+          "titre_court": "Investissement privé et marché amont",
+          "texte": "ESA, Report on the Space Economy 2026 : 11,7 Md EUR de capital privé, +60 % ; marché amont (fabrication et lancement) de 75 Md EUR, valeur arrondie par l'agence.",
+          "source_ids": [
+            "ESA-SER-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 16,
+          "titre_court": "US Space Force : demande 2027",
+          "texte": "Déclaration de posture du département de l'Air Force, 30 avril 2026, p. 2 : 71,1 Md USD, soit +124 % par rapport à la demande de l'exercice 2026, et non au voté. Une source secondaire donne 71,3 Md USD (59,2 de crédits de base et 12,1 de réconciliation) : les deux lignes sont conservées (arbitrage D8). Elle chiffre aussi les crédits votés pour 2026 à 32 Md USD (26,1 et environ 5,9), montant à vérifier et non cité dans le texte.",
+          "source_ids": [
+            "DAF-POSTURE-FY27",
+            "AERO-CSPS-FY27"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 17,
+          "titre_court": "Achats spatiaux",
+          "texte": "Document P-1 du département de l'Air Force (avril 2026) : 19 081,953 M USD d'achats spatiaux, dont 9 645,353 de crédits discrétionnaires et 9 436,6 de crédits obligatoires. Le dossier n'établit pas comment cette ligne s'emboîte avec les autres montants de la demande.",
+          "source_ids": [
+            "DAF-FY27-P1"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 18,
+          "titre_court": "Programme NSSL",
+          "texte": "Présentation budgétaire du département de l'Air Force (21 avril 2026) : 4,2 Md USD. Le document n'a pas pu être relu lors de l'audit du 6 décembre 2026 (accès refusé) : statut inchangé, relecture manuelle à faire.",
+          "source_ids": [
+            "DAF-FY27-ROLLOUT"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 19,
+          "titre_court": "Golden Dome : un coût annoncé",
+          "texte": "Coût annoncé oralement le 20 mai 2025 et rapporté par le Congressional Research Service (29 septembre 2025). D'autres montants (185 Md USD ; 1 200 Md USD sur vingt ans) proviennent de sources secondaires : seul le chiffre de 175 Md USD est vérifié (arbitrage D14).",
+          "source_ids": [
+            "CRS-IF13115"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 20,
+          "titre_court": "Galileo sur Falcon 9",
+          "texte": "ESA, 29 avril 2024 : satellites Galileo 29 et 30 lancés le 28 avril 2024 sur une Falcon 9. Le communiqué ne motive pas le choix du lanceur. À vérifier.",
+          "source_ids": [
+            "ESA-GALILEO-L12-2024"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 21,
+          "titre_court": "Calendrier des lanceurs européens",
+          "texte": "L'ESA prend acte le 28 février 2022 du retrait des personnels de Roscosmos de Kourou, puis suspend le 17 mars 2022 toutes les missions prévues sur Soyouz ; dernier vol d'Ariane 5 le 5 juillet 2023 ; vol inaugural d'Ariane 6 le 9 juillet 2024. Le rapprochement de ces dates avec le lancement sur Falcon 9 est une lecture du dossier. À vérifier.",
+          "source_ids": [
+            "ESA-RUSSIE-2022",
+            "ESA-EXOMARS-SUSPENDED-2022",
+            "ESA-ARIANE5-LAST-2023",
+            "ESA-ARIANE6-VA262-2024"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 22,
+          "titre_court": "Galileo sur Ariane 6",
+          "texte": "ESA, 17 décembre 2025 : satellites Galileo 33 et 34, premier lancement de Galileo sur Ariane 6. À vérifier.",
+          "source_ids": [
+            "ESA-GALILEO-ARIANE6-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 23,
+          "titre_court": "Enveloppes militaires françaises",
+          "texte": "Ministère des Armées, 13 novembre 2025 : 6 Md EUR pour le spatial de défense dans la LPM 2024-2030, plus 4,2 Md EUR sur 2026-2030. Les deux enveloppes couvrent des périodes différentes : elles ne forment pas une annuité commune (arbitrage D12).",
+          "source_ids": [
+            "MINARM-SNS-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 24,
+          "titre_court": "Stratégie nationale spatiale",
+          "texte": "Discours de Toulouse du 12 novembre 2025 : plus de 16 Md EUR d'ici 2030 pour le spatial civil, y compris dual, hors militaire pur. Le ministère des Armées a publié la stratégie le 13 novembre (arbitrage D11).",
+          "source_ids": [
+            "ELYSEE-SNS-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 25,
+          "titre_court": "Allemagne : 35 Md EUR",
+          "texte": "Ministère fédéral de la Défense, 2025 : 35 Md EUR de crédits d'ici 2030, horizon retenu par le dossier (arbitrage D13) ; la date exacte de la publication reste à relever. Un paquet d'armement spatial de 6,7 Md EUR, rapporté par une seule source secondaire, n'est pas cité.",
+          "source_ids": [
+            "BMVG-35MRD-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 26,
+          "titre_court": "Olympic Defender",
+          "texte": "US Space Command, 14 octobre 2024, pour la France ; Bundeswehr, 14 octobre 2024, pour l'adhésion allemande du 11 octobre. Sources lues, non recoupées : à vérifier.",
+          "source_ids": [
+            "USSPACECOM-OOD-FRANCE-2024",
+            "BUNDESWEHR-OOD-2024"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 27,
+          "titre_court": "EU SST",
+          "texte": "Commission européenne, 11 novembre 2022 : 15 États membres signataires. En 2026, la Commission en compte 19. À vérifier.",
+          "source_ids": [
+            "CE-EUSST-PARTNERSHIP-2022",
+            "CE-EUSST-10ANS-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 28,
+          "titre_court": "IRIS²",
+          "texte": "Commission européenne, 16 décembre 2024 : contrat de concession de 12 ans avec le consortium SpaceRISE (SES, Eutelsat, Hispasat), environ 290 satellites, services en 2030. Un communiqué de 2026 évoquant 348 satellites n'a pas été ouvert. À vérifier.",
+          "source_ids": [
+            "CE-IRIS-CONCESSION-2024"
+          ],
+          "statut": "to_verify"
+        }
+      ],
+      "a_retenir": [
+        "686 milliards de dollars (Space Foundation) et 626,4 milliards (Novaspace) mesurent deux périmètres différents : ces totaux ne s'additionnent pas et ne se moyennent pas{{note:1}}{{note:2}}.",
+        "Les États-Unis représentent 57 % des budgets spatiaux publics mondiaux en 2025, selon la Space Foundation{{note:6}}.",
+        "L'US Space Force demande 71,1 milliards de dollars pour 2027 : c'est une demande, pas un crédit voté{{note:16}}."
+      ]
+    },
+    {
+      "chapter_id": "cinq-puissances-a-la-loupe",
+      "numero": "04",
+      "titre": "Cinq puissances à la loupe",
+      "chapo": "États-Unis, Chine, Russie, France, Allemagne : cinq façons d'articuler une agence civile, une armée et des industriels. Les organigrammes en disent plus long que les discours, à condition de lire aussi ce qu'ils ne montrent pas.",
+      "sections": [
+        {
+          "section_id": "4.1",
+          "titre": "États-Unis : plusieurs donneurs d'ordres, une industrie cotée",
+          "paragraphes": [
+            "En juin 2026, SpaceX entre en bourse, au Nasdaq. Dans ses comptes, l'entreprise ne se présente pas comme un fabricant de fusées : elle se découpe en trois segments, l'espace, la connectivité et l'intelligence artificielle{{note:1}}. Le lanceur est devenu un moyen. Le produit, c'est le service rendu depuis l'orbite.",
+            "Cette trajectoire ne se comprend pas sans la commande publique, et celle-ci a plusieurs guichets. La NASA, agence fédérale civile, porte l'exploration, avec le programme Artemis{{note:2}}. L'{{term:us-space-force|US Space Force}} est un service armé, logé au sein du département de l'Air Force. Elle a sous son aile la Space Development Agency, qui déploie des {{term:constellation|constellations}} militaires en {{term:leo|orbite basse}}{{note:3}}. Un quatrième acteur a été créé pour un seul programme : l'Office of Golden Dome for America, bureau du département de la Défense{{note:4}}.",
+            "{{fig:4.1}}",
+            "Le répertoire range les acteurs en trois familles. La première réunit les organismes publics, civils ou militaires. La deuxième, les {{term:maitre-d-oeuvre|maîtres d'œuvre}} : des industriels capables de concevoir et d'intégrer un système complet. La troisième, le {{term:newspace|NewSpace}} : des entreprises plus récentes, nées avec du capital privé.",
+            "Côté américain, Lockheed Martin illustre la deuxième famille. Sa branche spatiale réunit le vaisseau Orion, les satellites GPS III et des programmes de missiles{{note:5}}. SpaceX et Rocket Lab, avec ses lanceurs Electron et Neutron, relèvent de la troisième{{note:6}}. Les trois sociétés sont cotées. La frontière entre les deux familles ne passe donc plus par la bourse : elle tient à l'origine de l'entreprise et à son modèle, pas à son statut.",
+            "Un même programme peut traverser tout l'organigramme. Le {{term:golden-dome|Golden Dome}} a son bureau au Pentagone et sa couche de satellites de suivi, la Tracking Layer, à la Space Development Agency{{note:3}}. C'est la marque du système américain : des donneurs d'ordres multiples, des industriels en concurrence, et des programmes qui servent de fil entre les deux."
+          ]
+        },
+        {
+          "section_id": "4.2",
+          "titre": "Chine et Russie : la puissance sans les comptes",
+          "paragraphes": [
+            "Les fiches russes de ce dossier ne s'appuient pas sur des documents russes. L'industriel Khrunichev, constructeur des lanceurs Proton-M, Angara et Rokot, est décrit par un règlement de sanctions du Conseil de l'Union européenne, daté du 25 février 2023{{note:7}}. Les forces spatiales russes le sont par un communiqué du commandement spatial américain, publié après l'essai antisatellite de 2021{{note:8}}.",
+            "Ce détour dit l'essentiel. Un acteur n'entre dans le répertoire que si un document public, lu et recoupé, établit ce qu'il est. Pour la Russie, les documents exploitables viennent surtout de ceux qui la surveillent ou la sanctionnent. Aucun budget de Roscosmos n'a pu être retenu{{note:9}}.",
+            "La Chine publie davantage, mais sans tout dire. Son agence, la CNSA, se définit comme l'organisation gouvernementale chargée des activités spatiales civiles et de la coopération internationale. Sa page de présentation ne nomme aucun ministère de tutelle{{note:10}}. Le versant militaire est mieux identifié depuis peu : le 19 avril 2024, le ministère chinois de la Défense annonce une réforme qui fait apparaître une force aérospatiale parmi les armes de l'Armée populaire de libération. La date de création propre à cette force n'est pas précisée{{note:11}}.",
+            "L'industrie, elle, tient en un nom. La CASC se décrit comme un grand groupe d'État, fondé formellement le 1er juillet 1999 ; elle construit lanceurs et satellites{{note:12}}. L'État chinois est ainsi à la fois l'agence, l'armée et l'industriel.",
+            "Ce que le répertoire ne montre pas n'est pas pour autant inexistant. Des fiches de jeunes entreprises chinoises et d'autres industriels russes ont été instruites. Elles restent hors publication tant que leur source n'est pas recoupée{{note:13}}. Le silence d'une case traduit ici un manque de preuve, jamais une absence d'acteur."
+          ]
+        },
+        {
+          "section_id": "4.3",
+          "titre": "France et Allemagne : deux États, des groupes communs",
+          "paragraphes": [
+            "Airbus Defence and Space existe deux fois : une société par actions simplifiée en France, une GmbH en Allemagne, toutes deux détenues à 100 % par le même groupe{{note:14}}. L'industrie spatiale des deux pays ne se laisse pas découper le long de la frontière.",
+            "Les autres grands noms obéissent à la même logique. ArianeGroup, qui produit Ariane 6, appartient à parts égales à Airbus et à Safran{{note:15}}. Thales Alenia Space est détenue à 67 % par le français Thales et à 33 % par l'italien Leonardo. Le 23 octobre 2025, Airbus, Leonardo et Thales ont signé un protocole d'accord pour réunir leurs activités spatiales ; aucune conclusion définitive n'a été constatée depuis{{note:16}}. C'est, à ce stade, un projet.",
+            "Les nouveaux entrants poussent souvent dans le jardin des anciens. MaiaSpace, qui développe le lanceur Maia, est une filiale à 100 % d'ArianeGroup{{note:17}}. En Allemagne, Rocket Factory Augsburg a pour actionnaire majoritaire le constructeur de satellites OHB, coté à Francfort{{note:18}}. The Exploration Company, qui conçoit la capsule cargo Nyx, suit le chemin inverse : une société allemande, avec une filiale française{{note:19}}.",
+            "Les États, eux, restent distincts, et ne sont pas bâtis de la même façon. Le CNES est un établissement public placé sous la tutelle de trois ministères{{note:20}}. Son homologue allemand, le DLR, est une association de droit privé à laquelle une loi délègue le rôle d'agence spatiale{{note:21}}.",
+            "Les deux armées se sont dotées d'un commandement dédié. Le {{term:commandement-de-l-espace|Commandement de l'espace}} français relève de l'armée de l'Air et de l'Espace ; il prépare une {{term:defense-active|défense active}}, avec des satellites patrouilleurs annoncés à partir de 2027{{note:22}}. Le {{term:weltraumkommando|Weltraumkommando}} allemand, rattaché à la Luftwaffe, est installé à Uedem depuis le 13 juillet 2021{{note:23}}."
+          ]
+        },
+        {
+          "section_id": "4.4",
+          "titre": "Ce que le répertoire dit, et ce qu'il tait",
+          "paragraphes": [
+            "Un motif revient d'un pays à l'autre : une agence civile et une organisation militaire, côte à côte. NASA et US Space Force aux États-Unis. CNSA et force aérospatiale en Chine. CNES et Commandement de l'espace en France. DLR et Weltraumkommando en Allemagne. En Russie, seul le versant militaire dispose ici d'une fiche vérifiée : celle de l'agence Roscosmos, instruite, attend encore le recoupement de sa source.",
+            "Le versant militaire est partout le plus récent. La France et les États-Unis créent leur commandement et leur armée de l'espace en 2019, l'Allemagne en 2021, et la réforme chinoise date de 2024{{note:24}}. Les agences civiles, elles, viennent d'une autre époque : le CNES existe depuis 1961{{note:20}}. La militarisation des organigrammes est un fait de la dernière décennie.",
+            "Second enseignement : les étiquettes vieillissent vite. Un acteur du NewSpace peut être coté en bourse, comme SpaceX, ou appartenir à un maître d'œuvre, comme MaiaSpace. La catégorie décrit une origine et une manière de faire, pas une indépendance.",
+            "Reste la limite de l'exercice, qu'il faut énoncer nettement. Le répertoire publie 24 fiches, retenues parmi 71 lignes instruites{{note:13}}. Une fiche n'est publiée que si une source primaire, lue et recoupée, établit le statut de l'acteur. Le nombre de fiches par pays mesure donc l'accès aux sources, pas la taille des industries. Il ne permet aucun classement, et ce chapitre n'en tire aucun.",
+            "Ces organisations ont une chose en commun : elles se préparent à un espace où l'on peut être gêné, aveuglé ou frappé. Les moyens de le faire tiennent en cinq familles."
+          ]
+        }
+      ],
+      "margin_notes": [
+        {
+          "id": 1,
+          "titre_court": "SpaceX en bourse",
+          "texte": "Rapport trimestriel (formulaire 10-Q) du trimestre clos le 30 septembre 2026 : actions de classe A cotées au Nasdaq sous le symbole SPCX, introduction en bourse en juin 2026, trois segments (Space, Connectivity, Super Intelligence). Document lu par résumé automatique, avec deux lectures concordantes ; le lanceur Falcon n'est pas nommé dans le texte lu.",
+          "source_ids": [
+            "SPCX-10Q-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 2,
+          "titre_court": "NASA",
+          "texte": "Statut d'agence fédérale et programme Artemis : fiche du répertoire, adossée à la note du Congressional Research Service sur les crédits de la NASA (22 juin 2026).",
+          "source_ids": [
+            "CRS-R43419"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 3,
+          "titre_court": "US Space Force et SDA",
+          "texte": "Présentation budgétaire du département de l'Air Force (21 avril 2026) : US Space Force, service armé du département ; Space Development Agency, rattachée à l'US Space Force, constellations de défense en orbite basse, dont la Tracking Layer liée au Golden Dome. Ce document n'a pas pu être relu lors de l'audit du 6 décembre 2026 (accès refusé) : statut inchangé, relecture manuelle à faire.",
+          "source_ids": [
+            "DAF-FY27-ROLLOUT"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 4,
+          "titre_court": "Bureau du Golden Dome",
+          "texte": "Congressional Research Service, 29 septembre 2025 : l'Office of Golden Dome for America est un bureau du département de la Défense, dirigé par un responsable de programme à rattachement direct.",
+          "source_ids": [
+            "CRS-IF13115"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 5,
+          "titre_court": "Lockheed Martin",
+          "texte": "Rapport annuel (formulaire 10-K) de l'exercice 2025 : société cotée au NYSE ; segment Space comprenant notamment Orion, GPS III, Next Gen OPIR, NGI et le missile Trident II D5. Lu par résumé automatique, avec deux lectures concordantes ; les numéros de page ne sont pas repris.",
+          "source_ids": [
+            "LMT-10K-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 6,
+          "titre_court": "Rocket Lab",
+          "texte": "Rapport annuel (formulaire 10-K) de l'exercice 2025 : société cotée au Nasdaq ; lanceurs Electron et Neutron nommés. Le classement en NewSpace est celui du dossier.",
+          "source_ids": [
+            "RKLB-10K-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 7,
+          "titre_court": "Khrunichev",
+          "texte": "Règlement d'exécution (UE) 2023/429 du Conseil, 25 février 2023, annexe, entrée 192 : centre Khrunichev, fabricant des lanceurs Proton-M, Angara et Rokot. État à cette date : fraîcheur à contrôler. Le rattachement au groupe Roscosmos est repris de la fiche du répertoire.",
+          "source_ids": [
+            "EU-REG429-2023"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 8,
+          "titre_court": "Forces spatiales russes",
+          "texte": "Communiqué de l'US Space Command du 15 novembre 2021 sur l'essai du missile Nudol. La fiche décrit des forces armées ; elle ne détaille pas leur organisation.",
+          "source_ids": [
+            "USSPACECOM-2021"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 9,
+          "titre_court": "Budgets non retenus",
+          "texte": "Les lignes « budget de Roscosmos » et « budget spatial officiel chinois » sont exclues du fichier économique : aucune valeur sourcée n'a été trouvée. Pour la Chine, seul existe le montant estimé par la Space Foundation (voir le chapitre 3).",
+          "source_ids": [],
+          "statut": "editorial"
+        },
+        {
+          "id": 10,
+          "titre_court": "CNSA",
+          "texte": "Page « Organization & Leader » de la CNSA : organisation gouvernementale chargée de la gestion des activités spatiales à usage civil et de la coopération spatiale internationale. Aucun ministère de tutelle n'y est nommé ; la date affichée (01/08/2025) est d'un format ambigu.",
+          "source_ids": [
+            "CNSA-ORG-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 11,
+          "titre_court": "Force aérospatiale de l'APL",
+          "texte": "Conférence de presse du porte-parole du ministère chinois de la Défense, dépêche du 19 avril 2024 : la nouvelle structure compte quatre armées et quatre armes, dont une force aérospatiale militaire. Aucune date de création propre à cette force n'est donnée.",
+          "source_ids": [
+            "MND-PRESSER-2024"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 12,
+          "titre_court": "CASC",
+          "texte": "Profil de l'entreprise sur son site en anglais : grand groupe d'État, fondé formellement le 1er juillet 1999. Page non datée (pied de page 2009-2018) ; l'organisme de tutelle n'y est pas mentionné.",
+          "source_ids": [
+            "CASC-PROFILE-2018"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 13,
+          "titre_court": "Périmètre du répertoire",
+          "texte": "Fichier actors_5countries.csv : 71 lignes instruites, dont 24 vérifiées et publiées, et 47 à vérifier, non publiées. Le répertoire est un choix éditorial, non une distribution de marché : aucune comparaison du nombre de fiches par pays n'a de sens.",
+          "source_ids": [],
+          "statut": "editorial"
+        },
+        {
+          "id": 14,
+          "titre_court": "Airbus Defence and Space",
+          "texte": "Airbus, périmètre de consolidation 2025, p. 1 : Airbus Defence and Space SAS (France) et GmbH (Allemagne) en intégration globale à 100 %.",
+          "source_ids": [
+            "AIRBUS-PRINCIPAL-INVEST-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 15,
+          "titre_court": "ArianeGroup",
+          "texte": "Page de gouvernance d'ArianeGroup : détention conjointe à 50 % par Airbus et 50 % par Safran, avec une société en France et une en Allemagne. Confirmé par le périmètre de consolidation d'Airbus (mise en équivalence à 50 %, p. 2-3).",
+          "source_ids": [
+            "ARIANEGROUP-GOVERNANCE-2026",
+            "AIRBUS-PRINCIPAL-INVEST-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 16,
+          "titre_court": "Thales Alenia Space et projet de fusion",
+          "texte": "Thales Alenia Space : coentreprise de Thales (67 %) et de Leonardo (33 %). Protocole d'accord du 23 octobre 2025 entre Airbus, Leonardo et Thales : répartition prévue de 35 %, 32,5 % et 32,5 %. Le caractère contraignant du protocole n'est pas précisé et aucune conclusion définitive n'a été constatée dans les sources lues.",
+          "source_ids": [
+            "THALES-ALENIA-WHOWEARE-2026",
+            "AIRBUS-MOU-SPACE-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 17,
+          "titre_court": "MaiaSpace",
+          "texte": "Page du groupe ArianeGroup sur ses filiales et participations : MaiaSpace détenue à 100 %, lanceur Maia. Page non datée.",
+          "source_ids": [
+            "ARIANEGROUP-GROUPE-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 18,
+          "titre_court": "OHB et Rocket Factory Augsburg",
+          "texte": "OHB SE : société cotée au Prime Standard de la Bourse de Francfort. Rapport annuel 2025 d'OHB, p. 3 : participation de 56,8 % dans Rocket Factory Augsburg AG. Une autre page du même rapport donnerait 65,1 % : chiffres divergents, non tranchés, d'où l'emploi de « majoritaire » dans le texte.",
+          "source_ids": [
+            "OHB-GB-2025",
+            "OHB-LEGAL-NOTICE-2026",
+            "OHB-ADHOC-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 19,
+          "titre_court": "The Exploration Company",
+          "texte": "Mentions légales de l'entreprise : The Exploration Company GmbH, siège à Gauting, près de Munich ; filiale française détenue à 100 % par l'entité allemande. Page non datée.",
+          "source_ids": [
+            "TEC-IMPRINT-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 20,
+          "titre_court": "CNES",
+          "texte": "CNES, page « Le CNES en bref » : établissement public à caractère industriel et commercial, créé en 1961, sous la tutelle conjointe de trois ministères (Économie et Finances, Armées, Enseignement supérieur, Recherche et Espace).",
+          "source_ids": [
+            "CNES-ENBREF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 21,
+          "titre_court": "DLR",
+          "texte": "Mentions légales du DLR : association enregistrée (e. V.), inscrite au tribunal d'instance de Bonn. La loi allemande de délégation des tâches spatiales (RAÜG, paragraphe 1) lui confère l'exercice de tâches administratives dans le domaine spatial.",
+          "source_ids": [
+            "DLR-IMPRESSUM-2026",
+            "GESETZE-RAUEG-1998"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 22,
+          "titre_court": "Commandement de l'espace",
+          "texte": "Ministère des Armées, 13 novembre 2025 : satellites patrouilleurs de défense active à partir de 2027. Il s'agit d'une capacité planifiée, non démontrée (voir le chapitre 5).",
+          "source_ids": [
+            "MINARM-SNS-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 23,
+          "titre_court": "Weltraumkommando",
+          "texte": "Communiqué du ministère fédéral de la Défense du 13 juillet 2021 : mise sur pied du commandement de l'espace de la Bundeswehr, à Uedem.",
+          "source_ids": [
+            "BMVG-WRKDO-2021"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 24,
+          "titre_court": "Dates des organisations militaires",
+          "texte": "France : arrêté du 3 septembre 2019. États-Unis : loi promulguée le 20 décembre 2019. Allemagne : 13 juillet 2021. Chine : réforme annoncée le 19 avril 2024, sans date de création propre à la force aérospatiale. Les sources française et américaine restent à vérifier (voir le chapitre 2).",
+          "source_ids": [
+            "LEGIFRANCE-CDE-2019",
+            "US-PL116-92-2019",
+            "BMVG-WRKDO-2021",
+            "MND-PRESSER-2024"
+          ],
+          "statut": "to_verify"
+        }
+      ],
+      "a_retenir": [
+        "Le répertoire publie 24 fiches vérifiées : c'est un choix éditorial, qui ne mesure ni les parts de marché ni le poids des pays{{note:13}}.",
+        "ArianeGroup appartient à parts égales à Airbus et à Safran{{note:15}} ; Thales Alenia Space, à Thales (67 %) et à Leonardo (33 %){{note:16}}.",
+        "SpaceX est cotée au Nasdaq depuis juin 2026 et se décrit en trois segments : espace, connectivité, intelligence artificielle{{note:1}}."
+      ]
+    },
+    {
+      "chapter_id": "militarisation-arsenalisation-contre-espace",
+      "numero": "05",
+      "titre": "Militarisation, arsenalisation et guerre de contre-espace",
+      "chapo": "Quatre pays ont déjà détruit un satellite par missile, chaque fois hors de tout conflit. Le reste se joue ailleurs : dans l'approche discrète, le brouillage et le code, et dans l'écart entre ce qui est démontré et ce qui est seulement annoncé.",
+      "sections": [
+        {
+          "section_id": "5.1",
+          "titre": "Cinq manières de s'en prendre à un satellite",
+          "paragraphes": [
+            "En octobre 1997, les États-Unis pointent un laser chimique, le MIRACL, sur le satellite MSTI-3, alors en fin de mission. Les résultats n'ont jamais été publiés ; la capacité d'endommager semble avoir été démontrée{{note:1}}. Près de trente ans plus tard, aucune arme de ce type placée dans l'espace n'a d'emploi publiquement attesté{{note:2}}. Le domaine vit de cet écart entre ce que l'on sait faire, ce que l'on montre et ce que l'on dit.",
+            "Deux mots sont souvent confondus. Militariser l'espace, c'est s'en servir pour les armées : observer, communiquer, se guider. Cela dure depuis les débuts. L'arsenaliser, c'est chercher à s'en prendre aux satellites eux-mêmes. Les moyens de le faire forment ce que les spécialistes appellent le {{term:contre-espace|contre-espace}}.",
+            "La Secure World Foundation les range en cinq familles{{note:3}}. Le missile tiré du sol, ou {{term:da-asat|arme antisatellite à ascension directe}}, détruit sa cible par impact. La {{term:capacite-co-orbitale|capacité co-orbitale}} consiste à amener un satellite près d'un autre, pour l'inspecter, le gêner ou l'endommager. L'{{term:arme-energie-dirigee|arme à énergie dirigée}} emploie un laser ou des micro-ondes pour éblouir un capteur, voire l'abîmer. La {{term:guerre-electronique|guerre électronique}} brouille ou leurre les signaux radio. La {{term:cyberattaque-spatiale|cyberattaque}} vise les logiciels, en orbite comme au sol.",
+            "{{fig:5.1}}",
+            "La matrice croise ces cinq familles avec cinq pays. Elle se lit sur deux axes. Le premier est l'effet. Un effet destructif est irréversible et laisse des {{term:debris-spatial|débris}} ; un effet non destructif, comme un brouillage, cesse en principe avec l'attaque. Le second axe est le statut : ce qui est documenté, planifié, inscrit dans une doctrine, promis, envisagé, redouté, ou simplement non renseigné{{note:4}}.",
+            "Une case ne dit donc jamais « ce pays possède cette arme ». Elle dit ce qu'une source ouverte permet d'affirmer, et à quel titre. C'est moins spectaculaire qu'un inventaire, et c'est la seule lecture honnête d'un domaine où le secret fait partie de l'arme."
+          ]
+        },
+        {
+          "section_id": "5.2",
+          "titre": "Le démontré : essais, approches, intrusions",
+          "paragraphes": [
+            "Commençons par ce qui a eu lieu. Les essais de missiles sont les faits les mieux établis, parce qu'ils laissent des traces que tout le monde peut suivre. En 2008, les États-Unis détruisent leur satellite USA-193 avec un intercepteur de défense antimissile, détourné de son rôle{{note:5}}. La Chine avait fait de même en 2007, la Russie le fera en 2021, et l'Inde en 2019{{note:6}}. Bilan de l'ensemble des essais antisatellites de ces quatre pays : 6 904 débris catalogués, dont 2 773 tournent encore{{note:7}}. Ces fragments menacent tous les satellites qui croisent leur route, y compris ceux du tireur.",
+            "Les approches en orbite sont plus discrètes et plus ambiguës. Les {{term:rpo|opérations de rendez-vous et de proximité}} consistent à venir se placer près d'un autre objet. Le satellite russe Luch/Olymp-K a ainsi achevé un parcours de la ceinture {{term:geo|géostationnaire}}, ponctué de rapprochements notables{{note:8}}. Des satellites américains GSSAP se sont approchés des satellites TJS-15, TJS-16 et TJS-17{{note:9}}. La Chine a mené ce qui ressemble à un ravitaillement en orbite, sans l'annoncer{{note:10}}.",
+            "La même manœuvre peut être amicale. En 2025, les États-Unis ont conduit des opérations de proximité coopératives avec le Royaume-Uni et la France{{note:11}}. Rien, dans la trajectoire, ne distingue l'inspection de la menace : seule l'intention change, et elle ne se lit pas au télescope.",
+            "Les intrusions, enfin, ne laissent rien en orbite. L'attaque informatique de 2022 contre le réseau KA-SAT a accompagné l'invasion de l'Ukraine{{note:12}}. Ses effets auraient débordé le champ de bataille, jusqu'à environ 5 800 éoliennes du constructeur Enercon{{note:13}}. Dans la même veine, le ministre allemand de la Défense impute à la Russie des brouillages du GPS en mer Baltique{{note:14}}.",
+            "Un constat se dégage. Dans ce dossier, aucun missile antisatellite n'a été tiré dans un conflit. Le seul emploi rattaché à une guerre est une attaque informatique."
+          ]
+        },
+        {
+          "section_id": "5.3",
+          "titre": "Le planifié, le redouté, le seulement écrit",
+          "paragraphes": [
+            "En décembre 2018, la Russie déclare son laser mobile Peresvet en service de combat expérimental. La Secure World Foundation juge probable qu'il puisse éblouir temporairement un satellite, pas le détruire{{note:15}}. Tout le dossier des lasers tient dans cette nuance. Éblouir, c'est saturer un capteur le temps d'un passage. Endommager, c'est le détériorer pour de bon. Entre les deux, la limite est difficile à prévoir.",
+            "Le reste du tableau est fait de programmes plus que de preuves. La Russie moderniserait son complexe optique Krona pour en faire un laser d'éblouissement, avec des travaux engagés depuis août 2019{{note:16}}. Son laser aéroporté A-60 aurait illuminé un satellite japonais en 2009, avant l'annulation du programme en 2020{{note:17}}. Les États-Unis disposent de lasers au sol de faible puissance, capables d'éblouir des satellites d'imagerie : une capacité potentielle, dont aucune mise en service n'a été constatée{{note:18}}. Pour la Chine, les lasers au sol sont allégués par des évaluations américaines, avec peu de détails publics{{note:19}}.",
+            "Vient ensuite ce qui n'existe que sur le papier. En avril 2025, l'US Space Force publie un cadre de doctrine qui range la guerre électromagnétique et la cyberguerre parmi ses missions{{note:20}}. Un texte de doctrine dit ce qu'une armée entend savoir faire. Il ne prouve pas qu'elle le fait.",
+            "Plus fragile encore est la catégorie des craintes. En 2024, le satellite russe Kosmos 2553 est associé à des préoccupations sur une arme nucléaire en orbite{{note:21}}. La matrice enregistre cette inquiétude comme telle : une préoccupation exprimée, non une capacité constatée.",
+            "L'Allemagne illustre le dernier registre, celui de l'intention. Berlin prévoit des satellites gardiens{{note:22}}. Un général a dit en février 2026 son intérêt pour des lasers capables de gêner un engin adverse sans créer de débris, une technologie absente de la stratégie adoptée trois mois plus tôt{{note:23}}. Une capacité au sol contre des satellites adverses est évoquée par une seule source de presse{{note:24}}. Prévoir, s'intéresser, envisager : trois verbes, trois degrés, aucun fait accompli."
+          ]
+        },
+        {
+          "section_id": "5.4",
+          "titre": "France : renoncer, planifier, coopérer",
+          "paragraphes": [
+            "Le 9 novembre 2022, la France s'engage à ne pas mener d'essais destructeurs de missiles antisatellites{{note:25}}. Dans la matrice, la case qui croise la France et ce type d'arme n'est donc ni vide ni pleine. Elle porte la mention « engagement ».",
+            "La précision compte. Ce {{term:moratoire-da-asat|moratoire}} est un renoncement, pas une capacité. Il dit ce qu'un État promet de ne pas faire ; il ne dit rien de ce qu'il saurait faire. Le ranger parmi les capacités démontrées serait un contresens. Le ranger parmi les absences en serait un autre.",
+            "Le registre du planifié est plus fourni. Paris annonce des satellites patrouilleurs à partir de 2027, préparés par deux démonstrateurs, Yoda et Toutatis : c'est la {{term:defense-active|défense active}}, la capacité de protéger ses satellites en manœuvrant face à un engin hostile{{note:26}}. La {{term:lpm|loi de programmation militaire}} 2024-2030 a aussi lancé BLOOMLASE, des lasers au sol destinés à éblouir un satellite d'observation{{note:27}}. Un troisième programme, FLAMHE, vise la neutralisation de satellites depuis l'orbite par énergie dirigée, sans débris. La Secure World Foundation ne sait pas dire s'il s'agit d'armes destructives ou de contre-mesures{{note:28}}.",
+            "Le démontré tient en une ligne : une opération de proximité menée en 2025 en coopération avec les États-Unis{{note:29}}. Pour la guerre électronique et le cyber, les cases françaises portent la mention « non renseigné »{{note:30}}. Le dossier n'a rien trouvé d'exploitable, ce qui ne signifie pas qu'il n'y a rien.",
+            "Un renoncement, trois projets, une coopération, deux silences : la ligne française contient à elle seule presque tous les statuts de la matrice. Elle rappelle la règle de lecture de ce chapitre. Avant de regarder le pays, puis l'arme, il faut regarder le statut."
+          ]
+        }
+      ],
+      "margin_notes": [
+        {
+          "id": 1,
+          "titre_court": "Tir du MIRACL",
+          "texte": "Secure World Foundation, rapport 2026, section 1.4, p. 84-85 du PDF (01-35 et 01-36) : tir du laser chimique MIRACL sur le satellite MSTI-3 en octobre 1997 ; résultats non publiés, capacité de dommage apparemment démontrée. Il s'agit d'un laser au sol.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 2,
+          "titre_court": "Énergie dirigée dans l'espace",
+          "texte": "Constat du dossier, fondé sur le rapport 2026 de la Secure World Foundation : aucune arme à énergie dirigée spatiale n'a d'emploi publiquement attesté. Pour les États-Unis, la source relève un intérêt de l'US Space Force, sans preuve publique d'un système en orbite.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 3,
+          "titre_court": "Cinq familles",
+          "texte": "Classification de la Secure World Foundation, rapport publié le 8 avril 2026, données arrêtées au 28 février 2026 : ascension directe, co-orbital, énergie dirigée, guerre électronique, cyber. Un relais date le rapport de mai 2026 : date non retenue (arbitrage D1).",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 4,
+          "titre_court": "Statuts de la matrice",
+          "texte": "Colonnes type_effet et statut_capacite de counterspace_matrix.csv (37 lignes). Statuts employés : documentée, planifiée, doctrine, engagement, intérêt, préoccupation, non renseigné. Ce vocabulaire est celui du dossier, non celui de la source.",
+          "source_ids": [],
+          "statut": "editorial"
+        },
+        {
+          "id": 5,
+          "titre_court": "USA-193",
+          "texte": "Secure World Foundation, rapport 2026 : en 2008, un intercepteur de défense antimissile à mi-course est employé dans un rôle antisatellite contre USA-193.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 6,
+          "titre_court": "Trois autres essais",
+          "texte": "Russie, 2021 : communiqué de l'US Space Command (vérifié). Chine, 2007, et Inde, 2019 (Mission Shakti) : Secure World Foundation ; ces deux lignes restent à vérifier. L'Inde est hors du périmètre des cinq pays et ne figure pas dans la matrice.",
+          "source_ids": [
+            "USSPACECOM-2021",
+            "SWF-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 7,
+          "titre_court": "Débris des essais",
+          "texte": "Secure World Foundation, rapport 2026 : 6 904 débris catalogués issus des essais antisatellites des États-Unis, de la Russie, de la Chine et de l'Inde, dont 2 773 encore en orbite. Le total couvre tous les essais recensés par la source, pas seulement les quatre tirs cités. L'essai russe de 2021 en a produit plus de 1 500 traçables, selon l'US Space Command.",
+          "source_ids": [
+            "SWF-2026",
+            "USSPACECOM-2021"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 8,
+          "titre_court": "Luch/Olymp-K",
+          "texte": "Secure World Foundation, rapport 2026 : fin du parcours de la ceinture géostationnaire et opérations de proximité notables en 2025. Effet classé non destructif.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 9,
+          "titre_court": "GSSAP",
+          "texte": "Secure World Foundation, rapport 2026 : satellites GSSAP s'approchant de TJS-15, TJS-16 et TJS-17 en 2025. Ligne à vérifier.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 10,
+          "titre_court": "SJ-21 et SJ-25",
+          "texte": "Secure World Foundation, rapport 2026 : expérience « probable » de ravitaillement en orbite au second semestre 2025, non annoncée par la Chine. Effet classé dual.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 11,
+          "titre_court": "Opérations coopératives",
+          "texte": "Secure World Foundation, rapport 2026 : opérations de rendez-vous et de proximité menées en 2025 par les États-Unis avec le Royaume-Uni et la France.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 12,
+          "titre_court": "Attaque contre KA-SAT",
+          "texte": "La Secure World Foundation range l'attaque de 2022 contre le réseau KA-SAT de Viasat parmi les capacités cyber documentées de la Russie. L'attribution est celle de la source.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 13,
+          "titre_court": "Éoliennes Enercon",
+          "texte": "Effet sur environ 5 800 éoliennes rapporté par une source secondaire (CYSAT, 2 octobre 2026), d'où le conditionnel. À vérifier.",
+          "source_ids": [
+            "CYSAT-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 14,
+          "titre_court": "Brouillage en Baltique",
+          "texte": "Déclaration du ministre Boris Pistorius, rattachée à la stratégie allemande de sécurité spatiale du 19 novembre 2025. L'imputation à la Russie est celle du ministre. Ligne à vérifier.",
+          "source_ids": [
+            "BUND-WRSS-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 15,
+          "titre_court": "Peresvet",
+          "texte": "Secure World Foundation, rapport 2026, section 2.4, p. 149-150 du PDF (02-36 et 02-37) : le laser est jugé probablement capable d'un éblouissement temporaire et peu susceptible de détruire. La mise en service de combat est une déclaration russe, que la source dit ne pas pouvoir étayer.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 16,
+          "titre_court": "Projet Kalina",
+          "texte": "Secure World Foundation, rapport 2026, section 2.4, p. 150 du PDF (02-37) : indices d'une modernisation du complexe Krona vers un laser d'éblouissement ou d'aveuglement partiel. Capacité présumée, classée planifiée.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 17,
+          "titre_court": "Laser aéroporté A-60",
+          "texte": "Secure World Foundation, rapport 2026, section 2.4, p. 148-149 du PDF : illumination réputée d'un satellite japonais en 2009, programme annulé en 2020, aucune capacité opérationnelle constatée. La source ignore si la mission était d'éblouir ou d'endommager. À vérifier.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 18,
+          "titre_court": "Lasers au sol américains",
+          "texte": "Secure World Foundation, rapport 2026, section 1.4, p. 82-83 du PDF (01-33 et 01-34) : lasers de faible puissance capables d'éblouir, voire d'aveugler, des satellites d'imagerie ; aucun essai ni emploi relevé. Effet classé dual par le dossier.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 19,
+          "titre_court": "Lasers au sol chinois",
+          "texte": "Secure World Foundation, rapport 2026, section 3.4, p. 187-188 du PDF : évaluations américaines relayées par la source, qui ne relève aucune preuve supplémentaire de systèmes réels. Un essai d'aveuglement de 2005, rapporté par une revue chinoise en 2013, n'est pas corroboré et reste à vérifier.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 20,
+          "titre_court": "Doctrine américaine",
+          "texte": "US Space Force, « Space Warfighting: A Framework for Planners », avril 2025. Le document n'a pas été consulté directement : il est connu par un relais de presse. Statut « doctrine », à vérifier.",
+          "source_ids": [
+            "USSF-SWF-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 21,
+          "titre_court": "Kosmos 2553",
+          "texte": "Secure World Foundation, rapport 2026, section 2.4, p. 151-152 du PDF, et séance du Conseil de sécurité sur le projet de résolution S/2024/383. La source classe ce cas parmi les armes à énergie dirigée ; le dossier suit cette taxonomie. Statut « préoccupation », ligne à vérifier.",
+          "source_ids": [
+            "SWF-2026",
+            "UN-SPV9630"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 22,
+          "titre_court": "Satellites gardiens",
+          "texte": "Ministère fédéral de la Défense, 2025 : satellites gardiens (Wächtersatelliten) prévus. Capacité planifiée, effet classé dual.",
+          "source_ids": [
+            "BMVG-35MRD-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 23,
+          "titre_court": "Intérêt allemand pour les lasers",
+          "texte": "Secure World Foundation, rapport 2026, section 8.4, p. 236 du PDF (08-02) : propos du général Traut en février 2026. La stratégie allemande de sécurité spatiale de novembre 2025 ne mentionne pas cette technologie. Le classement en effet non destructif est une inférence du dossier.",
+          "source_ids": [
+            "SWF-2026",
+            "BUND-WRSS-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 24,
+          "titre_court": "Capacité au sol envisagée",
+          "texte": "Article de la revue Sicherheit & Verteidigung (décembre 2026), seule source : capacité au sol contre des satellites adverses, dans un paquet d'armement spatial de 6,7 Md EUR. À vérifier.",
+          "source_ids": [
+            "SUV-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 25,
+          "titre_court": "Engagement français",
+          "texte": "Ministère des Armées, page « Espace et défense » : engagement du 9 novembre 2022 à ne pas mener d'essais destructeurs de missiles antisatellites à ascension directe. Statut « engagement » : un renoncement, pas une capacité. L'adresse de la source reste à reconfirmer : à vérifier.",
+          "source_ids": [
+            "MINARM-EspDef"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 26,
+          "titre_court": "Satellites patrouilleurs",
+          "texte": "Discours de Toulouse du 12 novembre 2025 : satellites patrouilleurs de défense active à partir de 2027, démonstrateurs Yoda et Toutatis. Capacité planifiée, non démontrée ; effet classé dual.",
+          "source_ids": [
+            "ELYSEE-SNS-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 27,
+          "titre_court": "BLOOMLASE",
+          "texte": "Secure World Foundation, rapport 2026, section 7.4, p. 225 du PDF (07-04) : lasers au sol pour éblouir un satellite d'observation, issus de la LPM 2024-2030 (avril 2023). Capacité planifiée.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 28,
+          "titre_court": "FLAMHE",
+          "texte": "Secure World Foundation, rapport 2026, section 7.4, p. 225 du PDF (07-04) : capacités spatiales de neutralisation de satellites par énergie dirigée, sans débris. La source juge indéterminé s'il s'agit d'armes destructives ou de contre-mesures, d'où le classement dual.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 29,
+          "titre_court": "Opération de proximité française",
+          "texte": "Secure World Foundation, rapport 2026 : opération de rendez-vous et de proximité coopérative avec les États-Unis en 2025.",
+          "source_ids": [
+            "SWF-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 30,
+          "titre_court": "Cases non renseignées",
+          "texte": "Dans la matrice, « non renseigné » signifie qu'aucune information exploitable n'a été retenue pour ce croisement. Ce n'est ni une absence de capacité ni une capacité supposée.",
+          "source_ids": [],
+          "statut": "editorial"
+        }
+      ],
+      "a_retenir": [
+        "Quatre pays ont détruit un satellite par missile, hors de tout conflit : États-Unis, Russie, Chine, Inde. Leurs essais antisatellites ont laissé 6 904 débris catalogués, dont 2 773 encore en orbite{{note:7}}.",
+        "La France s'est engagée le 9 novembre 2022 à ne pas mener de tels essais : c'est un renoncement, pas une capacité{{note:25}}.",
+        "Aucune arme à énergie dirigée placée dans l'espace n'a d'emploi publiquement attesté{{note:2}}."
+      ]
+    },
+    {
+      "chapter_id": "geopolitique-monopoles-dependances",
+      "numero": "06",
+      "titre": "Géopolitique, monopoles et dépendances critiques",
+      "chapo": "Un satellite dépend d'une fusée, d'un moteur, d'une puce, d'un métal et d'une fréquence. Dix de ces maillons, recensés ici, montrent qui tient quoi, et ce que chacun tente pour s'en affranchir.",
+      "sections": [
+        {
+          "section_id": "6.1",
+          "titre": "Starlink et SpaceX : le maillon devenu passage obligé",
+          "paragraphes": [
+            "Au 3 avril 2025, l'Ukraine avait reçu plus de 50 000 terminaux Starlink, dont 29 500 fournis par la Pologne{{note:1}}. Autant d'antennes reliées au réseau d'une seule entreprise, américaine et privée. Le ministère ukrainien ne parle pas de dépendance ; le mot est celui de ce dossier.",
+            "Le mécanisme tient au nombre. Une {{term:constellation|constellation}} en {{term:leo|orbite basse}} ne couvre un territoire que si un satellite passe toujours au-dessus de l'utilisateur. Comme chacun file vite et voit peu de terrain, il en faut une multitude. Au 1er octobre 2025, Starlink en alignait 8 366 sur 13 026 satellites actifs, soit environ 64 %{{note:2}}. Le dossier parle de monopole au sens d'une offre dominée par un seul acteur, non au sens juridique.",
+            "Mettre autant d'engins en orbite suppose de lancer souvent. Là aussi, un nom domine. En 2025, selon le cabinet BryceTech, SpaceX aurait réalisé 165 des 325 tentatives de lancement orbital dans le monde, environ 51 %, et emporté 85 % des satellites mis en orbite{{note:3}}. Celui qui possède la constellation possède aussi la fusée : c'est ce cumul qui fait la singularité du cas.",
+            "{{fig:6.1}}",
+            "La carte recense dix maillons de ce genre et les range en quatre types de verrou{{note:4}}. Le monopole : un acteur domine l'offre. Le goulet d'étranglement : beaucoup de clients doivent passer par le même point étroit, qu'il s'agisse d'une fusée, d'un composant ou d'un métal. Le découplage : une dépendance ancienne a été rompue, par choix ou par force. L'interdépendance : on s'appuie sur un partenaire tout en bâtissant son propre système.",
+            "Chaque verrou est relié à sa parade, quand il en existe une. Face à Starlink, l'Union européenne a la sienne : IRIS², un programme de connectivité sécurisée créé par règlement en 2023. La concession, signée le 16 décembre 2024 avec le consortium SpaceRISE pour douze ans, prévoit environ 290 satellites et des services en 2030{{note:5}}.",
+            "La date dit l'essentiel. D'un côté, un réseau en service ; de l'autre, un contrat signé. D'ici 2030, la parade reste un projet."
+          ]
+        },
+        {
+          "section_id": "6.2",
+          "titre": "Deux ruptures avec la Russie, un trou d'air européen",
+          "paragraphes": [
+            "Le 3 mars 2022, une semaine après l'invasion de l'Ukraine, l'agence russe Roscosmos annonce qu'elle cesse d'entretenir les 24 moteurs RD-180 encore présents aux États-Unis{{note:6}}. Ces moteurs russes équipent l'Atlas V, une fusée américaine.",
+            "Washington avait pris les devants. Dès le 19 décembre 2014, une loi de défense interdisait tout nouveau contrat de lancement de sécurité nationale fondé sur des moteurs russes{{note:7}}. Restait à construire le remplaçant. La fusée Vulcan, propulsée par deux moteurs américains BE-4, a été certifiée le 26 mars 2025 pour le programme {{term:nssl|NSSL}}, celui des lancements de sécurité nationale{{note:8}}. Entre la loi et la certification, plus de dix ans : un découplage se vote en un jour et s'exécute en une décennie.",
+            "L'Europe a connu une rupture comparable, en quelques semaines. Depuis la Guyane, elle employait la fusée russe Soyouz comme lanceur moyen. Le 28 février 2022, l'ESA prend acte du retrait des personnels russes de Kourou. Le 17 mars, elle suspend toutes les missions prévues sur Soyouz{{note:9}}.",
+            "Parmi elles figurent des satellites Galileo, le système européen de navigation. Deux d'entre eux partiront le 28 avril 2024 sur une Falcon 9 de SpaceX{{note:10}}.",
+            "Le calendrier européen est alors creux. Ariane 5 a volé pour la dernière fois le 5 juillet 2023. Ariane 6 ne décolle que le 9 juillet 2024, et la petite Vega-C ne revole que le 5 décembre 2024{{note:11}}. Pendant un an, l'Europe n'a plus de lanceur lourd. Le dossier range l'épisode parmi les goulets d'étranglement : faute de fusée européenne disponible, le passage se resserre vers un fournisseur américain.",
+            "La parade a fini par arriver. L'ESA présente Ariane 6 comme le retour d'un accès indépendant de l'Europe à l'espace, et les premiers satellites Galileo confiés à cette fusée sont partis le 17 décembre 2025{{note:12}}.",
+            "Les deux histoires se ressemblent. Un fournisseur russe ne se remplace pas par un changement de contrat. Il se remplace par un moteur ou par une fusée, c'est-à-dire par des années de développement, pendant lesquelles il faut bien voler avec ce qui existe."
+          ]
+        },
+        {
+          "section_id": "6.3",
+          "titre": "Les goulets discrets : un métal, une puce, une fréquence",
+          "paragraphes": [
+            "Depuis le 1er août 2023, il faut une licence du ministère chinois du Commerce pour exporter du gallium ou du germanium{{note:13}}. Le germanium intéresse directement les satellites : il sert de support aux cellules solaires spatiales, dont les couches actives sont déposées sur lui{{note:14}}.",
+            "Le 3 décembre 2024, Pékin est allé plus loin en refusant, par principe, ces exportations vers les États-Unis. La mesure est suspendue jusqu'au 27 janvier 2027{{note:15}}. Suspendue, non abrogée : la décision reste entre les mêmes mains. La parade explorée en Europe est modeste et concrète. Un procédé soutenu par l'ESA récupère environ 80 % du germanium perdu lors du rodage des plaquettes{{note:14}}.",
+            "Deuxième goulet : l'électronique. Un satellite emploie des composants durcis, qualifiés pour survivre en orbite. Une part d'entre eux n'est pas européenne et relève de la réglementation américaine ITAR, qui encadre l'exportation des matériels sensibles{{note:16}}. L'industriel qui les intègre accepte, avec la puce, les règles qui l'accompagnent.",
+            "L'ESA vise l'autonomie sur ce terrain depuis 2004, en finançant des composants de remplacement. Une liste d'actions commune à la Commission, à l'ESA et à l'Agence européenne de défense couvre encore la période 2024-2026{{note:17}}. Vingt ans plus tard, le sujet est toujours à l'ordre du jour.",
+            "Troisième goulet, le plus abstrait : les fréquences. Un satellite qui ne peut émettre sans brouiller ses voisins ne sert à rien, et le spectre radio ne s'étend pas. L'{{term:uit|Union internationale des télécommunications}} en attribue une partie selon la règle du premier arrivé, premier servi{{note:18}}. Déposer tôt, c'est réserver.",
+            "Pour écarter les réservations de papier, la {{term:resolution-35|Résolution 35}} impose depuis 2019 des jalons aux constellations non géostationnaires : 10 % des satellites déployés en deux ans, 50 % en cinq ans, la totalité en sept{{note:19}}. La règle écarte les projets fantômes. Elle avantage aussi, mécaniquement, ceux qui lancent vite et beaucoup.",
+            "Aucun de ces trois goulets ne se voit sur la photo d'un décollage. Tous trois décident pourtant de ce qui peut voler."
+          ]
+        },
+        {
+          "section_id": "6.4",
+          "titre": "S'appuyer sur l'allié, bâtir son double",
+          "paragraphes": [
+            "En 2017, l'ESA écrit que, pour localiser les débris en orbite, les Européens doivent le plus souvent se fier aux données des Américains{{note:20}}. La {{term:ssa|surveillance de l'espace}} consiste à tenir le catalogue de ce qui tourne autour de la Terre, afin de prévoir les collisions et de repérer les manœuvres. Qui n'a pas son catalogue pilote avec celui d'un autre.",
+            "Les échanges étaient organisés : un accord de partage de données entre le commandement stratégique américain et l'ESA date du 30 octobre 2014{{note:21}}. L'Europe a depuis monté son propre dispositif. Le partenariat EU SST, signé par quinze États membres le 11 novembre 2022, met en commun leurs moyens de surveillance et de suivi. En 2026, la Commission lui attribue un rôle dans la non-dépendance de l'Union{{note:22}}. C'est une revendication, non une mesure : aucune source du dossier ne chiffre la part des données désormais européennes.",
+            "La navigation par satellite, ou {{term:gnss|GNSS}}, obéit à la même logique. Le GPS est un système militaire, opéré par l'{{term:us-space-force|US Space Force}}{{note:23}}. La Commission européenne présente Galileo comme un système sous contrôle civil, conçu pour éviter la dépendance envers un autre continent et utilisé par près de 4 milliards d'appareils{{note:24}}. Son service le plus protégé, le PRS, est chiffré et réservé aux utilisateurs gouvernementaux{{note:25}}.",
+            "Le dossier classe ces deux maillons comme des interdépendances. L'Europe n'a pas rompu avec le système américain ; elle a construit le sien à côté.",
+            "Reste à lire la carte d'un seul regard. Sur dix verrous, six renvoient aux États-Unis, dont trois à une seule entreprise, SpaceX. Deux renvoient à la Russie, et tous deux ont été rompus. Un renvoie à la Chine, un autre aux règles de l'UIT{{note:26}}. Ce décompte décrit le dossier, pas le monde : dix maillons choisis, neuf fois sur dix vus depuis l'Europe, et dont chaque ligne attend encore un second recoupement.",
+            "Les délais, eux, ne dépendent pas du point de vue. Plus de dix ans pour remplacer un moteur russe, près de quatre pour relancer Galileo sur une fusée européenne : c'est en années que se mesure une dépendance."
+          ]
+        }
+      ],
+      "margin_notes": [
+        {
+          "id": 1,
+          "titre_court": "Terminaux Starlink en Ukraine",
+          "texte": "Ministère ukrainien de la Transformation numérique, 3 avril 2025 : plus de 50 000 terminaux reçus, dont 29 500 fournis par la Pologne. La page n'emploie pas le mot « dépendance » : qualification du dossier. Ligne DEP-02, à vérifier.",
+          "source_ids": [
+            "UA-MINTSYFRA-STARLINK-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 2,
+          "titre_court": "Part de Starlink",
+          "texte": "Baromètre Look Up Space au 1er octobre 2025 : 8 366 satellites Starlink sur 13 026 actifs. Série distincte de celle de Jonathan McDowell (12 910 à la même date) : ne pas les mélanger. La part de Starlink varie de 48 à 70 % selon la date et le périmètre. À vérifier.",
+          "source_ids": [
+            "LOOKUP-BAROMETRE-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 3,
+          "titre_court": "Cadence de lancement",
+          "texte": "Chiffres du rapport BryceTech « Orbital Launches 2025 », connus par un relais (Viasat, 10 avril 2026) ; le rapport d'origine n'a pas été ouvert et aucune source institutionnelle ne donne cette part, d'où le conditionnel. Ligne DEP-01, à vérifier.",
+          "source_ids": [
+            "VIASAT-BRYCE-LAUNCH-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 4,
+          "titre_court": "Quatre types de verrou",
+          "texte": "Colonne type_verrou de dependencies.csv (10 lignes) : goulet d'étranglement (5), découplage (2), interdépendance (2), monopole (1). Les définitions sont celles du dossier, non celles des sources.",
+          "source_ids": [],
+          "statut": "editorial"
+        },
+        {
+          "id": 5,
+          "titre_court": "IRIS²",
+          "texte": "Règlement (UE) 2023/588, connu par son résumé officiel (2,4 Md EUR ; le texte publié n'a pas été ouvert). Concession de 12 ans signée le 16 décembre 2024 avec SpaceRISE (SES, Eutelsat, Hispasat). Un communiqué de 2026 évoquant 348 satellites n'a pas été ouvert. À vérifier.",
+          "source_ids": [
+            "EP-OEIL-2023-588",
+            "CE-IRIS-CONCESSION-2024"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 6,
+          "titre_court": "Moteurs RD-180",
+          "texte": "Dépêche Interfax du 3 mars 2022 ; aucune source primaire de Roscosmos n'a été trouvée. Ligne DEP-04, à vérifier.",
+          "source_ids": [
+            "INTERFAX-RD180-2022"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 7,
+          "titre_court": "Section 1608",
+          "texte": "Loi de défense pour 2015 (Pub. L. 113-291, 19 décembre 2014), section 1608, codifiée à 22 U.S.C. 9532. Seuls le titre de la section et la date ont été lus ; les amendements ultérieurs (date butoir, plafond de moteurs) ne sont pas vérifiés. À vérifier.",
+          "source_ids": [
+            "US-PL113-291-SEC1608",
+            "US-22USC9532"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 8,
+          "titre_court": "Certification de Vulcan",
+          "texte": "Communiqué de United Launch Alliance, 26 mars 2025, qui y voit la fin de la dépendance au RD-180. La page de l'US Space Force n'a pas pu être ouverte. À vérifier.",
+          "source_ids": [
+            "ULA-VULCAN-NSSL-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 9,
+          "titre_court": "Soyouz à Kourou",
+          "texte": "Communiqués de l'ESA des 28 février et 17 mars 2022. Le premier prend acte de la décision de Roscosmos sans la dater. Ligne DEP-03, à vérifier.",
+          "source_ids": [
+            "ESA-RUSSIE-2022",
+            "ESA-EXOMARS-SUSPENDED-2022"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 10,
+          "titre_court": "Galileo sur Falcon 9",
+          "texte": "ESA, 29 avril 2024 : satellites Galileo 29 et 30 lancés le 28 avril 2024. Le communiqué ne motive pas le choix du lanceur ; le rapprochement avec la suspension de Soyouz et le calendrier d'Ariane est celui du dossier. À vérifier.",
+          "source_ids": [
+            "ESA-GALILEO-L12-2024"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 11,
+          "titre_court": "Calendrier des lanceurs européens",
+          "texte": "Communiqués de l'ESA : dernier vol d'Ariane 5 le 5 juillet 2023 (22 h 00 UTC), vol inaugural d'Ariane 6 le 9 juillet 2024, vol de Vega-C le 5 décembre 2024. Ce dernier communiqué ne parle pas explicitement de retour en vol. Ligne DEP-09, à vérifier.",
+          "source_ids": [
+            "ESA-ARIANE5-LAST-2023",
+            "ESA-ARIANE6-VA262-2024",
+            "ESA-VEGAC-RTF-2024"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 12,
+          "titre_court": "Retour à un lanceur européen",
+          "texte": "Point de l'ESA du 31 juillet 2024 (accès indépendant rétabli ; anomalie de l'étage supérieur lors du vol inaugural) et communiqué du 17 décembre 2025 (satellites Galileo 33 et 34). À vérifier.",
+          "source_ids": [
+            "ESA-ARIANE6-UPDATE-2024",
+            "ESA-GALILEO-ARIANE6-2025"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 13,
+          "titre_court": "Licences chinoises",
+          "texte": "Annonce n° 23/2023 du ministère chinois du Commerce (3 juillet 2023), en vigueur au 1er août 2023. Abrogée au 1er décembre 2024 et reprise dans la liste des biens à double usage : le régime de licence demeure. Ligne DEP-06, à vérifier.",
+          "source_ids": [
+            "MOFCOM-GA-GE-2023"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 14,
+          "titre_court": "Germanium et cellules solaires",
+          "texte": "ESA, 14 mai 2022 : le germanium, matière première critique, sert de substrat de croissance aux cellules solaires spatiales ; environ 80 % du germanium perdu au rodage est récupéré. Aucune source primaire n'a été trouvée sur l'usage spatial du gallium. À vérifier.",
+          "source_ids": [
+            "ESA-GERMANIUM-2022"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 15,
+          "titre_court": "Refus de principe",
+          "texte": "Annonce n° 46/2024 du 3 décembre 2024 ; suspension de son paragraphe 2 jusqu'au 27 novembre 2026, prolongée le 24 novembre 2026 jusqu'au 27 janvier 2027. À vérifier.",
+          "source_ids": [
+            "MOFCOM-US-DUALUSE-2024",
+            "MOFCOM-SUSP-2025",
+            "MOFCOM-SUSP-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 16,
+          "titre_court": "Composants sous ITAR",
+          "texte": "ESA, 5 avril 2011 : composants soumis aux International Traffic in Arms Regulations. Aucune source récente de l'ESA ne chiffre la dépendance actuelle. Ligne DEP-05, à vérifier.",
+          "source_ids": [
+            "ESA-ECI-2011"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 17,
+          "titre_court": "Initiative européenne",
+          "texte": "European Components Initiative : objectif d'autonomie formulé par l'ESA le 26 novembre 2004 ; 20 M EUR approuvés pour 2011-2012. Liste d'actions 2024-2026 de la task force Commission, ESA et Agence européenne de défense (page non datée). À vérifier.",
+          "source_ids": [
+            "ESA-ECI-2004",
+            "ESA-ECI-2011",
+            "CE-NONDEPENDANCE"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 18,
+          "titre_court": "Premier arrivé, premier servi",
+          "texte": "UIT, 18 octobre 2023 : une partie du spectre est coordonnée selon ce principe ; des plans garantissent un accès équitable pour le reste. La CMR-23 a révisé la Résolution 35. Ligne DEP-07, à vérifier.",
+          "source_ids": [
+            "ITU-SPACEPLANS-2023",
+            "ITU-NGSO-BACKGROUNDER"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 19,
+          "titre_court": "Jalons de déploiement",
+          "texte": "Présentation de l'UIT sur la Résolution 35 (CMR-19) : 10 %, 50 % et 100 % des satellites à 2, 5 et 7 ans. Le texte de la résolution n'a pas été consulté. L'avantage aux opérateurs qui lancent vite est une lecture du dossier.",
+          "source_ids": [
+            "ITU-RES35"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 20,
+          "titre_court": "Données américaines",
+          "texte": "ESA (page en allemand), 20 décembre 2017 : seule source de l'agence explicite sur ce point ; l'état actuel n'est pas chiffré. Ligne DEP-08, à vérifier.",
+          "source_ids": [
+            "ESA-SST-KATALOG-2017"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 21,
+          "titre_court": "Accord de 2014",
+          "texte": "Accord USSTRATCOM-ESA signé le 30 octobre 2014, connu par un relais ; la page primaire du commandement américain n'a pas pu être ouverte. À vérifier.",
+          "source_ids": [
+            "AFM-STRATCOM-ESA-2014"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 22,
+          "titre_court": "EU SST",
+          "texte": "Commission européenne : partenariat signé le 11 novembre 2022 par 15 États membres ; page du 1er juillet 2026 (19 États membres, plus de 690 satellites protégés, chiffres variables selon les pages). À vérifier.",
+          "source_ids": [
+            "CE-EUSST-PARTNERSHIP-2022",
+            "CE-EUSST-10ANS-2026"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 23,
+          "titre_court": "GPS",
+          "texte": "Présentation au comité civil du GPS (CGSIC), 13 avril 2026 : système opéré par l'US Space Force.",
+          "source_ids": [
+            "GPS-CGSIC-2026"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 24,
+          "titre_court": "Galileo",
+          "texte": "Commission européenne, 6 mars 2025. La page ne nomme pas le GPS : le rapprochement est celui du dossier. Ligne DEP-10, à vérifier.",
+          "source_ids": [
+            "CE-GALILEO-INTRO-2025",
+            "EUSPA-GALILEO"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 25,
+          "titre_court": "Service public réglementé",
+          "texte": "Agence de l'Union européenne pour le programme spatial, foire aux questions sur le PRS : service chiffré, réservé aux utilisateurs gouvernementaux. La décision n° 1104/2011/UE n'a pas été vérifiée. À vérifier.",
+          "source_ids": [
+            "EUSPA-PRS-FAQ"
+          ],
+          "statut": "to_verify"
+        },
+        {
+          "id": 26,
+          "titre_court": "Décompte des verrous",
+          "texte": "Calcul sur dependencies.csv : acteur dominant américain pour DEP-01, 02, 05, 08, 09 et 10 (SpaceX pour DEP-01, 02 et 09) ; russe pour DEP-03 et 04 ; chinois pour DEP-06 ; premiers déposants à l'UIT pour DEP-07. L'Europe figure parmi les exposés dans neuf lignes. Les dix lignes ont le statut to_verify. Sélection éditoriale, non mesure du marché.",
+          "source_ids": [],
+          "statut": "editorial"
+        }
+      ],
+      "a_retenir": [
+        "Sur les dix verrous recensés, six renvoient aux États-Unis, dont trois à SpaceX. Aucune des dix lignes n'est encore pleinement recoupée{{note:26}}.",
+        "Au 1er octobre 2025, Starlink comptait 8 366 des 13 026 satellites actifs, environ 64 %{{note:2}}. La réponse européenne, IRIS², vise des services en 2030{{note:5}}.",
+        "Remplacer un fournisseur prend des années : plus de dix ans séparent la loi américaine contre les moteurs russes (2014) de la certification de Vulcan (2025){{note:8}}."
+      ]
+    }
+  ]
+}
