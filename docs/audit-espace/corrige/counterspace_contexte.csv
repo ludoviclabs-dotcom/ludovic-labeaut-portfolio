@@ -1,0 +1,3 @@
+ligne_source,id,pays,vecteur_swf,capacite_ou_evenement,annee,type_effet,source_id,statut_verification
+32,CS-32,Inde (hors perimetre des 5 pays),DA-ASAT,Test Mission Shakti,2019,Destructif,SWF-2026,to_verify
+33,CS-33,Monde,DA-ASAT,"Debris catalogues issus de tests ASAT (Etats-Unis, Russie, Chine, Inde) : 6 904, dont 2 773 encore en orbite",2026,Destructif,SWF-2026,verified

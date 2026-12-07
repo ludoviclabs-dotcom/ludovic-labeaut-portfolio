@@ -1,0 +1,19 @@
+ligne_source,couche_ou_regime,type,altitude_min_km,altitude_max_km,milieu_physique,contraintes_principales,types_satellites,exemples_concrets,source_id,statut_verification,borne_max_ouverte,bornes_definies_par
+2,Troposphere,couche,0,20,"Couche meteo ; sommet variable : ~6 km aux poles, ~9 km a 50 deg, 18-20 km a l'equateur",Meteorologie,Aucun (aeronefs),,NOAA-LAYERS-2026,verified,False,altitude
+3,Stratosphere,couche,6,50,"Environ 19 % des gaz atmospheriques, couche d'ozone ; base variable (6 a 20 km selon la latitude)",,HAPS (A_VERIFIER),,NOAA-LAYERS-2026,to_verify,False,altitude
+4,Mesosphere,couche,50,85,Air rarefie,,Aucun,,NOAA-LAYERS-2026,verified,False,altitude
+5,Ligne de Karman (convention),convention,100,100,Frontiere conventionnelle de l'espace (FAI),"Debat 80 km vs 100 km, sans changement formel",,,FAI-KARMAN,verified,False,altitude
+6,Thermosphere,couche,85,600,Temperatures de -120 a 2 000 degC,Trainee atmospherique,VLEO / LEO (A_VERIFIER),,NOAA-LAYERS-2026,to_verify,False,altitude
+7,Exosphere,couche,600,10000,Transition vers l'espace,,LEO / MEO,,NOAA-LAYERS-2026,verified,False,altitude
+8,VLEO,regime_orbital,,,,Trainee forte,,,,to_verify,False,perigee_apogee
+9,LEO (definition ESA),regime_orbital,,2000,Perigee et apogee inferieurs a 2 000 km,"Congestion, debris ; bande active la plus dense 400-600 km","Constellations, observation de la Terre",Environ 1/4 des charges utiles de constellations sous 500 km,ESA-SENV-2026,verified,False,perigee_apogee
+10,SSO,regime_orbital,,,,,Observation de la Terre,,,to_verify,False,perigee_apogee
+11,MEO (definition ESA),regime_orbital,2000,31570,Perigee et apogee entre 2 000 et 31 570 km,Ceintures de radiations (A_VERIFIER),GNSS,,ESA-SDUP-2026,to_verify,False,perigee_apogee
+12,NSO - orbites de navigation (ESA),regime_orbital,18100,24300,Inclinaison 50 a 70 deg,,GNSS,"GPS : 20 200 km, 55 deg, 6 plans orbitaux (gps.gov)",ESA-SDUP-2026;GPS-CGSIC-2026,verified,False,perigee_apogee
+13,Galileo / GLONASS / BeiDou MEO,regime_orbital,,,,,GNSS,Altitudes 23 222 / 19 100 / 21 500 km a confirmer sur sources officielles,,to_verify,False,perigee_apogee
+14,GEO (definition ESA),regime_orbital,35586,35986,Inclinaison inferieure a 25 deg ; valeur 35 786 km non relevee explicitement (A_VERIFIER),Positions orbitales et spectre (UIT),"Telecoms, meteo, alerte",,ESA-SDUP-2026,to_verify,False,perigee_apogee
+15,GTO (definition ESA),regime_orbital,,40002,Perigee < 2 000 km ; apogee entre 31 570 et 40 002 km,,Orbite de transfert,,ESA-SDUP-2026,verified,False,perigee_apogee
+16,HEO (definition ESA),regime_orbital,,,Perigee < 31 570 km ; apogee > 40 002 km,,,Molniya (A_VERIFIER),ESA-SDUP-2026,to_verify,True,perigee_apogee
+17,HAO (definition ESA),regime_orbital,40002,,Perigee et apogee > 40 002 km,,,,ESA-SDUP-2026,verified,True,perigee_apogee
+18,Ceintures de Van Allen,zone,,,Particules piegees,Radiations,,,,to_verify,False,
+19,Cislunaire / points de Lagrange L1-L2,zone,,,"Ordre de grandeur ~1,5 million de km pour L1/L2 (A_VERIFIER)",,,,,to_verify,False,

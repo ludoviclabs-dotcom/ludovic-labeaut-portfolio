@@ -1,0 +1,283 @@
+{
+ "columns": [
+  "id",
+  "gravite",
+  "fichier",
+  "lignes",
+  "constat",
+  "correction",
+  "statut"
+ ],
+ "rows": [
+  {
+   "id": "A-ECO-01",
+   "gravite": "Majeur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "5, 6, 7",
+   "constat": "Part des Etats-Unis (SF) publiée à 57 %, mais 78,3 / 141 Md USD = 55,5 % dans le même fichier. Dénominateur implicite de la part publiée : 137,4 Md USD.",
+   "correction": "Relire dans le PDF SF la page de la part et noter son dénominateur. Publier 57 % avec sa source, ne jamais afficher le ratio recalculé.",
+   "statut": "Corrigée dans le patch (57 % conservé ; note front-end : 57 % et 55,6 % ; hypothèse en annexe d'audit)"
+  },
+  {
+   "id": "A-ECO-02",
+   "gravite": "Majeur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "34",
+   "constat": "USSF FY2026 voté : 26,1 + 5,9 = 32,0 Md USD, alors que la valeur saisie est 31,9.",
+   "correction": "Reprendre les composantes exactes dans le brief Aerospace CSPS et aligner la valeur ou le libellé.",
+   "statut": "Partielle dans le patch (32,0 aligné sur Aerospace ; Rollout Brief DAF non relu)"
+  },
+  {
+   "id": "A-ECO-03",
+   "gravite": "Majeur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "34, 35",
+   "constat": "« +124 % vs FY2026 voté » (DAF) suppose une base de 31,7 Md USD ; avec 31,9 on obtient +122,9 %. Les deux lignes ne viennent pas du même document.",
+   "correction": "Garder le +124 % attribué au DAF ou recalculer depuis une seule source, sans mélanger DAF et CSPS.",
+   "statut": "Partielle dans le patch (DAF primaire lu : +124 % rattaché à la demande FY26 ; base à confirmer)"
+  },
+  {
+   "id": "A-ECO-04",
+   "gravite": "Mineur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "2, 4, 5",
+   "constat": "544,3 + 141 = 685,3 et non 685,6 ; 141 / 131 = +7,6 % et non +7,4 %. Écarts compatibles avec l'arrondi de 141 et 131.",
+   "correction": "Saisir les valeurs non arrondies du rapport (p. 37) ou noter l'arrondi dans perimetre_inclus.",
+   "statut": "Corrigée dans le patch (année et estimation confirmées ; valeurs non arrondies notées)"
+  },
+  {
+   "id": "A-ECO-05",
+   "gravite": "Majeur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "26-32, 37",
+   "constat": "Ordres de grandeur mélangés : NASA et USSF P-1 en M USD, le reste de l'USSF en Md USD. Une comparaison sur la colonne valeur brute est fausse d'un facteur 1 000.",
+   "correction": "Ajouter une colonne valeur_md normalisée, ou convertir NASA et P-1 en Md, avant tout graphique.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-ECO-06",
+   "gravite": "Majeur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "toutes",
+   "constat": "La colonne annee mélange années civiles (2025), exercices fédéraux (FY2026), périodes (2024-2030), projections (2034) et A_VERIFIER : elle n'est pas triable ni filtrable.",
+   "correction": "Éclater en periode_debut, periode_fin et type_periode (CY, FY, cumul, projection).",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-ECO-07",
+   "gravite": "Bloquant",
+   "fichier": "economy_metrics.csv",
+   "lignes": "25, 26, 33, 40, 47, 48, 49",
+   "constat": "7 lignes sans valeur numérique (6 A_VERIFIER, 1 CLASSIFIE pour le NRO), dont l'unité ou la source sont aussi vides.",
+   "correction": "Les exclure de l'import front (filtre valeur numérique) ; garder le NRO comme note éditoriale.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-ECO-08",
+   "gravite": "Majeur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "45, 46",
+   "constat": "Le paquet allemand de 6,7 Md EUR (2026, source secondaire) est probablement inclus dans les 35 Md EUR 2025-2030 : risque de double comptage si on les additionne.",
+   "correction": "Ajouter une colonne inclus_dans (id de la ligne mère) ou une note explicite ; ne jamais sommer.",
+   "statut": "Partielle dans la copie"
+  },
+  {
+   "id": "A-ECO-09",
+   "gravite": "Majeur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "42, 43, 44",
+   "constat": "Les 16 Md EUR « spatial civil y c. dual » (Elysée) peuvent recouper l'enveloppe militaire (part duale) : ils ne doivent pas s'ajouter aux 10,2 Md EUR.",
+   "correction": "Garder la trajectoire militaire sur les seules lignes 42-43 ; afficher les 16 Md EUR à part.",
+   "statut": "Partielle dans la copie"
+  },
+  {
+   "id": "A-ECO-10",
+   "gravite": "Majeur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "32",
+   "constat": "Proposition de la commission de la Chambre FY2027 = 24 438 M USD, valeur identique au FY2026 voté (ligne 28) : copier-coller possible.",
+   "correction": "Confirmer dans CRS R43419 qu'il s'agit bien d'un gel au niveau FY2026.",
+   "statut": "Corrigée dans le patch (reconduction exacte confirmée par le rapport de la commission)"
+  },
+  {
+   "id": "A-ECO-11",
+   "gravite": "Mineur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "2, 10, 21, 25, 15",
+   "constat": "Libellés différents pour un même concept : « Economie spatiale totale » (SF, Novaspace) et « Economie spatiale » (WEF, OCDE) ; « Budgets publics (53 pays) », « Depenses publiques », « Budgets publics spatiaux ».",
+   "correction": "Ajouter un code_indicateur stable, garder le libellé de la source pour l'affichage.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-ECO-12",
+   "gravite": "Mineur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "36",
+   "constat": "Ligne verified (71,3 Md USD) adossée à AERO-CSPS-FY27, source classée secondary dans le registre.",
+   "correction": "Soit l'adosser à un document DAF primaire, soit la passer en to_verify.",
+   "statut": "Corrigée dans le patch (ligne 36 passée en to_verify : source secondaire)"
+  },
+  {
+   "id": "A-ECO-13",
+   "gravite": "Mineur",
+   "fichier": "economy_metrics.csv",
+   "lignes": "toutes",
+   "constat": "date_coupure dans trois formats (AAAA, AAAA-MM, AAAA-MM-JJ) et vide sur 4 lignes.",
+   "correction": "Normaliser en ISO avec une précision explicite.",
+   "statut": "Partielle dans la copie"
+  },
+  {
+   "id": "A-ACT-01",
+   "gravite": "Majeur",
+   "fichier": "actors_5countries.csv",
+   "lignes": "52",
+   "constat": "Pays « France/Allemagne » (The Exploration Company) : crée un sixième pays dans la répartition des cinq pays.",
+   "correction": "Arbitrage éditorial appliqué : pays = Allemagne (siège statutaire de la GmbH à Gauting, près de Munich), pays_secondaire = France (Mérignac). Tous les comptages par pays s'appuient uniquement sur la colonne pays.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-ACT-02",
+   "gravite": "Majeur",
+   "fichier": "actors_5countries.csv",
+   "lignes": "2, 22, 23, 36, 53, 63",
+   "constat": "La catégorie Public_Militaire contient des agences civiles (NASA, CNSA, CMSA, CNES, DLR, Roscosmos) : le libellé fausse la lecture « militaire ».",
+   "correction": "Colonne sous_categorie ajoutée (Civil / Militaire) ; la CMSA est classée Militaire par arbitrage éditorial (rattachement organique à l'APL). Le libellé Public_Militaire de categorie est conservé.",
+   "statut": "Partielle dans la copie"
+  },
+  {
+   "id": "A-ACT-03",
+   "gravite": "Majeur",
+   "fichier": "actors_5countries.csv",
+   "lignes": "7, 8, 10-12, 25, 28, 39-42, 44, 55-57, 63, 65-69",
+   "constat": "Double comptage de groupes : maisons mères et filiales ou coentreprises comptées comme acteurs distincts (Airbus DS France et GmbH, ArianeGroup + Safran, ULA + Boeing + Lockheed, CASC + SAST, OHB + MT Aerospace, Roscosmos + 5 entités du groupe, Aerojet rachetée par L3Harris).",
+   "correction": "Ajouter une colonne groupe_parent ; compter entités et groupes séparément.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-ACT-04",
+   "gravite": "Bloquant",
+   "fichier": "actors_5countries.csv",
+   "lignes": "64 lignes",
+   "constat": "64 acteurs sur 71 sont to_verify avec source_id = A_VERIFIER : la répartition n'est pas certifiable en l'état.",
+   "correction": "Sourcer au moins le nom, la catégorie et le pays de chaque acteur avant publication.",
+   "statut": "Partielle dans le patch (24 acteurs vérifiés et seuls publiés sur 71 ; 11 V1 non confirmés et 36 backlog masqués)"
+  },
+  {
+   "id": "A-ACT-05",
+   "gravite": "Majeur",
+   "fichier": "actors_5countries.csv",
+   "lignes": "49 + 9 lignes",
+   "constat": "programme_phare vaut A_VERIFIER sur 49 lignes et statut_juridique_ou_jv sur 9 : la chaîne s'afficherait telle quelle dans le front.",
+   "correction": "Remplacer A_VERIFIER par une valeur vide au moment de l'import.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-ACT-06",
+   "gravite": "Mineur",
+   "fichier": "actors_5countries.csv",
+   "lignes": "12, 24, 41, 44, 57, 71",
+   "constat": "Incertitudes cachées dans le texte libre (« a confirmer », « a verifier ») sans être reflétées dans statut_verification.",
+   "correction": "Reporter l'incertitude dans une colonne dédiée.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-CS-01",
+   "gravite": "Majeur",
+   "fichier": "counterspace_matrix.csv",
+   "lignes": "23",
+   "constat": "L'engagement français de ne pas mener d'essais DA-ASAT est codé type_effet = Destructif : la France apparaît dotée d'une capacité DA-ASAT destructrice.",
+   "correction": "Coder type_effet = Sans_objet et marquer la ligne comme engagement, hors comptage des capacités.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-CS-02",
+   "gravite": "Majeur",
+   "fichier": "counterspace_matrix.csv",
+   "lignes": "11, 13, 15, 21, 25, 27, 28, 30",
+   "constat": "Capacités démontrées, prévues, envisagées, simples intérêts et doctrines sont mêlées ; Kosmos 2553 (« préoccupations ») est codé Destructif.",
+   "correction": "Ajouter statut_capacite : demontree, declaree, planifiee, interet, doctrine, engagement.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-CS-03",
+   "gravite": "Majeur",
+   "fichier": "counterspace_matrix.csv",
+   "lignes": "6, 12, 18, 25, 30",
+   "constat": "DEW : seules la France et l'Allemagne ont une ligne documentée (un intérêt), la Chine, les Etats-Unis et la Russie restent en gabarit. La matrice suggère l'inverse de la hiérarchie réelle.",
+   "correction": "Renseigner les lignes DEW depuis SWF 2026, ou afficher « non renseigné » distinct de « absent ».",
+   "statut": "Corrigée dans le patch (DEW documentée pour les 5 pays : 12 lignes + CS-15 passée en DEW)"
+  },
+  {
+   "id": "A-CS-04",
+   "gravite": "Bloquant",
+   "fichier": "counterspace_matrix.csv",
+   "lignes": "5, 6, 7, 12, 18, 24, 26, 29, 31",
+   "constat": "9 cases sur 25 ne contiennent qu'un gabarit A_VERIFIER : une case vide signifie « non renseigné », pas « aucune capacité ».",
+   "correction": "Légender explicitement les cases vides ou les renseigner avant publication.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-CS-05",
+   "gravite": "Mineur",
+   "fichier": "counterspace_matrix.csv",
+   "lignes": "19, 20",
+   "constat": "L'attaque KA-SAT compte deux lignes (événement et effet, source secondaire) : double comptage si on compte les événements.",
+   "correction": "Fusionner ou rattacher la ligne 20 à la ligne 19 (evenement_parent).",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-CS-06",
+   "gravite": "Mineur",
+   "fichier": "counterspace_matrix.csv",
+   "lignes": "32, 33",
+   "constat": "Inde et Monde hors périmètre des cinq pays ; la ligne Monde est un agrégat de débris (6 904), pas une capacité.",
+   "correction": "Déplacer vers une table de contexte.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-LAY-01",
+   "gravite": "Majeur",
+   "fichier": "layers_orbits.csv",
+   "lignes": "toutes",
+   "constat": "Pas de colonne statut_verification, contrairement aux trois autres fichiers.",
+   "correction": "Ajouter la colonne avec le même vocabulaire (verified, to_verify).",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-LAY-02",
+   "gravite": "Majeur",
+   "fichier": "layers_orbits.csv",
+   "lignes": "8, 10, 13, 16-19",
+   "constat": "Colonnes d'altitude non numériques (A_VERIFIER, SANS_BORNE) : un graphique d'altitudes échouera ou les ignorera.",
+   "correction": "Valeur vide + booléen borne_ouverte.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-LAY-03",
+   "gravite": "Majeur",
+   "fichier": "layers_orbits.csv",
+   "lignes": "9, 11, 15, 16",
+   "constat": "Couches physiques et régimes orbitaux dans la même table ; pour LEO, GTO et HEO, le minimum 0 signifie « périgée inférieur à », pas une altitude de 0 km.",
+   "correction": "Ajouter type (couche, regime) et stocker périgée et apogée pour les régimes.",
+   "statut": "Corrigée dans la copie"
+  },
+  {
+   "id": "A-LAY-04",
+   "gravite": "Mineur",
+   "fichier": "layers_orbits.csv",
+   "lignes": "2, 3",
+   "constat": "Troposphère 0-20 km et stratosphère 6-50 km se chevauchent (bornes dépendantes de la latitude).",
+   "correction": "Documenter le chevauchement ou ajouter une altitude typique.",
+   "statut": "À corriger (source à relire)"
+  },
+  {
+   "id": "A-LAY-05",
+   "gravite": "Mineur",
+   "fichier": "layers_orbits.csv",
+   "lignes": "8, 10, 13, 18, 19",
+   "constat": "5 lignes sans source ; la valeur GEO 35 786 km n'est pas sourcée (divergence D18).",
+   "correction": "Sourcer ou retirer avant publication.",
+   "statut": "Corrigée dans le patch (35 786 km sourcé, 5 lignes sourcées, 6 mentions remplacées ; Molniya classée HEO par arbitrage, to_verify)"
+  }
+ ]
+}

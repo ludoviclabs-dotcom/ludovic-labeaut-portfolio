@@ -1,0 +1,19 @@
+id,objet,version_a,version_b,arbitrage,source_ids
+D1,Date de publication SWF 2026,8 avril 2026 (page officielle SWF),"mai 2026 (CYSAT, secondaire)",8 avril 2026 retenu ; coupure au 28 fevrier 2026,SWF-2026;CYSAT-2026
+D2,Convention sur l'immatriculation,Adoptee le 12/11/1974 (res. 3235 (XXIX)) ; ouverte a la signature le 14/01/1975 ; en vigueur le 15/09/1976,Adoptee en 1975 (ESCWA ; coquille RES 3235(XIX) sur une fiche UNOOSA),1974 adoption / 1975 signature / 1976 entree en vigueur,UN-ST-SPACE-11;UNOOSA-REGCONV
+D3,Creation du Registre ONU,"Resolution 1721 B (XVI), decembre 1961",1962 (note initiale),Base juridique : decembre 1961 ; 1962 et le taux de ~85 % restent A_VERIFIER,UNOOSA-REGCONV
+D4,Economie spatiale mondiale 2025,686 Md USD (Space Foundation),"626,4 Md USD (Novaspace)",Methodologies distinctes : ne jamais agreger ni lire comme une croissance,SF-GSE-2026;NOVA-SER12-2026
+D5,Budgets publics 2025,"~141 Md USD, +7,4 % (Space Foundation)","138 Md USD (Novaspace) ; 119 Md EUR, -3 % (ESA)",Tendances de signe oppose : trois lignes separees,SF-GSE-2026;NOVA-SER12-2026;ESA-SER-2026
+D6,Part des Etats-Unis,57 % (Space Foundation),58 % (ESA),Chaque part reste attachee a sa methodologie,SF-GSE-2026;ESA-SER-2026
+D7,TCAM Novaspace 2025-2034,12 % (version SpaceNews),"5,5 % (page nova.space)","626,4 -> 1 010 Md USD sur 9 ans correspond a ~5,5 % ; a confirmer dans le rapport",NOVA-SER12-2026
+D8,Demande USSF FY2027,"71,1 Md USD (DAF)","71,3 Md USD (CRS / Aerospace CSPS)",Ecart de perimetre ou d'arrondi : deux lignes conservees,DAF-FY27-ROLLOUT;AERO-CSPS-FY27
+D9,NASA demande vs credits votes,"FY2026 demande : 18,81 Md USD (secondaire)","FY2026 vote : 24,438 Md USD (P.L. 119-74)",Ne jamais confondre request et enacted,SPACEATLAS-NASA;CRS-R43419
+D10,Satellites actifs,~13 000 en 2025 (MINARM),~11 000 fin 2024 ; ~11 300 au 01/02/2026 (MASTER) ; ~15 700 au 17/11/2026 (SDUP) (ESA),Definitions et dates differentes : une ligne par source,MINARM-SNS-2025;ESA-SENV-2025;ESA-SENV-2026;ESA-SDUP-2026
+D11,Strategie nationale spatiale francaise,Discours du 12/11/2025 a Toulouse (Elysee),Article MINARM du 13/11/2025,"Annonce le 12, publication MINARM le 13",ELYSEE-SNS-2025;MINARM-SNS-2025
+D12,Enveloppes spatiales militaires francaises,6 Md EUR d'ici 2030 (LPM 2024-2030),"+4,2 Md EUR sur 2026-2030",Periodes differentes : pas une annuite commune,MINARM-SNS-2025;ELYSEE-SNS-2025
+D13,"Allemagne, 35 Md EUR",allein bis 2030 (BMVg),"in den naechsten Jahren (depeche, secondaire)",Horizon 2030 retenu,BMVG-35MRD-2025
+D14,Golden Dome,"175 Md USD (annonce presidentielle, CRS)","185 Md USD (secondaire) ; 1 200 Md USD sur 20 ans (CBO, secondaire)",Seuls les 175 Md USD sont verifies,CRS-IF13115
+D15,"ESA, objets de plus de 10 cm",">50 000 (rapport 2025) ; 54 000 (MASTER, 01/08/2024)","68 450 (MASTER, 01/02/2026)",Changement de version du modele : pas une croissance reelle,ESA-SENV-2025;ESA-SENV-2026
+D16,"Charges utiles actives, ESA 2025","~11 000 (objets suivis, article web)","~9 300 (modele MASTER, rapport complet)",Suivi observe et modele different,ESA-SENV-2025
+D17,Bornes des couches atmospheriques,Plan editorial : thermosphere ~160-600 km ; exosphere 600-2 000 km,NOAA : thermosphere 85-600 km ; exosphere 600-10 000 km,Le plan melangeait couches physiques et regimes orbitaux ; retenir NOAA pour les couches et l'ESA pour les orbites,NOAA-LAYERS-2026;ESA-SDUP-2026
+D18,Altitude GEO,35 786 km (valeur usuelle du plan),Bande ESA 35 586-35 986 km,Valeur exacte 35 786 km a sourcer en primaire,ESA-SDUP-2026
