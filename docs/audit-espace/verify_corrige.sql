@@ -205,8 +205,105 @@ SELECT pays,
        count(*)                                                                          AS total
 FROM actors GROUP BY pays ORDER BY pays;
 
+-- @name: vues_lot2
+-- Lot 2 (couche données) : vues créées par verify_corrige.py seulement si les fichiers existent dans {DIR}.
+-- glossary.json est aplati par verify_corrige.py dans la table `glossaire` (une ligne par entrée, colonne `theme`).
+CREATE OR REPLACE VIEW timeline AS SELECT * FROM read_csv('{DIR}/timeline_1957_2026.csv', delim = ',', quote = '"', all_varchar = true, header = true, nullstr = '<NULL>');
+CREATE OR REPLACE VIEW deps     AS SELECT * FROM read_csv('{DIR}/dependencies.csv',       delim = ',', quote = '"', all_varchar = true, header = true, nullstr = '<NULL>');
+
+-- @name: controles_lot2
+-- Contrôles du lot 2 : colonnes éditoriales de layers_orbits.csv, frise, dépendances, glossaire, encodage des fichiers.
+-- Table `fichiers` (fichier, bom, crlf, utf8_ok) remplie par verify_corrige.py à partir des octets bruts.
+WITH checks(controle, attendu, obtenu, niveau) AS (
+  -- encodage --------------------------------------------------------------------------------
+  SELECT 'fichiers du lot 2 : BOM, CRLF ou UTF-8 invalide', '0',
+         CAST((SELECT count(*) FROM fichiers WHERE bom OR crlf OR NOT utf8_ok) AS VARCHAR), 'bloquant'
+  -- layers : usage_editorial et repere_physique ---------------------------------------------
+  UNION ALL SELECT 'layers.usage_editorial hors vocabulaire ou vide', '0',
+         CAST((SELECT count(*) FROM layers WHERE usage_editorial NOT IN ('Civil_Commercial','Militaire_Dual','Dual','Aucun')) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'layers.usage_editorial : régime orbital classé Aucun', '0',
+         CAST((SELECT count(*) FROM layers WHERE type = 'regime_orbital' AND usage_editorial = 'Aucun') AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'layers.repere_physique vide', '0',
+         CAST((SELECT count(*) FROM layers WHERE repere_physique = '') AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'layers.repere_physique sans repere_source_id', '0',
+         CAST((SELECT count(*) FROM layers WHERE repere_source_id = '') AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'layers.repere_statut_verification hors vocabulaire', '0',
+         CAST((SELECT count(*) FROM layers WHERE repere_statut_verification NOT IN ('verified','to_verify')) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'layers.repere_physique de plus de 70 caractères', '0',
+         CAST((SELECT count(*) FROM layers WHERE length(repere_physique) > 70) AS VARCHAR), 'bloquant'
+  -- timeline ----------------------------------------------------------------------------------
+  UNION ALL SELECT 'timeline : nombre de jalons entre 18 et 24', 'oui',
+         CASE WHEN (SELECT count(*) FROM timeline) BETWEEN 18 AND 24 THEN 'oui' ELSE 'non (' || (SELECT count(*) FROM timeline) || ')' END, 'bloquant'
+  UNION ALL SELECT 'timeline : event_id vide, mal formé (TL-nn) ou dupliqué', '0',
+         CAST((SELECT count(*) FILTER (WHERE NOT regexp_full_match(event_id, 'TL-[0-9]{2}')) + count(*) - count(DISTINCT event_id) FROM timeline) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'timeline : annee non entière ou hors 1957-2026', '0',
+         CAST((SELECT count(*) FROM timeline WHERE coalesce(try_cast(annee AS INTEGER) NOT BETWEEN 1957 AND 2026, true)) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'timeline : bornes de la frise (première et dernière année)', '1957-2026',
+         (SELECT min(try_cast(annee AS INTEGER)) || '-' || max(try_cast(annee AS INTEGER)) FROM timeline), 'bloquant'
+  UNION ALL SELECT 'timeline : ordre des event_id contraire à l''ordre chronologique', '0',
+         CAST((SELECT count(*) FROM (SELECT try_cast(annee AS INTEGER) a, lag(try_cast(annee AS INTEGER)) OVER (ORDER BY event_id) p FROM timeline) WHERE a < p) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'timeline : piste hors vocabulaire', '0',
+         CAST((SELECT count(*) FROM timeline WHERE piste NOT IN ('Conquete_Industrie','Militarisation_Droit')) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'timeline : les deux pistes sont représentées', '2',
+         CAST((SELECT count(DISTINCT piste) FROM timeline) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'timeline : titre_court, fait_precis ou pays_ou_zone vide', '0',
+         CAST((SELECT count(*) FROM timeline WHERE titre_court = '' OR fait_precis = '' OR pays_ou_zone = '') AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'timeline : titre_court de plus de 60 caractères', '0',
+         CAST((SELECT count(*) FROM timeline WHERE length(titre_court) > 60) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'timeline : source_id vide (obligatoire)', '0',
+         CAST((SELECT count(*) FROM timeline WHERE source_id = '') AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'timeline : statut_verification hors vocabulaire', '0',
+         CAST((SELECT count(*) FROM timeline WHERE statut_verification NOT IN ('verified','to_verify')) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'timeline : verified / to_verify', 'info',
+         (SELECT count(*) FILTER (WHERE statut_verification = 'verified') || ' / ' || count(*) FILTER (WHERE statut_verification = 'to_verify') FROM timeline), 'info'
+  -- dépendances -------------------------------------------------------------------------------
+  UNION ALL SELECT 'dependencies : nombre de dépendances entre 8 et 10', 'oui',
+         CASE WHEN (SELECT count(*) FROM deps) BETWEEN 8 AND 10 THEN 'oui' ELSE 'non (' || (SELECT count(*) FROM deps) || ')' END, 'bloquant'
+  UNION ALL SELECT 'dependencies : dep_id vide, mal formé (DEP-nn) ou dupliqué', '0',
+         CAST((SELECT count(*) FILTER (WHERE NOT regexp_full_match(dep_id, 'DEP-[0-9]{2}')) + count(*) - count(DISTINCT dep_id) FROM deps) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'dependencies : type_verrou hors vocabulaire', '0',
+         CAST((SELECT count(*) FROM deps WHERE type_verrou NOT IN ('Monopole','Interdependance','Goulet_etranglement','Decouplage')) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'dependencies : champ descriptif vide', '0',
+         CAST((SELECT count(*) FROM deps WHERE maillon_critique = '' OR acteur_ou_pays_dominant = '' OR pays_exposes = ''
+                                          OR mecanisme_concret = '' OR parade_ou_programme = '') AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'dependencies : source_id vide (obligatoire)', '0',
+         CAST((SELECT count(*) FROM deps WHERE source_id = '') AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'dependencies : statut_verification hors vocabulaire', '0',
+         CAST((SELECT count(*) FROM deps WHERE statut_verification NOT IN ('verified','to_verify')) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'dependencies : verified / to_verify', 'info',
+         (SELECT count(*) FILTER (WHERE statut_verification = 'verified') || ' / ' || count(*) FILTER (WHERE statut_verification = 'to_verify') FROM deps), 'info'
+  -- glossaire ---------------------------------------------------------------------------------
+  UNION ALL SELECT 'glossary : thèmes attendus (4, libellés exacts)', '4',
+         CAST((SELECT count(DISTINCT theme) FROM glossaire WHERE theme IN ('Orbitographie et physique','Militarisation et contre-espace',
+               'Économie et industrie','Droit et gouvernance')) + (SELECT count(DISTINCT theme) FROM glossaire WHERE theme NOT IN
+               ('Orbitographie et physique','Militarisation et contre-espace','Économie et industrie','Droit et gouvernance')) * 10 AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'glossary : id vide, mal formé (kebab-case) ou dupliqué', '0',
+         CAST((SELECT count(*) FILTER (WHERE NOT regexp_full_match(coalesce(id, ''), '[a-z0-9]+(-[a-z0-9]+)*')) + count(*) - count(DISTINCT id) FROM glossaire) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'glossary : terme, definition_courte ou explication_detaillee vide', '0',
+         CAST((SELECT count(*) FROM glossaire WHERE coalesce(terme, '') = '' OR coalesce(definition_courte, '') = '' OR coalesce(explication_detaillee, '') = '') AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'glossary : definition_courte en plus d''une phrase', '0',
+         CAST((SELECT count(*) FROM glossaire WHERE phrases_definition <> 1) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'glossary : explication_detaillee hors 2-3 phrases', '0',
+         CAST((SELECT count(*) FROM glossaire WHERE phrases_explication NOT BETWEEN 2 AND 3) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'glossary : source_id et statut_verification incohérents (l''un sans l''autre)', '0',
+         CAST((SELECT count(*) FROM glossaire WHERE (source_id IS NULL) <> (statut_verification IS NULL)) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'glossary : statut_verification hors vocabulaire', '0',
+         CAST((SELECT count(*) FROM glossaire WHERE statut_verification NOT IN ('verified','to_verify')) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'glossary : entrées par thème (min)', 'info',
+         CAST((SELECT min(n) FROM (SELECT count(*) n FROM glossaire GROUP BY theme)) AS VARCHAR), 'info'
+  UNION ALL SELECT 'glossary : verified / to_verify / définition éditoriale sans source', 'info',
+         (SELECT count(*) FILTER (WHERE statut_verification = 'verified') || ' / ' || count(*) FILTER (WHERE statut_verification = 'to_verify')
+                 || ' / ' || count(*) FILTER (WHERE source_id IS NULL) FROM glossaire), 'info'
+)
+SELECT controle, attendu, obtenu,
+       CASE WHEN niveau = 'info' THEN 'INFO'
+            WHEN attendu = obtenu THEN 'OK' ELSE 'KO' END AS statut
+FROM checks;
+
 -- @name: controles_registre
--- Cohérence avec le registre des sources (existant + ajouts du patch), table `registre` fournie par verify_corrige.py.
+-- Cohérence avec le registre des sources : par défaut le registre unifié data/sources_registry.json (racine du dépôt),
+-- table `registre` fournie par verify_corrige.py. Tous les source_id cités sont contrôlés, y compris
+-- counterspace_contexte, economy_metrics_exclues et, si présents, la frise, les dépendances, le glossaire et repere_source_id.
 WITH cites AS (
   SELECT 'economy' AS fichier, ligne_source, id_source, statut_verification FROM (
     SELECT ligne_source, statut_verification, unnest(string_split(source_id, ';')) AS id_source FROM economy WHERE source_id <> '')
@@ -216,14 +313,25 @@ WITH cites AS (
     SELECT ligne_source, id, statut_verification, unnest(string_split(source_id, ';')) AS id_source FROM counter WHERE source_id <> '')
   UNION ALL SELECT 'layers', ligne_source, id_source, statut_verification FROM (
     SELECT ligne_source, statut_verification, unnest(string_split(source_id, ';')) AS id_source FROM layers WHERE source_id <> '')
+  UNION ALL SELECT fichier, cle, id_source, statut_verification FROM cites_complement
 ), checks(controle, attendu, obtenu, niveau) AS (
-  SELECT 'source_id cités absents du registre', '0',
+  SELECT 'registre : source_id dupliqué ou vide', '0',
+         CAST((SELECT count(*) - count(DISTINCT source_id) + count(*) FILTER (WHERE coalesce(source_id, '') = '') FROM registre) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'registre : statut ou niveau hors vocabulaire', '0',
+         CAST((SELECT count(*) FROM registre WHERE statut NOT IN ('verified','to_verify') OR niveau NOT IN ('primary','secondary')) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'registre : champ de traçabilité absent (hors note)', '0',
+         CAST((SELECT sum(champs_manquants) FROM registre) AS VARCHAR), 'bloquant'
+  UNION ALL SELECT 'source_id cités absents du registre', '0',
          CAST((SELECT count(*) FROM cites c WHERE NOT EXISTS (SELECT 1 FROM registre r WHERE r.source_id = c.id_source)) AS VARCHAR), 'bloquant'
   UNION ALL SELECT 'lignes verified citant une source non verified au registre', '0',
          CAST((SELECT count(*) FROM (SELECT DISTINCT fichier, ligne_source FROM cites c
                WHERE statut_verification = 'verified'
                  AND EXISTS (SELECT 1 FROM registre r WHERE r.source_id = c.id_source AND r.statut <> 'verified'))) AS VARCHAR), 'bloquant'
-  UNION ALL SELECT 'sources du registre citées par aucune ligne (ajouts du patch)', 'info',
+  UNION ALL SELECT 'source_id cités, par fichier (contrôlés)', 'info',
+         (SELECT string_agg(fichier || ' ' || n, ', ' ORDER BY fichier) FROM (SELECT fichier, count(*) n FROM cites GROUP BY fichier)), 'info'
+  UNION ALL SELECT 'economy_metrics_exclues : lignes sans source (A_VERIFIER ou vide), hors import', 'info',
+         CAST((SELECT n FROM exclues_sans_source) AS VARCHAR), 'info'
+  UNION ALL SELECT 'sources du registre citées par aucune ligne (ajouts des lots 1 et 2)', 'info',
          CAST((SELECT count(*) FROM registre r WHERE r.ajout AND NOT EXISTS (SELECT 1 FROM cites c WHERE c.id_source = r.source_id)) AS VARCHAR), 'info'
 )
 SELECT controle, attendu, obtenu,

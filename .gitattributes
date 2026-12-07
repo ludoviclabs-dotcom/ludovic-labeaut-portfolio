@@ -1,0 +1,4 @@
+# Fichiers de données du module Espace : UTF-8 sans BOM, fins de ligne LF imposées (contrôlées par verify_corrige.py)
+docs/audit-espace/**/*.csv text eol=lf
+docs/audit-espace/**/*.json text eol=lf
+data/*.json text eol=lf

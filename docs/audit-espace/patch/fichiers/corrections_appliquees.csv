@@ -411,3 +411,75 @@ actors_5countries.csv,69,publier_v1,(colonne absente),false,patch documentaire :
 actors_5countries.csv,70,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
 actors_5countries.csv,71,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
 actors_5countries.csv,72,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+layers_orbits.csv,2,usage_editorial,(colonne absente),Aucun,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,2,repere_physique,(colonne absente),Aviation commerciale ~10-12 km,"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,2,repere_source_id,(colonne absente),EUROCONTROL-CRUISELEVELS-2021;NASA-ATMOSLAYERS-2019,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,2,repere_statut_verification,(colonne absente),to_verify,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,3,usage_editorial,(colonne absente),Dual,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,3,repere_physique,(colonne absente),Couche d'ozone ; HAPS a 20-50 km (definition UIT),"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,3,repere_source_id,(colonne absente),NOAA-LAYERS-2026;ITU-RR-2024,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,3,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,4,usage_editorial,(colonne absente),Aucun,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,4,repere_physique,(colonne absente),Les meteores s'y consument,"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,4,repere_source_id,(colonne absente),NOAA-LAYERS-2026,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,4,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,5,usage_editorial,(colonne absente),Aucun,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,5,repere_physique,(colonne absente),Limite conventionnelle de l'espace a 100 km (FAI),"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,5,repere_source_id,(colonne absente),FAI-KARMAN,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,5,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,6,usage_editorial,(colonne absente),Aucun,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,6,repere_physique,(colonne absente),ISS ~415 km ; aurores polaires,"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,6,repere_source_id,(colonne absente),NASA-ATMOSLAYERS-2019;NASA-ISSFAQ-2024,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,6,repere_statut_verification,(colonne absente),to_verify,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,7,usage_editorial,(colonne absente),Aucun,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,7,repere_physique,(colonne absente),Les satellites y orbitent (NOAA : 600-10 000 km),"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,7,repere_source_id,(colonne absente),NOAA-LAYERS-2026,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,7,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,8,usage_editorial,(colonne absente),Dual,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,8,repere_physique,(colonne absente),"GOCE (ESA) : 254 km, puis jusqu'a 224 km","lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,8,repere_source_id,(colonne absente),ESA-GOCEOPS-2010,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,8,repere_statut_verification,(colonne absente),to_verify,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,9,usage_editorial,(colonne absente),Dual,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,9,repere_physique,(colonne absente),ISS ~415 km ; bande dense de satellites actifs 400-600 km,"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,9,repere_source_id,(colonne absente),NASA-ISSFAQ-2024;ESA-SENV-2026,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,9,repere_statut_verification,(colonne absente),to_verify,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,10,usage_editorial,(colonne absente),Dual,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,10,repere_physique,(colonne absente),Sentinel-2 (ESA) a 786 km,"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,10,repere_source_id,(colonne absente),ESA-SENTINEL2-2026,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,10,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,11,usage_editorial,(colonne absente),Dual,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,11,repere_physique,(colonne absente),Constellations GNSS ~19 100-23 222 km,"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,11,repere_source_id,(colonne absente),ESA-GALILEO-2026;UNOOSA-STSPACE75-2021;CSNO-BDSICD-2019,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,11,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,12,usage_editorial,(colonne absente),Dual,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,12,repere_physique,(colonne absente),"GPS : 20 200 km, 6 plans orbitaux","lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,12,repere_source_id,(colonne absente),GPS-CGSIC-2026,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,12,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,13,usage_editorial,(colonne absente),Dual,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,13,repere_physique,(colonne absente),Galileo 23 222 km ; GLONASS 19 100 km ; BeiDou 21 528 km,"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,13,repere_source_id,(colonne absente),ESA-GALILEO-2026;UNOOSA-STSPACE75-2021;CSNO-BDSICD-2019,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,13,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,14,usage_editorial,(colonne absente),Dual,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,14,repere_physique,(colonne absente),Telecoms et meteo a 35 786 km,"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,14,repere_source_id,(colonne absente),ESA-ORBITS-2020,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,14,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,15,usage_editorial,(colonne absente),Dual,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,15,repere_physique,(colonne absente),"Apogee a 35 786 km, puis circularisation en GEO","lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,15,repere_source_id,(colonne absente),ESA-ORBITS-2020,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,15,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,16,usage_editorial,(colonne absente),Militaire_Dual,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,16,repere_physique,(colonne absente),Orbite Molniya : periode de 12 h,"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,16,repere_source_id,(colonne absente),NASA-ORBITCAT-2009,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,16,repere_statut_verification,(colonne absente),to_verify,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,17,usage_editorial,(colonne absente),Civil_Commercial,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,17,repere_physique,(colonne absente),"TESS (NASA) : orbite de 13,7 jours au-dela du GEO","lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,17,repere_source_id,(colonne absente),NASA-TESSORBIT-2013,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,17,repere_statut_verification,(colonne absente),to_verify,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,18,usage_editorial,(colonne absente),Aucun,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,18,repere_physique,(colonne absente),Fixent la limite haute de la LEO a 2 000 km (ESA),"lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,18,repere_source_id,(colonne absente),ESA-ORBITS-2020,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,18,repere_statut_verification,(colonne absente),verified,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE
+layers_orbits.csv,19,usage_editorial,(colonne absente),Civil_Commercial,"lot 2 : classement editorial du dossier (non natif ESA/UNOOSA), pilote le filtre de la coupe",LOT2-USAGE
+layers_orbits.csv,19,repere_physique,(colonne absente),"Lune ~384 400 km ; L2 (Webb) ~1,5 million de km","lot 2 : repere physique court, source dans repere_source_id",LOT2-REPERE
+layers_orbits.csv,19,repere_source_id,(colonne absente),NASA-MOONFACTS-2026;NASA-WEBBL2-2021,lot 2 : source du repere physique (registre unifie),LOT2-REPERE
+layers_orbits.csv,19,repere_statut_verification,(colonne absente),to_verify,lot 2 : verified seulement si toutes les sources du repere sont verified au registre,LOT2-REPERE

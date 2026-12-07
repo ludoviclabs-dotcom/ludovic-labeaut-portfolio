@@ -171,9 +171,19 @@ Chaque arbitrage figure dans `diff_cellules.csv` et `corrections_appliquees.csv`
 ### Reste à faire
 
 1. *Rollout Brief* du DAF (montant USSF FY26 voté, base du +124 %) : à récupérer à la main (pas de téléchargement automatique) ; A-ECO-02 et A-ECO-03 restent partielles d'ici là.
-2. Intégrer `patch/sources_registry_ajouts.json` au registre de Dropbox (non modifié par l'audit) et archiver une copie locale du PDF de SWF.
+2. ~~Intégrer `patch/sources_registry_ajouts.json` au registre~~ : fait au lot 2 (registre unifié [`data/sources_registry.json`](../../data/sources_registry.json), voir ci-dessous). Reste à archiver une copie locale du PDF de SWF.
 3. Sourcer en primaire les 11 acteurs V1 non confirmés (dont 4 chinois et 5 russes) et les bornes de Molniya.
 4. Page d'audit interactive : elle n'est pas dans le dépôt (page claude.ai) ; son jeu `anomalies` montre encore 16 / 4 / 10. `anomalies.json` du dépôt est à jour (22 / 7 / 1).
+
+## Lot 2 : couche données (2026-12-07)
+
+Registre unifié des sources (`data/sources_registry.json`, 144 sources), colonnes `usage_editorial` (classement éditorial, non natif ESA/UNOOSA) et `repere_physique` dans `layers_orbits.csv`, frise `timeline_1957_2026.csv` (24 jalons), `dependencies.csv` (10 dépendances), `glossary.json` (49 entrées, 4 thèmes), et contrôles étendus. Le registre unifié est désormais le registre par défaut de `verify_corrige.py` :
+
+```
+python -I docs/audit-espace/verify_corrige.py patch/fichiers
+```
+
+Détail, règles de statut et limites : [`lot2/RAPPORT_LOT2.md`](lot2/RAPPORT_LOT2.md).
 
 ## Risques d'agrégation et de double comptage
 
