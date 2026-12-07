@@ -1,0 +1,72 @@
+ligne_source,pays,nom_acteur,lot,statut_verification,publier_v1,motif,source_id
+2,Etats-Unis,NASA,V1,verified,true,,CRS-R43419
+3,Etats-Unis,US Space Force,V1,verified,true,,DAF-FY27-ROLLOUT
+4,Etats-Unis,Space Development Agency,V1,verified,true,,DAF-FY27-ROLLOUT
+5,Etats-Unis,Office of Golden Dome for America,V1,verified,true,,CRS-IF13115
+6,Etats-Unis,NRO,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+7,Etats-Unis,Lockheed Martin,V1,verified,true,,LMT-10K-2025
+8,Etats-Unis,Boeing,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+9,Etats-Unis,Northrop Grumman,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+10,Etats-Unis,L3Harris,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+11,Etats-Unis,United Launch Alliance,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+12,Etats-Unis,Aerojet Rocketdyne,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+13,Etats-Unis,SpaceX,V1,verified,true,,SPCX-10Q-2026
+14,Etats-Unis,Blue Origin,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+15,Etats-Unis,Rocket Lab,V1,verified,true,,RKLB-10K-2025
+16,Etats-Unis,Planet Labs,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+17,Etats-Unis,Relativity Space,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+18,Etats-Unis,Firefly Aerospace,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+19,Etats-Unis,Impulse Space,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+20,Etats-Unis,True Anomaly,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+21,Etats-Unis,Stoke Space,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+22,Chine,CNSA,V1,verified,true,,CNSA-ORG-2025
+23,Chine,CMSA,V1 non confirme,to_verify,false,la source officielle n'établit ni le rattachement ni le caractère civil ou militaire ; arbitrage 'Militaire' non confirmé,CMSE-SITE-2026
+24,Chine,Force aerospatiale de l'APL,V1,verified,true,,MND-PRESSER-2024
+25,Chine,CASC,V1,verified,true,,CASC-PROFILE-2018
+26,Chine,CASIC,V1 non confirme,to_verify,false,source secondaire seulement (casic.com et SASAC inaccessibles),CHINADAILY-CASIC-2019
+27,Chine,CETC,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+28,Chine,SAST,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+29,Chine,LandSpace,V1 non confirme,to_verify,false,statut privé et introduction en bourse non confirmés (prospectus SSE non ouvert),LANDSPACE-SITE-2026;SSE-LANDSPACE-2025
+30,Chine,Galactic Energy,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+31,Chine,Space Pioneer,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+32,Chine,iSpace,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+33,Chine,Orienspace,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+34,Chine,Chang Guang Satellite,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+35,Chine,Shanghai Spacecom,V1 non confirme,to_verify,false,source primaire non confirmée,
+36,France,CNES,V1,verified,true,,CNES-ENBREF-2026
+37,France,Commandement de l'espace (CDE),V1,verified,true,,MINARM-SNS-2025
+38,France,DGA,V1 non confirme,to_verify,false,aucun texte lu ne dit 'direction du ministère des Armées' : ouvrir defense.gouv.fr/dga à la main,LEGIFRANCE-DGA-DECRET-2009;LEGIFRANCE-DGA-ARRETE-2024
+39,France,ArianeGroup,V1,verified,true,,ARIANEGROUP-GOVERNANCE-2026;AIRBUS-PRINCIPAL-INVEST-2025
+40,France,Airbus Defence and Space SAS,V1,verified,true,,AIRBUS-PRINCIPAL-INVEST-2025
+41,France,Thales Alenia Space,V1,verified,true,,THALES-ALENIA-WHOWEARE-2026;AIRBUS-MOU-SPACE-2025
+42,France,Safran,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+43,France,Sodern,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+44,France,MaiaSpace,V1,verified,true,,ARIANEGROUP-GROUPE-2026
+45,France,Latitude,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+46,France,HyPrSpace,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+47,France,Exotrail,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+48,France,Unseenlabs,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+49,France,Kineis,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+50,France,Infinite Orbits,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+51,France,Loft Orbital,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+52,Allemagne,The Exploration Company,V1,verified,true,,TEC-IMPRINT-2026
+53,Allemagne,DLR,V1,verified,true,,DLR-IMPRESSUM-2026;GESETZE-RAUEG-1998
+54,Allemagne,Weltraumkommando der Bundeswehr,V1,verified,true,,BMVG-WRKDO-2021
+55,Allemagne,OHB SE,V1,verified,true,,OHB-LEGAL-NOTICE-2026;OHB-ADHOC-2026
+56,Allemagne,Airbus Defence and Space GmbH,V1,verified,true,,AIRBUS-PRINCIPAL-INVEST-2025
+57,Allemagne,MT Aerospace,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+58,Allemagne,Isar Aerospace,V1 non confirme,to_verify,false,forme juridique (SE) et caractère privé non établis par une source lue (fiches du registre des lobbyistes illisibles),ESA-ISAR-SPECTRUM-2026
+59,Allemagne,Rocket Factory Augsburg,V1,verified,true,,OHB-GB-2025
+60,Allemagne,HyImpulse,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+61,Allemagne,OroraTech,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+62,Allemagne,Vyoma,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+63,Russie,Roscosmos,V1 non confirme,to_verify,false,loi 215-FZ lue sur des copies tierces ; pravo.gov.ru à confirmer,RU-LAW215-2015
+64,Russie,VKS / Forces spatiales,V1,verified,true,,USSPACECOM-2021
+65,Russie,RKK Energia,V1 non confirme,to_verify,false,sources secondaires seulement,INTERFAX-RKKE-2026;COMNEWS-ENERGIA-2025
+66,Russie,Khrunichev,V1,verified,true,,EU-REG429-2023
+67,Russie,ISS Reshetnev,V1 non confirme,to_verify,false,"l'OFAC confirme nom, forme JSC et lieu, pas le rattachement à Roscosmos",OFAC-ACTION-2022
+68,Russie,RKTs Progress,V1 non confirme,to_verify,false,source primaire non confirmée,
+69,Russie,NPO Lavochkin,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+70,Russie,Bureau 1440,V1 non confirme,to_verify,false,source secondaire seulement (Kommersant),KOMMERSANT-1440-2025
+71,Russie,Sputnix,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",
+72,Russie,SR Space,Backlog,to_verify,false,"hors V1 : non sourcé, masqué tant qu'il n'est pas sourcé",

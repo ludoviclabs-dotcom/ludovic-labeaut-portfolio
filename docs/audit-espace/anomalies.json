@@ -16,7 +16,7 @@
    "lignes": "5, 6, 7",
    "constat": "Part des Etats-Unis (SF) publiée à 57 %, mais 78,3 / 141 Md USD = 55,5 % dans le même fichier. Dénominateur implicite de la part publiée : 137,4 Md USD.",
    "correction": "Relire dans le PDF SF la page de la part et noter son dénominateur. Publier 57 % avec sa source, ne jamais afficher le ratio recalculé.",
-   "statut": "À corriger (source à relire)"
+   "statut": "Corrigée dans le patch (57 % conservé ; note front-end : 57 % et 55,6 % ; hypothèse en annexe d'audit)"
   },
   {
    "id": "A-ECO-02",
@@ -25,7 +25,7 @@
    "lignes": "34",
    "constat": "USSF FY2026 voté : 26,1 + 5,9 = 32,0 Md USD, alors que la valeur saisie est 31,9.",
    "correction": "Reprendre les composantes exactes dans le brief Aerospace CSPS et aligner la valeur ou le libellé.",
-   "statut": "À corriger (source à relire)"
+   "statut": "Partielle dans le patch (32,0 aligné sur Aerospace ; Rollout Brief DAF non relu)"
   },
   {
    "id": "A-ECO-03",
@@ -34,7 +34,7 @@
    "lignes": "34, 35",
    "constat": "« +124 % vs FY2026 voté » (DAF) suppose une base de 31,7 Md USD ; avec 31,9 on obtient +122,9 %. Les deux lignes ne viennent pas du même document.",
    "correction": "Garder le +124 % attribué au DAF ou recalculer depuis une seule source, sans mélanger DAF et CSPS.",
-   "statut": "À corriger (source à relire)"
+   "statut": "Partielle dans le patch (DAF primaire lu : +124 % rattaché à la demande FY26 ; base à confirmer)"
   },
   {
    "id": "A-ECO-04",
@@ -43,7 +43,7 @@
    "lignes": "2, 4, 5",
    "constat": "544,3 + 141 = 685,3 et non 685,6 ; 141 / 131 = +7,6 % et non +7,4 %. Écarts compatibles avec l'arrondi de 141 et 131.",
    "correction": "Saisir les valeurs non arrondies du rapport (p. 37) ou noter l'arrondi dans perimetre_inclus.",
-   "statut": "À corriger (source à relire)"
+   "statut": "Corrigée dans le patch (année et estimation confirmées ; valeurs non arrondies notées)"
   },
   {
    "id": "A-ECO-05",
@@ -97,7 +97,7 @@
    "lignes": "32",
    "constat": "Proposition de la commission de la Chambre FY2027 = 24 438 M USD, valeur identique au FY2026 voté (ligne 28) : copier-coller possible.",
    "correction": "Confirmer dans CRS R43419 qu'il s'agit bien d'un gel au niveau FY2026.",
-   "statut": "À corriger (source à relire)"
+   "statut": "Corrigée dans le patch (reconduction exacte confirmée par le rapport de la commission)"
   },
   {
    "id": "A-ECO-11",
@@ -115,7 +115,7 @@
    "lignes": "36",
    "constat": "Ligne verified (71,3 Md USD) adossée à AERO-CSPS-FY27, source classée secondary dans le registre.",
    "correction": "Soit l'adosser à un document DAF primaire, soit la passer en to_verify.",
-   "statut": "À corriger (source à relire)"
+   "statut": "Corrigée dans le patch (ligne 36 passée en to_verify : source secondaire)"
   },
   {
    "id": "A-ECO-13",
@@ -132,7 +132,7 @@
    "fichier": "actors_5countries.csv",
    "lignes": "52",
    "constat": "Pays « France/Allemagne » (The Exploration Company) : crée un sixième pays dans la répartition des cinq pays.",
-   "correction": "Arbitrage éditorial appliqué : pays = Allemagne (siège GmbH à Munich), pays_secondaire = France (Mérignac). Tous les comptages par pays s'appuient uniquement sur la colonne pays.",
+   "correction": "Arbitrage éditorial appliqué : pays = Allemagne (siège statutaire de la GmbH à Gauting, près de Munich), pays_secondaire = France (Mérignac). Tous les comptages par pays s'appuient uniquement sur la colonne pays.",
    "statut": "Corrigée dans la copie"
   },
   {
@@ -160,7 +160,7 @@
    "lignes": "64 lignes",
    "constat": "64 acteurs sur 71 sont to_verify avec source_id = A_VERIFIER : la répartition n'est pas certifiable en l'état.",
    "correction": "Sourcer au moins le nom, la catégorie et le pays de chaque acteur avant publication.",
-   "statut": "À corriger (source à relire)"
+   "statut": "Partielle dans le patch (24 acteurs vérifiés et seuls publiés sur 71 ; 11 V1 non confirmés et 36 backlog masqués)"
   },
   {
    "id": "A-ACT-05",
@@ -205,7 +205,7 @@
    "lignes": "6, 12, 18, 25, 30",
    "constat": "DEW : seules la France et l'Allemagne ont une ligne documentée (un intérêt), la Chine, les Etats-Unis et la Russie restent en gabarit. La matrice suggère l'inverse de la hiérarchie réelle.",
    "correction": "Renseigner les lignes DEW depuis SWF 2026, ou afficher « non renseigné » distinct de « absent ».",
-   "statut": "À corriger (source à relire)"
+   "statut": "Corrigée dans le patch (DEW documentée pour les 5 pays : 12 lignes + CS-15 passée en DEW)"
   },
   {
    "id": "A-CS-04",
@@ -277,7 +277,7 @@
    "lignes": "8, 10, 13, 18, 19",
    "constat": "5 lignes sans source ; la valeur GEO 35 786 km n'est pas sourcée (divergence D18).",
    "correction": "Sourcer ou retirer avant publication.",
-   "statut": "À corriger (source à relire)"
+   "statut": "Corrigée dans le patch (35 786 km sourcé, 5 lignes sourcées, 6 mentions remplacées ; Molniya classée HEO par arbitrage, to_verify)"
   }
  ]
 }

@@ -1,0 +1,413 @@
+fichier,ligne_source,colonne,avant,apres,regle,anomalie
+economy_metrics.csv,25,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,26,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,33,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,40,(ligne),CLASSIFIE,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,47,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,48,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+economy_metrics.csv,49,(ligne),A_VERIFIER,déplacée vers economy_metrics_exclues.csv,ligne sans valeur numérique exclue de l'import,A-ECO-07
+actors_5countries.csv,6,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,7,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,8,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,9,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,10,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,12,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,16,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,19,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,20,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,21,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,22,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,23,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,24,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,25,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,26,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,27,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,28,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,29,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,30,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,31,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,32,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,33,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,36,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,38,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,40,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,41,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,42,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,43,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,44,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,45,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,46,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,47,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,48,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,49,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,50,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,51,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,53,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,55,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,56,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,57,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,60,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,61,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,62,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,63,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,65,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,68,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,69,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,71,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,72,programme_phare,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,18,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,23,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,34,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,35,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,43,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,49,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,53,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,59,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,70,statut_juridique_ou_jv,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,6,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,7,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,8,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,9,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,10,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,11,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,12,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,13,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,14,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,15,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,16,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,17,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,18,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,19,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,20,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,21,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,22,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,23,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,24,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,25,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,26,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,27,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,28,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,29,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,30,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,31,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,32,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,33,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,34,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,35,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,36,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,38,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,39,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,40,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,41,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,42,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,43,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,44,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,45,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,46,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,47,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,48,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,49,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,50,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,51,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,52,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,53,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,55,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,56,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,57,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,58,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,59,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,60,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,61,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,62,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,63,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,65,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,66,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,67,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,68,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,69,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,70,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,71,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,72,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-ACT-05
+actors_5countries.csv,23,sous_categorie,,Militaire,arbitrage éditorial : rattachement organique à l'APL,A-ACT-02
+actors_5countries.csv,52,pays,France/Allemagne,Allemagne,arbitrage éditorial : siège social GmbH à Munich ; comptage sur la seule colonne pays,A-ACT-01
+actors_5countries.csv,52,pays_secondaire,,France,arbitrage éditorial : établissement majeur à Mérignac,A-ACT-01
+counterspace_matrix.csv,32,(ligne),Inde (hors perimetre des 5 pays),déplacée vers counterspace_contexte.csv,ligne hors périmètre des cinq pays,A-CS-06
+counterspace_matrix.csv,33,(ligne),Monde,déplacée vers counterspace_contexte.csv,ligne hors périmètre des cinq pays,A-CS-06
+counterspace_matrix.csv,23,type_effet,Destructif,Sans_objet,un renoncement n'a pas d'effet,A-CS-01
+counterspace_matrix.csv,20,evenement_parent,,CS-19,effet rattaché à l'événement KA-SAT,A-CS-05
+counterspace_matrix.csv,5,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,6,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,7,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,12,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,18,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,24,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,26,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,29,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,31,capacite_ou_evenement,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,5,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,6,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,7,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,12,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,18,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,24,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,26,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,29,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,31,annee,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,6,type_effet,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,12,type_effet,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,18,type_effet,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+counterspace_matrix.csv,28,type_effet,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-CS-04
+layers_orbits.csv,16,altitude_max_km,SANS_BORNE,,borne ouverte -> borne_max_ouverte = true,A-LAY-02
+layers_orbits.csv,17,altitude_max_km,SANS_BORNE,,borne ouverte -> borne_max_ouverte = true,A-LAY-02
+layers_orbits.csv,9,altitude_min_km,0,,régime orbital : pas de borne basse de périgée,A-LAY-03
+layers_orbits.csv,15,altitude_min_km,0,,régime orbital : pas de borne basse de périgée,A-LAY-03
+layers_orbits.csv,16,altitude_min_km,0,,régime orbital : pas de borne basse de périgée,A-LAY-03
+layers_orbits.csv,8,altitude_min_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,altitude_min_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,13,altitude_min_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,18,altitude_min_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,altitude_min_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,8,altitude_max_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,altitude_max_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,13,altitude_max_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,18,altitude_max_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,altitude_max_km,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,8,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,13,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,18,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,source_id,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,8,milieu_physique,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,milieu_physique,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,13,milieu_physique,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,contraintes_principales,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,contraintes_principales,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,8,types_satellites,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,16,types_satellites,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,types_satellites,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,3,exemples_concrets,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,8,exemples_concrets,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,10,exemples_concrets,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+layers_orbits.csv,19,exemples_concrets,A_VERIFIER,,A_VERIFIER remplacé par une valeur vide,A-LAY-02
+counterspace_matrix.csv,CS-12,capacite_ou_evenement,,"Lasers sol de faible puissance capables d'eblouir, voire d'aveugler, des satellites d'imagerie (capacite potentielle, aucune operationnalisation constatee)",patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-12,annee,,2025,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-12,type_effet,,Dual,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-12,statut_capacite,non_renseigne,documentee,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-12,statut_verification,to_verify,verified,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-06,capacite_ou_evenement,,"Lasers sol chinois allegues aptes a perturber, degrader ou endommager des capteurs de satellites (evaluations americaines relayees par SWF) ; details publics rares",patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-06,annee,,2025,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-06,type_effet,,Dual,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-06,statut_capacite,non_renseigne,preoccupation,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-06,statut_verification,to_verify,verified,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-18,capacite_ou_evenement,,"Laser mobile Peresvet declare en service de combat experimental (dec. 2018) ; SWF juge probable un eblouissement temporaire, non une destruction",patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-18,annee,,2018,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-18,type_effet,,Non_destructif,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-18,statut_capacite,non_renseigne,documentee,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-18,statut_verification,to_verify,verified,patch documentaire : DEW documentée depuis SWF 2026 (références exactes dans references_exactes.csv),A-CS-03
+counterspace_matrix.csv,CS-25,capacite_ou_evenement,Interet pour des lasers ASAT non destructifs,"BLOOMLASE : lasers au sol pour eblouir un satellite d'observation, issus de la LPM 2024-2030 (avril 2023)","patch documentaire : CS-25 : SWF ne parle pas d'intérêt pour des lasers non destructifs mais de projets (BLOOMLASE) ; année 2025 portée par d'autres éléments, scindés en lignes distinctes",A-CS-03
+counterspace_matrix.csv,CS-25,annee,2025,2023,"patch documentaire : CS-25 : SWF ne parle pas d'intérêt pour des lasers non destructifs mais de projets (BLOOMLASE) ; année 2025 portée par d'autres éléments, scindés en lignes distinctes",A-CS-03
+counterspace_matrix.csv,CS-25,statut_capacite,interet,planifiee,"patch documentaire : CS-25 : SWF ne parle pas d'intérêt pour des lasers non destructifs mais de projets (BLOOMLASE) ; année 2025 portée par d'autres éléments, scindés en lignes distinctes",A-CS-03
+counterspace_matrix.csv,CS-30,capacite_ou_evenement,Interet pour des lasers ASAT non destructifs,Interet exprime en fevrier 2026 (general Traut) pour des lasers pouvant brouiller des engins adverses sans creer de debris ; technologie absente de la strategie de novembre 2025,"patch documentaire : CS-30 : année 2026 (déclaration de février 2026), pas 2025 ; 'sans débris' n'est pas 'non destructif' (inférence conservée, signalée)",A-CS-03
+counterspace_matrix.csv,CS-30,annee,2025,2026,"patch documentaire : CS-30 : année 2026 (déclaration de février 2026), pas 2025 ; 'sans débris' n'est pas 'non destructif' (inférence conservée, signalée)",A-CS-03
+counterspace_matrix.csv,CS-15,vecteur_swf,Co-orbital,DEW,"patch documentaire : arbitrage éditorial : vecteur aligné sur SWF 2026 (Kosmos 2553 classé DEW, §2.4)",A-CS-03
+counterspace_matrix.csv,CS-15,source_id,UN-SPV9630,UN-SPV9630;SWF-2026,patch documentaire : SWF 2026 ajouté comme source du classement en DEW,A-CS-03
+counterspace_matrix.csv,CS-34,(ligne ajoutée),,"Tir du laser chimique MIRACL sur le satellite MSTI-3 en fin de mission (oct. 1997) ; resultats non publies, capacite de dommage apparemment demontree",patch documentaire : ligne DEW ajoutée (ligne_source vide : absente du fichier d'origine),A-CS-03
+counterspace_matrix.csv,CS-35,(ligne ajoutée),,Interet de l'US Space Force pour l'energie dirigee ; evaluation DoD de son role dans Iron Dome (fev. 2025) ; aucune preuve publique de DEW spatiale,patch documentaire : ligne DEW ajoutée (ligne_source vide : absente du fichier d'origine),A-CS-03
+counterspace_matrix.csv,CS-36,(ligne ajoutée),,"Essai d'aveuglement laser d'un satellite en orbite basse (600 km) en 2005, rapporte par une revue scientifique chinoise en 2013 ; non corrobore",patch documentaire : ligne DEW ajoutée (ligne_source vide : absente du fichier d'origine),A-CS-03
+counterspace_matrix.csv,CS-37,(ligne ajoutée),,"DEW spatiale chinoise impliquee par une declaration du chef des operations spatiales USSF (audition, avril 2025) ; aucune autre information publique",patch documentaire : ligne DEW ajoutée (ligne_source vide : absente du fichier d'origine),A-CS-03
+counterspace_matrix.csv,CS-38,(ligne ajoutée),,Laser aeroporte antisatellite A-60 : illumination reputee d'un satellite japonais en 2009 ; programme annule en 2020 ; aucune capacite operationnelle constatee,patch documentaire : ligne DEW ajoutée (ligne_source vide : absente du fichier d'origine),A-CS-03
+counterspace_matrix.csv,CS-39,(ligne ajoutée),,"Modernisation presumee du complexe optique Krona (projet Kalina) vers un laser d'eblouissement ou d'aveuglement partiel de satellites, travaux depuis aout 2019",patch documentaire : ligne DEW ajoutée (ligne_source vide : absente du fichier d'origine),A-CS-03
+counterspace_matrix.csv,CS-40,(ligne ajoutée),,"FLAMHE : capacites spatiales de neutralisation de satellites en orbite par DEW, sans debris ; SWF juge indetermine s'il s'agit d'armes destructives ou de contre-mesures",patch documentaire : ligne DEW ajoutée (ligne_source vide : absente du fichier d'origine),A-CS-03
+economy_metrics.csv,5,indicateur,Budgets publics (53 pays),Budgets publics (53 budgets),patch documentaire : libellé aligné sur le texte SF p. 2 ('53 global government space budgets'),A-ECO-01
+economy_metrics.csv,5,perimetre_inclus,"Civil + defense ; +7,4 % vs 131 Md$ en 2024 (p. 37)","Civil + defense ; +7,4 % vs 131 Md$ en 2024 (p. 37) ; valeur non arrondie 140,866 Md$ (tableau p. 38)",patch documentaire : valeur non arrondie notée (SF p. 38),A-ECO-01 / A-ECO-04
+economy_metrics.csv,6,perimetre_inclus,Financement public americain,"Financement public americain ; valeur non arrondie 78,344 Md$ (tableau p. 38)",patch documentaire : valeur non arrondie notée (SF p. 38),A-ECO-01 / A-ECO-04
+economy_metrics.csv,7,perimetre_inclus,Part des depenses publiques spatiales mondiales (perimetre SF),"Part publiee par SF (p. 1) : 57 % ; ratio du tableau p. 38 du meme rapport : 55,6 % ; ecart non explique par la source ; valeur publiee conservee",patch documentaire : note de bas de tableau ; valeur 57 inchangée,A-ECO-01
+economy_metrics.csv,8,perimetre_inclus,Estimation SF ; annee exacte a relire dans le PDF,"Estimation SF (non officielle), 2025, +10,3 % vs 2024 (p. 37)",patch documentaire : année et estimation confirmées dans SF p. 37,A-ECO-04
+economy_metrics.csv,8,statut_verification,to_verify,verified,patch documentaire : valeur 19 Md$ confirmée dans SF p. 37,A-ECO-04
+economy_metrics.csv,32,source_id,CRS-R43419,HOUSE-HRPT119-652,patch documentaire : source primaire (rapport de la commission) à la place du résumé CRS,A-ECO-10
+economy_metrics.csv,32,date_coupure,2026-06-22,2026-05-15,patch documentaire : date du rapport de la commission,A-ECO-10
+economy_metrics.csv,32,perimetre_inclus,NASA total ; aucun credit FY2027 vote au 2026-12-06,"NASA total ; reconduction exacte du FY2026 (24 438,336 M$) selon la commission des credits de la Chambre (H.R. 8845, H. Rept. 119-652, 2026-05-15) ; aucun credit FY2027 vote au 2026-12-06",patch documentaire : reconduction confirmée : pas une erreur de saisie,A-ECO-10
+economy_metrics.csv,(NASA Science),(ligne ajoutée),,NASA Science proposition commission Chambre (house_cmte),"patch documentaire : ligne ajoutée : la reconduction du total NASA masque une baisse de 1,25 Md$ du compte Science",A-ECO-10
+economy_metrics.csv,34,valeur,31.9,32.0,"patch documentaire : aligné sur le libellé (26,1 + 5,9) et sur l'unique source de la ligne (Aerospace : 32 Md$)",A-ECO-02
+economy_metrics.csv,34,valeur_md,31.9,32.0,patch documentaire : idem,A-ECO-02
+economy_metrics.csv,34,perimetre_inclus,USSF,"USSF ; 26,1 base + 5,9 reconciliation (Aerospace CSPS, source secondaire) ; base primaire DAF non relue",patch documentaire : traçabilité : la valeur reste to_verify tant que le Rollout Brief DAF n'est pas relu,A-ECO-02
+economy_metrics.csv,35,source_id,DAF-FY27-ROLLOUT,DAF-POSTURE-FY27,"patch documentaire : 71,1 Md$ confirmé dans un document DAF primaire relu (Posture Statement)",A-ECO-03
+economy_metrics.csv,35,date_coupure,2026-04-21,2026-04-30,patch documentaire : date du Posture Statement,A-ECO-03
+economy_metrics.csv,35,perimetre_inclus,USSF ; +124 % vs FY2026 vote (selon DAF),"USSF ; +124 % selon DAF (Posture Statement, PDF p. 2 : 'over the FY26 request') ; base FY2026 non chiffree par le DAF (implicite ~31,7 Md$) ; base a confirmer sur le Rollout Brief (non relu)",patch documentaire : le +124 % est rattaché à la 'FY26 request' et non au voté,A-ECO-03
+economy_metrics.csv,36,statut_verification,verified,to_verify,patch documentaire : source secondaire (Aerospace) : jamais verified,A-ECO-12
+layers_orbits.csv,3,types_satellites,HAPS (A_VERIFIER),"HAPS (station a 20-50 km d'altitude, point fixe nominal : definition UIT, RR 1.66A)",patch documentaire : mention (A_VERIFIER) remplacée par une formulation sourcée,A-LAY-05
+layers_orbits.csv,3,source_id,NOAA-LAYERS-2026,NOAA-LAYERS-2026;ITU-RR-2024,patch documentaire : source ajoutée,A-LAY-05
+layers_orbits.csv,6,types_satellites,VLEO / LEO (A_VERIFIER),VLEO (moins de 450 km selon l'ESA) ; la LEO ESA (moins de 2 000 km) depasse le sommet de la thermosphere,patch documentaire : mention (A_VERIFIER) remplacée par une formulation sourcée,A-LAY-05
+layers_orbits.csv,6,source_id,NOAA-LAYERS-2026,NOAA-LAYERS-2026;ESA-VLEO-2024;ESA-ORBITS-2020,patch documentaire : sources ajoutées,A-LAY-05
+layers_orbits.csv,8,altitude_max_km,,450,patch documentaire : borne ESA (VLEO < 450 km),A-LAY-05
+layers_orbits.csv,8,milieu_physique,,"Altitudes inferieures a 450 km selon l'ESA (de 100 a environ 450 km, le plus souvent 250-350 km)",patch documentaire : ligne sourcée,A-LAY-05
+layers_orbits.csv,8,source_id,,ESA-VLEO-2024;ESA-VLEO-2023,patch documentaire : source ajoutée,A-LAY-05
+layers_orbits.csv,10,altitude_min_km,,600,patch documentaire : altitude usuelle ESA (non une définition),A-LAY-05
+layers_orbits.csv,10,altitude_max_km,,800,patch documentaire : altitude usuelle ESA (non une définition),A-LAY-05
+layers_orbits.csv,10,bornes_definies_par,perigee_apogee,altitude_typique,patch documentaire : la SSO n'est pas définie par une altitude : bornes typiques,A-LAY-05
+layers_orbits.csv,10,milieu_physique,,Orbite heliosynchrone (Sentinel-2 : passage a 10:30 heure solaire locale moyenne) ; altitude usuelle de 600 a 800 km selon l'ESA,patch documentaire : ligne sourcée,A-LAY-05
+layers_orbits.csv,10,exemples_concrets,,"Sentinel-2 (ESA) : 786 km, inclinaison 98,62 deg",patch documentaire : exemple sourcé,A-LAY-05
+layers_orbits.csv,10,source_id,,ESA-ORBITS-2020;ESA-SENTINEL2-2026,patch documentaire : source ajoutée,A-LAY-05
+layers_orbits.csv,11,contraintes_principales,Ceintures de radiations (A_VERIFIER),"Ceintures de radiations de Van Allen, au-dessus de la LEO : l'ESA en fait la cause de la limite haute de 2 000 km",patch documentaire : mention (A_VERIFIER) remplacée par une formulation sourcée,A-LAY-05
+layers_orbits.csv,11,source_id,ESA-SDUP-2026,ESA-SDUP-2026;ESA-ORBITS-2020,patch documentaire : source ajoutée,A-LAY-05
+layers_orbits.csv,13,exemples_concrets,Altitudes 23 222 / 19 100 / 21 500 km a confirmer sur sources officielles,"Galileo : 23 222 km (ESA) ; GLONASS : 19 100 km nominal (ONU, ST/SPACE/75/Rev.1) ; BeiDou MEO : 21 528 km (CSNO)",patch documentaire : altitudes confirmées ; BeiDou 21 528 km (et non 21 500),A-LAY-05
+layers_orbits.csv,13,altitude_min_km,,19100,patch documentaire : altitude nominale la plus basse (GLONASS),A-LAY-05
+layers_orbits.csv,13,altitude_max_km,,23222,patch documentaire : altitude nominale la plus haute (Galileo),A-LAY-05
+layers_orbits.csv,13,bornes_definies_par,perigee_apogee,altitude_typique,"patch documentaire : altitudes nominales de trois constellations, non une définition de régime",A-LAY-05
+layers_orbits.csv,13,source_id,,ESA-GALILEO-2026;UNOOSA-STSPACE75-2021;CSNO-BDSICD-2019,patch documentaire : sources ajoutées,A-LAY-05
+layers_orbits.csv,14,milieu_physique,Inclinaison inferieure a 25 deg ; valeur 35 786 km non relevee explicitement (A_VERIFIER),"Inclinaison inferieure a 25 deg ; bande de 35 586 a 35 986 km (ESA, rapport 2026) ; altitude nominale de 35 786 km selon l'ESA et la NASA","patch documentaire : 35 786 km sourcé (ESA, NASA) ; l'UIT ne fournit aucune altitude",A-LAY-05
+layers_orbits.csv,14,types_satellites,"Telecoms, meteo, alerte","Telecoms, meteo",patch documentaire : 'alerte' retiré : non sourcé (à rétablir avec une source),A-LAY-05
+layers_orbits.csv,14,source_id,ESA-SDUP-2026,ESA-SDUP-2026;ESA-ORBITS-2020;NASA-ODSTD-2021,patch documentaire : sources ajoutées,A-LAY-05
+layers_orbits.csv,16,exemples_concrets,Molniya (A_VERIFIER),"Molniya (classee HEO par arbitrage editorial) : inclinaison 63,4 deg, excentricite 0,722, periode de 12 h (NASA)",patch documentaire : mention (A_VERIFIER) remplacée par une formulation sourcée,A-LAY-05
+layers_orbits.csv,16,source_id,ESA-SDUP-2026,ESA-SDUP-2026;NASA-ORBITCAT-2009,patch documentaire : source ajoutée,A-LAY-05
+layers_orbits.csv,18,milieu_physique,Particules piegees,"Particules energetiques piegees par le champ magnetique terrestre (NASA) ; bornes en altitude variables selon les documents NASA, non reprises ici",patch documentaire : ligne sourcée (qualitative),A-LAY-05
+layers_orbits.csv,18,source_id,,NASA-RADBELTS-2013;ESA-ORBITS-2020,patch documentaire : sources ajoutées,A-LAY-05
+layers_orbits.csv,19,milieu_physique,"Ordre de grandeur ~1,5 million de km pour L1/L2 (A_VERIFIER)","Points de Lagrange Soleil-Terre L1 et L2 : environ 1,5 million de km de la Terre (NASA, ESA) ; espace cislunaire (NASA) : au-dela de l'orbite geosynchrone, sous influence Terre-Lune",patch documentaire : mention (A_VERIFIER) remplacée par une formulation sourcée,A-LAY-05
+layers_orbits.csv,19,source_id,,NASA-WEBBL2-2021;NASA-ORBITCAT-2009;ESA-ORBITS-2020;NASA-CAHB-2026,patch documentaire : sources ajoutées,A-LAY-05
+layers_orbits.csv,3,statut_verification,to_verify,verified,patch documentaire : règle : toutes les sources verified au registre et aucune mention A_VERIFIER,A-LAY-05
+layers_orbits.csv,6,statut_verification,to_verify,verified,patch documentaire : règle : toutes les sources verified au registre et aucune mention A_VERIFIER,A-LAY-05
+layers_orbits.csv,8,statut_verification,to_verify,verified,patch documentaire : règle : toutes les sources verified au registre et aucune mention A_VERIFIER,A-LAY-05
+layers_orbits.csv,10,statut_verification,to_verify,verified,patch documentaire : règle : toutes les sources verified au registre et aucune mention A_VERIFIER,A-LAY-05
+layers_orbits.csv,11,statut_verification,to_verify,verified,patch documentaire : règle : toutes les sources verified au registre et aucune mention A_VERIFIER,A-LAY-05
+layers_orbits.csv,13,statut_verification,to_verify,verified,patch documentaire : règle : toutes les sources verified au registre et aucune mention A_VERIFIER,A-LAY-05
+layers_orbits.csv,14,statut_verification,to_verify,verified,patch documentaire : règle : toutes les sources verified au registre et aucune mention A_VERIFIER,A-LAY-05
+layers_orbits.csv,18,statut_verification,to_verify,verified,patch documentaire : règle : toutes les sources verified au registre et aucune mention A_VERIFIER,A-LAY-05
+layers_orbits.csv,19,statut_verification,to_verify,verified,patch documentaire : règle : toutes les sources verified au registre et aucune mention A_VERIFIER,A-LAY-05
+actors_5countries.csv,7,programme_phare,,Orion ; GPS III ; Next Gen OPIR ; NGI,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,7,source_id,,LMT-10K-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,13,domaine_principal,"Lancement, connectivite LEO","Lancement, connectivite LEO, IA",patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,13,statut_juridique_ou_jv,Societe privee,Societe cotee (Nasdaq : SPCX ; introduction en bourse en juin 2026),patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,13,source_id,,SPCX-10Q-2026,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,15,source_id,,RKLB-10K-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,22,source_id,,CNSA-ORG-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,23,source_id,,CMSE-SITE-2026,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,24,statut_juridique_ou_jv,Creation en avril 2024 a confirmer,Arme de l'APL issue de la reforme annoncee par le ministere de la Defense le 2024-04-19 ; date de creation propre non precisee par la source,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,24,source_id,,MND-PRESSER-2024,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,25,source_id,,CASC-PROFILE-2018,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,26,source_id,,CHINADAILY-CASIC-2019,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,29,programme_phare,,Zhuque-3,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,29,statut_juridique_ou_jv,Societe privee,Societe par actions ; actionnariat et introduction en bourse (STAR Market) a confirmer,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,29,source_id,,LANDSPACE-SITE-2026;SSE-LANDSPACE-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,63,source_id,,RU-LAW215-2015,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,65,source_id,,INTERFAX-RKKE-2026;COMNEWS-ENERGIA-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,66,source_id,,EU-REG429-2023,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,67,source_id,,OFAC-ACTION-2022,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,70,statut_juridique_ou_jv,,"Societe a responsabilite limitee (OOO), groupe IKS Holding selon Kommersant (2025-01-18)",patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,70,source_id,,KOMMERSANT-1440-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,36,source_id,,CNES-ENBREF-2026,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,38,source_id,,LEGIFRANCE-DGA-DECRET-2009;LEGIFRANCE-DGA-ARRETE-2024,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,39,statut_juridique_ou_jv,JV Airbus / Safran,JV Airbus / Safran (50 % / 50 %),patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,39,source_id,,ARIANEGROUP-GOVERNANCE-2026;AIRBUS-PRINCIPAL-INVEST-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,40,nom_acteur,Airbus Defence and Space,Airbus Defence and Space SAS,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,40,statut_juridique_ou_jv,Filiale Airbus,Filiale Airbus (SAS ; integration globale a 100 %),patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,40,source_id,,AIRBUS-PRINCIPAL-INVEST-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,41,statut_juridique_ou_jv,JV Thales / Leonardo ; projet Bromo a verifier,"JV Thales (67 %) / Leonardo (33 %) ; projet Bromo : MoU du 2025-10-23, conclusion definitive non constatee dans les sources lues",patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,41,source_id,,THALES-ALENIA-WHOWEARE-2026;AIRBUS-MOU-SPACE-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,44,statut_juridique_ou_jv,Filiale ArianeGroup (a confirmer),Filiale a 100 % d'ArianeGroup,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,44,programme_phare,,Maia,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,44,groupe_parent_a_confirmer,True,False,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,44,source_id,,ARIANEGROUP-GROUPE-2026,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,52,statut_juridique_ou_jv,Societe privee (franco-allemande),Societe privee (GmbH allemande ; filiale francaise a 100 %),patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,52,source_id,,TEC-IMPRINT-2026,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,53,statut_juridique_ou_jv,,"Association enregistree (e. V., droit prive) ; agence spatiale allemande par delegation legale (RAUEG)",patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,53,source_id,,DLR-IMPRESSUM-2026;GESETZE-RAUEG-1998,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,55,statut_juridique_ou_jv,Societe cotee,Societe cotee (SE ; Prime Standard Francfort),patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,55,source_id,,OHB-LEGAL-NOTICE-2026;OHB-ADHOC-2026,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,56,statut_juridique_ou_jv,Filiale Airbus,Filiale Airbus (GmbH ; integration globale a 100 %),patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,56,source_id,,AIRBUS-PRINCIPAL-INVEST-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,58,source_id,,ESA-ISAR-SPECTRUM-2026,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,59,statut_juridique_ou_jv,,"Societe par actions (AG) ; participation d'OHB SE de 56,8 % selon son rapport 2025",patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,59,groupe_parent,,OHB,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,59,source_id,,OHB-GB-2025,patch documentaire : sourcé (voir references_exactes.csv),A-ACT-04
+actors_5countries.csv,7,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,13,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,15,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,22,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,24,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,24,incertitude_texte,True,False,patch documentaire : recalculé (même règle que corriger.py),A-ACT-04
+actors_5countries.csv,25,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,29,incertitude_texte,False,True,patch documentaire : recalculé (même règle que corriger.py),A-ACT-04
+actors_5countries.csv,36,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,39,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,40,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,41,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,41,incertitude_texte,True,False,patch documentaire : recalculé (même règle que corriger.py),A-ACT-04
+actors_5countries.csv,44,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,44,incertitude_texte,True,False,patch documentaire : recalculé (même règle que corriger.py),A-ACT-04
+actors_5countries.csv,52,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,53,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,55,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,56,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,59,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,66,statut_verification,to_verify,verified,"patch documentaire : règle : sources verified au registre, aucun doute résiduel",A-ACT-04
+actors_5countries.csv,2,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,3,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,4,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,5,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,6,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,7,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,8,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,9,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,10,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,11,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,12,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,13,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,14,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,15,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,16,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,17,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,18,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,19,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,20,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,21,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,22,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,23,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,24,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,25,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,26,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,27,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,28,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,29,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,30,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,31,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,32,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,33,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,34,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,35,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,36,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,37,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,38,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,39,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,40,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,41,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,42,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,43,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,44,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,45,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,46,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,47,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,48,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,49,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,50,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,51,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,52,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,53,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,54,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,55,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,56,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,57,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,58,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,59,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,60,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,61,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,62,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,63,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,64,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,65,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,66,publier_v1,(colonne absente),true,patch documentaire : lot V1,A-ACT-04
+actors_5countries.csv,67,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,68,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,69,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,70,publier_v1,(colonne absente),false,patch documentaire : lot V1 non confirme,A-ACT-04
+actors_5countries.csv,71,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
+actors_5countries.csv,72,publier_v1,(colonne absente),false,patch documentaire : lot Backlog,A-ACT-04
