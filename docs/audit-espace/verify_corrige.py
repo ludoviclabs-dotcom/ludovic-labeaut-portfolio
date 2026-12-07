@@ -7,7 +7,8 @@ Usage :
 Le dossier est relatif à docs/audit-espace/ (ou absolu).
 Registre : par défaut le registre unifié data/sources_registry.json (racine du dépôt), utilisé tel quel.
 Avec --registre, un autre registre est lu en lecture seule ; s'il s'agit de l'ancien registre (lot 0, sans les ajouts),
-il est complété par patch/sources_registry_ajouts.json et lot2/sources_lot2.json (ajouts + modifications),
+il est complété par patch/sources_registry_ajouts.json, lot2/sources_lot2.json et lot3/sources_lot3.json
+(ajouts + modifications),
 comme le fait lot2/fusion_registre.py.
 Lot 2 : si timeline_1957_2026.csv, dependencies.csv et glossary.json sont dans le dossier, leurs contrôles s'exécutent
 (bloc controles_lot2) et leurs source_id entrent dans le contrôle d'intégrité référentielle.
@@ -45,15 +46,17 @@ CHAMPS_REGISTRE = ['source_id', 'emetteur', 'nature', 'titre_original', 'date_pu
                    'identifiant_perenne', 'url_canonique', 'niveau', 'statut']
 aj = json.load(open(os.path.join(here, 'patch', 'sources_registry_ajouts.json'), encoding='utf-8'))
 lot2_path = os.path.join(here, 'lot2', 'sources_lot2.json')
+lot3_path = os.path.join(here, 'lot3', 'sources_lot3.json')
 ajouts_ids = {a['source_id'] for a in aj['ajouts']}
-if os.path.exists(lot2_path):
-    ajouts_ids |= {a['source_id'] for a in json.load(open(lot2_path, encoding='utf-8')).get('ajouts', [])}
+for _p in (lot2_path, lot3_path):
+    if os.path.exists(_p):
+        ajouts_ids |= {a['source_id'] for a in json.load(open(_p, encoding='utf-8')).get('ajouts', [])}
 sources = json.load(open(registre_path, encoding='utf-8'))['sources']
 reg = {}
 for s in sources:
     reg.setdefault(s['source_id'], []).append(s)
-if not {a['source_id'] for a in aj['ajouts']} <= set(reg):  # ancien registre (lot 0) : on applique les lots 1 et 2
-    lots = [aj] + ([json.load(open(lot2_path, encoding='utf-8'))] if os.path.exists(lot2_path) else [])
+if not {a['source_id'] for a in aj['ajouts']} <= set(reg):  # ancien registre (lot 0) : on applique les lots 1 à 3
+    lots = [aj] + [json.load(open(_p, encoding='utf-8')) for _p in (lot2_path, lot3_path) if os.path.exists(_p)]
     for lot in lots:
         for a in lot.get('ajouts', []):
             reg.setdefault(a['source_id'], []).append(a)

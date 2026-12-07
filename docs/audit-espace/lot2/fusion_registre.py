@@ -11,7 +11,8 @@ Règles (mode_integration du lot 1, appliqué tel quel) :
 - aucun champ n'est créé : chaque source garde exactement les champs de traçabilité du registre
   (source_id, emetteur, nature, titre_original, date_publication, date_coupure_donnees,
   identifiant_perenne, url_canonique, niveau, statut, note facultative).
-Le lot 2 (docs/audit-espace/lot2/sources_lot2.json) suit le même format que le lot 1.
+Le lot 2 (docs/audit-espace/lot2/sources_lot2.json) et le lot 3 (docs/audit-espace/lot3/sources_lot3.json)
+suivent le même format que le lot 1.
 """
 import json, os, sys
 
@@ -61,13 +62,17 @@ apply(sources, load(os.path.join(here, '..', 'patch', 'sources_registry_ajouts.j
 lot2 = os.path.join(here, 'sources_lot2.json')
 if os.path.exists(lot2):
     apply(sources, load(lot2), 'lot 2')
+lot3 = os.path.join(here, '..', 'lot3', 'sources_lot3.json')
+if os.path.exists(lot3):
+    apply(sources, load(lot3), 'lot 3')
 
 ids = [s['source_id'] for s in sources]
 assert len(ids) == len(set(ids))
 out = {
     'genere_le': '2026-12-07',
     'lot': "Registre unifié : lot 0 (consolidation documentaire), lot 1 (levée des anomalies documentaires), "
-           "lot 2 (couche données : frise, dépendances, glossaire, repères physiques)",
+           "lot 2 (couche données : frise, dépendances, glossaire, repères physiques), "
+           "lot 3 (sourçage primaire des dépendances)",
     'conventions': base['conventions'],
     'sources': sources,
 }

@@ -102,9 +102,9 @@ if errors:
 doc = {
  'meta': {
   'titre': "Module éditorial Espace : texte des chapitres",
-  'langue': 'fr', 'version': '0.2', 'etat': "Six chapitres rédigés ; ton validé sur les chapitres 1 à 3",
+  'langue': 'fr', 'version': '0.3', 'etat': "Six chapitres rédigés et validés ; chapitre 6 révisé après la passe de sourçage primaire des dépendances (lot 3)",
   'date_coupure_dossier': '2026-12-06', 'genere_le': '2026-12-07',
-  'donnees': ['docs/audit-espace/patch/fichiers/layers_orbits.csv', 'docs/audit-espace/patch/fichiers/timeline_1957_2026.csv', 'docs/audit-espace/patch/fichiers/economy_metrics.csv', 'docs/audit-espace/patch/fichiers/dependencies.csv', 'docs/audit-espace/patch/fichiers/glossary.json', 'data/sources_registry.json'],
+  'donnees': ['docs/audit-espace/patch/fichiers/layers_orbits.csv', 'docs/audit-espace/patch/fichiers/timeline_1957_2026.csv', 'docs/audit-espace/patch/fichiers/economy_metrics.csv', 'docs/audit-espace/patch/fichiers/dependencies.csv', 'docs/audit-espace/patch/fichiers/actors_5countries.csv', 'docs/audit-espace/patch/fichiers/counterspace_matrix.csv', 'docs/audit-espace/patch/fichiers/counterspace_contexte.csv', 'docs/audit-espace/patch/fichiers/glossary.json', 'data/sources_registry.json'],
   'balises': {
    '{{term:id|texte}}': "Premier emploi, dans le chapitre, d'un terme du glossaire ; id = identifiant de glossary.json.",
    '{{note:N}}': "Renvoi à la note marginale N du même chapitre (margin_notes[].id) ; un même numéro peut être appelé plusieurs fois.",

@@ -2,8 +2,8 @@
   "meta": {
     "titre": "Module éditorial Espace : texte des chapitres",
     "langue": "fr",
-    "version": "0.2",
-    "etat": "Six chapitres rédigés ; ton validé sur les chapitres 1 à 3",
+    "version": "0.3",
+    "etat": "Six chapitres rédigés et validés ; chapitre 6 révisé après la passe de sourçage primaire des dépendances (lot 3)",
     "date_coupure_dossier": "2026-12-06",
     "genere_le": "2026-12-07",
     "donnees": [
@@ -11,6 +11,9 @@
       "docs/audit-espace/patch/fichiers/timeline_1957_2026.csv",
       "docs/audit-espace/patch/fichiers/economy_metrics.csv",
       "docs/audit-espace/patch/fichiers/dependencies.csv",
+      "docs/audit-espace/patch/fichiers/actors_5countries.csv",
+      "docs/audit-espace/patch/fichiers/counterspace_matrix.csv",
+      "docs/audit-espace/patch/fichiers/counterspace_contexte.csv",
       "docs/audit-espace/patch/fichiers/glossary.json",
       "data/sources_registry.json"
     ],
@@ -1548,12 +1551,12 @@
           "section_id": "6.1",
           "titre": "Starlink et SpaceX : le maillon devenu passage obligé",
           "paragraphes": [
-            "Au 3 avril 2025, l'Ukraine avait reçu plus de 50 000 terminaux Starlink, dont 29 500 fournis par la Pologne{{note:1}}. Autant d'antennes reliées au réseau d'une seule entreprise, américaine et privée. Le ministère ukrainien ne parle pas de dépendance ; le mot est celui de ce dossier.",
-            "Le mécanisme tient au nombre. Une {{term:constellation|constellation}} en {{term:leo|orbite basse}} ne couvre un territoire que si un satellite passe toujours au-dessus de l'utilisateur. Comme chacun file vite et voit peu de terrain, il en faut une multitude. Au 1er octobre 2025, Starlink en alignait 8 366 sur 13 026 satellites actifs, soit environ 64 %{{note:2}}. Le dossier parle de monopole au sens d'une offre dominée par un seul acteur, non au sens juridique.",
-            "Mettre autant d'engins en orbite suppose de lancer souvent. Là aussi, un nom domine. En 2025, selon le cabinet BryceTech, SpaceX aurait réalisé 165 des 325 tentatives de lancement orbital dans le monde, environ 51 %, et emporté 85 % des satellites mis en orbite{{note:3}}. Celui qui possède la constellation possède aussi la fusée : c'est ce cumul qui fait la singularité du cas.",
+            "Au 3 avril 2025, l'Ukraine avait reçu plus de 50 000 terminaux Starlink, dont 29 500 fournis par la Pologne{{note:1}}. Autant d'antennes reliées au réseau d'une seule entreprise, américaine et privée. Le Pentagone confirme depuis 2023 qu'il achète des services Starlink pour Kiev, afin que le pays dispose de l'infrastructure de communication par satellite dont il a besoin{{note:2}}. Aucune de ces sources officielles n'emploie le mot dépendance ; il est celui de ce dossier.",
+            "Le mécanisme tient au nombre. Une {{term:constellation|constellation}} en {{term:leo|orbite basse}} ne couvre un territoire que si un satellite passe toujours au-dessus de l'utilisateur. Comme chacun file vite et voit peu de terrain, il en faut une multitude. Au 1er octobre 2025, Starlink en alignait 8 366 sur 13 026 satellites actifs, soit environ 64 %{{note:3}}. Le dossier parle de monopole au sens d'une offre dominée par un seul acteur, non au sens juridique.",
+            "Mettre autant d'engins en orbite suppose de lancer souvent. Là aussi, un nom domine. En 2025, le cabinet BryceTech recense 325 lancements orbitaux dans le monde. SpaceX en aurait réalisé 165, environ 51 %, et emporté 85 % des satellites mis en orbite{{note:4}}. Celui qui possède la constellation possède aussi la fusée : c'est ce cumul qui fait la singularité du cas.",
             "{{fig:6.1}}",
-            "La carte recense dix maillons de ce genre et les range en quatre types de verrou{{note:4}}. Le monopole : un acteur domine l'offre. Le goulet d'étranglement : beaucoup de clients doivent passer par le même point étroit, qu'il s'agisse d'une fusée, d'un composant ou d'un métal. Le découplage : une dépendance ancienne a été rompue, par choix ou par force. L'interdépendance : on s'appuie sur un partenaire tout en bâtissant son propre système.",
-            "Chaque verrou est relié à sa parade, quand il en existe une. Face à Starlink, l'Union européenne a la sienne : IRIS², un programme de connectivité sécurisée créé par règlement en 2023. La concession, signée le 16 décembre 2024 avec le consortium SpaceRISE pour douze ans, prévoit environ 290 satellites et des services en 2030{{note:5}}.",
+            "La carte recense dix maillons de ce genre et les range en quatre types de verrou{{note:5}}. Le monopole : un acteur domine l'offre. Le goulet d'étranglement : beaucoup de clients doivent passer par le même point étroit, qu'il s'agisse d'une fusée, d'un composant ou d'un métal. Le découplage : une dépendance ancienne a été rompue, par choix ou par force. L'interdépendance : on s'appuie sur un partenaire tout en bâtissant son propre système.",
+            "Chaque verrou est relié à sa parade, quand il en existe une. Face à Starlink, l'Union européenne a la sienne : IRIS², un programme de connectivité sécurisée créé par règlement en 2023 pour éviter une dépendance excessive envers des solutions extérieures à l'Union. La concession, signée le 16 décembre 2024 avec le consortium SpaceRISE pour douze ans, prévoit 290 satellites et des services en 2030{{note:6}}.",
             "La date dit l'essentiel. D'un côté, un réseau en service ; de l'autre, un contrat signé. D'ici 2030, la parade reste un projet."
           ]
         },
@@ -1561,12 +1564,12 @@
           "section_id": "6.2",
           "titre": "Deux ruptures avec la Russie, un trou d'air européen",
           "paragraphes": [
-            "Le 3 mars 2022, une semaine après l'invasion de l'Ukraine, l'agence russe Roscosmos annonce qu'elle cesse d'entretenir les 24 moteurs RD-180 encore présents aux États-Unis{{note:6}}. Ces moteurs russes équipent l'Atlas V, une fusée américaine.",
-            "Washington avait pris les devants. Dès le 19 décembre 2014, une loi de défense interdisait tout nouveau contrat de lancement de sécurité nationale fondé sur des moteurs russes{{note:7}}. Restait à construire le remplaçant. La fusée Vulcan, propulsée par deux moteurs américains BE-4, a été certifiée le 26 mars 2025 pour le programme {{term:nssl|NSSL}}, celui des lancements de sécurité nationale{{note:8}}. Entre la loi et la certification, plus de dix ans : un découplage se vote en un jour et s'exécute en une décennie.",
-            "L'Europe a connu une rupture comparable, en quelques semaines. Depuis la Guyane, elle employait la fusée russe Soyouz comme lanceur moyen. Le 28 février 2022, l'ESA prend acte du retrait des personnels russes de Kourou. Le 17 mars, elle suspend toutes les missions prévues sur Soyouz{{note:9}}.",
-            "Parmi elles figurent des satellites Galileo, le système européen de navigation. Deux d'entre eux partiront le 28 avril 2024 sur une Falcon 9 de SpaceX{{note:10}}.",
-            "Le calendrier européen est alors creux. Ariane 5 a volé pour la dernière fois le 5 juillet 2023. Ariane 6 ne décolle que le 9 juillet 2024, et la petite Vega-C ne revole que le 5 décembre 2024{{note:11}}. Pendant un an, l'Europe n'a plus de lanceur lourd. Le dossier range l'épisode parmi les goulets d'étranglement : faute de fusée européenne disponible, le passage se resserre vers un fournisseur américain.",
-            "La parade a fini par arriver. L'ESA présente Ariane 6 comme le retour d'un accès indépendant de l'Europe à l'espace, et les premiers satellites Galileo confiés à cette fusée sont partis le 17 décembre 2025{{note:12}}.",
+            "Le 3 mars 2022, une semaine après l'invasion de l'Ukraine, le patron de l'agence russe Roscosmos annonce qu'elle cesse d'entretenir les 24 moteurs RD-180 encore présents aux États-Unis{{note:7}}. Ces moteurs russes équipent l'Atlas V, une fusée américaine.",
+            "Washington avait pris les devants. Dès le 19 décembre 2014, une loi de défense interdisait, sauf dérogation, tout nouveau contrat de lancement militaire reposant sur des moteurs russes{{note:8}}. Restait à construire le remplaçant. La fusée Vulcan, propulsée par deux moteurs américains BE-4, n'a été certifiée qu'en mars 2025 pour le programme {{term:nssl|NSSL}}, celui des lancements de sécurité nationale{{note:9}}. Entre la loi et la certification, plus de dix ans : un découplage se vote en un jour et s'exécute en une décennie.",
+            "L'Europe a connu une rupture comparable, en quelques semaines. Depuis la Guyane, elle employait la fusée russe Soyouz comme lanceur moyen. Le 28 février 2022, l'ESA prend acte du retrait des personnels russes de Kourou. Le 17 mars, elle suspend toutes les missions prévues sur Soyouz, dont deux lancements de Galileo, le système européen de navigation{{note:10}}.",
+            "La suite est écrite noir sur blanc par le Conseil de l'Union européenne : l'annulation de deux lancements Soyouz et le retard annoncé d'Ariane 6 obligent à trouver d'urgence des alternatives{{note:11}}. Il faut un accord de sécurité avec Washington pour lancer depuis le sol américain. Deux satellites Galileo partent le 28 avril 2024 sur une Falcon 9 de SpaceX{{note:12}}.",
+            "Le calendrier européen est alors creux. Ariane 5 a volé pour la dernière fois le 5 juillet 2023. Ariane 6 ne décolle que le 9 juillet 2024, et la petite Vega-C ne revole que le 5 décembre 2024{{note:13}}. Pendant un an, l'Europe n'a plus de lanceur lourd. Le dossier range l'épisode parmi les goulets d'étranglement : faute de fusée européenne disponible, le passage se resserre vers un fournisseur américain.",
+            "La parade a fini par arriver. L'ESA présente Ariane 6 comme le retour d'un accès indépendant de l'Europe à l'espace, et les premiers satellites Galileo confiés à cette fusée sont partis le 17 décembre 2025{{note:14}}.",
             "Les deux histoires se ressemblent. Un fournisseur russe ne se remplace pas par un changement de contrat. Il se remplace par un moteur ou par une fusée, c'est-à-dire par des années de développement, pendant lesquelles il faut bien voler avec ce qui existe."
           ]
         },
@@ -1574,12 +1577,12 @@
           "section_id": "6.3",
           "titre": "Les goulets discrets : un métal, une puce, une fréquence",
           "paragraphes": [
-            "Depuis le 1er août 2023, il faut une licence du ministère chinois du Commerce pour exporter du gallium ou du germanium{{note:13}}. Le germanium intéresse directement les satellites : il sert de support aux cellules solaires spatiales, dont les couches actives sont déposées sur lui{{note:14}}.",
-            "Le 3 décembre 2024, Pékin est allé plus loin en refusant, par principe, ces exportations vers les États-Unis. La mesure est suspendue jusqu'au 27 janvier 2027{{note:15}}. Suspendue, non abrogée : la décision reste entre les mêmes mains. La parade explorée en Europe est modeste et concrète. Un procédé soutenu par l'ESA récupère environ 80 % du germanium perdu lors du rodage des plaquettes{{note:14}}.",
-            "Deuxième goulet : l'électronique. Un satellite emploie des composants durcis, qualifiés pour survivre en orbite. Une part d'entre eux n'est pas européenne et relève de la réglementation américaine ITAR, qui encadre l'exportation des matériels sensibles{{note:16}}. L'industriel qui les intègre accepte, avec la puce, les règles qui l'accompagnent.",
-            "L'ESA vise l'autonomie sur ce terrain depuis 2004, en finançant des composants de remplacement. Une liste d'actions commune à la Commission, à l'ESA et à l'Agence européenne de défense couvre encore la période 2024-2026{{note:17}}. Vingt ans plus tard, le sujet est toujours à l'ordre du jour.",
-            "Troisième goulet, le plus abstrait : les fréquences. Un satellite qui ne peut émettre sans brouiller ses voisins ne sert à rien, et le spectre radio ne s'étend pas. L'{{term:uit|Union internationale des télécommunications}} en attribue une partie selon la règle du premier arrivé, premier servi{{note:18}}. Déposer tôt, c'est réserver.",
-            "Pour écarter les réservations de papier, la {{term:resolution-35|Résolution 35}} impose depuis 2019 des jalons aux constellations non géostationnaires : 10 % des satellites déployés en deux ans, 50 % en cinq ans, la totalité en sept{{note:19}}. La règle écarte les projets fantômes. Elle avantage aussi, mécaniquement, ceux qui lancent vite et beaucoup.",
+            "Depuis le 1er août 2023, il faut une licence du ministère chinois du Commerce pour exporter du gallium ou du germanium{{note:15}}. Le germanium intéresse directement les satellites : il sert de support aux cellules solaires spatiales, dont les couches actives sont déposées sur lui{{note:16}}.",
+            "Le 3 décembre 2024, Pékin est allé plus loin en refusant, par principe, ces exportations vers les États-Unis. La mesure est suspendue jusqu'au 27 janvier 2027{{note:17}}. Suspendue, non abrogée : la décision reste entre les mêmes mains. La parade explorée en Europe est modeste et concrète. Un procédé soutenu par l'ESA récupère 80 % du germanium perdu lors de l'amincissement des plaquettes{{note:16}}.",
+            "Deuxième goulet : l'électronique. Un satellite emploie des composants durcis, qualifiés pour survivre en orbite. Une part d'entre eux n'est pas européenne et tombe souvent sous des restrictions d'exportation, au premier rang desquelles la réglementation américaine ITAR{{note:18}}. L'industriel qui les intègre accepte, avec la puce, les règles qui l'accompagnent.",
+            "L'ESA vise l'autonomie sur ce terrain depuis 2004, en finançant des composants de remplacement. En juillet 2024, la Commission, l'ESA et l'Agence européenne de défense ont encore arrêté des listes d'actions pour 2024-2026{{note:19}}. Vingt ans plus tard, le sujet est toujours à l'ordre du jour.",
+            "Troisième goulet, le plus abstrait : les fréquences. Un satellite qui ne peut émettre sans brouiller ses voisins ne sert à rien, et le spectre radio ne s'étend pas. L'{{term:uit|Union internationale des télécommunications}} en attribue une partie selon la règle du premier arrivé, premier servi{{note:20}}. Déposer tôt, c'est réserver.",
+            "Pour écarter les réservations de papier, la {{term:resolution-35|Résolution 35}} impose depuis 2019 des jalons aux constellations non géostationnaires. Une fois passée l'échéance de mise en service, 10 % des satellites doivent être déployés en deux ans, 50 % en cinq ans, la totalité en sept{{note:21}}. La règle écarte les projets fantômes. Elle avantage aussi, mécaniquement, ceux qui lancent vite et beaucoup.",
             "Aucun de ces trois goulets ne se voit sur la photo d'un décollage. Tous trois décident pourtant de ce qui peut voler."
           ]
         },
@@ -1587,11 +1590,11 @@
           "section_id": "6.4",
           "titre": "S'appuyer sur l'allié, bâtir son double",
           "paragraphes": [
-            "En 2017, l'ESA écrit que, pour localiser les débris en orbite, les Européens doivent le plus souvent se fier aux données des Américains{{note:20}}. La {{term:ssa|surveillance de l'espace}} consiste à tenir le catalogue de ce qui tourne autour de la Terre, afin de prévoir les collisions et de repérer les manœuvres. Qui n'a pas son catalogue pilote avec celui d'un autre.",
-            "Les échanges étaient organisés : un accord de partage de données entre le commandement stratégique américain et l'ESA date du 30 octobre 2014{{note:21}}. L'Europe a depuis monté son propre dispositif. Le partenariat EU SST, signé par quinze États membres le 11 novembre 2022, met en commun leurs moyens de surveillance et de suivi. En 2026, la Commission lui attribue un rôle dans la non-dépendance de l'Union{{note:22}}. C'est une revendication, non une mesure : aucune source du dossier ne chiffre la part des données désormais européennes.",
-            "La navigation par satellite, ou {{term:gnss|GNSS}}, obéit à la même logique. Le GPS est un système militaire, opéré par l'{{term:us-space-force|US Space Force}}{{note:23}}. La Commission européenne présente Galileo comme un système sous contrôle civil, conçu pour éviter la dépendance envers un autre continent et utilisé par près de 4 milliards d'appareils{{note:24}}. Son service le plus protégé, le PRS, est chiffré et réservé aux utilisateurs gouvernementaux{{note:25}}.",
-            "Le dossier classe ces deux maillons comme des interdépendances. L'Europe n'a pas rompu avec le système américain ; elle a construit le sien à côté.",
-            "Reste à lire la carte d'un seul regard. Sur dix verrous, six renvoient aux États-Unis, dont trois à une seule entreprise, SpaceX. Deux renvoient à la Russie, et tous deux ont été rompus. Un renvoie à la Chine, un autre aux règles de l'UIT{{note:26}}. Ce décompte décrit le dossier, pas le monde : dix maillons choisis, neuf fois sur dix vus depuis l'Europe, et dont chaque ligne attend encore un second recoupement.",
+            "En 2017, l'ESA écrit que, pour localiser les débris en orbite, les Européens doivent le plus souvent se fier aux données des Américains{{note:22}}. La {{term:ssa|surveillance de l'espace}} consiste à tenir le catalogue de ce qui tourne autour de la Terre, afin de prévoir les collisions et de repérer les manœuvres. Qui n'a pas son catalogue pilote avec celui d'un autre.",
+            "Les échanges étaient organisés : un accord de partage de données entre le commandement stratégique américain et l'ESA date de la fin octobre 2014{{note:23}}. L'Europe a depuis monté son propre dispositif. Le partenariat EU SST, signé par quinze États membres le 11 novembre 2022, met en réseau leurs moyens de surveillance et de suivi. En 2026, la Commission lui attribue un rôle dans la non-dépendance de l'Union{{note:24}}. C'est une revendication, non une mesure : aucune source du dossier ne chiffre la part des données désormais européennes.",
+            "La navigation par satellite, ou {{term:gnss|GNSS}}, obéit à la même logique. Le GPS est un système militaire, opéré par l'{{term:us-space-force|US Space Force}}{{note:25}}. La Commission européenne présente Galileo comme un système sous contrôle civil, conçu pour éviter la dépendance envers un autre continent et utilisé par près de 4 milliards d'appareils{{note:26}}. Son service le plus protégé, le PRS, est chiffré et réservé aux utilisateurs gouvernementaux{{note:27}}.",
+            "Le dossier classe ces deux maillons comme des interdépendances. L'Europe n'a pas rompu avec le système américain ; elle a construit le sien à côté, et un accord signé le 26 juin 2004 organise la coopération entre GPS et Galileo{{note:28}}.",
+            "Reste à lire la carte d'un seul regard. Sur dix verrous, six renvoient aux États-Unis, dont trois à une seule entreprise, SpaceX. Deux renvoient à la Russie, et tous deux ont été rompus. Un renvoie à la Chine, un autre aux règles de l'UIT{{note:29}}. Ce décompte décrit le dossier, pas le monde : dix maillons choisis, neuf fois sur dix vus depuis l'Europe. Huit reposent sur des sources primaires relues ; les deux qui chiffrent la domination de SpaceX s'appuient encore sur des relais.",
             "Les délais, eux, ne dépendent pas du point de vue. Plus de dix ans pour remplacer un moteur russe, près de quatre pour relancer Galileo sur une fusée européenne : c'est en années que se mesure une dépendance."
           ]
         }
@@ -1600,213 +1603,242 @@
         {
           "id": 1,
           "titre_court": "Terminaux Starlink en Ukraine",
-          "texte": "Ministère ukrainien de la Transformation numérique, 3 avril 2025 : plus de 50 000 terminaux reçus, dont 29 500 fournis par la Pologne. La page n'emploie pas le mot « dépendance » : qualification du dossier. Ligne DEP-02, à vérifier.",
+          "texte": "Ministère ukrainien de la Transformation numérique, 3 avril 2025 : plus de 50 000 terminaux reçus, dont 29 500 fournis par la Pologne, au service des militaires, des énergéticiens, des médecins et des secours. Page relue par l'audit.",
           "source_ids": [
             "UA-MINTSYFRA-STARLINK-2025"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
           "id": 2,
+          "titre_court": "Starlink, vu de Washington",
+          "texte": "Point de presse du Pentagone du 21 septembre 2023 : le département contracte avec Starlink pour des services au profit de l'Ukraine, sans en publier le montant. Dès le 14 octobre 2022, il disait mesurer la fragilité de ces liaisons. Le 29 août 2025, une vente possible de 150 M USD est notifiée au Congrès pour prolonger les services des terminaux ukrainiens. Un rapport du CRS (17 mai 2024) relève l'emploi de stations Starlink lors des coupures du réseau électrique.",
+          "source_ids": [
+            "DOD-BRIEFING-2023-09-21",
+            "DOD-BRIEFING-2022-10-14",
+            "DSCA-UKRAINE-SATCOM-2025",
+            "CRS-R48067"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 3,
           "titre_court": "Part de Starlink",
-          "texte": "Baromètre Look Up Space au 1er octobre 2025 : 8 366 satellites Starlink sur 13 026 actifs. Série distincte de celle de Jonathan McDowell (12 910 à la même date) : ne pas les mélanger. La part de Starlink varie de 48 à 70 % selon la date et le périmètre. À vérifier.",
+          "texte": "Baromètre Look Up Space au 1er octobre 2025 : 8 366 satellites Starlink sur 13 026 actifs. Le chiffre n'est connu que par un relais du communiqué : à vérifier. Série distincte de celle de Jonathan McDowell (12 910 à la même date) : ne pas les mélanger. La part de Starlink varie de 48 à 70 % selon la date et le périmètre.",
           "source_ids": [
             "LOOKUP-BAROMETRE-2025"
           ],
           "statut": "to_verify"
         },
         {
-          "id": 3,
+          "id": 4,
           "titre_court": "Cadence de lancement",
-          "texte": "Chiffres du rapport BryceTech « Orbital Launches 2025 », connus par un relais (Viasat, 10 avril 2026) ; le rapport d'origine n'a pas été ouvert et aucune source institutionnelle ne donne cette part, d'où le conditionnel. Ligne DEP-01, à vérifier.",
+          "texte": "Le total de 325 lancements figure sur la page de BryceTech. Les chiffres de SpaceX (165 lancements, 85 % des satellites) ne sont connus que par un relais du même rapport (Via Satellite, 10 avril 2026), d'où le conditionnel : à vérifier.",
           "source_ids": [
+            "BRYCE-YIR-2025",
             "VIASAT-BRYCE-LAUNCH-2026"
           ],
           "statut": "to_verify"
         },
         {
-          "id": 4,
+          "id": 5,
           "titre_court": "Quatre types de verrou",
           "texte": "Colonne type_verrou de dependencies.csv (10 lignes) : goulet d'étranglement (5), découplage (2), interdépendance (2), monopole (1). Les définitions sont celles du dossier, non celles des sources.",
           "source_ids": [],
           "statut": "editorial"
         },
         {
-          "id": 5,
+          "id": 6,
           "titre_court": "IRIS²",
-          "texte": "Règlement (UE) 2023/588, connu par son résumé officiel (2,4 Md EUR ; le texte publié n'a pas été ouvert). Concession de 12 ans signée le 16 décembre 2024 avec SpaceRISE (SES, Eutelsat, Hispasat). Un communiqué de 2026 évoquant 348 satellites n'a pas été ouvert. À vérifier.",
+          "texte": "Règlement (UE) 2023/588 du 15 mars 2023 : parmi ses objectifs, éviter une dépendance excessive envers des solutions non européennes ; enveloppe de 1,65 Md EUR pour 2023-2027 (article 13). Concession de 12 ans signée le 16 décembre 2024 avec SpaceRISE (SES, Eutelsat, Hispasat). Un communiqué de 2026 évoquant 348 satellites n'a pas été ouvert.",
           "source_ids": [
-            "EP-OEIL-2023-588",
+            "EU-REG-2023-588",
             "CE-IRIS-CONCESSION-2024"
           ],
-          "statut": "to_verify"
-        },
-        {
-          "id": 6,
-          "titre_court": "Moteurs RD-180",
-          "texte": "Dépêche Interfax du 3 mars 2022 ; aucune source primaire de Roscosmos n'a été trouvée. Ligne DEP-04, à vérifier.",
-          "source_ids": [
-            "INTERFAX-RD180-2022"
-          ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
           "id": 7,
-          "titre_court": "Section 1608",
-          "texte": "Loi de défense pour 2015 (Pub. L. 113-291, 19 décembre 2014), section 1608, codifiée à 22 U.S.C. 9532. Seuls le titre de la section et la date ont été lus ; les amendements ultérieurs (date butoir, plafond de moteurs) ne sont pas vérifiés. À vérifier.",
+          "titre_court": "Moteurs RD-180",
+          "texte": "Congressional Research Service (IF11531) : en mars 2022, la Russie annonce l'arrêt des livraisons et de l'entretien des 24 RD-180 restant aux États-Unis ; le RD-180 est le moteur de l'Atlas V. Le jour, le 3 mars, vient d'une dépêche Interfax citant Dmitri Rogozine.",
           "source_ids": [
-            "US-PL113-291-SEC1608",
-            "US-22USC9532"
+            "CRS-IF11531",
+            "INTERFAX-RD180-2022"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
           "id": 8,
-          "titre_court": "Certification de Vulcan",
-          "texte": "Communiqué de United Launch Alliance, 26 mars 2025, qui y voit la fin de la dépendance au RD-180. La page de l'US Space Force n'a pas pu être ouverte. À vérifier.",
+          "titre_court": "Section 1608",
+          "texte": "Loi de défense pour 2015 (Pub. L. 113-291, 19 décembre 2014), section 1608 : interdiction d'attribuer ou de renouveler un contrat du programme EELV, devenu NSSL, reposant sur des moteurs conçus ou fabriqués en Russie, sauf dérogation et exceptions. Les amendements de 2015 et 2016 n'ont pas été lus.",
           "source_ids": [
-            "ULA-VULCAN-NSSL-2025"
+            "US-PL113-291-SEC1608",
+            "CRS-IF11531"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
           "id": 9,
+          "titre_court": "Certification de Vulcan",
+          "texte": "Communiqué de United Launch Alliance du 26 mars 2025, qui y voit la fin de la dépendance américaine au RD-180 ; article de l'US Space Force du 27 mars 2025 : United Launch Alliance devient l'un des deux fournisseurs certifiés.",
+          "source_ids": [
+            "ULA-VULCAN-NSSL-2025",
+            "USSF-VULCAN-CERT-2025"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 10,
           "titre_court": "Soyouz à Kourou",
-          "texte": "Communiqués de l'ESA des 28 février et 17 mars 2022. Le premier prend acte de la décision de Roscosmos sans la dater. Ligne DEP-03, à vérifier.",
+          "texte": "Communiqués de l'ESA n° 6-2022 (28 février) et n° 9-2022 (17 mars 2022). Le second cite quatre missions institutionnelles suspendues : Galileo M10, Galileo M11, Euclid et EarthCARE. Le premier ne date pas la décision de Roscosmos.",
           "source_ids": [
             "ESA-RUSSIE-2022",
             "ESA-EXOMARS-SUSPENDED-2022"
           ],
-          "statut": "to_verify"
-        },
-        {
-          "id": 10,
-          "titre_court": "Galileo sur Falcon 9",
-          "texte": "ESA, 29 avril 2024 : satellites Galileo 29 et 30 lancés le 28 avril 2024. Le communiqué ne motive pas le choix du lanceur ; le rapprochement avec la suspension de Soyouz et le calendrier d'Ariane est celui du dossier. À vérifier.",
-          "source_ids": [
-            "ESA-GALILEO-L12-2024"
-          ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
           "id": 11,
-          "titre_court": "Calendrier des lanceurs européens",
-          "texte": "Communiqués de l'ESA : dernier vol d'Ariane 5 le 5 juillet 2023 (22 h 00 UTC), vol inaugural d'Ariane 6 le 9 juillet 2024, vol de Vega-C le 5 décembre 2024. Ce dernier communiqué ne parle pas explicitement de retour en vol. Ligne DEP-09, à vérifier.",
+          "titre_court": "Pourquoi un lancement américain",
+          "texte": "Décision (UE) 2024/1213 du Conseil, 19 mars 2024, considérant 1 : annulation de deux lancements Soyouz en avril et septembre 2022 et retard annoncé d'Ariane 6. L'accord de sécurité avec les États-Unis est publié au Journal officiel du 3 mai 2024. Selon le résumé du Parlement européen, la Commission a conclu que seuls des lanceurs américains étaient compatibles avec les satellites.",
           "source_ids": [
-            "ESA-ARIANE5-LAST-2023",
-            "ESA-ARIANE6-VA262-2024",
-            "ESA-VEGAC-RTF-2024"
+            "EU-DEC-2024-1213",
+            "EU-US-GALILEO-LAUNCH-2024",
+            "EP-OEIL-GALILEO-US-2023"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
           "id": 12,
+          "titre_court": "Galileo sur Falcon 9",
+          "texte": "ESA, 29 avril 2024 : satellites Galileo lancés le 28 avril 2024 par une Falcon 9 de SpaceX, portant la constellation à 30 satellites en orbite. Ni la décision du Conseil ni l'accord ne nomment le lanceur.",
+          "source_ids": [
+            "ESA-GALILEO-L12-2024"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 13,
+          "titre_court": "Calendrier des lanceurs européens",
+          "texte": "ESA : dernier vol d'Ariane 5 le 5 juillet 2023 (22 h 00 UTC), vol inaugural d'Ariane 6 le 9 juillet 2024, retour en vol de Vega-C le 5 décembre 2024, après l'échec de son premier vol commercial en décembre 2022.",
+          "source_ids": [
+            "ESA-ARIANE5-LAST-2023",
+            "ESA-ARIANE6-VA262-2024",
+            "ESA-VEGAC-RTF-2024",
+            "ESA-VEGAC-VV25-2024"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 14,
           "titre_court": "Retour à un lanceur européen",
-          "texte": "Point de l'ESA du 31 juillet 2024 (accès indépendant rétabli ; anomalie de l'étage supérieur lors du vol inaugural) et communiqué du 17 décembre 2025 (satellites Galileo 33 et 34). À vérifier.",
+          "texte": "Point de l'ESA du 31 juillet 2024 (accès indépendant rétabli ; comportement d'un équipement de l'étage supérieur à l'étude après le vol inaugural) et article du 17 décembre 2025 (satellites Galileo 33 et 34, premier lancement de Galileo sur Ariane 6).",
           "source_ids": [
             "ESA-ARIANE6-UPDATE-2024",
             "ESA-GALILEO-ARIANE6-2025"
           ],
-          "statut": "to_verify"
-        },
-        {
-          "id": 13,
-          "titre_court": "Licences chinoises",
-          "texte": "Annonce n° 23/2023 du ministère chinois du Commerce (3 juillet 2023), en vigueur au 1er août 2023. Abrogée au 1er décembre 2024 et reprise dans la liste des biens à double usage : le régime de licence demeure. Ligne DEP-06, à vérifier.",
-          "source_ids": [
-            "MOFCOM-GA-GE-2023"
-          ],
-          "statut": "to_verify"
-        },
-        {
-          "id": 14,
-          "titre_court": "Germanium et cellules solaires",
-          "texte": "ESA, 14 mai 2022 : le germanium, matière première critique, sert de substrat de croissance aux cellules solaires spatiales ; environ 80 % du germanium perdu au rodage est récupéré. Aucune source primaire n'a été trouvée sur l'usage spatial du gallium. À vérifier.",
-          "source_ids": [
-            "ESA-GERMANIUM-2022"
-          ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
           "id": 15,
+          "titre_court": "Licences chinoises",
+          "texte": "Annonce n° 23 de 2023 du ministère chinois du Commerce et des douanes (3 juillet 2023) : les produits listés du gallium et du germanium ne peuvent être exportés sans licence. Texte chinois relu par l'audit. Sa reprise dans la liste des biens à double usage, fin 2024, n'a pas été relue.",
+          "source_ids": [
+            "MOFCOM-GA-GE-2023"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 16,
+          "titre_court": "Germanium et cellules solaires",
+          "texte": "ESA, 14 mai 2022 : le germanium, matière première critique, sert de substrat de croissance à certaines cellules solaires ; avec Azur Space, 80 % du germanium perdu à l'amincissement est récupéré. Aucune source primaire n'a été trouvée sur l'usage spatial du gallium.",
+          "source_ids": [
+            "ESA-GERMANIUM-2022"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 17,
           "titre_court": "Refus de principe",
-          "texte": "Annonce n° 46/2024 du 3 décembre 2024 ; suspension de son paragraphe 2 jusqu'au 27 novembre 2026, prolongée le 24 novembre 2026 jusqu'au 27 janvier 2027. À vérifier.",
+          "texte": "Annonce n° 46 de 2024 (3 décembre 2024), paragraphe 2 ; suspension jusqu'au 27 novembre 2026 (annonce n° 72 de 2025), prolongée jusqu'au 27 janvier 2027 (annonce n° 59 de 2026, publiée le 24 novembre 2026). Textes chinois relus par l'audit.",
           "source_ids": [
             "MOFCOM-US-DUALUSE-2024",
             "MOFCOM-SUSP-2025",
             "MOFCOM-SUSP-2026"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
-          "id": 16,
+          "id": 18,
           "titre_court": "Composants sous ITAR",
-          "texte": "ESA, 5 avril 2011 : composants soumis aux International Traffic in Arms Regulations. Aucune source récente de l'ESA ne chiffre la dépendance actuelle. Ligne DEP-05, à vérifier.",
+          "texte": "ESA, 5 avril 2011 : les composants étrangers sont souvent soumis à des restrictions d'exportation, notamment aux International Traffic in Arms Regulations ; cette dépendance limite l'accès européen aux technologies de pointe. Aucune source récente de l'ESA ne chiffre la dépendance actuelle.",
           "source_ids": [
             "ESA-ECI-2011"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
-          "id": 17,
+          "id": 19,
           "titre_court": "Initiative européenne",
-          "texte": "European Components Initiative : objectif d'autonomie formulé par l'ESA le 26 novembre 2004 ; 20 M EUR approuvés pour 2011-2012. Liste d'actions 2024-2026 de la task force Commission, ESA et Agence européenne de défense (page non datée). À vérifier.",
+          "texte": "European Components Initiative : objectif d'autonomie formulé par l'ESA le 26 novembre 2004 ; 20 M EUR approuvés pour 2011-2012. Commission européenne : groupe de travail commun avec l'ESA et l'Agence européenne de défense créé en 2008, deux listes d'actions 2024-2026 finalisées en juillet 2024 (page non datée).",
           "source_ids": [
             "ESA-ECI-2004",
             "ESA-ECI-2011",
             "CE-NONDEPENDANCE"
           ],
-          "statut": "to_verify"
-        },
-        {
-          "id": 18,
-          "titre_court": "Premier arrivé, premier servi",
-          "texte": "UIT, 18 octobre 2023 : une partie du spectre est coordonnée selon ce principe ; des plans garantissent un accès équitable pour le reste. La CMR-23 a révisé la Résolution 35. Ligne DEP-07, à vérifier.",
-          "source_ids": [
-            "ITU-SPACEPLANS-2023",
-            "ITU-NGSO-BACKGROUNDER"
-          ],
-          "statut": "to_verify"
-        },
-        {
-          "id": 19,
-          "titre_court": "Jalons de déploiement",
-          "texte": "Présentation de l'UIT sur la Résolution 35 (CMR-19) : 10 %, 50 % et 100 % des satellites à 2, 5 et 7 ans. Le texte de la résolution n'a pas été consulté. L'avantage aux opérateurs qui lancent vite est une lecture du dossier.",
-          "source_ids": [
-            "ITU-RES35"
-          ],
           "statut": "verified"
         },
         {
           "id": 20,
-          "titre_court": "Données américaines",
-          "texte": "ESA (page en allemand), 20 décembre 2017 : seule source de l'agence explicite sur ce point ; l'état actuel n'est pas chiffré. Ligne DEP-08, à vérifier.",
+          "titre_court": "Premier arrivé, premier servi",
+          "texte": "UIT, 18 octobre 2023 : une partie du spectre est attribuée selon ce principe ; le reste est réservé, avec un souci d'accès équitable pour les pays en développement. La CMR-23 a révisé la Résolution 35.",
           "source_ids": [
-            "ESA-SST-KATALOG-2017"
+            "ITU-SPACEPLANS-2023",
+            "ITU-NGSO-BACKGROUNDER"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
           "id": 21,
-          "titre_court": "Accord de 2014",
-          "texte": "Accord USSTRATCOM-ESA signé le 30 octobre 2014, connu par un relais ; la page primaire du commandement américain n'a pas pu être ouverte. À vérifier.",
+          "titre_court": "Jalons de déploiement",
+          "texte": "UIT : 10 %, 50 % et 100 % de la constellation dans les 2, 5 et 7 ans qui suivent la fin du délai réglementaire de mise en service (CMR-19). Le texte même de la résolution n'a pas été consulté. L'avantage aux opérateurs qui lancent vite est une lecture du dossier.",
           "source_ids": [
-            "AFM-STRATCOM-ESA-2014"
+            "ITU-RES35",
+            "ITU-NGSO-MILESTONES-2020"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
           "id": 22,
+          "titre_court": "Données américaines",
+          "texte": "ESA (page en allemand), 20 décembre 2017 : seule source de l'agence explicite sur ce point ; l'état actuel n'est pas chiffré.",
+          "source_ids": [
+            "ESA-SST-KATALOG-2017"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 23,
+          "titre_court": "Accord de 2014",
+          "texte": "Communiqué de l'US Strategic Command, daté du 31 octobre 2014 : accord signé au bureau de l'ESA à Washington. Un relais de presse date la signature du 30 octobre : écart d'un jour non tranché, d'où « fin octobre ».",
+          "source_ids": [
+            "USSTRATCOM-ESA-2014",
+            "AFM-STRATCOM-ESA-2014"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 24,
           "titre_court": "EU SST",
-          "texte": "Commission européenne : partenariat signé le 11 novembre 2022 par 15 États membres ; page du 1er juillet 2026 (19 États membres, plus de 690 satellites protégés, chiffres variables selon les pages). À vérifier.",
+          "texte": "Commission européenne : partenariat signé le 11 novembre 2022 par 15 États membres, qui ont mis en réseau leurs moyens nationaux ; page du 1er juillet 2026 : 19 États membres, plus de 690 satellites protégés des collisions.",
           "source_ids": [
             "CE-EUSST-PARTNERSHIP-2022",
             "CE-EUSST-10ANS-2026"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
-          "id": 23,
+          "id": 25,
           "titre_court": "GPS",
           "texte": "Présentation au comité civil du GPS (CGSIC), 13 avril 2026 : système opéré par l'US Space Force.",
           "source_ids": [
@@ -1815,36 +1847,46 @@
           "statut": "verified"
         },
         {
-          "id": 24,
+          "id": 26,
           "titre_court": "Galileo",
-          "texte": "Commission européenne, 6 mars 2025. La page ne nomme pas le GPS : le rapprochement est celui du dossier. Ligne DEP-10, à vérifier.",
+          "texte": "Commission européenne, 6 mars 2025. La page cite le GPS américain parmi les trois autres systèmes mondiaux, sans dire de quel continent l'Europe entend ne pas dépendre : le rapprochement reste celui du dossier.",
           "source_ids": [
             "CE-GALILEO-INTRO-2025",
             "EUSPA-GALILEO"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
-          "id": 25,
+          "id": 27,
           "titre_court": "Service public réglementé",
-          "texte": "Agence de l'Union européenne pour le programme spatial, foire aux questions sur le PRS : service chiffré, réservé aux utilisateurs gouvernementaux. La décision n° 1104/2011/UE n'a pas été vérifiée. À vérifier.",
+          "texte": "Agence de l'Union européenne pour le programme spatial, foire aux questions sur le PRS : service chiffré, réservé aux utilisateurs autorisés par les gouvernements. La décision n° 1104/2011/UE n'a pas été relue.",
           "source_ids": [
             "EUSPA-PRS-FAQ"
           ],
-          "statut": "to_verify"
+          "statut": "verified"
         },
         {
-          "id": 26,
+          "id": 28,
+          "titre_court": "Accord GPS-Galileo",
+          "texte": "Accord signé le 26 juin 2004 entre les États-Unis, la Commission européenne et les États membres (page du département américain du Commerce) ; entré en vigueur le 12 décembre 2011, selon la décision (UE) 2024/1213 du Conseil.",
+          "source_ids": [
+            "DOC-GPS-GALILEO-2004",
+            "EU-DEC-2024-1213"
+          ],
+          "statut": "verified"
+        },
+        {
+          "id": 29,
           "titre_court": "Décompte des verrous",
-          "texte": "Calcul sur dependencies.csv : acteur dominant américain pour DEP-01, 02, 05, 08, 09 et 10 (SpaceX pour DEP-01, 02 et 09) ; russe pour DEP-03 et 04 ; chinois pour DEP-06 ; premiers déposants à l'UIT pour DEP-07. L'Europe figure parmi les exposés dans neuf lignes. Les dix lignes ont le statut to_verify. Sélection éditoriale, non mesure du marché.",
+          "texte": "Calcul sur dependencies.csv : acteur dominant américain pour DEP-01, 02, 05, 08, 09 et 10 (SpaceX pour DEP-01, 02 et 09) ; russe pour DEP-03 et 04 ; chinois pour DEP-06 ; premiers déposants à l'UIT pour DEP-07. L'Europe figure parmi les exposés dans neuf lignes. Huit lignes ont le statut verified ; DEP-01 et DEP-02 restent to_verify. Sélection éditoriale, non mesure du marché.",
           "source_ids": [],
           "statut": "editorial"
         }
       ],
       "a_retenir": [
-        "Sur les dix verrous recensés, six renvoient aux États-Unis, dont trois à SpaceX. Aucune des dix lignes n'est encore pleinement recoupée{{note:26}}.",
-        "Au 1er octobre 2025, Starlink comptait 8 366 des 13 026 satellites actifs, environ 64 %{{note:2}}. La réponse européenne, IRIS², vise des services en 2030{{note:5}}.",
-        "Remplacer un fournisseur prend des années : plus de dix ans séparent la loi américaine contre les moteurs russes (2014) de la certification de Vulcan (2025){{note:8}}."
+        "Sur les dix verrous recensés, six renvoient aux États-Unis, dont trois à SpaceX{{note:29}}.",
+        "Au 1er octobre 2025, Starlink comptait 8 366 des 13 026 satellites actifs, environ 64 %, selon un baromètre connu par un relais{{note:3}}. La réponse européenne, IRIS², vise des services en 2030{{note:6}}.",
+        "Remplacer un fournisseur prend des années : plus de dix ans séparent la loi américaine contre les moteurs russes (2014) de la certification de Vulcan (2025){{note:9}}."
       ]
     }
   ]
