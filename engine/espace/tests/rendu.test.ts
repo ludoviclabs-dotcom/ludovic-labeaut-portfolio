@@ -36,6 +36,17 @@ describe("pages du dossier Espace", () => {
       }
     });
 
+    it(`${url} : balises Open Graph alignées sur le titre et la description`, () => {
+      const meta = (re: RegExp) => (re.exec(html) as RegExpExecArray | null)?.[1];
+      const titre = meta(/<title>([^<]*)<\/title>/);
+      const description = meta(/<meta name="description" content="([^"]*)"/);
+      assert.ok(titre && description);
+      assert.equal(meta(/<meta property="og:title" content="([^"]*)"/), titre);
+      assert.equal(meta(/<meta property="og:description" content="([^"]*)"/), description);
+      assert.equal(meta(/<meta property="og:type" content="([^"]*)"/), "website");
+      assert.equal(meta(/<meta property="og:locale" content="([^"]*)"/), "fr_FR");
+    });
+
     it(`${url} : identifiants uniques`, () => {
       const tous = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
       const vus = new Set<string>();
