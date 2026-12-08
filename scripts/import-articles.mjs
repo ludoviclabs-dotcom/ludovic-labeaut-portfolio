@@ -29,6 +29,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
 import { SITE_URL } from "./site.mjs";
+import { applyCarte } from "./build-carte-ormuz.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "public", "publications");
@@ -1041,6 +1042,8 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(path.dirname(OUT), { recursive: true });
   await rename(STAGING, OUT);
+  // La figure 2 de la note n° 01 est une carte générée (scripts/build-carte-ormuz.mjs), pas le schéma rédigé.
+  if (await applyCarte()) console.log("Figure 2 de la note n° 01 : carte des routes d'export appliquée.");
 
   for (const n of notes) console.log(`  ${n.num}  ${n.block.padEnd(13)} /publications/${n.slug}`);
   console.log(`\n${notes.length} note(s) publiée(s) depuis ${SOURCE}`);

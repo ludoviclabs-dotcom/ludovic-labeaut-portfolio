@@ -12,7 +12,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/dossiers/robotique-humanoide/dossier.css">
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="/dossiers/robotique-humanoide/dash.js"></script>
@@ -186,35 +186,40 @@ button.rb-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-b
 .rb .rb-oem-c{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:auto}
 .rb-oem-c span{color:var(--color-fg)}
 
-/* Anatomie du coût */
-.rb-anat{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:clamp(16px,4cqi,52px);align-items:center}
-@container rb (max-width:640px){.rb-anat{grid-template-columns:minmax(0,1fr)}.rb-robot{width:min(190px,60%);margin-inline:auto}}
-.rb-robot svg{display:block;width:100%;height:auto;overflow:visible;color:var(--rb-a)}
-.rb-robot .z{cursor:pointer;transition:filter .35s}
-.rb-robot .z > *{fill:var(--zc,var(--cds-chart-muted));fill-opacity:.2;stroke:var(--zc,var(--cds-chart-muted));stroke-opacity:.8;stroke-width:1.3;transform-box:fill-box;transform-origin:center;transition:fill-opacity .35s,stroke-opacity .35s}
-.rb-robot .z:not([data-zone=structure]) > *{fill-opacity:.5}
-.rb-robot .z > .wire{fill:none;stroke-dasharray:2 3}
-.rb-robot.has-on .z > *{fill-opacity:.06;stroke-opacity:.22}
-.rb-robot.has-on .z.on > *{fill-opacity:.9;stroke-opacity:1}
-.rb-robot.has-on .z.on > .wire{fill:none;stroke-width:2}
-.rb-robot .z.on{filter:drop-shadow(0 0 6px var(--zc))}
-.rb-rscan{opacity:0;pointer-events:none}
-.rb-bomrows{display:grid;gap:8px}
-.rb-bomrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:12px minmax(0,1fr) auto;grid-template-areas:"sw t v" "sw bar bar";column-gap:12px;row-gap:8px;padding:12px 14px;border-radius:var(--cds-radius);border:1px solid var(--color-border-line);background:var(--color-bg);cursor:pointer;transition:border-color .25s,background .25s,opacity .25s}
-.rb-bomrow:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-.rb-bomrow-sw{grid-area:sw;border-radius:4px;background:var(--c)}
-.rb-bomrow-t{grid-area:t;min-width:0}
-.rb-bomrow-t b{display:block;font-weight:600;line-height:1.3}
-.rb-bomrow-t small{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.35;margin-top:2px}
-.rb-bomrow-v{grid-area:v;align-self:center;font-family:var(--font-anthropic-serif);font-size:1.4rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rb-bomrow-bar{grid-area:bar;position:relative;height:8px;border-radius:999px;background:var(--cds-chart-grid);overflow:hidden}
-.rb-bomrow-bar i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:var(--c)}
-.rb-bomrow-bar i.rb-ext{opacity:.38;border-radius:0 999px 999px 0}
-.rb-bomrows.has-on .rb-bomrow:not(.on){opacity:.45}
-.rb-bomrow.on{border-color:var(--c);background:var(--color-panel);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 16%,transparent)}
-.rb-bomact{margin-top:var(--cds-gap-md);padding:12px 14px;border-radius:var(--cds-radius);border:1px dashed var(--color-border-line);min-height:76px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.rb-bomact .rb-chips{margin-top:8px}
+/* Anatomie du coût : planche technique filaire */
+.rb-plate-wrap{position:relative;min-width:0}
+.rb-plate{display:block;width:100%;overflow:visible;font-family:var(--font-anthropic-sans)}
+.rb-plate .bp-mono{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.rb-plate .bp-dim{font-size:10.5px;fill:var(--color-fg-muted)}
+.rb-plate .bp-grid line{stroke:rgba(244,241,234,.035);stroke-width:1;shape-rendering:crispEdges}
+.rb-plate .bp-grid line.maj{stroke:rgba(244,241,234,.07)}
+.rb-plate .bp-reg path,.rb-plate .bp-scale path,.rb-plate .bp-rule{stroke:rgba(244,241,234,.45);stroke-width:1;fill:none;shape-rendering:crispEdges}
+.rb-plate .bp-axis{stroke:rgba(244,241,234,.22);stroke-width:calc(1px / var(--k,1));stroke-dasharray:14 4 2 4;fill:none}
+.rb-plate .bp-zone{cursor:pointer}
+.rb-plate .wf{fill:none;stroke:var(--color-fg);stroke-opacity:.62;stroke-width:calc(1px / var(--k,1));transition:stroke .3s,stroke-opacity .3s}
+.rb-plate .wf.hid{stroke-opacity:.38;stroke-dasharray:3 3}
+.rb-plate.has-on .wf{stroke-opacity:.2}
+.rb-plate.has-on .bp-zone.on .wf{stroke:var(--rb-c0,#e2c27d);stroke-opacity:1;stroke-width:calc(1.5px / var(--k,1))}
+.rb-plate .bp-row{cursor:pointer;outline:none}
+.rb-plate .bp-hit{fill:transparent;stroke:none}
+.rb-plate .bp-row:focus-visible .bp-hit{stroke:var(--rb-c0,#e2c27d);stroke-dasharray:2 3}
+.rb-plate .bp-leader{fill:none;stroke:rgba(244,241,234,.4);stroke-width:1}
+.rb-plate .bp-pin{fill:var(--color-panel);stroke:rgba(244,241,234,.7);stroke-width:1}
+.rb-plate .bp-balloon{fill:var(--color-panel);stroke:rgba(244,241,234,.55);stroke-width:1}
+.rb-plate .bp-num{font-size:10.5px;fill:var(--color-fg)}
+.rb-plate .bp-title{font-size:14px;font-weight:500;fill:var(--color-fg)}
+.rb-plate .bp-detail{font-size:12px;fill:var(--color-fg-muted)}
+.rb-plate .bp-val{font-size:15px;fill:var(--color-fg)}
+.rb-plate .bp-ext{stroke:rgba(244,241,234,.45);stroke-width:1;fill:none;shape-rendering:crispEdges}
+.rb-plate .bp-dimline{stroke:rgba(244,241,234,.55);stroke-width:1;fill:none}
+.rb-plate .bp-range{stroke:var(--color-fg);stroke-width:1;fill:none}
+.rb-plate .bp-row *{transition:stroke .25s,fill .25s,opacity .25s}
+.rb-plate.has-on .bp-row:not(.on){opacity:.55}
+.rb-plate .bp-row.on .bp-leader,.rb-plate .bp-row.on .bp-balloon,.rb-plate .bp-row.on .bp-pin,.rb-plate .bp-row.on .bp-range{stroke:var(--rb-c0,#e2c27d)}
+.rb-plate .bp-row.on .bp-num,.rb-plate .bp-row.on .bp-val{fill:var(--rb-c0,#e2c27d)}
+.rb-bomact{margin-top:var(--cds-gap-md);padding-top:12px;border-top:1px solid var(--color-border-line);min-height:64px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .rb-bomact-h{color:var(--color-fg);font-weight:600}
+.rb-bomact-l{margin-top:4px}
 
 /* Goulots */
 .rb-goulot{display:flex;flex-direction:column;gap:10px;overflow:hidden}
@@ -391,8 +396,9 @@ button.rb-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-b
   .rb.rv-on .rv:not(.in) .rb-grow{width:0!important}
   .rb.rv-on .rv:not(.in) .rb-mx-cell i{transform:scale(0)}
   .rb-svg .rb-link-f{animation:rb-flow 1.6s linear infinite}
-  .rb-rscan{animation:rb-rscan 4.8s ease-in-out infinite}
-  .rb-robot .z.on[data-zone=articulations] > *{animation:rb-joint 1.3s ease-in-out infinite}
+  .rb-plate .bp-robot .wf:not(.hid),.rb-plate .bp-leader{stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--cds-ease-out),stroke .3s,stroke-opacity .3s}
+  .rb-plate .bp-leader{transition-delay:.7s,0s,0s}
+  .rb.rv-on #carte-anatomie:not(.in) .rb-plate .bp-robot .wf:not(.hid),.rb.rv-on #carte-anatomie:not(.in) .rb-plate .bp-leader{stroke-dashoffset:1}
   .rb-panel:not([hidden]){animation:rb-rise .5s var(--cds-ease-out)}
 }
 @keyframes rb-spin{to{transform:rotate(360deg)}}
@@ -403,7 +409,6 @@ button.rb-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-b
 @keyframes rb-rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes rb-fade{from{opacity:.15}}
 @keyframes rb-flow{to{stroke-dashoffset:-24}}
-@keyframes rb-rscan{0%{transform:translateY(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(322px);opacity:0}}
 @keyframes rb-joint{50%{transform:scale(1.25)}}
 </style>
 
@@ -510,46 +515,10 @@ button.rb-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-b
     </div>
   </header>
   <article class="rb-card rv" id="carte-anatomie">
-    <div class="rb-card-h"><div><h3 class="rb-ct" id="anatomie-h">Anatomie du coût d'un robot type</h3><p class="rb-cn">Part du coût matériel par poste, fourchette basse–haute. Survolez un poste ou une zone du robot.</p></div></div>
-    <div class="rb-anat" id="ch-bom" data-source="bom">
-      <div class="rb-robot" id="robot">
-        <svg viewBox="0 0 200 330" role="img" aria-label="Silhouette d'un robot humanoïde, zones colorées par poste de coût">
-          <defs><linearGradient id="rb-scan-g" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".5" stop-color="currentColor" stop-opacity=".6"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
-          <g class="z" data-zone="structure">
-            <rect x="78" y="6" width="44" height="48" rx="16"/><rect x="93" y="52" width="14" height="12" rx="3"/>
-            <path d="M68 70Q68 64 74 64H126Q132 64 132 70L129 150Q128 156 122 156H78Q72 156 71 150Z"/>
-            <rect x="74" y="162" width="52" height="22" rx="9"/>
-            <rect x="40" y="78" width="16" height="44" rx="8"/><rect x="144" y="78" width="16" height="44" rx="8"/>
-            <rect x="38" y="132" width="16" height="44" rx="8"/><rect x="146" y="132" width="16" height="44" rx="8"/>
-            <rect x="75" y="194" width="20" height="48" rx="9"/><rect x="105" y="194" width="20" height="48" rx="9"/>
-            <rect x="75" y="254" width="20" height="44" rx="9"/><rect x="105" y="254" width="20" height="44" rx="9"/>
-            <rect x="66" y="308" width="32" height="12" rx="6"/><rect x="102" y="308" width="32" height="12" rx="6"/>
-            <rect x="84" y="118" width="32" height="28" rx="5"/><rect x="96" y="114" width="8" height="4" rx="1.5"/>
-          </g>
-          <g class="z" data-zone="cerveau">
-            <path class="wire" d="M86 92C72 92 62 86 54 76"/><path class="wire" d="M114 92C128 92 138 86 146 76"/><path class="wire" d="M100 106V116"/>
-            <rect x="86" y="78" width="28" height="28" rx="5"/><rect x="93" y="85" width="14" height="14" rx="2"/>
-          </g>
-          <g class="z" data-zone="tete">
-            <rect x="84" y="20" width="32" height="14" rx="7"/><circle cx="93" cy="27" r="2.6"/><circle cx="107" cy="27" r="2.6"/>
-          </g>
-          <g class="z" data-zone="mains">
-            <rect x="36" y="184" width="20" height="17" rx="6"/><rect x="37" y="199" width="4" height="11" rx="2"/><rect x="43" y="199" width="4" height="12" rx="2"/><rect x="49" y="199" width="4" height="11" rx="2"/><rect x="31" y="186" width="5" height="10" rx="2.5"/>
-            <rect x="144" y="184" width="20" height="17" rx="6"/><rect x="159" y="199" width="4" height="11" rx="2"/><rect x="153" y="199" width="4" height="12" rx="2"/><rect x="147" y="199" width="4" height="11" rx="2"/><rect x="164" y="186" width="5" height="10" rx="2.5"/>
-          </g>
-          <g class="z" data-zone="articulations">
-            <circle cx="48" cy="73" r="9"/><circle cx="152" cy="73" r="9"/><circle cx="46" cy="127" r="7"/><circle cx="154" cy="127" r="7"/>
-            <circle cx="46" cy="180" r="5"/><circle cx="154" cy="180" r="5"/><circle cx="100" cy="58" r="5"/><circle cx="100" cy="159" r="6"/>
-            <circle cx="85" cy="189" r="8"/><circle cx="115" cy="189" r="8"/><circle cx="85" cy="248" r="8"/><circle cx="115" cy="248" r="8"/>
-            <circle cx="85" cy="303" r="6"/><circle cx="115" cy="303" r="6"/>
-          </g>
-          <rect class="rb-rscan" x="14" y="0" width="172" height="2" rx="1" fill="url(#rb-scan-g)"/>
-        </svg>
-      </div>
-      <div>
-        <div class="rb-bomrows" id="bomrows" data-gen="1" style="min-height:300px"></div>
-        <div class="rb-bomact" id="bom-act" aria-live="polite"></div>
-      </div>
+    <div class="rb-card-h"><div><h3 class="rb-ct" id="anatomie-h">Anatomie du coût d'un robot type</h3><p class="rb-cn" id="anatomie-n">Part du coût matériel par poste, fourchette basse–haute. Les numéros classent les postes du plus lourd au plus léger. Survolez ou sélectionnez un poste, ou une zone du robot.</p></div></div>
+    <div class="rb-plate-wrap" id="ch-bom" data-source="bom">
+      <svg class="rb-plate" id="bom-plate" role="group" aria-labelledby="anatomie-h" aria-describedby="anatomie-n"></svg>
+      <div class="rb-bomact" id="bom-act" aria-live="polite"></div>
     </div>
   </article>
   <h3 class="rb-h3 rv" id="goulots-h">Les trois goulots d'étranglement</h3>
@@ -1114,37 +1083,102 @@ function drawOem(anim) {
   }
 }
 
-/* 03 · Anatomie du coût */
+/* 03 · Anatomie du coût : planche technique filaire.
+ * La silhouette est schématique et sans échelle : aucune cote physique n'est dessinée, seules
+ * les cotes de coût viennent des données (bom.json : min_pct, max_pct, zone). Les traits sont
+ * en coordonnées réelles (1 unité = 1 px) pour garder des textes nets ; la planche est
+ * recalculée quand la largeur change. */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const rr = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+const cc = (x, y, r) => `M${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}Z`;
+/* Silhouette (repère 200 × 330). « h » : ligne cachée (organe interne), dessinée en tirets. */
+const ROBOT = {
+  structure: [
+    [rr(78, 6, 44, 48, 16)], [rr(93, 52, 14, 12, 3)],
+    ['M68 70Q68 64 74 64H126Q132 64 132 70L129 150Q128 156 122 156H78Q72 156 71 150Z'],
+    [rr(74, 162, 52, 22, 9)],
+    [rr(40, 78, 16, 44, 8)], [rr(144, 78, 16, 44, 8)], [rr(38, 132, 16, 44, 8)], [rr(146, 132, 16, 44, 8)],
+    [rr(75, 194, 20, 48, 9)], [rr(105, 194, 20, 48, 9)], [rr(75, 254, 20, 44, 9)], [rr(105, 254, 20, 44, 9)],
+    [rr(66, 308, 32, 12, 6)], [rr(102, 308, 32, 12, 6)],
+    [rr(84, 118, 32, 28, 5), 'h'], [rr(96, 114, 8, 4, 1.5), 'h'],
+  ],
+  cerveau: [
+    ['M86 92C72 92 62 86 54 76', 'h'], ['M114 92C128 92 138 86 146 76', 'h'], ['M100 106V116', 'h'],
+    [rr(86, 78, 28, 28, 5), 'h'], [rr(93, 85, 14, 14, 2), 'h'],
+  ],
+  tete: [[rr(84, 20, 32, 14, 7)], [cc(93, 27, 2.6)], [cc(107, 27, 2.6)]],
+  mains: [
+    [rr(36, 184, 20, 17, 6)], [rr(37, 199, 4, 11, 2)], [rr(43, 199, 4, 12, 2)], [rr(49, 199, 4, 11, 2)], [rr(31, 186, 5, 10, 2.5)],
+    [rr(144, 184, 20, 17, 6)], [rr(159, 199, 4, 11, 2)], [rr(153, 199, 4, 12, 2)], [rr(147, 199, 4, 11, 2)], [rr(164, 186, 5, 10, 2.5)],
+  ],
+  articulations: [
+    [48, 73, 9], [152, 73, 9], [46, 127, 7], [154, 127, 7], [46, 180, 5], [154, 180, 5], [100, 58, 5], [100, 159, 6],
+    [85, 189, 8], [115, 189, 8], [85, 248, 8], [115, 248, 8], [85, 303, 6], [115, 303, 6],
+  ].map(([x, y, r]) => [cc(x, y, r)]),
+};
+/* Point d'ancrage de la ligne de rappel, côté droit du corps, de haut en bas. */
+const ANCHOR = { tete: [116, 27], cerveau: [114, 92], structure: [130, 136], mains: [164, 192], articulations: [115, 248] };
+const ZONE_ORDER = ['tete', 'cerveau', 'structure', 'mains', 'articulations'];
+
 let bomActive = -1;
 let bomPinned = null;
 let bomUser = false;
 let bomTimer = null;
 let bomLoops = 0;
+function svgEl(tag, attrs, parent) {
+  const n = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) if (attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+/* Texte sur plusieurs lignes, coupé aux espaces selon la largeur disponible. */
+function wrapText(parent, x, y, str, maxW, lineH, cls) {
+  const t = svgEl('text', { x, y, class: cls }, parent);
+  const words = String(str).split(/ +/);
+  let ts = svgEl('tspan', { x, dy: 0 }, t);
+  let line = [];
+  let n = 1;
+  words.forEach((w) => {
+    line.push(w);
+    ts.textContent = line.join(' ');
+    if (ts.getComputedTextLength() > maxW && line.length > 1) {
+      line.pop();
+      ts.textContent = line.join(' ');
+      line = [w];
+      ts = svgEl('tspan', { x, dy: lineH }, t);
+      ts.textContent = w;
+      n += 1;
+    }
+  });
+  return n;
+}
 function setBom(i) {
   bomActive = i;
   const rows = rowsOf('bom') || [];
-  const list = document.getElementById('bomrows');
-  list.classList.toggle('has-on', i >= 0);
-  list.querySelectorAll('.rb-bomrow').forEach((b, j) => b.classList.toggle('on', j === i));
-  const robot = document.getElementById('robot');
-  robot.classList.toggle('has-on', i >= 0);
-  robot.querySelectorAll('.z').forEach((z) => z.classList.toggle('on', i >= 0 && !!rows[i] && z.dataset.zone === rows[i].zone));
+  const plate = document.getElementById('bom-plate');
+  plate.classList.toggle('has-on', i >= 0);
+  plate.querySelectorAll('.bp-row').forEach((g) => {
+    const on = Number(g.dataset.i) === i;
+    g.classList.toggle('on', on);
+    g.setAttribute('aria-pressed', bomPinned === Number(g.dataset.i) ? 'true' : 'false');
+  });
+  plate.querySelectorAll('.bp-zone').forEach((z) => z.classList.toggle('on', i >= 0 && !!rows[i] && z.dataset.zone === rows[i].zone));
   const act = document.getElementById('bom-act');
   act.replaceChildren();
   if (i < 0 || !rows[i]) {
     const p = document.createElement('p');
-    p.textContent = 'Survolez un poste de coût pour le situer dans le robot et afficher ses acteurs clés.';
+    p.textContent = 'Survolez ou sélectionnez un poste de coût pour le situer dans le robot et afficher ses acteurs clés.';
     act.appendChild(p);
     return;
   }
   const r = rows[i];
   const h = document.createElement('p');
   h.className = 'rb-bomact-h';
-  h.textContent = r.poste + ' · acteurs clés';
-  const chips = document.createElement('div');
-  chips.className = 'rb-chips';
-  String(r.acteurs).split(',').forEach((a) => { const s = document.createElement('span'); s.className = 'rb-chip'; s.textContent = a.trim(); chips.appendChild(s); });
-  act.append(h, chips);
+  h.textContent = r.poste;
+  const l = document.createElement('p');
+  l.className = 'rb-bomact-l';
+  l.textContent = 'Acteurs clés : ' + String(r.acteurs).split(',').map((a) => a.trim()).join(' · ');
+  act.append(h, l);
 }
 function startCycle() {
   if (bomTimer || !MOTION) return;
@@ -1162,57 +1196,129 @@ function startCycle() {
 }
 function drawBom() {
   const rows = rowsOf('bom');
-  const list = document.getElementById('bomrows');
-  list.replaceChildren();
+  const plate = document.getElementById('bom-plate');
+  plate.replaceChildren();
+  const W = Math.max(300, Math.round(plate.parentNode.clientWidth));
+  const wide = W >= 860;
+  /* Rang par coût (01 = poste le plus lourd), indépendant de l'ordre d'affichage. */
+  const rank = rows.map((r, i) => i).sort((a, b) => Number(rows[b].max_pct) - Number(rows[a].max_pct) || Number(rows[b].min_pct) - Number(rows[a].min_pct));
+  const rankOf = (i) => rank.indexOf(i) + 1;
+  const pad = (n) => String(n).padStart(2, '0');
+  /* Ordre d'affichage : de la tête aux jambes, pour que les lignes de rappel ne se croisent pas. */
+  const order = rows.map((r, i) => i).sort((a, b) => ZONE_ORDER.indexOf(rows[a].zone) - ZONE_ORDER.indexOf(rows[b].zone));
   const maxP = Math.ceil(d3.max(rows, (r) => Number(r.max_pct)) / 10) * 10;
-  rows.forEach((r, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'rb-bomrow';
-    b.style.setProperty('--c', C(i));
-    const sw = document.createElement('span');
-    sw.className = 'rb-bomrow-sw';
-    const t = document.createElement('span');
-    t.className = 'rb-bomrow-t';
-    const tb = document.createElement('b');
-    tb.textContent = r.poste;
-    const ts = document.createElement('small');
-    ts.textContent = r.detail + ' · couche' + (String(r.couches).includes('·') ? 's ' : ' ') + r.couches;
-    t.append(tb, ts);
-    const v = document.createElement('span');
-    v.className = 'rb-bomrow-v';
-    v.textContent = fR(Number(r.min_pct), Number(r.max_pct)) + ' %';
-    const bar = document.createElement('span');
-    bar.className = 'rb-bomrow-bar';
-    const a = document.createElement('i');
-    a.className = 'rb-grow';
-    a.style.width = (Number(r.min_pct) / maxP) * 100 + '%';
-    const e = document.createElement('i');
-    e.className = 'rb-grow rb-ext';
-    e.style.left = (Number(r.min_pct) / maxP) * 100 + '%';
-    e.style.width = ((Number(r.max_pct) - Number(r.min_pct)) / maxP) * 100 + '%';
-    bar.append(a, e);
-    b.append(sw, t, v, bar);
-    b.addEventListener('mouseenter', () => { bomUser = true; setBom(i); });
-    b.addEventListener('focus', () => { bomUser = true; setBom(i); });
-    b.addEventListener('click', () => { bomUser = true; bomPinned = bomPinned === i ? null : i; setBom(bomPinned === null ? -1 : i); });
-    list.appendChild(b);
+
+  const k = wide ? 1.25 : Math.min(0.78, (W - 40) / 200 * 0.62);
+  const rw = 200 * k;
+  const rh = 330 * k;
+  const top = 46;
+  const robotX = wide ? 28 : (W - rw) / 2;
+  const labelX = wide ? robotX + rw + 96 : 14;
+  const labelW = W - labelX - 14;
+  const rowH = wide ? Math.max(84, (rh - 6) / rows.length) : 104;
+  const rowsTop = wide ? top + 24 : top + rh + 70;
+  const H = Math.round(wide ? Math.max(top + rh, rowsTop + rowH * rows.length) + 70 : rowsTop + rowH * rows.length + 64);
+  plate.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  plate.setAttribute('height', H);
+
+  /* Trame : grille fine et croix de repérage aux intersections principales. */
+  const grid = svgEl('g', { class: 'bp-grid', 'aria-hidden': 'true' }, plate);
+  const step = 24;
+  for (let x = step; x < W; x += step) svgEl('line', { x1: x, x2: x, y1: 0, y2: H, class: x % (step * 4) ? '' : 'maj' }, grid);
+  for (let y = step; y < H; y += step) svgEl('line', { x1: 0, x2: W, y1: y, y2: y, class: y % (step * 4) ? '' : 'maj' }, grid);
+  const marks = svgEl('g', { class: 'bp-reg', 'aria-hidden': 'true' }, plate);
+  [[step * 1, step * 1], [W - step, step], [step, H - step], [W - step, H - step]].forEach(([x, y]) => {
+    svgEl('path', { d: `M${x - 6} ${y}H${x + 6}M${x} ${y - 6}V${y + 6}` }, marks);
   });
-  R.querySelectorAll('#robot .z').forEach((z) => {
-    const i = rows.findIndex((r) => r.zone === z.dataset.zone);
-    z.style.setProperty('--zc', i < 0 ? 'var(--cds-chart-muted)' : C(i));
+
+  /* En-tête technique */
+  const head = svgEl('g', { class: 'bp-head' }, plate);
+  svgEl('text', { x: step + 14, y: 28, class: 'bp-mono bp-dim' }, head).textContent = 'PL. 03 // ANATOMIE DU COÛT';
+  if (wide) svgEl('text', { x: W - step - 14, y: 28, 'text-anchor': 'end', class: 'bp-mono bp-dim' }, head).textContent = 'PART DU COÛT MATÉRIEL · FOURCHETTE BASSE–HAUTE';
+
+  /* Silhouette filaire */
+  const robot = svgEl('g', { class: 'bp-robot', transform: `translate(${robotX} ${top}) scale(${k})`, style: `--k:${k}`, 'aria-hidden': 'true' }, plate);
+  svgEl('path', { d: 'M100 -10V340', class: 'bp-axis' }, robot);
+  ['structure', 'cerveau', 'tete', 'mains', 'articulations'].forEach((zone) => {
+    const g = svgEl('g', { class: 'bp-zone', 'data-zone': zone }, robot);
+    ROBOT[zone].forEach(([d, h]) => svgEl('path', { d, class: 'wf' + (h ? ' hid' : ''), pathLength: h ? null : 1 }, g));
+    g.addEventListener('mouseenter', () => {
+      const i = rows.findIndex((r) => r.zone === zone);
+      if (i >= 0) { bomUser = true; setBom(i); }
+    });
   });
+  svgEl('text', { x: robotX + rw / 2, y: top + rh + 22, 'text-anchor': 'middle', class: 'bp-mono bp-dim' }, plate).textContent = 'SILHOUETTE SCHÉMATIQUE · SANS ÉCHELLE';
+
+  /* Échelle commune des cotes */
+  const scaleX0 = labelX + 30;
+  const scaleW = Math.max(120, Math.min(300, labelW - 74));
+  const sx = (v) => scaleX0 + (v / maxP) * scaleW;
+  const sc = svgEl('g', { class: 'bp-scale', 'aria-hidden': 'true' }, plate);
+  const scY = rowsTop - 6;
+  svgEl('path', { d: `M${sx(0)} ${scY}H${sx(maxP)}` }, sc);
+  for (let v = 0; v <= maxP; v += 10) {
+    svgEl('path', { d: `M${sx(v)} ${scY - 3}V${scY + 3}` }, sc);
+    svgEl('text', { x: sx(v), y: scY - 7, 'text-anchor': 'middle', class: 'bp-mono bp-dim' }, sc).textContent = v + (v === maxP ? ' %' : '');
+  }
+
+  /* Postes : numéro de repère, intitulé, cote de coût, ligne de rappel */
+  order.forEach((i, j) => {
+    const r = rows[i];
+    const lo = Number(r.min_pct);
+    const hi = Number(r.max_pct);
+    const y0 = rowsTop + j * rowH + 16;
+    const g = svgEl('g', {
+      class: 'bp-row', 'data-i': i, tabindex: 0, role: 'button', 'aria-pressed': 'false',
+      'aria-label': `${r.poste} : ${fR(lo, hi)} % du coût matériel, rang ${rankOf(i)} sur ${rows.length}`,
+    }, plate);
+    svgEl('rect', { x: labelX - 8, y: y0 - 16, width: W - labelX - 6, height: rowH - 6, class: 'bp-hit' }, g);
+    /* Ligne de rappel depuis la zone du robot (planche large) ou bulle de repère sur le robot (étroit) */
+    const a = ANCHOR[r.zone] || [100, 165];
+    const ax = robotX + a[0] * k;
+    const ay = top + a[1] * k;
+    if (wide) {
+      svgEl('path', { d: `M${ax} ${ay}L${labelX - 46} ${y0 - 4}H${labelX - 22}`, class: 'bp-leader', pathLength: 1 }, g);
+      svgEl('circle', { cx: ax, cy: ay, r: 2.5, class: 'bp-pin' }, g);
+    } else {
+      const bx = robotX + rw + 26;
+      svgEl('path', { d: `M${ax} ${ay}H${bx - 10}`, class: 'bp-leader', pathLength: 1 }, g);
+      svgEl('circle', { cx: ax, cy: ay, r: 2, class: 'bp-pin' }, g);
+      svgEl('circle', { cx: bx, cy: ay, r: 10, class: 'bp-balloon' }, g);
+      svgEl('text', { x: bx, y: ay + 3.5, 'text-anchor': 'middle', class: 'bp-mono bp-num' }, g).textContent = pad(rankOf(i));
+    }
+    svgEl('circle', { cx: labelX + 4, cy: y0 - 4, r: 11, class: 'bp-balloon' }, g);
+    svgEl('text', { x: labelX + 4, y: y0 - 0.5, 'text-anchor': 'middle', class: 'bp-mono bp-num' }, g).textContent = pad(rankOf(i));
+    const tx = labelX + 24;
+    const nT = wrapText(g, tx, y0, r.poste, W - tx - 92, 17, 'bp-title');
+    svgEl('text', { x: W - 18, y: y0, 'text-anchor': 'end', class: 'bp-mono bp-val' }, g).textContent = fR(lo, hi) + '\u202f%';
+    const yd = y0 + 17 * (nT - 1) + 18;
+    const couches = 'couche' + (String(r.couches).includes('·') ? 's\u00a0' : '\u00a0') + String(r.couches).replace(/ · /g, '\u00a0·\u00a0');
+    const nD = wrapText(g, tx, yd, r.detail + ' · ' + couches, W - tx - 18, 15, 'bp-detail');
+    /* Cote : trait plein jusqu'à la borne basse, fourchette en double trait jusqu'à la borne haute */
+    const yc = yd + 15 * (nD - 1) + 16;
+    svgEl('path', { d: `M${sx(0)} ${yc - 5}V${yc + 5}M${sx(lo)} ${yc - 5}V${yc + 5}M${sx(hi)} ${yc - 5}V${yc + 5}`, class: 'bp-ext' }, g);
+    svgEl('path', { d: `M${sx(0)} ${yc}H${sx(lo)}`, class: 'bp-dimline' }, g);
+    svgEl('path', { d: `M${sx(lo)} ${yc - 2}H${sx(hi)}M${sx(lo)} ${yc + 2}H${sx(hi)}`, class: 'bp-range' }, g);
+    const pick = () => { bomUser = true; bomPinned = bomPinned === i ? null : i; setBom(bomPinned === null ? -1 : i); };
+    g.addEventListener('mouseenter', () => { bomUser = true; setBom(i); });
+    g.addEventListener('focus', () => { bomUser = true; setBom(i); });
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+  });
+
+  /* Cartouche */
+  const cy = H - 30;
+  const cart = svgEl('g', { class: 'bp-cart' }, plate);
+  svgEl('path', { d: `M${step} ${cy - 16}H${W - step}`, class: 'bp-rule' }, cart);
+  const src = svgEl('text', { x: step + 14, y: cy + 4, class: 'bp-mono bp-dim' }, cart);
+  src.textContent = wide ? 'SOURCE : JEU DE DONNÉES bom.json (PIED DE PAGE) · LIGNES EN TIRETS : ORGANES INTERNES' : 'SOURCE : bom.json (PIED DE PAGE)';
+  plate.classList.toggle('drawn', true);
   setBom(bomActive);
   startCycle();
 }
-document.getElementById('bomrows').addEventListener('mouseleave', () => setBom(bomPinned === null ? -1 : bomPinned));
-R.querySelectorAll('#robot .z').forEach((z) => {
-  z.addEventListener('mouseenter', () => {
-    const i = (rowsOf('bom') || []).findIndex((r) => r.zone === z.dataset.zone);
-    if (i >= 0) { bomUser = true; setBom(i); }
-  });
-});
-document.getElementById('robot').addEventListener('mouseleave', () => setBom(bomPinned === null ? -1 : bomPinned));
+document.getElementById('bom-plate').addEventListener('mouseleave', () => setBom(bomPinned === null ? -1 : bomPinned));
+/* Les intitulés sont coupés selon leur largeur mesurée : on redessine une fois les polices chargées. */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (rowsOf('bom')) drawBom(); });
 
 /* 04 · Matrice des couches */
 let mxSel = null;
@@ -1774,7 +1880,7 @@ const charts = [
   { el: document.getElementById('ch-marche'), ids: ['marche'], draw: drawMarket, done: false },
   { el: document.getElementById('ch-bom-annee'), ids: ['marche', 'faits'], draw: drawBomAn, done: false },
   { el: document.getElementById('ch-oem'), ids: ['oem'], draw: drawOem, done: false },
-  { el: document.getElementById('bomrows'), ids: ['bom'], draw: drawBom, done: false, css: true },
+  { el: document.getElementById('bom-plate'), ids: ['bom'], draw: drawBom, done: false, css: true },
   { el: document.getElementById('mx-body'), ids: ['couches'], draw: drawMatrix, done: false, css: true },
   { el: document.getElementById('ch-flow'), ids: ['alliances'], draw: drawFlow, done: false },
   { el: document.getElementById('ch-capi'), ids: ['valorisations'], draw: drawCapi, done: false },
