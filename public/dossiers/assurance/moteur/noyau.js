@@ -306,10 +306,60 @@
   function observerApparition(el) {
     if (AS.reduit() || !("IntersectionObserver" in window)) { el.setAttribute("data-vu", ""); return; }
     io = io || new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.setAttribute("data-vu", ""); io.unobserve(e.target); }
+      if (e.isIntersecting) { e.target.setAttribute("data-vu", ""); io.unobserve(e.target); AS.tracer(e.target); }
     }), { rootMargin: "0px 0px -8% 0px" });
     io.observe(el);
   }
+
+  /**
+   * Tracé progressif, une seule fois, à la première apparition d'une figure :
+   * les filets et tracés au trait (path, line, polyline sans remplissage) se dessinent,
+   * les aplats et le texte apparaissent en fondu court. Rien ne bouge en mouvement réduit,
+   * et un nouveau rendu (redimensionnement, commande) s'affiche directement.
+   */
+  AS.tracer = function (fig) {
+    if (AS.reduit() || fig.__trace) return;
+    fig.__trace = true;
+    const svgs = fig.querySelectorAll(".as-fig__corps svg");
+    const traits = [], aplats = [];
+    svgs.forEach((svg) => svg.querySelectorAll("path, line, polyline, rect, circle, text").forEach((el) => {
+      const tag = el.tagName.toLowerCase();
+      let trait = false;
+      if (tag === "line" || tag === "polyline" || tag === "path") {
+        const cs = getComputedStyle(el);
+        trait = cs.stroke !== "none" && (tag === "line" || cs.fill === "none") && (cs.strokeDasharray === "none" || cs.strokeDasharray === "");
+      }
+      (trait ? traits : aplats).push(el);
+    }));
+    if (traits.length + aplats.length > 900) return;
+    const DUREE = 900;
+    traits.forEach((el) => {
+      el.setAttribute("pathLength", "1");
+      el.style.strokeDasharray = "1";
+      el.style.strokeDashoffset = "1";
+    });
+    aplats.forEach((el) => { el.__op = el.style.opacity; el.style.opacity = "0"; });
+    // deux images plus tard : l'état initial est peint avant la transition
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      traits.forEach((el) => {
+        el.style.transition = `stroke-dashoffset ${DUREE}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+        el.style.strokeDashoffset = "0";
+      });
+      aplats.forEach((el) => {
+        el.style.transition = "opacity 420ms ease-out 180ms";
+        el.style.opacity = el.__op || "";
+      });
+      setTimeout(() => {
+        traits.forEach((el) => {
+          el.removeAttribute("pathLength");
+          el.style.removeProperty("stroke-dasharray");
+          el.style.removeProperty("stroke-dashoffset");
+          el.style.removeProperty("transition");
+        });
+        aplats.forEach((el) => el.style.removeProperty("transition"));
+      }, DUREE + 120);
+    }));
+  };
 
   /** Scrollytelling : appelle auPas(index) quand une étape passe au centre de l'écran. */
   AS.scrolly = function (etapes, auPas) {
@@ -457,5 +507,9 @@
     const t = e.target.closest("[data-terme]");
     if (t) { e.preventDefault(); AS.ficheTerme(t.getAttribute("data-terme")); }
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") AS.fermerTiroir(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") AS.fermerTiroir();
+    // termes du glossaire portés par un élément SVG focalisable (schémas) : Entrée ou Espace ouvrent la fiche
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.matches("svg [data-terme]")) { e.preventDefault(); AS.ficheTerme(e.target.getAttribute("data-terme")); }
+  });
 })();

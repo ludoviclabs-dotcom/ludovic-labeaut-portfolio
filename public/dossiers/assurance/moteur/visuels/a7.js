@@ -7,6 +7,7 @@
   AS.enregistrer("a7-recapitulatif", {
     titre: "Le dossier en six indicateurs",
     nature: "donnee",
+    genre: "récapitulatif",
     lede: "Un chiffre par article. Chaque chiffre ouvre sa fiche ; chaque ligne renvoie à l'article qui le développe.",
     rendu(corps, f) {
       const L = [
@@ -41,6 +42,7 @@
   AS.enregistrer("a7-explorateur-scenarios", {
     titre: "Explorer les scénarios : taux, climat, démographie",
     nature: "editorial",
+    genre: "explorateur de scénarios",
     lede: "Trois récits contrastés pour 2040. Ce ne sont pas des prévisions : aucun chiffre n'y est projeté, les flèches indiquent un sens d'évolution pour le modèle français.",
     notePied: "Scénarios et sens d'évolution : construction éditoriale à partir de l'article 7.",
     rendu(corps, f) {

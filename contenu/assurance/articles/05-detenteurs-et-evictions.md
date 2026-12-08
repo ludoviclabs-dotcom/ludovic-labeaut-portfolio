@@ -53,6 +53,8 @@ La politique monétaire de la BCE fait baisser les taux souverains jusqu'en terr
 
 Pour préserver leurs marges et limiter le coût en capital des garanties, les assureurs orientent les versements vers les [[unite-de-compte|unités de compte]] : bonus de rendement conditionnés à une part minimale d'UC, limitation de l'accès au fonds en euros pour certains contrats. Une partie de l'épargne se détourne vers l'immobilier locatif et les dépôts à vue.
 
+<Visuel id="a5-mecanique-euros-uc" titre="Fonds en euros contre unités de compte" />
+
 ### 2022-2024 : choc inflationniste et concurrence de l'épargne liquide
 
 La remontée brutale des taux directeurs change les termes de la concurrence. Le taux du [[livret-a|Livret A]] est porté à {{fr.epargne.livret_a_taux@2023-02-01}} % en février 2023. Liquide, défiscalisé et garanti par l'État, le livret rivalise directement avec un fonds en euros qui sert alors, en moyenne, {{fr.vie.rendement_fonds_euros_serie@2023}} % avant prélèvements sociaux.
