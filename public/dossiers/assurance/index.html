@@ -8,11 +8,11 @@
   <meta name="author" content="Ludovic Labeaut">
   <meta name="theme-color" content="#0b0c0e">
   <meta property="og:title" content="L'assurance en France : poids, règles et risques">
-  <meta property="og:description" content="Un dossier interactif de Ludovic Labeaut, conçu avec Claude : sept articles, vingt-cinq figures, un référentiel de données unique daté et sourcé.">
+  <meta property="og:description" content="Un dossier interactif de Ludovic Labeaut, conçu avec Claude : sept articles, vingt-six figures, un référentiel de données unique daté et sourcé.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/dossiers/assurance/assurance.css">
   <script src="/dossiers/assurance/moteur/noyau.js"></script>
   <script src="/dossiers/assurance/moteur/visuels/a1.js" defer></script>
@@ -32,22 +32,66 @@
   </nav>
   <main class="as-page">
     <header class="as-une">
-      <p class="as-une__sur">Dossier interactif · millésime 2025</p>
-      <h1>L'assurance en France : poids, règles et risques</h1>
-      <p class="as-une__chapo">Un assureur encaisse avant de payer, place l'écart pendant des années et doit prouver chaque trimestre qu'il tiendra ses promesses. Sept articles pour lire ce métier comme un investisseur, un auditeur ou un régulateur : poids économique, acteurs, réassurance, règles prudentielles, épargnants, comparaison internationale et perspectives.</p>
-      <p class="as-une__meta">7 articles · 25 figures · environ 52 min de lecture · données arrêtées au 31 décembre 2025</p>
+      <div class="as-une__grille">
+        <div class="as-une__texte">
+          <p class="as-une__sur">Dossier interactif · millésime 2025</p>
+          <h1>L'assurance en France : poids, règles et risques</h1>
+          <p class="as-une__chapo">Un assureur encaisse avant de payer, place l'écart pendant des années et doit prouver chaque trimestre qu'il tiendra ses promesses. Sept articles pour lire ce métier comme un investisseur, un auditeur ou un régulateur : poids économique, acteurs, réassurance, règles prudentielles, épargnants, comparaison internationale et perspectives.</p>
+        </div>
+        <div class="as-une__cycle">
+          <svg class="as-cycle" viewBox="0 0 480 340" role="img" aria-labelledby="as-cycle-t">
+          <title id="as-cycle-t">Le cycle inversé de l'assurance : primes encaissées, puis provisions techniques et placements, puis solvabilité prouvée chaque trimestre, puis règlement des sinistres, et le cycle recommence.</title>
+          <circle class="as-cycle__halo" cx="240" cy="170" r="114"/>
+          <path class="as-cycle__arc" pathLength="1" style="animation-delay:0.15s" d="M181.2,89.1 A100,100 0 0 1 298.8,89.1"/>
+          <path class="as-cycle__chevron" d="M-3.5,-4 L1.5,0 L-3.5,4" transform="translate(240,70) rotate(360)"/>
+          <path class="as-cycle__arc" pathLength="1" style="animation-delay:0.6s" d="M320.9,111.2 A100,100 0 0 1 320.9,228.8"/>
+          <path class="as-cycle__chevron" d="M-3.5,-4 L1.5,0 L-3.5,4" transform="translate(340,170) rotate(450)"/>
+          <path class="as-cycle__arc" pathLength="1" style="animation-delay:1.05s" d="M298.8,250.9 A100,100 0 0 1 181.2,250.9"/>
+          <path class="as-cycle__chevron" d="M-3.5,-4 L1.5,0 L-3.5,4" transform="translate(240,270) rotate(180)"/>
+          <path class="as-cycle__arc" pathLength="1" style="animation-delay:1.5s" d="M159.1,228.8 A100,100 0 0 1 159.1,111.2"/>
+          <path class="as-cycle__chevron" d="M-3.5,-4 L1.5,0 L-3.5,4" transform="translate(140,170) rotate(270)"/>
+          <path id="as-cycle-boucle" class="as-cycle__boucle" d="M140,170 A100,100 0 1 1 340,170 A100,100 0 1 1 140,170"/>
+          <path class="as-cycle__filet" d="M161.3,99.3 H130"/>
+          <circle class="as-cycle__noeud" cx="169.3" cy="99.3" r="4.5"/>
+          <text class="as-cycle__num" x="124" y="84.3" text-anchor="end">01 · encaisser</text>
+          <text class="as-cycle__lib" x="124" y="105.3" text-anchor="end">Primes</text>
+          <text class="as-cycle__lib" x="124" y="124.3" text-anchor="end">encaissées</text>
+          <path class="as-cycle__filet" d="M318.7,99.3 H350"/>
+          <circle class="as-cycle__noeud" cx="310.7" cy="99.3" r="4.5"/>
+          <text class="as-cycle__num" x="356" y="84.3" text-anchor="start">02 · placer</text>
+          <text class="as-cycle__lib" x="356" y="105.3" text-anchor="start">Provisions</text>
+          <text class="as-cycle__lib" x="356" y="124.3" text-anchor="start">techniques</text>
+          <text class="as-cycle__lib" x="356" y="143.3" text-anchor="start">et placements</text>
+          <path class="as-cycle__filet" d="M318.7,240.7 H350"/>
+          <circle class="as-cycle__noeud" cx="310.7" cy="240.7" r="4.5"/>
+          <text class="as-cycle__num" x="356" y="225.7" text-anchor="start">03 · prouver</text>
+          <text class="as-cycle__lib" x="356" y="246.7" text-anchor="start">Solvabilité</text>
+          <text class="as-cycle__lib" x="356" y="265.7" text-anchor="start">trimestrielle</text>
+          <text class="as-cycle__lib" x="356" y="284.7" text-anchor="start">(SCR)</text>
+          <path class="as-cycle__filet" d="M161.3,240.7 H130"/>
+          <circle class="as-cycle__noeud" cx="169.3" cy="240.7" r="4.5"/>
+          <text class="as-cycle__num" x="124" y="225.7" text-anchor="end">04 · payer</text>
+          <text class="as-cycle__lib" x="124" y="246.7" text-anchor="end">Règlement</text>
+          <text class="as-cycle__lib" x="124" y="265.7" text-anchor="end">des sinistres</text>
+          <text class="as-cycle__centre" x="240" y="166" text-anchor="middle">Encaisser</text>
+          <text class="as-cycle__centre" x="240" y="190" text-anchor="middle">avant de payer</text>
+          <g class="as-cycle__impulsion"><circle r="7" opacity=".16"/><circle r="2.6"/><animateMotion dur="20s" repeatCount="indefinite" rotate="0"><mpath href="#as-cycle-boucle"/></animateMotion></g>
+        </svg>
+        </div>
+      </div>
+      <p class="as-une__meta">7 articles · 26 figures · environ 52 min de lecture · données arrêtées au 31 décembre 2025</p>
       <div class="as-une__mode">
         <p><b>Mode d'emploi.</b> Chaque chiffre souligné en pointillé ouvre sa fiche : définition, périmètre, source primaire et page. Les termes soulignés ouvrent leur définition ; le repère « Glossaire », en bas à gauche, ouvre l'index des 81 termes. Les figures marquées en violet sont des exemples pédagogiques ou des jugements éditoriaux, jamais des données observées.</p>
       </div>
       <nav class="as-sommaire-art" id="sommaire" aria-label="Sommaire du dossier">
         <ol>
-          <li><a href="#art-1"><span>01</span>Encaisser avant de payer : le poids de l'assurance dans l'économie française</a></li>
-          <li><a href="#art-2"><span>02</span>Trois codes, trois gouvernances : qui assure la France</a></li>
-          <li><a href="#art-3"><span>03</span>L'assurance des assureurs : comprendre la réassurance</a></li>
-          <li><a href="#art-4"><span>04</span>Mesurer la solidité d'un assureur : Solvabilité II, RBC et IFRS 17</a></li>
-          <li><a href="#art-5"><span>05</span>Qui détient l'assurance-vie : vingt-cinq ans d'arbitrages des épargnants</a></li>
-          <li><a href="#art-6"><span>06</span>France, Allemagne, États-Unis : trois marchés, trois modèles, des risques qui montent</a></li>
-          <li><a href="#art-7"><span>07</span>L'assurance à l'horizon 2035-2040 : un modèle solide, trois piliers qui bougent</a></li>
+          <li><a href="#art-1"><span>01</span><em>Encaisser avant de payer : le poids de l'assurance dans l'économie française</em><small>4 figures · flux primes → placements · décomposeur</small></a></li>
+          <li><a href="#art-2"><span>02</span><em>Trois codes, trois gouvernances : qui assure la France</em><small>3 figures · schéma comparatif · chaîne de valeur</small></a></li>
+          <li><a href="#art-3"><span>03</span><em>L'assurance des assureurs : comprendre la réassurance</em><small>4 figures · tour de réassurance · simulateur de traité</small></a></li>
+          <li><a href="#art-4"><span>04</span><em>Mesurer la solidité d'un assureur : Solvabilité II, RBC et IFRS 17</em><small>5 figures · bilan anatomique · simulateur S2</small></a></li>
+          <li><a href="#art-5"><span>05</span><em>Qui détient l'assurance-vie : vingt-cinq ans d'arbitrages des épargnants</em><small>5 figures · frise 2007–2025 · schéma mécanique</small></a></li>
+          <li><a href="#art-6"><span>06</span><em>France, Allemagne, États-Unis : trois marchés, trois modèles, des risques qui montent</em><small>3 figures · comparateur FR/DE/US · matrice des risques</small></a></li>
+          <li><a href="#art-7"><span>07</span><em>L'assurance à l'horizon 2035-2040 : un modèle solide, trois piliers qui bougent</em><small>2 figures · récapitulatif · explorateur de scénarios</small></a></li>
         </ol>
       </nav>
     </header>
@@ -368,7 +412,7 @@
 <h4>2012-2021 : taux zéro et poussée des unités de compte</h4>
 <p>La politique monétaire de la BCE fait baisser les taux souverains jusqu&#39;en territoire négatif. Les assureurs continuent de servir des rendements supérieurs aux taux de marché en puisant dans les plus-values de leurs portefeuilles anciens et dans la <button type="button" class="as-terme" data-terme="ppb">provision pour participation aux bénéfices</button>, mais le rendement moyen glisse d&#39;année en année. Il atteint son point bas en 2020 et 2021, à <button type="button" class="as-chiffre" data-cle="fr.vie.rendement_fonds_euros_serie@2021">1,28</button> %, quand le taux à 10 ans passe sous zéro (<button type="button" class="as-chiffre" data-cle="fr.taux.oat10_serie@2020">−0,15</button> % en 2020).</p>
 <p>Pour préserver leurs marges et limiter le coût en capital des garanties, les assureurs orientent les versements vers les <button type="button" class="as-terme" data-terme="unite-de-compte">unités de compte</button> : bonus de rendement conditionnés à une part minimale d&#39;UC, limitation de l&#39;accès au fonds en euros pour certains contrats. Une partie de l&#39;épargne se détourne vers l&#39;immobilier locatif et les dépôts à vue.</p>
-<h4>2022-2024 : choc inflationniste et concurrence de l&#39;épargne liquide</h4>
+<div data-visuel="a5-mecanique-euros-uc" data-titre="Fonds en euros contre unités de compte"></div><h4>2022-2024 : choc inflationniste et concurrence de l&#39;épargne liquide</h4>
 <p>La remontée brutale des taux directeurs change les termes de la concurrence. Le taux du <button type="button" class="as-terme" data-terme="livret-a">Livret A</button> est porté à <button type="button" class="as-chiffre" data-cle="fr.epargne.livret_a_taux@2023-02-01">3</button> % en février 2023. Liquide, défiscalisé et garanti par l&#39;État, le livret rivalise directement avec un fonds en euros qui sert alors, en moyenne, <button type="button" class="as-chiffre" data-cle="fr.vie.rendement_fonds_euros_serie@2023">2,6</button> % avant prélèvements sociaux.</p>
 <p>Le portefeuille d&#39;un fonds en euros ne se renouvelle que lentement : les obligations achetées à taux bas restent en portefeuille jusqu&#39;à leur échéance. Le rendement servi monte donc avec retard. Pendant cette période, les supports en euros connaissent une décollecte : en 2024 encore, leur collecte nette est de <button type="button" class="as-chiffre" data-cle="fr.vie.collecte_nette_euros_2024">−2,7</button> milliards d&#39;euros, tandis que les unités de compte collectent. L&#39;année 2023 avait marqué le creux : la collecte nette des supports en euros y était de <button type="button" class="as-chiffre" data-cle="fr.vie.collecte_nette_euros_2023">−33,4</button> milliards d&#39;euros, compensée presque entièrement par les unités de compte.</p>
 <h4>2025-2026 : collecte record et montée du PER</h4>

@@ -1,0 +1,463 @@
+[
+  {
+    "theme": "Orbitographie et physique",
+    "entrees": [
+      {
+        "id": "ligne-de-karman",
+        "terme": "Ligne de Kármán",
+        "sigle": null,
+        "definition_courte": "Altitude conventionnelle de 100 km retenue par la FAI comme frontière entre l'atmosphère et l'espace.",
+        "explication_detaillee": "Ce n'est pas une frontière physique : l'atmosphère se raréfie progressivement, sans limite nette. Un débat porte sur une limite à 80 km, sans changement formel de la convention à ce jour.",
+        "source_id": "FAI-KARMAN",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "vleo",
+        "terme": "Très basse orbite terrestre",
+        "sigle": "VLEO",
+        "definition_courte": "Orbite située sous 450 km d'altitude selon l'ESA, le plus souvent entre 250 et 350 km.",
+        "explication_detaillee": "La traînée atmosphérique y est forte : sans correction, un satellite y perd rapidement de l'altitude. L'ESA prépare des missions dédiées à ce régime.",
+        "source_id": "ESA-VLEO-2024;ESA-VLEO-2023",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "leo",
+        "terme": "Orbite terrestre basse",
+        "sigle": "LEO",
+        "definition_courte": "Orbite dont le périgée et l'apogée sont inférieurs à 2 000 km (définition ESA).",
+        "explication_detaillee": "C'est la région la plus encombrée : la bande la plus dense en satellites actifs se situe entre 400 et 600 km. Elle accueille les grandes constellations et la plupart des satellites d'observation de la Terre.",
+        "source_id": "ESA-SENV-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "sso",
+        "terme": "Orbite héliosynchrone",
+        "sigle": "SSO",
+        "definition_courte": "Orbite quasi polaire qui survole chaque région du globe à la même heure solaire locale.",
+        "explication_detaillee": "Cette propriété donne un éclairage comparable d'une image à l'autre, utile à l'observation de la Terre. L'altitude usuelle va de 600 à 800 km selon l'ESA ; Sentinel-2 évolue à 786 km et passe à 10 h 30, heure solaire locale moyenne.",
+        "source_id": "ESA-ORBITS-2020;ESA-SENTINEL2-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "meo",
+        "terme": "Orbite terrestre moyenne",
+        "sigle": "MEO",
+        "definition_courte": "Orbite dont le périgée et l'apogée sont compris entre 2 000 et 31 570 km (définition ESA).",
+        "explication_detaillee": "Elle accueille surtout les systèmes de navigation par satellite. Selon l'ESA, la limite de 2 000 km qui la sépare de l'orbite basse s'explique par les ceintures de radiations de Van Allen.",
+        "source_id": "ESA-SDUP-2026;ESA-ORBITS-2020",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "gnss",
+        "terme": "Système global de navigation par satellite",
+        "sigle": "GNSS",
+        "definition_courte": "Constellation de satellites qui diffuse des signaux de temps et de position, comme le GPS, Galileo, GLONASS ou BeiDou.",
+        "explication_detaillee": "Ces satellites évoluent en orbite moyenne : environ 20 200 km pour le GPS, 23 222 km pour Galileo, 19 100 km pour GLONASS et 21 528 km pour BeiDou. Leurs signaux servent à la fois aux usages civils et militaires.",
+        "source_id": "GPS-CGSIC-2026;ESA-GALILEO-2026;UNOOSA-STSPACE75-2021;CSNO-BDSICD-2019",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "geo",
+        "terme": "Orbite géostationnaire",
+        "sigle": "GEO",
+        "definition_courte": "Orbite circulaire équatoriale à 35 786 km d'altitude, où un satellite paraît immobile vu du sol.",
+        "explication_detaillee": "Sa période de révolution est égale à celle de la rotation de la Terre : un satellite y couvre en permanence la même région, d'où son usage pour les télécommunications et la météorologie. Les positions et les fréquences y font l'objet d'une coordination à l'UIT.",
+        "source_id": "ESA-ORBITS-2020;NASA-ODSTD-2021",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "gto",
+        "terme": "Orbite de transfert géostationnaire",
+        "sigle": "GTO",
+        "definition_courte": "Orbite elliptique intermédiaire sur laquelle un lanceur dépose un satellite destiné à l'orbite géostationnaire.",
+        "explication_detaillee": "Son périgée est inférieur à 2 000 km et son apogée se situe entre 31 570 et 40 002 km (définition ESA). Arrivé à l'apogée, à 35 786 km, le satellite allume son moteur pour rejoindre l'orbite géostationnaire.",
+        "source_id": "ESA-SDUP-2026;ESA-ORBITS-2020",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "heo",
+        "terme": "Orbite fortement elliptique",
+        "sigle": "HEO",
+        "definition_courte": "Orbite très allongée dont le périgée est inférieur à 31 570 km et l'apogée supérieur à 40 002 km (définition ESA).",
+        "explication_detaillee": "Un satellite y passe l'essentiel de son temps près de l'apogée, ce qui permet de couvrir longtemps une même région. L'orbite Molniya, d'une période de 12 h, est classée ici en HEO par arbitrage éditorial : ce classement reste à vérifier.",
+        "source_id": "ESA-SDUP-2026;NASA-ORBITCAT-2009",
+        "statut_verification": "to_verify"
+      },
+      {
+        "id": "hao",
+        "terme": "Orbite terrestre haute",
+        "sigle": "HAO",
+        "definition_courte": "Orbite dont le périgée et l'apogée dépassent 40 002 km (définition ESA).",
+        "explication_detaillee": "Elle se situe entièrement au-delà de la région géostationnaire. Le dossier ne lui fixe pas de borne haute : la limite reste ouverte.",
+        "source_id": "ESA-SDUP-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "ceintures-de-van-allen",
+        "terme": "Ceintures de Van Allen",
+        "sigle": null,
+        "definition_courte": "Zones de particules énergétiques piégées par le champ magnétique terrestre.",
+        "explication_detaillee": "Ces radiations contraignent la conception des satellites qui les traversent ; l'ESA y voit la raison de la limite haute de l'orbite basse, à 2 000 km. Leurs bornes en altitude varient selon les documents de la NASA : le dossier ne les fixe pas.",
+        "source_id": "NASA-RADBELTS-2013;ESA-ORBITS-2020",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "points-de-lagrange",
+        "terme": "Points de Lagrange L1 et L2",
+        "sigle": "L1, L2",
+        "definition_courte": "Points d'équilibre gravitationnel du système Soleil-Terre, situés à environ 1,5 million de km de la Terre.",
+        "explication_detaillee": "Un engin peut s'y maintenir en position relative stable avec peu de corrections. Le télescope spatial James Webb est placé autour du point L2.",
+        "source_id": "NASA-WEBBL2-2021;ESA-ORBITS-2020",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "espace-cislunaire",
+        "terme": "Espace cislunaire",
+        "sigle": null,
+        "definition_courte": "Volume situé au-delà de l'orbite géosynchrone, principalement sous l'influence gravitationnelle de la Terre et de la Lune (définition NASA).",
+        "explication_detaillee": "La NASA en donne cette définition dans son manuel de 2026 sur l'évaluation des conjonctions et l'évitement des collisions. L'espace surveillé ne s'arrête donc plus à l'orbite géostationnaire.",
+        "source_id": "NASA-CAHB-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "trainee-atmospherique",
+        "terme": "Traînée atmosphérique",
+        "sigle": null,
+        "definition_courte": "Freinage exercé par les restes d'atmosphère sur un objet en orbite basse.",
+        "explication_detaillee": "Elle fait perdre de l'altitude aux satellites, d'autant plus vite qu'ils volent bas. C'est la contrainte principale du régime VLEO.",
+        "source_id": "ESA-VLEO-2024",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "haps",
+        "terme": "Station placée sur plateforme à haute altitude",
+        "sigle": "HAPS",
+        "definition_courte": "Station installée sur un objet situé entre 20 et 50 km d'altitude, en un point fixe nominal par rapport à la Terre (définition UIT, RR 1.66A).",
+        "explication_detaillee": "Les HAPS opèrent dans la stratosphère, bien en dessous de la ligne de Kármán : ce ne sont pas des objets spatiaux. Le Règlement des radiocommunications de l'UIT leur donne pourtant une définition propre.",
+        "source_id": "ITU-RR-2024",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "debris-spatial",
+        "terme": "Débris spatial",
+        "sigle": null,
+        "definition_courte": "Objet artificiel en orbite qui ne remplit plus aucune fonction : étage de fusée, satellite hors service ou fragment.",
+        "explication_detaillee": "Les essais antisatellites destructeurs en ont produit une part notable : 6 904 débris catalogués, dont 2 773 encore en orbite, selon la Secure World Foundation. L'essai russe de 2021 contre Kosmos 1408 a généré à lui seul plus de 1 500 débris traçables.",
+        "source_id": "SWF-2026;USSPACECOM-2021",
+        "statut_verification": "verified"
+      }
+    ]
+  },
+  {
+    "theme": "Militarisation et contre-espace",
+    "entrees": [
+      {
+        "id": "contre-espace",
+        "terme": "Contre-espace",
+        "sigle": null,
+        "definition_courte": "Ensemble des moyens permettant de perturber, dégrader ou détruire les systèmes spatiaux d'un adversaire.",
+        "explication_detaillee": "La Secure World Foundation classe ces moyens en cinq familles : armes antisatellites à ascension directe, capacités co-orbitales, énergie dirigée, guerre électronique et cyber. Le dossier distingue les capacités démontrées des intentions, des doctrines et des engagements.",
+        "source_id": "SWF-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "da-asat",
+        "terme": "Arme antisatellite à ascension directe",
+        "sigle": "DA-ASAT",
+        "definition_courte": "Missile lancé depuis la Terre pour détruire un satellite par impact.",
+        "explication_detaillee": "Les essais destructeurs créent des nuages de débris durables. Quatre pays en ont mené : les États-Unis, la Russie, la Chine et l'Inde.",
+        "source_id": "SWF-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "capacite-co-orbitale",
+        "terme": "Capacité co-orbitale",
+        "sigle": null,
+        "definition_courte": "Satellite capable de s'approcher d'un autre engin en orbite pour l'inspecter, le perturber ou l'endommager.",
+        "explication_detaillee": "Les mêmes manœuvres servent à des usages pacifiques, comme le ravitaillement ou l'inspection : l'intention est difficile à établir. La Chine a mené en 2025 une expérience probable de ravitaillement en orbite, non annoncée (SJ-21 / SJ-25).",
+        "source_id": "SWF-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "rpo",
+        "terme": "Opérations de rendez-vous et de proximité",
+        "sigle": "RPO",
+        "definition_courte": "Manœuvres par lesquelles un satellite se place à faible distance d'un autre objet en orbite.",
+        "explication_detaillee": "Elles peuvent être coopératives, comme celles menées en 2025 par les États-Unis avec le Royaume-Uni et la France, ou non annoncées. Elles sont au cœur du débat sur les capacités co-orbitales.",
+        "source_id": "SWF-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "arme-energie-dirigee",
+        "terme": "Arme à énergie dirigée",
+        "sigle": "DEW",
+        "definition_courte": "Arme qui utilise un laser, des micro-ondes ou un faisceau de particules pour éblouir, dégrader ou endommager un satellite.",
+        "explication_detaillee": "Un laser au sol peut éblouir temporairement les capteurs d'un satellite d'observation, voire l'aveugler ; la frontière entre éblouissement et dommage reste difficile à prévoir. Le dossier ne recense aucune arme à énergie dirigée spatiale dont l'emploi soit publiquement attesté.",
+        "source_id": "SWF-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "guerre-electronique",
+        "terme": "Guerre électronique",
+        "sigle": null,
+        "definition_courte": "Brouillage ou leurrage des signaux radio échangés entre les satellites et le sol.",
+        "explication_detaillee": "Ses effets sont en principe temporaires et réversibles. La matrice du dossier la classe parmi les effets non destructifs.",
+        "source_id": "SWF-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "cyberattaque-spatiale",
+        "terme": "Cyberattaque contre un système spatial",
+        "sigle": null,
+        "definition_courte": "Attaque informatique visant les satellites, leurs stations au sol ou les terminaux des utilisateurs.",
+        "explication_detaillee": "Elle ne crée pas de débris et reste difficile à attribuer. En 2022, l'attaque contre le réseau KA-SAT de Viasat a accompagné l'invasion russe de l'Ukraine.",
+        "source_id": "SWF-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "ssa",
+        "terme": "Connaissance de la situation spatiale",
+        "sigle": "SSA",
+        "definition_courte": "Capacité à détecter, suivre et identifier les objets en orbite, et à anticiper leurs trajectoires.",
+        "explication_detaillee": "Elle sert à éviter les collisions comme à repérer les manœuvres suspectes. En 2017, l'ESA notait que les Européens dépendaient surtout de données américaines pour localiser les débris ; le partenariat EU SST, signé par 15 États membres en novembre 2022, vise à réduire cette dépendance.",
+        "source_id": "CE-EUSST-PARTNERSHIP-2022;ESA-SST-KATALOG-2017",
+        "statut_verification": "to_verify"
+      },
+      {
+        "id": "defense-active",
+        "terme": "Défense active (satellites patrouilleurs)",
+        "sigle": null,
+        "definition_courte": "Capacité à protéger ses satellites en orbite, y compris par des manœuvres face à un engin hostile.",
+        "explication_detaillee": "La France prévoit des satellites patrouilleurs de défense active à partir de 2027, préparés par les démonstrateurs Yoda et Toutatis. Il s'agit d'une capacité planifiée, pas encore démontrée.",
+        "source_id": "ELYSEE-SNS-2025",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "golden-dome",
+        "terme": "Golden Dome",
+        "sigle": null,
+        "definition_courte": "Projet américain de bouclier antimissile intégrant des moyens spatiaux.",
+        "explication_detaillee": "Le président américain en a annoncé l'architecture en mai 2025, pour un coût de 175 milliards de dollars rapporté par le Congressional Research Service. Un bureau du département de la Défense, l'Office of Golden Dome for America, pilote le programme.",
+        "source_id": "CRS-IF13115",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "commandement-de-l-espace",
+        "terme": "Commandement de l'espace (France)",
+        "sigle": "CDE",
+        "definition_courte": "Commandement militaire français chargé des opérations spatiales, créé en 2019.",
+        "explication_detaillee": "Il a été créé par un arrêté du 3 septembre 2019, publié au Journal officiel le 7 septembre. C'est un organisme à vocation interarmées, commandé par un officier général et rattaché à l'armée de l'Air et de l'Espace.",
+        "source_id": "LEGIFRANCE-CDE-2019",
+        "statut_verification": "to_verify"
+      },
+      {
+        "id": "weltraumkommando",
+        "terme": "Weltraumkommando der Bundeswehr",
+        "sigle": null,
+        "definition_courte": "Commandement de l'espace des forces armées allemandes, mis sur pied en juillet 2021.",
+        "explication_detaillee": "Il a été installé par la ministre de la Défense Annegret Kramp-Karrenbauer. L'Allemagne a ensuite adopté en novembre 2025 une stratégie de sécurité spatiale (Weltraumsicherheitsstrategie).",
+        "source_id": "BMVG-WRKDO-2021;BUND-WRSS-2025",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "us-space-force",
+        "terme": "United States Space Force",
+        "sigle": "USSF",
+        "definition_courte": "Branche des forces armées américaines consacrée à l'espace, créée en décembre 2019.",
+        "explication_detaillee": "La loi de programmation de défense pour l'exercice 2020, promulguée le 20 décembre 2019, a transformé l'Air Force Space Command en United States Space Force. Ses crédits votés pour l'exercice 2026 atteignent 32 milliards de dollars, dont environ 5,9 milliards au titre de la réconciliation budgétaire.",
+        "source_id": "US-PL116-92-2019;AERO-CSPS-FY27",
+        "statut_verification": "to_verify"
+      }
+    ]
+  },
+  {
+    "theme": "Économie et industrie",
+    "entrees": [
+      {
+        "id": "economie-spatiale",
+        "terme": "Économie spatiale",
+        "sigle": null,
+        "definition_courte": "Ensemble des revenus et des budgets liés à la production et à l'usage des systèmes spatiaux.",
+        "explication_detaillee": "Chaque organisme en fixe le périmètre : la Space Foundation l'estime à 686 milliards de dollars en 2025, en additionnant revenus commerciaux et 53 budgets publics. Les estimations de sources différentes ne s'additionnent pas et ne se moyennent pas.",
+        "source_id": "SF-GSE-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "segment-amont-aval",
+        "terme": "Segment amont et segment aval",
+        "sigle": null,
+        "definition_courte": "L'amont regroupe la fabrication et le lancement des systèmes spatiaux ; l'aval, les services et applications qui en dérivent.",
+        "explication_detaillee": "L'ESA évalue le marché amont mondial à 75 milliards d'euros en 2025. Le périmètre de l'aval varie d'une source à l'autre, ce qui explique une partie des écarts entre estimations de l'économie spatiale.",
+        "source_id": "ESA-SER-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "budget-spatial-public",
+        "terme": "Budget spatial public",
+        "sigle": null,
+        "definition_courte": "Crédits que les États et les organisations publiques consacrent à l'espace, civil et militaire.",
+        "explication_detaillee": "La Space Foundation additionne 53 budgets publics pour 141 milliards de dollars en 2025 ; l'ESA retient 119 milliards d'euros sur son propre périmètre. Ces chiffres ne se comparent qu'en tenant compte des périmètres et des devises.",
+        "source_id": "SF-GSE-2026;ESA-SER-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "backbone-reach",
+        "terme": "Économie spatiale « backbone » et « reach »",
+        "sigle": null,
+        "definition_courte": "Distinction du Forum économique mondial entre les activités spatiales proprement dites (backbone) et les activités d'autres secteurs qui s'appuient sur l'espace (reach).",
+        "explication_detaillee": "Le Forum et McKinsey projettent l'ensemble à 1 790 milliards de dollars en 2035, corrigé de l'inflation. Il s'agit d'une projection de scénario, pas d'une mesure.",
+        "source_id": "WEF-MCK-2024",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "maitre-d-oeuvre",
+        "terme": "Maître d'œuvre (prime)",
+        "sigle": null,
+        "definition_courte": "Industriel qui conçoit et intègre un système spatial complet et en porte la responsabilité contractuelle.",
+        "explication_detaillee": "Dans l'annuaire des acteurs, la catégorie « Prime » regroupe ces grands groupes industriels. Elle se distingue des acteurs publics et militaires et des entreprises du NewSpace.",
+        "source_id": null,
+        "statut_verification": null
+      },
+      {
+        "id": "newspace",
+        "terme": "NewSpace",
+        "sigle": null,
+        "definition_courte": "Entreprises spatiales récentes, financées en grande partie par du capital privé.",
+        "explication_detaillee": "L'ESA mesure 11,7 milliards d'euros d'investissement privé dans le spatial en 2025, en hausse de 60 %. Dans l'annuaire du dossier, la catégorie NewSpace est distincte des maîtres d'œuvre historiques.",
+        "source_id": "ESA-SER-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "constellation",
+        "terme": "Constellation de satellites",
+        "sigle": null,
+        "definition_courte": "Ensemble de satellites coordonnés qui assurent ensemble un service, comme l'accès à internet ou la navigation.",
+        "explication_detaillee": "Selon l'ESA, environ un quart des charges utiles de constellations évoluent sous 500 km. L'UIT impose aux constellations non géostationnaires des jalons de déploiement pour conserver leurs droits sur les fréquences.",
+        "source_id": "ESA-SENV-2026;ITU-RES35",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "lanceur-reutilisable",
+        "terme": "Lanceur réutilisable",
+        "sigle": null,
+        "definition_courte": "Lanceur dont un ou plusieurs étages reviennent se poser pour être utilisés de nouveau.",
+        "explication_detaillee": "Le premier étage d'une Falcon 9 de SpaceX s'est posé pour la première fois le 21 décembre 2015, à Cap Canaveral. Un étage déjà utilisé a revolé pour la première fois le 30 mars 2017.",
+        "source_id": "SPACEX-ORBCOMM2-2015;SPACEX-SES10-2017",
+        "statut_verification": "to_verify"
+      },
+      {
+        "id": "nssl",
+        "terme": "National Security Space Launch",
+        "sigle": "NSSL",
+        "definition_courte": "Programme américain d'achat de lancements pour les satellites de sécurité nationale.",
+        "explication_detaillee": "La demande budgétaire de l'exercice 2027 lui consacre 4,2 milliards de dollars. Le montant figure dans la présentation du budget du département de l'Air Force.",
+        "source_id": "DAF-FY27-ROLLOUT",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "exercice-federal",
+        "terme": "Exercice budgétaire fédéral",
+        "sigle": "FY",
+        "definition_courte": "Année budgétaire du gouvernement fédéral américain, qui court du 1er octobre au 30 septembre.",
+        "explication_detaillee": "L'exercice 2027 (FY2027) commence ainsi le 1er octobre 2026. Les montants demandés (request) et votés (enacted) d'un même exercice ne doivent pas être confondus.",
+        "source_id": null,
+        "statut_verification": null
+      }
+    ]
+  },
+  {
+    "theme": "Droit et gouvernance",
+    "entrees": [
+      {
+        "id": "traite-de-l-espace",
+        "terme": "Traité de l'espace",
+        "sigle": null,
+        "definition_courte": "Traité de 1967 qui pose les principes du droit de l'espace, dont la liberté d'exploration et la non-appropriation.",
+        "explication_detaillee": "Ouvert à la signature le 27 janvier 1967, il est entré en vigueur le 10 octobre 1967. Il interdit de placer des armes nucléaires en orbite, mais pas les armes conventionnelles, ce qui laisse ouverte la question des armes antisatellites.",
+        "source_id": "UNOOSA-STATUTTRAITES-2025;UN-ST-SPACE-11",
+        "statut_verification": "to_verify"
+      },
+      {
+        "id": "convention-immatriculation",
+        "terme": "Convention sur l'immatriculation",
+        "sigle": null,
+        "definition_courte": "Convention qui oblige les États à immatriculer les objets qu'ils lancent et à les déclarer à l'ONU.",
+        "explication_detaillee": "Adoptée le 12 novembre 1974 et ouverte à la signature le 14 janvier 1975, elle est entrée en vigueur le 15 septembre 1976. Elle prolonge le registre tenu par l'ONU depuis la résolution 1721 B (XVI) de décembre 1961.",
+        "source_id": "UNOOSA-REGCONV",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "moratoire-da-asat",
+        "terme": "Moratoire sur les essais DA-ASAT destructeurs",
+        "sigle": null,
+        "definition_courte": "Engagement unilatéral d'un État à ne pas mener d'essais de missiles antisatellites qui créent des débris.",
+        "explication_detaillee": "Les États-Unis l'ont annoncé le 18 avril 2022 et la France s'y est engagée le 9 novembre 2022 ; la résolution 77/41 de l'Assemblée générale de l'ONU appelle tous les États à faire de même. Il s'agit d'un renoncement, pas d'une capacité : la matrice du dossier le classe hors capacité démontrée.",
+        "source_id": "WH-ASAT-2022;ONU-AGNU-RES77-41-2022;MINARM-EspDef",
+        "statut_verification": "to_verify"
+      },
+      {
+        "id": "uit",
+        "terme": "Union internationale des télécommunications",
+        "sigle": "UIT",
+        "definition_courte": "Agence des Nations unies qui coordonne l'usage des fréquences radio et des positions orbitales.",
+        "explication_detaillee": "Son Règlement des radiocommunications, dont l'édition en vigueur date de 2024, définit les services et les stations, jusqu'aux HAPS. Les États y coordonnent leurs projets de satellites pour protéger leurs fréquences.",
+        "source_id": "ITU-RR-2024",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "resolution-35",
+        "terme": "Résolution 35 (CMR-19)",
+        "sigle": null,
+        "definition_courte": "Règle de l'UIT qui impose aux constellations non géostationnaires des jalons de déploiement.",
+        "explication_detaillee": "Les jalons sont fixés à 10 %, 50 % et 100 % de la constellation, à 2, 5 et 7 ans. Ils visent à empêcher la réservation de fréquences pour des projets qui ne seraient pas réalisés.",
+        "source_id": "ITU-RES35",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "lpm",
+        "terme": "Loi de programmation militaire",
+        "sigle": "LPM",
+        "definition_courte": "Loi française qui fixe les moyens des armées sur plusieurs années.",
+        "explication_detaillee": "La LPM 2024-2030 prévoit 6 milliards d'euros pour le spatial de défense ; l'actualisation annoncée en novembre 2025 y ajoute 4,2 milliards d'euros sur 2026-2030. Il s'agit d'enveloppes cumulées, pas de dépenses annuelles.",
+        "source_id": "MINARM-SNS-2025",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "strategie-nationale-spatiale",
+        "terme": "Stratégie nationale spatiale (France, 2025)",
+        "sigle": "SNS",
+        "definition_courte": "Feuille de route française pour l'espace civil et militaire, présentée à Toulouse en novembre 2025.",
+        "explication_detaillee": "Elle prévoit plus de 16 milliards d'euros pour le spatial civil et dual d'ici 2030, hors militaire pur. Elle annonce aussi des satellites patrouilleurs de défense active à partir de 2027.",
+        "source_id": "ELYSEE-SNS-2025;MINARM-SNS-2025",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "eo-14369",
+        "terme": "Executive Order 14369",
+        "sigle": "EO 14369",
+        "definition_courte": "Décret présidentiel américain « Ensuring American Space Superiority » du 18 décembre 2025.",
+        "explication_detaillee": "Publié au Federal Register le 23 décembre 2025, il remplace l'EO 14056. Il fixe la politique spatiale de l'administration américaine.",
+        "source_id": "US-EO14369",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "evitement-de-collision",
+        "terme": "Évaluation de conjonction et évitement de collision",
+        "sigle": null,
+        "definition_courte": "Analyse du risque qu'un objet passe trop près d'un satellite, suivie si besoin d'une manœuvre d'évitement.",
+        "explication_detaillee": "La NASA a publié en 2026 un manuel de bonnes pratiques sur ces opérations. Ce manuel définit aussi l'espace cislunaire, ce qui étend le champ de la surveillance au-delà de l'orbite géostationnaire.",
+        "source_id": "NASA-CAHB-2026",
+        "statut_verification": "verified"
+      },
+      {
+        "id": "limitation-des-debris",
+        "terme": "Limitation des débris spatiaux",
+        "sigle": null,
+        "definition_courte": "Ensemble de règles visant à limiter la création de débris lors de la conception, de l'exploitation et de la fin de vie des missions.",
+        "explication_detaillee": "La NASA les formalise dans la norme NASA-STD-8719.14C, « Process for Limiting Orbital Debris ». Le dossier s'appuie aussi sur cette norme pour l'altitude nominale de l'orbite géostationnaire, 35 786 km.",
+        "source_id": "NASA-ODSTD-2021",
+        "statut_verification": "verified"
+      }
+    ]
+  }
+]

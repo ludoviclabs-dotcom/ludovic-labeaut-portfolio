@@ -1,0 +1,8 @@
+ligne_source,annee,pays_ou_zone,indicateur,valeur,unite,devise,methodologie_source,perimetre_inclus,date_coupure,source_id,statut_verification,motif_exclusion
+25,A_VERIFIER,Monde,Economie spatiale,A_VERIFIER,A_VERIFIER,A_VERIFIER,OCDE,A_VERIFIER,A_VERIFIER,OECD-SEF,to_verify,valeur à vérifier
+26,FY2025,Etats-Unis,NASA credits votes (enacted),A_VERIFIER,M,USD,Budget federal,NASA total,A_VERIFIER,A_VERIFIER,to_verify,valeur à vérifier
+33,FY2025,Etats-Unis,USSF credits votes (enacted),A_VERIFIER,Md,USD,Budget DAF,USSF,A_VERIFIER,A_VERIFIER,to_verify,valeur à vérifier
+40,A_VERIFIER,Etats-Unis,NRO budget,CLASSIFIE,,USD,,"Budget classifie, aucune ligne publique",,,to_verify,valeur classifiée
+47,A_VERIFIER,Allemagne,Budget DLR,A_VERIFIER,A_VERIFIER,EUR,,A_VERIFIER,,A_VERIFIER,to_verify,valeur à vérifier
+48,A_VERIFIER,Russie,Budget Roscosmos / programme d'Etat,A_VERIFIER,A_VERIFIER,RUB,,A_VERIFIER,,A_VERIFIER,to_verify,valeur à vérifier
+49,A_VERIFIER,Chine,Budget spatial officiel,A_VERIFIER,A_VERIFIER,CNY,,Aucun chiffre officiel trouve,,A_VERIFIER,to_verify,valeur à vérifier

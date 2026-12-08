@@ -1,0 +1,72 @@
+ligne_source,pays,nom_acteur,categorie,domaine_principal,programme_phare,statut_juridique_ou_jv,source_id,statut_verification,incertitude_texte,groupe_parent,groupe_parent_a_confirmer,sous_categorie,pays_secondaire,publier_v1
+2,Etats-Unis,NASA,Public_Militaire,"Spatial civil, exploration",Artemis,Agence federale,CRS-R43419,verified,False,,False,Civil,,true
+3,Etats-Unis,US Space Force,Public_Militaire,Spatial militaire,Space Data Network ; SB-AMTI,Service arme (Department of the Air Force),DAF-FY27-ROLLOUT,verified,False,,False,Militaire,,true
+4,Etats-Unis,Space Development Agency,Public_Militaire,Constellations LEO de defense,Tracking Layer (Golden Dome),Agence rattachee a l'USSF,DAF-FY27-ROLLOUT,verified,False,,False,Militaire,,true
+5,Etats-Unis,Office of Golden Dome for America,Public_Militaire,Defense antimissile,Golden Dome,"Bureau DoD, direct reporting program manager",CRS-IF13115,verified,False,,False,Militaire,,true
+6,Etats-Unis,NRO,Public_Militaire,Renseignement spatial,,Agence DoD / communaute du renseignement,,to_verify,False,,False,Militaire,,false
+7,Etats-Unis,Lockheed Martin,Prime,"Satellites, missiles",Orion ; GPS III ; Next Gen OPIR ; NGI,Societe cotee,LMT-10K-2025,verified,False,,False,,,true
+8,Etats-Unis,Boeing,Prime,"Satellites, lanceurs",,Societe cotee,,to_verify,False,,False,,,false
+9,Etats-Unis,Northrop Grumman,Prime,"Satellites, propulsion",,Societe cotee,,to_verify,False,,False,,,false
+10,Etats-Unis,L3Harris,Prime,"Charges utiles, capteurs",,Societe cotee,,to_verify,False,,False,,,false
+11,Etats-Unis,United Launch Alliance,Prime,Lancement,Vulcan,JV Boeing / Lockheed Martin,,to_verify,False,Boeing + Lockheed Martin,False,,,false
+12,Etats-Unis,Aerojet Rocketdyne,Prime,Propulsion,,Rachat par L3Harris (2023) a confirmer,,to_verify,True,L3Harris,True,,,false
+13,Etats-Unis,SpaceX,NewSpace,"Lancement, connectivite LEO, IA",Falcon ; Starship ; Starlink,Societe cotee (Nasdaq : SPCX ; introduction en bourse en juin 2026),SPCX-10Q-2026,verified,False,,False,,,true
+14,Etats-Unis,Blue Origin,NewSpace,Lancement,New Glenn,Societe privee,,to_verify,False,,False,,,false
+15,Etats-Unis,Rocket Lab,NewSpace,"Lancement, satellites",Electron ; Neutron,Societe cotee,RKLB-10K-2025,verified,False,,False,,,true
+16,Etats-Unis,Planet Labs,NewSpace,Observation de la Terre,,Societe cotee,,to_verify,False,,False,,,false
+17,Etats-Unis,Relativity Space,NewSpace,Lancement,Terran R,Societe privee,,to_verify,False,,False,,,false
+18,Etats-Unis,Firefly Aerospace,NewSpace,"Lancement, lunaire",Alpha,,,to_verify,False,,False,,,false
+19,Etats-Unis,Impulse Space,NewSpace,Transport orbital,,Societe privee,,to_verify,False,,False,,,false
+20,Etats-Unis,True Anomaly,NewSpace,"RPO, securite spatiale",,Societe privee,,to_verify,False,,False,,,false
+21,Etats-Unis,Stoke Space,NewSpace,Lancement reutilisable,,Societe privee,,to_verify,False,,False,,,false
+22,Chine,CNSA,Public_Militaire,Agence spatiale civile,,Administration d'Etat,CNSA-ORG-2025,verified,False,,False,Civil,,true
+23,Chine,CMSA,Public_Militaire,Vols habites,,,CMSE-SITE-2026,to_verify,False,,False,Militaire,,false
+24,Chine,Force aerospatiale de l'APL,Public_Militaire,Spatial militaire,,Arme de l'APL issue de la reforme annoncee par le ministere de la Defense le 2024-04-19 ; date de creation propre non precisee par la source,MND-PRESSER-2024,verified,False,,False,Militaire,,true
+25,Chine,CASC,Prime,"Lanceurs, satellites",,Entreprise d'Etat,CASC-PROFILE-2018,verified,False,,False,,,true
+26,Chine,CASIC,Prime,"Missiles, spatial",,Entreprise d'Etat,CHINADAILY-CASIC-2019,to_verify,False,,False,,,false
+27,Chine,CETC,Prime,Electronique de defense,,Entreprise d'Etat,,to_verify,False,,False,,,false
+28,Chine,SAST,Prime,"Lanceurs, satellites",,Filiale CASC,,to_verify,False,CASC,False,,,false
+29,Chine,LandSpace,NewSpace,Lancement,Zhuque-3,Societe par actions ; actionnariat et introduction en bourse (STAR Market) a confirmer,LANDSPACE-SITE-2026;SSE-LANDSPACE-2025,to_verify,True,,False,,,false
+30,Chine,Galactic Energy,NewSpace,Lancement,,Societe privee,,to_verify,False,,False,,,false
+31,Chine,Space Pioneer,NewSpace,Lancement,,Societe privee,,to_verify,False,,False,,,false
+32,Chine,iSpace,NewSpace,Lancement,,Societe privee,,to_verify,False,,False,,,false
+33,Chine,Orienspace,NewSpace,Lancement,,Societe privee,,to_verify,False,,False,,,false
+34,Chine,Chang Guang Satellite,NewSpace,Observation de la Terre,Jilin-1,,,to_verify,False,,False,,,false
+35,Chine,Shanghai Spacecom,NewSpace,Constellation LEO,Qianfan,,,to_verify,False,,False,,,false
+36,France,CNES,Public_Militaire,Agence spatiale,,EPIC,CNES-ENBREF-2026,verified,False,,False,Civil,,true
+37,France,Commandement de l'espace (CDE),Public_Militaire,Spatial militaire,Defense active (satellites patrouilleurs des 2027),Commandement de l'armee de l'Air et de l'Espace,MINARM-SNS-2025,verified,False,,False,Militaire,,true
+38,France,DGA,Public_Militaire,Acquisition d'armement,,Direction du ministere des Armees,LEGIFRANCE-DGA-DECRET-2009;LEGIFRANCE-DGA-ARRETE-2024,to_verify,False,,False,Militaire,,false
+39,France,ArianeGroup,Prime,Lancement,Ariane 6,JV Airbus / Safran (50 % / 50 %),ARIANEGROUP-GOVERNANCE-2026;AIRBUS-PRINCIPAL-INVEST-2025,verified,False,Airbus + Safran,False,,,true
+40,France,Airbus Defence and Space SAS,Prime,Satellites,,Filiale Airbus (SAS ; integration globale a 100 %),AIRBUS-PRINCIPAL-INVEST-2025,verified,False,Airbus,False,,,true
+41,France,Thales Alenia Space,Prime,Satellites,,"JV Thales (67 %) / Leonardo (33 %) ; projet Bromo : MoU du 2025-10-23, conclusion definitive non constatee dans les sources lues",THALES-ALENIA-WHOWEARE-2026;AIRBUS-MOU-SPACE-2025,verified,False,Thales + Leonardo,False,,,true
+42,France,Safran,Prime,"Propulsion, optronique",,Societe cotee,,to_verify,False,,False,,,false
+43,France,Sodern,Prime,Viseurs stellaires,,,,to_verify,False,,False,,,false
+44,France,MaiaSpace,NewSpace,Lancement,Maia,Filiale a 100 % d'ArianeGroup,ARIANEGROUP-GROUPE-2026,verified,False,ArianeGroup,False,,,true
+45,France,Latitude,NewSpace,Lancement,,Societe privee,,to_verify,False,,False,,,false
+46,France,HyPrSpace,NewSpace,Lancement,,Societe privee,,to_verify,False,,False,,,false
+47,France,Exotrail,NewSpace,"Propulsion, mobilite orbitale",,Societe privee,,to_verify,False,,False,,,false
+48,France,Unseenlabs,NewSpace,ROEM spatial,,Societe privee,,to_verify,False,,False,,,false
+49,France,Kineis,NewSpace,IoT satellitaire,,,,to_verify,False,,False,,,false
+50,France,Infinite Orbits,NewSpace,Services en orbite,,Societe privee,,to_verify,False,,False,,,false
+51,France,Loft Orbital,NewSpace,Satellites as-a-service,,Societe privee (franco-americaine),,to_verify,False,,False,,,false
+52,Allemagne,The Exploration Company,NewSpace,Capsules cargo,Nyx,Societe privee (GmbH allemande ; filiale francaise a 100 %),TEC-IMPRINT-2026,verified,False,,False,,France,true
+53,Allemagne,DLR,Public_Militaire,"Agence spatiale, recherche",,"Association enregistree (e. V., droit prive) ; agence spatiale allemande par delegation legale (RAUEG)",DLR-IMPRESSUM-2026;GESETZE-RAUEG-1998,verified,False,,False,Civil,,true
+54,Allemagne,Weltraumkommando der Bundeswehr,Public_Militaire,Operations spatiales militaires,Centre de situation spatiale,"Commandement (Luftwaffe), Uedem, cree le 2021-07-13",BMVG-WRKDO-2021,verified,False,,False,Militaire,,true
+55,Allemagne,OHB SE,Prime,Satellites,,Societe cotee (SE ; Prime Standard Francfort),OHB-LEGAL-NOTICE-2026;OHB-ADHOC-2026,verified,False,,False,,,true
+56,Allemagne,Airbus Defence and Space GmbH,Prime,Satellites,,Filiale Airbus (GmbH ; integration globale a 100 %),AIRBUS-PRINCIPAL-INVEST-2025,verified,False,Airbus,False,,,true
+57,Allemagne,MT Aerospace,Prime,Structures de lanceurs,,Filiale OHB (a confirmer),,to_verify,True,OHB,True,,,false
+58,Allemagne,Isar Aerospace,NewSpace,Lancement,Spectrum,Societe privee,ESA-ISAR-SPECTRUM-2026,to_verify,False,,False,,,false
+59,Allemagne,Rocket Factory Augsburg,NewSpace,Lancement,RFA One,"Societe par actions (AG) ; participation d'OHB SE de 56,8 % selon son rapport 2025",OHB-GB-2025,verified,False,OHB,False,,,true
+60,Allemagne,HyImpulse,NewSpace,Lancement,,Societe privee,,to_verify,False,,False,,,false
+61,Allemagne,OroraTech,NewSpace,Observation thermique,,Societe privee,,to_verify,False,,False,,,false
+62,Allemagne,Vyoma,NewSpace,Surveillance de l'espace,,Societe privee,,to_verify,False,,False,,,false
+63,Russie,Roscosmos,Public_Militaire,Agence spatiale,,Corporation d'Etat,RU-LAW215-2015,to_verify,False,,False,Civil,,false
+64,Russie,VKS / Forces spatiales,Public_Militaire,Spatial militaire,"Nudol (DA-ASAT, test 2021)",Forces armees,USSPACECOM-2021,verified,False,,False,Militaire,,true
+65,Russie,RKK Energia,Prime,Vols habites,,Groupe Roscosmos,INTERFAX-RKKE-2026;COMNEWS-ENERGIA-2025,to_verify,False,Roscosmos,False,,,false
+66,Russie,Khrunichev,Prime,Lanceurs,Angara,Groupe Roscosmos,EU-REG429-2023,verified,False,Roscosmos,False,,,true
+67,Russie,ISS Reshetnev,Prime,Satellites,GLONASS,Groupe Roscosmos,OFAC-ACTION-2022,to_verify,False,Roscosmos,False,,,false
+68,Russie,RKTs Progress,Prime,Lanceurs Soyouz,,Groupe Roscosmos,,to_verify,False,Roscosmos,False,,,false
+69,Russie,NPO Lavochkin,Prime,"Sondes, satellites",,Groupe Roscosmos,,to_verify,False,Roscosmos,False,,,false
+70,Russie,Bureau 1440,NewSpace,Constellation LEO,Rassvet,"Societe a responsabilite limitee (OOO), groupe IKS Holding selon Kommersant (2025-01-18)",KOMMERSANT-1440-2025,to_verify,False,,False,,,false
+71,Russie,Sputnix,NewSpace,Petits satellites,,Groupe Sitronics (a confirmer),,to_verify,True,Sitronics,True,,,false
+72,Russie,SR Space,NewSpace,"Lancement, donnees",,Societe privee,,to_verify,False,,False,,,false

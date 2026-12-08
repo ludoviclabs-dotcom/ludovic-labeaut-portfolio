@@ -1,0 +1,337 @@
+{
+  "description": "Manifeste du dossier Espace pour le front-end : textes de l'en-tête, périmètre, catalogue et réglages des figures, libellés des codes et des jeux de données. Textes repris des maquettes du canevas Design du 2026-12-07. Le texte des chapitres reste dans data/editorial_chapters.json ; aucune valeur chiffrée des figures n'est écrite ici, elles viennent des fichiers de données.",
+  "route": "/dossiers/espace",
+  "surtitre": "Dossier · Secteur spatial",
+  "titre": "De l'orbite au rapport de force",
+  "chapo": "Orbites, argent, acteurs, armes : ce que les données publiques permettent d'établir sur cinq puissances spatiales, et ce qu'elles ne permettent pas.",
+  "description_seo": "Dossier en six chapitres sur l'espace : couches et orbites, histoire depuis Spoutnik, économie et budgets, acteurs de cinq puissances, contre-espace, dépendances critiques. Chaque fait renvoie à une source datée de son registre.",
+  "perimetre": [
+    {
+      "code": "Etats-Unis",
+      "libelle": "États-Unis"
+    },
+    {
+      "code": "Chine",
+      "libelle": "Chine"
+    },
+    {
+      "code": "Russie",
+      "libelle": "Russie"
+    },
+    {
+      "code": "France",
+      "libelle": "France"
+    },
+    {
+      "code": "Allemagne",
+      "libelle": "Allemagne"
+    }
+  ],
+  "divergences": "data/divergences.csv",
+  "figures": [
+    {
+      "id": "1.1",
+      "composant": "VerticalAtmosphereMap",
+      "titre": "Du sol à l'espace cislunaire",
+      "type": "coupe_verticale",
+      "type_libelle": "Coupe verticale interactive",
+      "fichier": "layers_orbits.csv",
+      "chapo": "Coupe verticale en échelle logarithmique : couches de l'atmosphère, régimes orbitaux et repères physiques, du sol aux points de Lagrange.",
+      "graduations_km": [
+        0,
+        10,
+        50,
+        100,
+        500,
+        2000,
+        20000,
+        35786,
+        384000,
+        1500000
+      ],
+      "filtres_usage": [
+        {
+          "libelle": "Tous",
+          "valeurs": []
+        },
+        {
+          "libelle": "Civil & commercial",
+          "valeurs": [
+            "Civil_Commercial",
+            "Dual"
+          ]
+        },
+        {
+          "libelle": "Militaire & dual",
+          "valeurs": [
+            "Militaire_Dual",
+            "Dual"
+          ]
+        }
+      ],
+      "reperes": [
+        {
+          "ligne": 2,
+          "segment": 0,
+          "libelle": "Aviation commerciale"
+        },
+        {
+          "ligne": 3,
+          "segment": 1,
+          "libelle": "HAPS"
+        },
+        {
+          "ligne": 9,
+          "segment": 0,
+          "libelle": "ISS"
+        },
+        {
+          "ligne": 9,
+          "segment": 1,
+          "libelle": "Bande dense de satellites actifs"
+        },
+        {
+          "ligne": 11,
+          "segment": 0,
+          "libelle": "Constellations GNSS"
+        },
+        {
+          "ligne": 14,
+          "segment": 0,
+          "libelle": "Télécoms et météo (GEO)"
+        },
+        {
+          "ligne": 19,
+          "segment": 0,
+          "libelle": "Lune"
+        },
+        {
+          "ligne": 19,
+          "segment": 1,
+          "libelle": "L2 (Webb)"
+        }
+      ]
+    },
+    {
+      "id": "2.1",
+      "composant": "DualTrackTimeline",
+      "titre": "Frise double piste, 1957-2026",
+      "type": "frise",
+      "type_libelle": "Frise chronologique",
+      "fichier": "timeline_1957_2026.csv",
+      "chapo": "Deux pistes en parallèle : la conquête et l'industrie d'un côté, la militarisation et le droit de l'autre. L'axe n'est pas à l'échelle : un cran par événement.",
+      "encart": {
+        "event_id": "TL-22",
+        "debut": 2019,
+        "fin": 2025,
+        "titre": "L'inflexion 2019-2025"
+      }
+    },
+    {
+      "id": "2.2",
+      "composant": "ScopeComparator",
+      "titre": "Comparateur de périmètres économiques",
+      "type": "comparateur",
+      "type_libelle": "Comparateur de périmètres",
+      "fichier": "economy_metrics.csv",
+      "chapo": "Une question par onglet, une colonne par méthodologie. Les colonnes se lisent côte à côte : le dossier n'en fait ni somme ni moyenne.",
+      "onglets": [
+        {
+          "famille": "economie_spatiale_monde",
+          "libelle": "Économie spatiale mondiale"
+        },
+        {
+          "famille": "budgets_publics_monde",
+          "libelle": "Budgets publics mondiaux"
+        },
+        {
+          "famille": "part_etats_unis",
+          "libelle": "Part des États-Unis"
+        },
+        {
+          "famille": "europe_budget",
+          "libelle": "Budget spatial européen"
+        },
+        {
+          "famille": "france_spatial",
+          "libelle": "Trajectoire militaire France"
+        },
+        {
+          "famille": "projections",
+          "libelle": "Projections"
+        }
+      ]
+    },
+    {
+      "id": "4.1",
+      "composant": "ActorDirectory",
+      "titre": "Répertoire des acteurs vérifiés",
+      "type": "repertoire",
+      "type_libelle": "Répertoire filtrable",
+      "fichier": "actors_5countries.csv",
+      "filtre": "publier_v1",
+      "chapo": "Seules les fiches vérifiées sont publiées. Le répertoire n'est pas un recensement : le nombre d'acteurs affichés par pays ne mesure rien.",
+      "libelle_sans_groupe": "Sans groupe parent"
+    },
+    {
+      "id": "5.1",
+      "composant": "CounterspaceMatrix",
+      "titre": "Matrice contre-espace : cinq pays, cinq vecteurs",
+      "type": "matrice",
+      "type_libelle": "Matrice",
+      "fichier": "counterspace_matrix.csv",
+      "chapo": "Chaque case dit ce que les sources publiques établissent, pas ce qu'un pays sait faire. Une case non renseignée n'est pas une absence de capacité.",
+      "hors_matrice": "Hors matrice"
+    },
+    {
+      "id": "6.1",
+      "composant": "DependencyMap",
+      "titre": "Carte des dépendances et verrous stratégiques",
+      "type": "graphe",
+      "type_libelle": "Carte des dépendances",
+      "fichier": "dependencies.csv",
+      "chapo": "Chaque ligne suit un verrou, du maillon critique à la parade engagée.",
+      "colonnes": [
+        {
+          "champ": "maillon_critique",
+          "libelle": "Maillon critique"
+        },
+        {
+          "champ": "acteur_ou_pays_dominant",
+          "libelle": "Acteur dominant"
+        },
+        {
+          "champ": "mecanisme_concret",
+          "libelle": "Mécanisme"
+        },
+        {
+          "champ": "parade_ou_programme",
+          "libelle": "Parades / Programmes"
+        }
+      ]
+    }
+  ],
+  "libelles": {
+    "type_couche": {
+      "couche": "Couche atmosphérique",
+      "convention": "Convention",
+      "regime_orbital": "Régime orbital",
+      "zone": "Zone"
+    },
+    "usage_editorial": {
+      "Aucun": "Sans usage orbital",
+      "Dual": "Dual, civil et militaire",
+      "Militaire_Dual": "Militaire et dual",
+      "Civil_Commercial": "Civil et commercial"
+    },
+    "bornes_definies_par": {
+      "altitude": "Altitude",
+      "perigee_apogee": "Périgée et apogée",
+      "altitude_typique": "Altitude typique"
+    },
+    "piste": {
+      "Conquete_Industrie": "Conquête & Industrie",
+      "Militarisation_Droit": "Militarisation & Droit"
+    },
+    "categorie": {
+      "Public_Militaire:Civil": "Public, civil",
+      "Public_Militaire:Militaire": "Public, militaire",
+      "Public_Militaire": "Public",
+      "Prime": "Maître d'œuvre",
+      "NewSpace": "NewSpace"
+    },
+    "vecteur_swf": {
+      "Co-orbital": "Co-orbital",
+      "DA-ASAT": "DA-ASAT",
+      "Guerre_electronique": "Guerre électronique",
+      "DEW": "Énergie dirigée (DEW)",
+      "Cyber": "Cyber"
+    },
+    "vecteur_swf_court": {
+      "Co-orbital": "Co-orb.",
+      "DA-ASAT": "DA-ASAT",
+      "Guerre_electronique": "G. élec.",
+      "DEW": "DEW",
+      "Cyber": "Cyber"
+    },
+    "etat_cellule": {
+      "documentee_verifiee": "Capacité documentée, vérifiée",
+      "documentee_a_verifier": "Capacité documentée, à vérifier",
+      "hors_capacite": "Hors capacité démontrée",
+      "non_renseignee": "Non renseignée"
+    },
+    "etat_cellule_court": {
+      "documentee_verifiee": "Documentée",
+      "documentee_a_verifier": "Documentée",
+      "hors_capacite": "Hors capacité",
+      "non_renseignee": "Non renseignée"
+    },
+    "statut_capacite": {
+      "documentee": "Documentée",
+      "planifiee": "Planifiée",
+      "interet": "Intérêt exprimé",
+      "doctrine": "Doctrine",
+      "preoccupation": "Préoccupation",
+      "engagement": "Engagement de renoncement",
+      "non_renseigne": "Non renseigné"
+    },
+    "type_effet": {
+      "Dual": "Dual",
+      "Destructif": "Destructif",
+      "Non_destructif": "Non destructif",
+      "Sans_objet": "Sans objet"
+    },
+    "type_verrou": {
+      "Monopole": "Monopole",
+      "Goulet_etranglement": "Goulet d'étranglement",
+      "Decouplage": "Découplage",
+      "Interdependance": "Interdépendance"
+    },
+    "type_periode": {
+      "annee_civile": "Année civile",
+      "projection": "Projection",
+      "exercice_federal": "Exercice fédéral",
+      "cumul_pluriannuel": "Cumul pluriannuel",
+      "horizon": "Horizon"
+    },
+    "couche_ou_regime": {
+      "Troposphere": "Troposphère",
+      "Stratosphere": "Stratosphère",
+      "Mesosphere": "Mésosphère",
+      "Thermosphere": "Thermosphère",
+      "Exosphere": "Exosphère",
+      "Ligne de Karman (convention)": "Ligne de Kármán",
+      "LEO (definition ESA)": "LEO",
+      "MEO (definition ESA)": "MEO",
+      "NSO - orbites de navigation (ESA)": "NSO, orbites de navigation",
+      "Galileo / GLONASS / BeiDou MEO": "Galileo, GLONASS, BeiDou",
+      "GEO (definition ESA)": "GEO",
+      "GTO (definition ESA)": "GTO",
+      "HEO (definition ESA)": "HEO",
+      "HAO (definition ESA)": "HAO",
+      "Cislunaire / points de Lagrange L1-L2": "Cislunaire, points L1-L2"
+    }
+  },
+  "jeux_de_donnees": {
+    "layers_orbits.csv": "Couches et orbites",
+    "timeline_1957_2026.csv": "Frise 1957-2026",
+    "economy_metrics.csv": "Indicateurs économiques",
+    "dependencies.csv": "Dépendances critiques",
+    "actors_5countries.csv": "Acteurs, cinq pays",
+    "counterspace_matrix.csv": "Matrice contre-espace",
+    "counterspace_contexte.csv": "Contre-espace, contexte",
+    "glossary.json": "Glossaire",
+    "sources_registry.json": "Registre des sources",
+    "divergences.csv": "Divergences arbitrées"
+  },
+  "methodologie": {
+    "titre": "Ce que le dossier affirme, et sur quelle preuve",
+    "chapo": "Les codes d'arbitrage, les dates de coupure et les statuts de vérification sont rangés ici, hors du récit. Dans les chapitres, il n'en reste qu'un signe : † pour « à vérifier ».",
+    "divergences": "Quand deux sources donnent deux valeurs, le dossier ne fait ni somme ni moyenne. Il garde une ligne par source et consigne l'arbitrage sous un code ; dans les chapitres, le code n'apparaît qu'en note marginale.",
+    "agregation": "Deux lignes d'une même famille d'agrégation mesurent le même objet selon des méthodologies différentes : elles se lisent côte à côte, jamais en somme ni en moyenne. Le moteur du dossier refuse le calcul."
+  },
+  "glossaire": {
+    "chapo": "Chaque définition tient en une phrase ; l'explication et les sources suivent. Dans les chapitres, un terme du glossaire porte un pointillé fin : au survol ou au focus clavier, une infobulle donne sa définition courte."
+  },
+  "mentions": "Dossier conçu par Ludovic Labeaut avec Claude. Analyse personnelle fondée sur des sources publiques ; elle n'engage que son auteur."
+}

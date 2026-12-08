@@ -146,9 +146,17 @@ for (const f of fichiers) articles.push(article(f, await readFile(path.join(SRC,
 
 // Chaque figure enregistrée doit être placée une fois, et chaque emplacement doit avoir sa figure.
 const enregistres = new Set();
+const fiches = {}; // id -> { nature, genre } lus dans la déclaration de la figure
 for (const f of (await readdir(path.join(DOS, "moteur", "visuels"))).filter((x) => x.endsWith(".js"))) {
   const js = await readFile(path.join(DOS, "moteur", "visuels", f), "utf8");
-  for (const m of js.matchAll(/AS\.enregistrer\("([^"]+)"/g)) enregistres.add(m[1]);
+  const blocs = js.split(/(?=AS\.enregistrer\(")/);
+  for (const b of blocs) {
+    const m = b.match(/^AS\.enregistrer\("([^"]+)"/);
+    if (!m) continue;
+    enregistres.add(m[1]);
+    fiches[m[1]] = { nature: b.match(/nature:\s*"([^"]+)"/)?.[1], genre: b.match(/genre:\s*"([^"]+)"/)?.[1] };
+    if (!fiches[m[1]].genre) erreurs.push(`figure sans genre (repère du sommaire) : ${m[1]}`);
+  }
 }
 const places = articles.flatMap((a) => a.visuels);
 for (const id of places) if (!enregistres.has(id)) erreurs.push(`figure placée mais non enregistrée : ${id}`);
@@ -167,9 +175,80 @@ const CHAPO =
 const DESCRIPTION =
   "Dossier interactif en sept articles sur l'assurance en France : inversion du cycle, placements, réassurance et CatNat, Solvabilité II, RBC et IFRS 17, détenteurs de l'assurance-vie, comparaison France, Allemagne, États-Unis. Chaque chiffre renvoie à sa source primaire, millésime 2025.";
 
+/**
+ * Repère du sommaire : nombre de figures réellement placées dans l'article et deux genres saillants,
+ * lus dans la déclaration de chaque figure (champ genre). Il ne peut donc pas diverger de la page.
+ */
+const PRIORITE = ["simulateur", "tour de réassurance", "bilan anatomique", "schéma comparatif", "schéma mécanique", "flux", "frise", "comparateur", "matrice", "explorateur", "schéma de flux", "décomposeur", "chaîne de valeur", "cartographie", "échelle", "déroulé", "défilement", "filtres", "récapitulatif", "barres", "courbe", "chiffres clés"];
+const rang = (g) => { const i = PRIORITE.findIndex((p) => g.startsWith(p)); return i < 0 ? 99 : i; };
+function repere(a) {
+  const genres = [...new Set(a.visuels.map((id) => fiches[id]?.genre).filter(Boolean))];
+  const choisis = [...genres].sort((x, y) => rang(x) - rang(y)).slice(0, 2);
+  const n = a.visuels.length;
+  return [`${n} figure${n > 1 ? "s" : ""}`, ...genres.filter((g) => choisis.includes(g))].join(" · ");
+}
 const sommaire = articles
-  .map((a) => `<li><a href="#art-${a.fm.numero}"><span>${String(a.fm.numero).padStart(2, "0")}</span>${esc(a.fm.titre)}</a></li>`)
+  .map((a) => `<li><a href="#art-${a.fm.numero}"><span>${String(a.fm.numero).padStart(2, "0")}</span><em>${esc(a.fm.titre)}</em><small>${esc(repere(a))}</small></a></li>`)
   .join("\n          ");
+
+/** Nombre en toutes lettres, pour les textes (jusqu'à 99). */
+function enLettres(n) {
+  const u = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize"];
+  const d = { 2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante" };
+  if (n <= 16) return u[n];
+  if (n < 20) return "dix-" + u[n - 10];
+  if (n < 70) { const t = Math.floor(n / 10), r = n % 10; return d[t] + (r === 0 ? "" : r === 1 ? " et un" : "-" + u[r]); }
+  if (n < 80) return n === 71 ? "soixante et onze" : "soixante-" + enLettres(n - 60);
+  if (n === 80) return "quatre-vingts";
+  return "quatre-vingt-" + enLettres(n - 80);
+}
+
+/**
+ * Signature de la une : le cycle inversé de l'assurance, quatre étapes en boucle, sans aucun chiffre.
+ * Tracé fin ; une impulsion parcourt lentement la boucle (désactivée en mouvement réduit, voir assurance.css).
+ */
+function cycle() {
+  const cx = 240, cy = 170, R = 100;
+  const pt = (deg) => [cx + R * Math.cos((deg * Math.PI) / 180), cy + R * Math.sin((deg * Math.PI) / 180)];
+  const r1 = (v) => Math.round(v * 10) / 10;
+  // angles SVG (0° à droite, sens horaire) : nord-ouest, nord-est, sud-est, sud-ouest
+  const noeuds = [
+    { a: 225, n: "01", l: ["Primes", "encaissées"], m: "encaisser", cote: "g" },
+    { a: 315, n: "02", l: ["Provisions", "techniques", "et placements"], m: "placer", cote: "d" },
+    { a: 45, n: "03", l: ["Solvabilité", "trimestrielle", "(SCR)"], m: "prouver", cote: "d" },
+    { a: 135, n: "04", l: ["Règlement", "des sinistres"], m: "payer", cote: "g" },
+  ];
+  const arc = (a0, a1) => { const [x0, y0] = pt(a0), [x1, y1] = pt(a1); return `M${r1(x0)},${r1(y0)} A${R},${R} 0 0 1 ${r1(x1)},${r1(y1)}`; };
+  const boucle = `M${cx - R},${cy} A${R},${R} 0 1 1 ${cx + R},${cy} A${R},${R} 0 1 1 ${cx - R},${cy}`;
+  let svg = `<svg class="as-cycle" viewBox="0 0 480 340" role="img" aria-labelledby="as-cycle-t">
+          <title id="as-cycle-t">Le cycle inversé de l'assurance : primes encaissées, puis provisions techniques et placements, puis solvabilité prouvée chaque trimestre, puis règlement des sinistres, et le cycle recommence.</title>
+          <circle class="as-cycle__halo" cx="${cx}" cy="${cy}" r="${R + 14}"/>`;
+  // quatre arcs entre les nœuds, avec un chevron au milieu de chacun
+  noeuds.forEach((nd, i) => {
+    const suiv = noeuds[(i + 1) % 4];
+    const a0 = nd.a + 9, a1 = (suiv.a < nd.a ? suiv.a + 360 : suiv.a) - 9;
+    svg += `\n          <path class="as-cycle__arc" pathLength="1" style="animation-delay:${0.15 + i * 0.45}s" d="${arc(a0, a1)}"/>`;
+    const am = (a0 + a1) / 2, [mx, my] = pt(am), rot = am + 90;
+    svg += `\n          <path class="as-cycle__chevron" d="M-3.5,-4 L1.5,0 L-3.5,4" transform="translate(${r1(mx)},${r1(my)}) rotate(${r1(rot)})"/>`;
+  });
+  svg += `\n          <path id="as-cycle-boucle" class="as-cycle__boucle" d="${boucle}"/>`;
+  noeuds.forEach((nd) => {
+    const [x, y] = pt(nd.a);
+    const g = nd.cote === "g";
+    // étiquette hors de l'anneau, reliée au nœud par un filet horizontal : ligne mono au-dessus, libellé en dessous
+    const tx = g ? cx - R - 16 : cx + R + 16, anc = g ? "end" : "start";
+    const ty = y - 15;
+    svg += `\n          <path class="as-cycle__filet" d="M${r1(g ? x - 8 : x + 8)},${r1(y)} H${r1(g ? tx + 6 : tx - 6)}"/>`;
+    svg += `\n          <circle class="as-cycle__noeud" cx="${r1(x)}" cy="${r1(y)}" r="4.5"/>`;
+    svg += `\n          <text class="as-cycle__num" x="${r1(tx)}" y="${r1(ty)}" text-anchor="${anc}">${nd.n} · ${nd.m}</text>`;
+    nd.l.forEach((l, j) => (svg += `\n          <text class="as-cycle__lib" x="${r1(tx)}" y="${r1(y + 6 + j * 19)}" text-anchor="${anc}">${esc(l)}</text>`));
+  });
+  svg += `\n          <text class="as-cycle__centre" x="${cx}" y="${cy - 4}" text-anchor="middle">Encaisser</text>
+          <text class="as-cycle__centre" x="${cx}" y="${cy + 20}" text-anchor="middle">avant de payer</text>
+          <g class="as-cycle__impulsion"><circle r="7" opacity=".16"/><circle r="2.6"/><animateMotion dur="20s" repeatCount="indefinite" rotate="0"><mpath href="#as-cycle-boucle"/></animateMotion></g>
+        </svg>`;
+  return svg;
+}
 
 const sections = articles
   .map(
@@ -201,11 +280,11 @@ const page = `<!doctype html>
   <meta name="author" content="Ludovic Labeaut">
   <meta name="theme-color" content="#0b0c0e">
   <meta property="og:title" content="${esc(TITRE)}">
-  <meta property="og:description" content="Un dossier interactif de Ludovic Labeaut, conçu avec Claude : sept articles, vingt-cinq figures, un référentiel de données unique daté et sourcé.">
+  <meta property="og:description" content="Un dossier interactif de Ludovic Labeaut, conçu avec Claude : ${enLettres(articles.length)} articles, ${enLettres(places.length)} figures, un référentiel de données unique daté et sourcé.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="${BASE}/assurance.css">
   <script src="${BASE}/moteur/noyau.js"></script>
 ${[1, 2, 3, 4, 5, 6, 7].map((n) => `  <script src="${BASE}/moteur/visuels/a${n}.js" defer></script>`).join("\n")}
@@ -219,9 +298,16 @@ ${[1, 2, 3, 4, 5, 6, 7].map((n) => `  <script src="${BASE}/moteur/visuels/a${n}.
   </nav>
   <main class="as-page">
     <header class="as-une">
-      <p class="as-une__sur">Dossier interactif · millésime ${esc(REF.meta.millesime)}</p>
-      <h1>${esc(TITRE)}</h1>
-      <p class="as-une__chapo">${esc(CHAPO)}</p>
+      <div class="as-une__grille">
+        <div class="as-une__texte">
+          <p class="as-une__sur">Dossier interactif · millésime ${esc(REF.meta.millesime)}</p>
+          <h1>${esc(TITRE)}</h1>
+          <p class="as-une__chapo">${esc(CHAPO)}</p>
+        </div>
+        <div class="as-une__cycle">
+          ${cycle()}
+        </div>
+      </div>
       <p class="as-une__meta">${articles.length} articles · ${places.length} figures · environ ${minutes} min de lecture · données arrêtées au ${fmt(REF.meta.date_arrete)}</p>
       <div class="as-une__mode">
         <p><b>Mode d'emploi.</b> Chaque chiffre souligné en pointillé ouvre sa fiche : définition, périmètre, source primaire et page. Les termes soulignés ouvrent leur définition ; le repère « Glossaire », en bas à gauche, ouvre l'index des ${GLO.termes.length} termes. Les figures marquées en violet sont des exemples pédagogiques ou des jugements éditoriaux, jamais des données observées.</p>
