@@ -30,7 +30,7 @@ describe("pages du dossier Espace", () => {
     it(`${url} : document complet, sans balise ni valeur résiduelle`, () => {
       assert.match(html, /^<!DOCTYPE html>/i);
       assert.match(html, /<html lang="fr"/);
-      assert.match(html, /<meta name="robots" content="noindex/);
+      assert.doesNotMatch(html, /<meta name="robots"/i, "le dossier est publié : aucune consigne noindex");
       for (const interdit of ["{{", "}}", "undefined", "NaN", "[object Object]", "A_VERIFIER"]) {
         assert.ok(!html.includes(interdit), `« ${interdit} » trouvé dans ${url}`);
       }

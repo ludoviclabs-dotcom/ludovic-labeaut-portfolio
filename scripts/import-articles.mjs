@@ -29,6 +29,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
 import { SITE_URL } from "./site.mjs";
+import { carteEspace } from "../engine/espace/carte.ts";
+import { loadCorpus } from "../engine/espace/load.ts";
 import { applyCarte } from "./build-carte-ormuz.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -53,6 +55,7 @@ const BLOCKS = [
   { id: "Quantique & industrie", intro: "Calcul, capteurs, cryptographie post-quantique : ce qui est prouvé, ce qui est promis, et qui contrôle la filière." },
   { id: "Nutraceutique & santé", intro: "Ingrédients, marges, preuves cliniques, règles européennes : une industrie de plus de 3 milliards d'euros, lue avec ses sources." },
   { id: "Assurance & épargne", intro: "Bilans, règles prudentielles, réassurance, épargnants : l'assurance lue comme un investisseur, un auditeur ou un régulateur." },
+  { id: "Espace & puissance", intro: "Orbites, budgets, acteurs, contre-espace : ce que les données publiques établissent sur cinq puissances spatiales, et ce qu'elles laissent ouvert." },
 ];
 
 // Séries d'articles : un dossier Dropbox par série, fichiers « Article N — Titre.md ».
@@ -101,6 +104,9 @@ const AS_ALLOC = [
   evo: asFmt(AS_REF.series["fr.placements.alloc_2024"].points[k], "%"),
   highlight: i === 0,
 }));
+
+// Dossier « Espace » : titre, chiffres clés, sommaire et couverture lus dans ses données (engine/espace/carte.ts).
+const ESPACE = carteEspace(loadCorpus(ROOT));
 
 const DOSSIERS = [
   {
@@ -268,6 +274,18 @@ const DOSSIERS = [
       note: `Obligations : ${asFmt(asVal("fr.placements.alloc.obligations_total"), "%")} des placements · Banque de France, Bulletin n°266/3`,
       bars: AS_ALLOC,
     },
+  },
+  {
+    // Dossier assemblé par scripts/build-espace.mjs (npm run espace) depuis data/ et engine/espace/.
+    block: "Espace & puissance",
+    href: "/dossiers/espace",
+    title: ESPACE.titre,
+    standfirst: ESPACE.standfirst,
+    meta: ESPACE.meta,
+    badge: ESPACE.badge,
+    kpis: ESPACE.kpis,
+    chapters: ESPACE.chapitres,
+    cover: { kind: "coupe", ...ESPACE.couverture },
   },
 ];
 
@@ -696,7 +714,39 @@ function barsSvg({ caption, legend, label, highlight, note, bars }) {
             </svg>`;
 }
 
-const COVERS = { timeline: timelineSvg, bars: barsSvg, range: coverSvg };
+/**
+ * Couverture d'un dossier : coupe verticale en échelle logarithmique, du sol aux points de Lagrange.
+ * Les positions (0 à 1) sont calculées par engine/espace/carte.ts ; ici, seulement le dessin.
+ * Repères : une règle par altitude clé (la ligne de Kármán en pointillé), régimes LEO, MEO et GEO en barres.
+ */
+function coupeSvg({ caption, legende, label, highlight, note, reperes, barres }) {
+  const [x0, xAxe, x1, xNom] = [56, 116, 556, 236];
+  const [top, bottom] = [104, 322];
+  const Y = (p) => bottom - p * (bottom - top);
+  const xBarre = (i) => 152 + i * 28;
+  const f = (n) => n.toFixed(1);
+  const [sol, karman, geo, ...hauts] = reperes;
+  const rows = reperes.slice(1);
+  return `<svg class="cover" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${escapeHtml(label)}">
+              <text class="cover__cap" x="${x0}" y="52">${escapeHtml(caption)}</text>
+              <text class="cover__legend" x="${x0}" y="74">${legende.map((l, i) => `<tspan${i ? ' dx="16"' : ""}>${escapeHtml(l)}</tspan>`).join("")}</text>
+              <g class="cover__grid">
+                <line class="cover__axis" x1="${xAxe}" x2="${xAxe}" y1="${top}" y2="${bottom}"/>
+                ${reperes.map((r, i) => `<line${r === karman ? ' class="cover__karman"' : ""} x1="${xAxe}" x2="${x1}" y1="${f(Y(r.position))}" y2="${f(Y(r.position))}"/><text x="${xAxe - 12}" y="${f(Y(r.position) + 4)}" text-anchor="end">${escapeHtml(r.valeur)}</text>`).join("\n                ")}
+              </g>
+              ${barres
+                .map((b, i) => `<path class="cover__line" style="--i:${i}" d="M${xBarre(i)} ${f(Y(b.debut))} V${f(Math.min(Y(b.fin), Y(b.debut) - 2))}" pathLength="1"/>\n              <text class="cover__date" x="${xBarre(i)}" y="${f(Math.min(Y(b.fin), Y(b.debut) - 2) - 8)}" text-anchor="middle">${escapeHtml(b.nom)}</text>`)
+                .join("\n              ")}
+              <rect class="cover__mark" x="${xAxe - 4.5}" y="${f(Y(karman.position) - 4.5)}" width="9" height="9"/>
+              ${[geo, ...hauts].map((r) => `<circle class="cover__dot" cx="${xAxe}" cy="${f(Y(r.position))}" r="4.5"/>`).join("\n              ")}
+              <circle class="cover__pulse" cx="${xAxe}" cy="${f(Y(reperes[reperes.length - 1].position))}" r="4.5"/>
+              <g class="cover__names">${rows.map((r) => `<text class="cover__lane" x="${xNom}" y="${f(Y(r.position) - 6)}">${escapeHtml(r.nom)}</text>`).join("")}</g>
+              <text class="cover__big" x="${x1}" y="${f(Y(geo.position) + 34)}" text-anchor="end">${escapeHtml(highlight)}</text>
+              <text class="cover__note" x="${x0}" y="358">${escapeHtml(note)}</text>
+            </svg>`;
+}
+
+const COVERS = { timeline: timelineSvg, bars: barsSvg, range: coverSvg, coupe: coupeSvg };
 
 // Photos de couverture des dossiers et leurs crédits : même source que la page /credits.
 const DOSSIER_PHOTOS = JSON.parse(readFileSync(path.join(ROOT, "scripts", "photos-libres.json"), "utf8")).dossiers ?? [];
@@ -821,7 +871,7 @@ ${body}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publications — Ludovic Labeaut</title>
-  <meta name="description" content="Lignes de force : ${notes.length} notes d'analyse et ${dossierCount} de Ludovic Labeaut — géopolitique, géoéconomie, banques centrales, defense-tech, IA, robotique, quantique, nutraceutique et assurance, sourcés et datés.">
+  <meta name="description" content="Lignes de force : ${notes.length} notes d'analyse et ${dossierCount} de Ludovic Labeaut — géopolitique, géoéconomie, banques centrales, defense-tech, IA, robotique, quantique, nutraceutique, assurance et espace, sourcés et datés.">
   <meta name="theme-color" content="#0b0c0e">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   ${alternates("/publications").split("\n").join("\n  ")}
@@ -846,7 +896,7 @@ ${body}
       <div class="hero__text">
         <p class="hero__eyebrow" data-reveal>06 / 06 · Publications</p>
         <h1 id="titre" class="hero__title" data-reveal>Lignes de force</h1>
-        <p class="hero__lede" data-reveal>Notes d'analyse, séries de fond et dossiers interactifs : géopolitique, géoéconomie, banques centrales, defense-tech, IA, robotique, quantique et nutraceutique. Chaque publication est sourcée et datée ; les notes se téléchargent en PDF.</p>
+        <p class="hero__lede" data-reveal>Notes d'analyse, séries de fond et dossiers interactifs : géopolitique, géoéconomie, banques centrales, defense-tech, IA, robotique, quantique, nutraceutique et espace. Chaque publication est sourcée et datée ; les notes se téléchargent en PDF.</p>
       </div>
       <figure class="hero__frame" data-reveal aria-hidden="true"><img src="/images/publications/bibliotheque.webp" alt="" width="2226" height="1600" decoding="async" fetchpriority="high"></figure>
       <ul class="hero__stats" role="list" data-reveal>
