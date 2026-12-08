@@ -9,6 +9,7 @@
   AS.enregistrer("a5-detention-serie", {
     titre: "Taux de détention de l'assurance-vie, 1998-2021",
     nature: "donnee",
+    genre: "défilement",
     lede: "Part des ménages détenant au moins un contrat d'assurance-vie, enquêtes Patrimoine de l'INSEE. Faites défiler : le graphique suit le texte.",
     rendu(corps, f) {
       const se = f.serie("fr.menages.detention_av_serie");
@@ -57,6 +58,7 @@
   AS.enregistrer("a5-detention-filtrable", {
     titre: "Qui détient une assurance-vie : âge, catégorie sociale, type de ménage",
     nature: "donnee",
+    genre: "filtres",
     lede: "Part des ménages détenteurs selon la personne de référence, début 2021. Filtrez par critère et par produit ; le trait vertical marque la moyenne de l'ensemble des ménages.",
     rendu(corps, f) {
       const et = f.etat;
@@ -103,6 +105,7 @@
   AS.enregistrer("a5-frise-2000-2026", {
     titre: "Fonds en euros, taux à 10 ans, Livret A : la frise 2007-2025",
     nature: "mixte",
+    genre: "frise 2007–2025",
     lede: "Quatre régimes de taux. Choisissez une période pour zoomer ; survolez un point pour lire sa valeur, cliquez pour ouvrir sa fiche. Les séries de l'ACPR commencent en 2007.",
     notePied: "Taux de revalorisation : un rapport annuel de l'ACPR par point, cité dans la fiche de chaque point. Taux à 10 ans : valeurs citées par l'ACPR d'après la Banque de France ; 2017 et 2018 ne sont pas chiffrés dans ces rapports, la courbe est interrompue.",
     rendu(corps, f) {
@@ -174,6 +177,7 @@
   AS.enregistrer("a5-comparateur-retraite", {
     titre: "Trois modèles de retraite : France, Allemagne, Pays-Bas",
     nature: "mixte",
+    genre: "comparateur",
     lede: "Où se loge l'épargne retraite dans chaque pays, et qui en porte le risque. Sélectionnez un pays.",
     rendu(corps, f) {
       const et = f.etat;
@@ -191,6 +195,119 @@
       t.innerHTML = `<thead><tr><th></th>${pays.map((p) => `<th data-p="${p.k}">${esc(p.n)}</th>`).join("")}</tr></thead><tbody>${lignes.map(([k, l]) => `<tr><th scope="row" style="text-transform:none;letter-spacing:0;font-size:.8rem">${esc(l)}</th>${pays.map((p) => `<td data-p="${p.k}">${esc(p[k])}</td>`).join("")}</tr>`).join("")}<tr><th scope="row" style="text-transform:none;letter-spacing:0;font-size:.8rem">Repères chiffrés</th>${pays.map((p) => `<td data-p="${p.k}">${p.chiffres.map(([c, l]) => `${f.chiffre(c)} ${esc(l)}`).join("<br>")}</td>`).join("")}</tr></tbody>`;
       const maj = () => t.querySelectorAll("[data-p]").forEach((c) => { const on = et.p === "tous" || c.getAttribute("data-p") === et.p; c.style.opacity = on ? 1 : 0.25; });
       maj();
+    },
+  });
+
+  /* 5. Fonds en euros contre unités de compte : où repose le risque de marché (schéma pédagogique, sans chiffre) */
+  AS.enregistrer("a5-mecanique-euros-uc", {
+    titre: "Fonds en euros contre unités de compte",
+    nature: "peda",
+    genre: "schéma mécanique",
+    lede: "Deux mécaniques pour une même prime. Choisissez un scénario de marché : sur le fonds en euros, l'assureur absorbe le choc et la provision pour participation aux bénéfices lisse le rendement ; en unités de compte, l'épargne suit les marchés.",
+    notePied: "Schéma pédagogique : les courbes illustrent des comportements, pas des rendements observés ; aucune valeur n'est représentée.",
+    rendu(corps, f) {
+      const et = f.etat;
+      et.sc = et.sc || "stable";
+      const cmd = h("div", { classe: "as-cmd" }, corps);
+      AS.segment(cmd, "Scénario de marché", [{ v: "stable", l: "Marchés stables" }, { v: "hausse", l: "Hausse" }, { v: "baisse", l: "Baisse" }], et.sc, (v) => { et.sc = v; dessiner(); });
+      const recit = h("p", { classe: "as-note", "aria-live": "polite", style: "min-height:2.6em" }, corps);
+      const zone = h("div", {}, corps);
+      const bulle = AS.bulle(corps);
+      const L = f.largeur, empile = L < 640;
+      const cw = empile ? L : (L - 48) / 2;
+      const VIOLET = C[4], OR = C[0];
+      const court = (id) => AS.termes[id].definition.split(/(?<=\.)\s/)[0];
+      const RECITS = {
+        stable: "Marchés stables : le fonds en euros sert une revalorisation annuelle, définitivement acquise ; l'unité de compte évolue au rythme de ses actifs.",
+        hausse: "Hausse des marchés : l'assureur met en réserve une part des produits dans la PPB et lisse la revalorisation ; l'épargne en unités de compte profite directement de la hausse.",
+        baisse: "Baisse des marchés : sur le fonds en euros, la garantie et l'effet cliquet protègent l'épargne acquise, l'assureur puise dans la PPB et ses fonds propres ; en unités de compte, l'épargne baisse avec les marchés.",
+      };
+      // trajectoires illustratives sur 6 périodes : marché, puis épargne (escalier cliquet pour l'euro, marché pour l'UC)
+      const MARCHE = { stable: [0, 0.18, 0.1, 0.3, 0.22, 0.4], hausse: [0, 0.18, 0.1, 0.3, 0.55, 0.85], baisse: [0, 0.18, 0.1, 0.3, -0.05, -0.3] };
+      const PPB = { stable: 0.5, hausse: 0.8, baisse: 0.2 };
+
+      function colonne(svg, x, y0, w, c) {
+        const g = s("g", { transform: `translate(${x},${y0})` }, svg);
+        const t = s("text", { x: 0, y: 14, class: "t-mono-v", "data-terme": c.terme, tabindex: "0", role: "button" }, g);
+        t.textContent = c.titre;
+        t.style.cursor = "help";
+        AS.survol(t, bulle, `<b>${esc(AS.termes[c.terme].terme)}</b><br>${esc(court(c.terme))}`);
+        // rail vertical : prime → support → provision mathématique
+        const xr = 8, ys = [44, 104, 172];
+        s("line", { x1: xr, x2: xr, y1: ys[0], y2: ys[2], stroke: "rgba(244,241,234,.45)" }, g);
+        [0, 1].forEach((i) => { const ym = (ys[i] + ys[i + 1]) / 2 + 4; s("path", { d: `M${xr - 4},${ym - 5} L${xr},${ym} L${xr + 4},${ym - 5}`, fill: "none", stroke: OR }, g); });
+        c.noeuds.forEach((nd, i) => {
+          s("circle", { cx: xr, cy: ys[i], r: 4.5, fill: "#0b0c0e", stroke: OR }, g);
+          const lab = s("text", { x: xr + 16, y: ys[i] + 5, class: "t-fort", style: "font-family:var(--as-serif);font-size:15px", "data-terme": nd.terme || null, tabindex: nd.terme ? "0" : null, role: nd.terme ? "button" : null }, g);
+          lab.textContent = nd.l;
+          if (nd.terme) { lab.style.cursor = "help"; AS.survol(lab, bulle, `<b>${esc(AS.termes[nd.terme].terme)}</b><br>${esc(court(nd.terme))}`); }
+          (nd.sous || []).forEach((ss, j) => (s("text", { x: xr + 16, y: ys[i] + 21 + j * 14, class: "t-petit" }, g).textContent = ss));
+        });
+        // branche latérale : la PPB (fonds en euros seulement)
+        if (c.ppb) {
+          const xt = Math.min(w - 34, 310), yt = 92, ht = 76;
+          s("path", { d: `M${xr + 2},${ys[1] + 46} L${xt - 18},${ys[1] + 46} L${xt - 18},${yt + ht / 2} L${xt - 4},${yt + ht / 2}`, fill: "none", stroke: "rgba(169,154,216,.6)" }, g);
+          s("rect", { x: xt, y: yt, width: 14, height: ht, fill: "none", stroke: VIOLET, "stroke-width": 1, rx: 2 }, g);
+          s("rect", { x: xt + 2, y: yt + ht - 2 - (ht - 4) * PPB[et.sc], width: 10, height: (ht - 4) * PPB[et.sc], fill: VIOLET, "fill-opacity": 0.55, class: "anim" }, g);
+          const lp = s("text", { x: xt + 7, y: yt - 8, "text-anchor": "middle", class: "t-mono-v", "data-terme": "ppb", tabindex: "0", role: "button" }, g);
+          lp.textContent = "PPB";
+          lp.style.cursor = "help";
+          AS.survol(lp, bulle, `<b>${esc(AS.termes.ppb.terme)}</b><br>${esc(court("ppb"))}`);
+          s("text", { x: xt - 22, y: yt + ht + 16, "text-anchor": "middle", class: "t-petit" }, g).textContent = et.sc === "baisse" ? "reprise : amortit" : et.sc === "hausse" ? "dotation : met en réserve" : "lissage";
+        }
+        // qui porte le risque de marché
+        const yR = 222;
+        s("line", { x1: 0, x2: w, y1: yR - 14, y2: yR - 14, stroke: "rgba(244,241,234,.13)" }, g);
+        s("text", { x: 0, y: yR, class: "t-mono" }, g).textContent = "Risque de marché";
+        const qui = s("text", { x: 0, y: yR + 18, style: `font-family:var(--as-serif);font-size:16px;fill:${c.risqueCol}` }, g);
+        qui.textContent = c.risque;
+        // trajectoire illustrative : marché (gris) et épargne de l'assuré
+        const yC = 262, hC = 70, xs = AS.lin(0, 5, 0, w - 8), yv = AS.lin(-0.4, 0.9, yC + hC, yC);
+        const m = MARCHE[et.sc];
+        const ep = c.ppb ? m.map((_, i) => i * 0.08 + (et.sc === "hausse" && i > 3 ? (i - 3) * 0.02 : 0)) : m;
+        const trace = (pts, attrs) => s("path", Object.assign({ d: pts.map((v, i) => (i ? "L" : "M") + xs(i).toFixed(1) + "," + yv(v).toFixed(1)).join(" "), fill: "none" }, attrs), g);
+        s("line", { x1: 0, x2: w - 8, y1: yv(0), y2: yv(0), stroke: "rgba(244,241,234,.13)" }, g);
+        trace(m, { stroke: "#93a3b4", "stroke-width": 1, "stroke-opacity": 0.8 });
+        if (c.ppb) {
+          // escalier du cliquet : chaque revalorisation acquise ne se reprend pas
+          const d = ep.map((v, i) => (i ? `H${xs(i).toFixed(1)} V${yv(v).toFixed(1)}` : `M${xs(0).toFixed(1)},${yv(v).toFixed(1)}`)).join(" ");
+          s("path", { d, fill: "none", stroke: OR, "stroke-width": 1.6 }, g);
+        } else trace(ep, { stroke: OR, "stroke-width": 1.6 });
+        if (c.ppb) {
+          s("text", { x: w - 8, y: yv(m[5]) + (m[5] > ep[5] ? -6 : 14), "text-anchor": "end", class: "t-petit" }, g).textContent = "marchés";
+          s("text", { x: w - 8, y: yv(ep[5]) + (m[5] > ep[5] ? 14 : -6), "text-anchor": "end", class: "t-petit", style: `fill:${OR}` }, g).textContent = "épargne acquise";
+        } else s("text", { x: w - 8, y: yC - 6, "text-anchor": "end", class: "t-petit", style: `fill:${OR}` }, g).textContent = "épargne de l'assuré = marchés";
+      }
+
+      function dessiner() {
+        zone.innerHTML = "";
+        bulle.cacher();
+        recit.textContent = RECITS[et.sc];
+        const hc = 346;
+        const H = empile ? 2 * hc + 26 : hc;
+        const svg = AS.svg(zone, L, H, "Schéma comparé : fonds en euros, où l'assureur porte le risque de marché, et unités de compte, où l'épargnant le porte");
+        colonne(svg, 0, 0, cw, {
+          titre: "Fonds en euros", terme: "fonds-euros", ppb: true,
+          noeuds: [
+            { l: "Prime versée", sous: ["mutualisée avec celles des autres assurés"] },
+            { l: "Actif général de l'assureur", sous: ["surtout des obligations", "produits financiers vers la PPB"] },
+            { l: "Provision mathématique", terme: "provision-mathematique", sous: ["capital garanti, intérêts acquis (cliquet)"] },
+          ],
+          risque: "porté par l'assureur", risqueCol: OR,
+        });
+        if (!empile) s("line", { x1: cw + 24, x2: cw + 24, y1: 0, y2: H, stroke: "rgba(244,241,234,.13)" }, svg);
+        else s("line", { x1: 0, x2: L, y1: hc + 10, y2: hc + 10, stroke: "rgba(244,241,234,.13)" }, svg);
+        colonne(svg, empile ? 0 : cw + 48, empile ? hc + 26 : 0, cw, {
+          titre: "Unités de compte", terme: "unite-de-compte",
+          noeuds: [
+            { l: "Prime versée", sous: ["convertie en un nombre d'unités"] },
+            { l: "Parts de fonds choisies", sous: ["actions, obligations, immobilier"] },
+            { l: "Provision mathématique", terme: "provision-mathematique", sous: ["nombre d'unités × valeur de l'unité"] },
+          ],
+          risque: "porté par l'épargnant", risqueCol: VIOLET,
+        });
+      }
+      dessiner();
     },
   });
 })();

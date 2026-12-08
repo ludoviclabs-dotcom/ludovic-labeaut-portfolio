@@ -8,6 +8,7 @@
   AS.enregistrer("a4-cartographie-regulateurs", {
     titre: "Qui supervise qui : France, Allemagne, Pays-Bas, États-Unis",
     nature: "schema",
+    genre: "cartographie",
     lede: "Quatre architectures. Sélectionnez un pays pour le mettre en avant.",
     rendu(corps, f) {
       const et = f.etat;
@@ -38,31 +39,130 @@
   AS.enregistrer("a4-bilan-compare", {
     titre: "Du bilan comptable au bilan prudentiel",
     nature: "peda",
-    lede: "Un bilan d'assureur vie fictif, ramené à 100. Avancez pas à pas pour voir les trois retraitements qui mènent aux fonds propres éligibles.",
-    notePied: "Bilan pédagogique. Seuls deux paramètres viennent du référentiel : le taux de plus-values latentes des placements, appliqué ici à tout l'actif, et le taux de couverture du SCR du marché, qui sert à caler le SCR de l'exemple.",
+    genre: "bilan anatomique",
+    lede: "Un bilan d'assureur vie fictif, ramené à 100. La vue côte à côte montre l'anatomie des deux bilans et les seuils du SCR et du MCR ; les étapes détaillent les trois retraitements qui mènent aux fonds propres éligibles.",
+    notePied: "Bilan pédagogique. Seuls deux paramètres viennent du référentiel : le taux de plus-values latentes des placements, appliqué ici à tout l'actif, et le taux de couverture du SCR du marché, qui sert à caler le SCR de l'exemple. Dans la vue côte à côte, les proportions suivent ce même exemple et aucune valeur n'est affichée ; la bande du MCR matérialise son encadrement réglementaire, entre 25 et 45 % du SCR.",
     rendu(corps, f) {
       const et = f.etat;
-      et.pas = et.pas || 0;
+      if (et.pas === undefined) et.pas = -1;
       const pvl = f.v("fr.placements.pvl_totales"), ratio = f.v("fr.prudentiel.scr_ratio");
       const A = 100, PT = 90, FP = 10, BE = 86, RM = 3;
       const Am = A * (1 + pvl / 100), FPe = Am - BE - RM, SCR = FPe / (ratio / 100);
       const pas = [
         { t: "Bilan comptable", d: "Placements à leur coût historique, provisions techniques calculées selon les règles comptables, fonds propres comptables." },
-        { t: "1. Actifs en valeur de marché", d: `Les placements sont pris à leur valeur de marché. Avec des plus-values latentes de ${fmt(pvl)} % des placements, l'actif passe de ${fmt(A)} à ${fmt(Am, 1)}.` },
+        { t: "1. Actifs en valeur de marché", d: `Les placements sont pris à leur valeur de marché. Avec des plus-values latentes de ${fmt(pvl)} % des placements, l'actif passe de ${fmt(A)} à ${fmt(Am, 1)}.` },
         { t: "2. Best Estimate et marge de risque", d: `Les provisions comptables (${fmt(PT)}) sont remplacées par le Best Estimate (${fmt(BE)}), valeur actuelle probable des flux, et la marge de risque (${fmt(RM)}).` },
-        { t: "3. Fonds propres éligibles et SCR", d: `Les fonds propres éligibles sont le solde : ${fmt(FPe, 1)}. Rapportés à un SCR de ${fmt(SCR, 1)}, ils donnent un taux de couverture de ${fmt(ratio)} %, celui du marché français fin 2025.` },
+        { t: "3. Fonds propres éligibles et SCR", d: `Les fonds propres éligibles sont le solde : ${fmt(FPe, 1)}. Rapportés à un SCR de ${fmt(SCR, 1)}, ils donnent un taux de couverture de ${fmt(ratio)} %, celui du marché français fin 2025.` },
       ];
-      const pb = h("div", { classe: "as-pas", role: "group", "aria-label": "Étapes" }, corps);
+      const pb = h("div", { classe: "as-pas", role: "group", "aria-label": "Vue et étapes" }, corps);
+      h("button", { type: "button", texte: "Côte à côte" }, pb).addEventListener("click", () => { et.pas = -1; dessiner(); });
       pas.forEach((p, i) => h("button", { type: "button", texte: p.t }, pb).addEventListener("click", () => { et.pas = i; dessiner(); }));
       const txt = h("p", { classe: "as-note", "aria-live": "polite", style: "min-height:2.6em" }, corps);
-      const L = f.largeur, H = 300;
-      const svg = AS.svg(corps, L, H, "Bilan comptable et bilan prudentiel");
-      const g = s("g", {}, svg);
-      function dessiner() {
-        pb.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === et.pas)));
-        txt.innerHTML = esc(pas[et.pas].d);
-        g.innerHTML = "";
+      const zone = h("div", {}, corps);
+      const bulle = AS.bulle(corps);
+      const L = f.largeur;
+      const court = (id) => { const t = AS.termes[id]; return t ? t.definition.split(/(?<=\.)\s/)[0] : ""; };
+
+      /* Vue anatomique : deux bilans côte à côte et une loupe sur les fonds propres, sans valeur affichée */
+      function anatomie() {
+        const empile = L < 840;
+        const cw = empile ? Math.min(74, (L - 214) / 2) : Math.max(56, Math.min(100, (L - 440) / 4.8));
+        const gc = 4, top = 34, hh = empile ? 160 : 250, gl = empile ? 124 : 190;
+        const H = empile ? top + hh + 48 + top + hh + 26 : top + hh + 26;
+        const svg = AS.svg(zone, L, H, "Anatomie comparée du bilan comptable et du bilan prudentiel Solvabilité II, avec une loupe sur les fonds propres et les seuils du SCR et du MCR");
+        const y0c = top + hh, y0s = empile ? top + hh + 48 + top + hh : top + hh;
+        const yc = AS.lin(0, 110, y0c, y0c - hh), ys = AS.lin(0, 110, y0s, y0s - hh);
+        const xC = 0, xS = empile ? 0 : 2 * cw + gc + gl;
+        const xK = xS + 2 * cw + gc + gl - (empile ? 14 : 0), kw = empile ? 40 : Math.round(cw * 0.8);
+        const ZH = hh * 0.9, zb = y0s, zt = y0s - ZH, kS = 100 / ratio;
+        const blocs = [];
+        const bloc = (o) => (blocs.push(o), o);
+        bloc({ id: "pc", f: "c", x: xC, b: 0, t: A, col: C[3], l: "Placements", l2: "au coût historique", li: ["Placements", "au coût", "historique"], terme: "plus-value-latente", def: "Placements inscrits à leur coût d'acquisition : l'écart avec la valeur de marché forme les plus-values latentes, invisibles au bilan comptable.", paire: ["pm"] });
+        bloc({ id: "pt", f: "c", x: xC + cw + gc, b: 0, t: PT, col: C[0], l: "Provisions", l2: "techniques", terme: "provisions-techniques", paire: ["be", "rm"] });
+        bloc({ id: "fp", f: "c", x: xC + cw + gc, b: PT, t: A, col: "#7cc4a0", l: "Fonds propres", l2: "comptables", def: "Solde du bilan comptable : actif au coût historique moins provisions techniques.", paire: ["fe"] });
+        bloc({ id: "pm", f: "s", x: xS, b: 0, t: Am, col: C[3], l: "Placements", l2: "valeur de marché", li: ["Placements", "en valeur", "de marché"], terme: "bilan-prudentiel", paire: ["pc"] });
+        bloc({ id: "be", f: "s", x: xS + cw + gc, b: 0, t: BE, col: C[0], l: "Best", l2: "Estimate", terme: "best-estimate", paire: ["pt"] });
+        bloc({ id: "rm", f: "s", x: xS + cw + gc, b: BE, t: BE + RM, col: C[1], l: "Marge de risque", terme: "marge-risque", paire: ["pt"] });
+        bloc({ id: "fe", f: "s", x: xS + cw + gc, b: BE + RM, t: Am, col: "#7cc4a0", l: "Fonds propres", l2: "éligibles", terme: "fonds-propres-eligibles", paire: ["fp", "zfe", "scr", "mcr"] });
+        bloc({ id: "zfe", f: "z", x: xK, w: kw, yy: [zt, zb], col: "#7cc4a0", l: "Fonds propres éligibles, agrandis", terme: "fonds-propres-eligibles", interieur: false, paire: ["fe", "scr", "mcr"] });
+        bloc({ id: "scr", f: "z", x: xK, w: kw, yy: [zb - ZH * kS, zb], seuil: true, col: "#e58a72", l: "SCR", terme: "scr", paire: ["fe", "zfe"] });
+        bloc({ id: "mcr", f: "z", x: xK, w: kw, yy: [zb - ZH * kS * 0.45, zb - ZH * kS * 0.25], seuil: true, col: C[4], l: "MCR", terme: "mcr", paire: ["fe", "zfe"] });
+        const geo = (bk) => bk.yy || (bk.f === "c" ? [yc(bk.t), yc(bk.b)] : [ys(bk.t), ys(bk.b)]);
+        // titres, pieds de colonnes, passage entre les deux bilans
+        const mono = (x, y, t, cl) => (s("text", { x, y, class: cl || "t-mono" }, svg).textContent = t);
+        mono(xC, 14, "Bilan comptable");
+        mono(xS, empile ? y0s - hh - 20 : 14, "Bilan prudentiel · Solvabilité II");
+        mono(xK, empile ? y0s - hh - 4 : 28, "Loupe", "t-mono-v");
+        [[xC, y0c, "Actif"], [xC + cw + gc, y0c, "Passif"], [xS, y0s, "Actif"], [xS + cw + gc, y0s, "Passif"]].forEach(([x, yy, t]) => (s("text", { x, y: yy + 15, class: "t-petit" }, svg).textContent = t));
+        if (empile) {
+          const ym = y0c + 30;
+          s("path", { d: `M${cw},${ym - 8} L${cw},${ym + 6} M${cw - 4},${ym + 2} L${cw},${ym + 6} L${cw + 4},${ym + 2}`, fill: "none", stroke: C[4] }, svg);
+          mono(cw + 12, ym + 4, "trois retraitements", "t-mono-v");
+        } else {
+          const xa = 2 * cw + gc + 12, xb = xS - 12;
+          s("path", { d: `M${xa},14 L${xb},14 M${xb - 6},10 L${xb},14 L${xb - 6},18`, fill: "none", stroke: C[4] }, svg);
+          s("text", { x: (xa + xb) / 2, y: 28, "text-anchor": "middle", class: "t-mono-v" }, svg).textContent = "trois retraitements";
+        }
+        // traits de loupe : du bloc des fonds propres éligibles vers la colonne agrandie
+        const fe = blocs.find((x) => x.id === "fe"), [ft, fb] = geo(fe), xf = fe.x + cw + 2;
+        s("path", { d: `M${xf},${ft} L${xK - 2},${zt} L${xK - 2},${zb} L${xf},${fb} Z`, fill: "#7cc4a0", "fill-opacity": 0.035, stroke: "none" }, svg);
+        // blocs
+        const fs = empile ? 10 : 11;
+        blocs.forEach((bk) => {
+          const w = bk.w || cw, [yt, yb] = geo(bk);
+          bk.el = s("rect", { x: bk.x, y: yt, width: w, height: Math.max(2, yb - yt - 1), fill: bk.col, "fill-opacity": bk.id === "scr" ? 0.06 : bk.id === "mcr" ? 0.4 : bk.id === "zfe" ? 0.45 : 0.82, stroke: bk.seuil ? bk.col : null, "stroke-dasharray": bk.id === "scr" ? "4 3" : null, class: "as-surligne", "data-terme": bk.terme || null, role: bk.terme ? "button" : null, "aria-label": bk.l + (bk.l2 ? " " + bk.l2 : "") }, svg);
+          if (bk.terme) bk.el.style.cursor = "help";
+          // étiquette intérieure quand le bloc est assez grand, sinon à droite de sa colonne
+          const lignes = bk.li || (bk.l2 ? [bk.l, bk.l2] : [bk.l]);
+          const large = Math.max(...lignes.map((x) => x.length)) * fs * 0.56 + 10 <= w;
+          if (bk.id === "zfe") return;
+          if (!bk.seuil && yb - yt >= lignes.length * 14 + 8 && large) {
+            lignes.forEach((x, j) => (s("text", { x: bk.x + 5, y: yt + 14 + j * 13, style: `fill:#16130b;font-size:${fs}px;pointer-events:none` }, svg).textContent = x));
+          } else bk.dehors = true;
+        });
+        // étiquettes extérieures (blocs étroits, SCR et MCR) : à droite de leur colonne, écartées pour ne pas se chevaucher
+        ["c", "s", "z"].forEach((grp) => {
+          const liste = blocs.filter((bk) => bk.f === grp && bk.dehors).sort((a, b) => geo(a)[0] - geo(b)[0]);
+          if (!liste.length) return;
+          const xBord = Math.max(...liste.map((bk) => bk.x + (bk.w || cw)));
+          const xLab = xBord + (grp === "z" ? 12 : 22);
+          const pos = liste.map((bk) => { const [a, b] = geo(bk); return bk.id === "scr" ? a + 8 : (a + b) / 2; });
+          const v = [...pos];
+          const ec = empile ? 32 : 24;
+          for (let it = 0; it < 40; it++) for (let i = 1; i < v.length; i++) if (v[i] - v[i - 1] < ec) { const d = (ec - (v[i] - v[i - 1])) / 2; v[i - 1] -= d; v[i] += d; }
+          liste.forEach((bk, i) => {
+            const xb = bk.x + (bk.w || cw) + 2;
+            if (grp !== "z") s("path", { d: `M${xb},${pos[i]} L${xLab - 6},${v[i]}`, fill: "none", stroke: "rgba(244,241,234,.3)" }, svg);
+            const plein = bk.l + (bk.l2 ? " " + bk.l2 : "");
+            const coupe = bk.l2 ? [bk.l, bk.l2] : plein.length > 12 ? [plein.slice(0, plein.indexOf(" ", 4)), plein.slice(plein.indexOf(" ", 4) + 1)] : [plein];
+            const deux = empile && coupe.length > 1;
+            const t = s("text", { x: xLab, y: v[i] + (deux ? -2 : 4), class: bk.seuil ? "t-fort" : "", style: `font-size:${empile ? 10.5 : fs + 1}px`, "paint-order": "stroke", stroke: "#0b0c0e", "stroke-width": 4, "stroke-linejoin": "round", "data-terme": bk.terme || null, tabindex: bk.terme ? "0" : null, role: bk.terme ? "button" : null }, svg);
+            if (deux) { t.textContent = coupe[0]; s("tspan", { x: xLab, dy: 13 }, t).textContent = coupe[1]; } else t.textContent = plein;
+            if (bk.terme) t.style.cursor = "help";
+            bk.lab = t;
+          });
+        });
+        // survol synchronisé : le bloc, sa définition, et son équivalent dans l'autre bilan
+        blocs.forEach((bk) => {
+          const html = () => `<b>${esc(bk.l + (bk.l2 ? " " + bk.l2 : ""))}</b><br>${esc(bk.def || court(bk.terme))}${bk.terme ? '<br><span style="color:var(--as-ink-3)">Cliquez pour la fiche du glossaire.</span>' : ""}`;
+          const on = () => {
+            const actifs = [bk.id, ...bk.paire];
+            blocs.forEach((x) => { x.el.style.opacity = actifs.includes(x.id) ? "1" : "0.2"; if (x.lab) x.lab.style.opacity = actifs.includes(x.id) ? "1" : "0.35"; });
+          };
+          const off = () => blocs.forEach((x) => { x.el.style.opacity = ""; if (x.lab) x.lab.style.opacity = ""; });
+          [bk.el, bk.lab].filter(Boolean).forEach((el) => {
+            AS.survol(el, bulle, html);
+            el.addEventListener("mouseenter", on); el.addEventListener("focus", on);
+            el.addEventListener("mouseleave", off); el.addEventListener("blur", off);
+          });
+        });
+      }
+
+      function etape() {
         const p = et.pas;
+        const H = 300;
+        const svg = AS.svg(zone, L, H, "Bilan comptable et bilan prudentiel");
+        const g = s("g", {}, svg);
         const actif = p >= 1 ? [{ l: "Placements (valeur de marché)", v: Am, col: C[3] }] : [{ l: "Placements (coût historique)", v: A, col: C[3] }];
         const passif = p >= 2 ? [{ l: "Best Estimate", v: BE, col: C[0] }, { l: "Marge de risque", v: RM, col: C[1] }, { l: p >= 3 ? "Fonds propres éligibles" : "Solde", v: Am - BE - RM, col: "#7cc4a0" }]
           : [{ l: "Provisions techniques", v: PT, col: C[0] }, { l: p >= 1 ? "Fonds propres (avant retraitement)" : "Fonds propres", v: (p >= 1 ? Am : A) - PT, col: "#7cc4a0" }];
@@ -88,7 +188,20 @@
           s("rect", { x: x + cw * 0.7 + 8, y: y(FPe), width: cw * 0.7, height: y(0) - y(FPe), fill: "#7cc4a0", "fill-opacity": 0.82 }, g);
           s("text", { x: x, y: y(SCR) - 6, class: "t-petit" }, g).textContent = "SCR " + fmt(SCR, 1);
           s("text", { x: x + cw * 0.7 + 8, y: y(FPe) - 6, class: "t-petit" }, g).textContent = "FPE " + fmt(FPe, 1);
-          s("text", { x: x, y: y(FPe) - 26, class: "t-fort" }, g).textContent = "Couverture " + fmt(ratio) + " %";
+          s("text", { x: x, y: y(FPe) - 26, class: "t-fort" }, g).textContent = "Couverture " + fmt(ratio) + " %";
+        }
+      }
+
+      function dessiner() {
+        pb.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i - 1 === et.pas)));
+        zone.innerHTML = "";
+        bulle.cacher();
+        if (et.pas < 0) {
+          txt.innerHTML = "Survolez un bloc : sa définition s'affiche et son équivalent dans l'autre bilan s'allume. Un clic ouvre la fiche du glossaire.";
+          anatomie();
+        } else {
+          txt.innerHTML = esc(pas[et.pas].d);
+          etape();
         }
       }
       dessiner();
@@ -100,6 +213,7 @@
   AS.enregistrer("a4-simulateur-stress", {
     titre: "Simulateur : un bilan Solvabilité II sous stress",
     nature: "peda",
+    genre: "simulateur S2",
     lede: "Bilan normalisé : SCR = 100, fonds propres éligibles = 250, soit le taux de couverture publié du marché. Trois chocs sont modélisés : hausse des taux, baisse des actions, catastrophe naturelle majeure. Chaque curseur applique une fraction du choc de référence ; les effets s'additionnent.",
     notePied: "Les sensibilités sont des paramètres pédagogiques, pas des résultats publiés par l'ACPR. Le simulateur ne modélise ni choc immobilier ni minimum de capital requis (MCR).",
     rendu(corps, f) {
@@ -173,6 +287,7 @@
   AS.enregistrer("a4-echelle-rbc", {
     titre: "L'échelle des seuils RBC",
     nature: "donnee",
+    genre: "échelle RBC",
     lede: "Le ratio RBC rapporte le capital ajusté total (TAC) au capital de référence (ACL). Les deux échelles ci-dessous ne se comparent pas : chaque ratio se lit par rapport à ses propres seuils.",
     notePied: "Seuils de la loi type #312 de la NAIC, adoptée par chaque État. Entre 200 % et 300 % de l'ACL, un test de tendance peut déclencher le premier niveau d'action. L'échelle RBC est coupée à 400 % : le ratio agrégé se lit au-delà.",
     rendu(corps, f) {
@@ -217,6 +332,7 @@
   AS.enregistrer("a4-deroule-csm", {
     titre: "Comment la CSM se libère année après année",
     nature: "peda",
+    genre: "déroulé CSM",
     lede: "Un groupe de contrats fictif avec une marge sur services contractuels (CSM) initiale de 10. Chaque année, la CSM est désactualisée, ajustée des révisions d'hypothèses, puis libérée au résultat au prorata des unités de couverture.",
     notePied: "Exemple pédagogique simplifié : taux de désactualisation fixe de 2 %, révision d'hypothèses non financières en année 4. Il ne reproduit ni la VFA ni la PAA.",
     rendu(corps, f) {

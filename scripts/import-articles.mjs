@@ -253,9 +253,9 @@ const DOSSIERS = [
     href: "/dossiers/assurance",
     title: "L'assurance en France : poids, règles et risques",
     standfirst:
-      "Inversion du cycle, placements, acteurs, réassurance et CatNat, Solvabilité II, RBC et IFRS 17, détenteurs de l'assurance-vie, comparaison France, Allemagne, États-Unis, perspectives : sept articles et vingt-cinq figures, où chaque chiffre ouvre sa source primaire.",
-    meta: `Millésime ${AS_REF.meta.millesime} · 7 articles · 25 figures · conçu avec Claude`,
-    badge: "25 figures",
+      "Inversion du cycle, placements, acteurs, réassurance et CatNat, Solvabilité II, RBC et IFRS 17, détenteurs de l'assurance-vie, comparaison France, Allemagne, États-Unis, perspectives : sept articles et vingt-six figures, où chaque chiffre ouvre sa source primaire.",
+    meta: `Millésime ${AS_REF.meta.millesime} · 7 articles · 26 figures · conçu avec Claude`,
+    badge: "26 figures",
     scene: "mesh",
     kpis: [
       { value: asFmt(asVal("fr.prudentiel.scr_ratio"), "%"), label: "de taux de couverture du SCR pour le marché français fin 2025, selon l'ACPR" },
