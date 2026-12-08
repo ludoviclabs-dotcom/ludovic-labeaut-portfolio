@@ -53,6 +53,10 @@ export function page(o: OptionsPage): string {
   <title>${esc(o.titreDocument)}</title>
   <meta name="description" content="${esc(o.description)}">
   <meta name="author" content="Ludovic Labeaut">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="${esc(o.titreDocument)}">
+  <meta property="og:description" content="${esc(o.description)}">
   <meta name="theme-color" content="#F5F3EC">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
