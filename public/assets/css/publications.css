@@ -1050,6 +1050,9 @@ html:not(.js) .dossier__media--photo .dossier__cover::after { opacity: 1; }
 .cover__bar--hl { fill: var(--gold); }
 .cover .cover__value { fill: var(--ink-dim); font-size: 10.5px; font-weight: 600; }
 .cover .cover__note { font-size: 10px; }
+/* Coupe verticale : axe plein, ligne de Kármán en pointillé or. */
+.cover__grid .cover__axis { stroke: rgba(244, 241, 234, 0.28); }
+.cover__grid .cover__karman { stroke: rgba(226, 194, 125, 0.55); stroke-dasharray: 4 5; }
 
 /* ---------- Strate 2 : séries, manifeste collant à gauche et index des articles à droite ---------- */
 
