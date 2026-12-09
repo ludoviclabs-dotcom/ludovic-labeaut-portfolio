@@ -1,0 +1,37 @@
+{
+  "name": "lignes-de-force",
+  "version": "0.1.0",
+  "description": "Gabarit de montage Remotion de la série vidéo « Lignes de force » (16:9, 1:1, 9:16), piloté par le storyboard JSON de chaque épisode.",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.540",
+    "@remotion/fonts": "4.0.540",
+    "@remotion/media": "4.0.540",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.540"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.540",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.12.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "calage": "node scripts/calage.mjs",
+    "dev": "npm run calage && remotion studio",
+    "render": "node scripts/render.mjs",
+    "apercu": "npm run calage && remotion still LF-001-16x9 out/apercu-16x9.png --frame=275",
+    "master": "node scripts/master.mjs",
+    "lint": "eslint src && tsc"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

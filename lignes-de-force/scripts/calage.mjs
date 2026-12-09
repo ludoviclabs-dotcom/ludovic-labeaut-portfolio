@@ -1,0 +1,129 @@
+// Calage de la timeline d'un épisode : lit le storyboard, cherche la voix off de chaque séquence
+// dans public/episodes/<EP>/voix/, mesure sa durée avec ffprobe et écrit src/episodes/<EP>/calage.json.
+// Sans fichier audio, la séquence garde la durée estimée du storyboard (estimated_sec).
+// Écrit aussi out/<EP>.srt (sous-titres calés sur la même timeline).
+//
+// Usage : node scripts/calage.mjs [LF-001]
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+const EP = process.argv[2] ?? "LF-001";
+const root = path.resolve(import.meta.dirname, "..");
+const epSrc = path.join(root, "src", "episodes", EP);
+const epPublic = path.join(root, "public", "episodes", EP);
+const config = JSON.parse(readFileSync(path.join(root, "src", "reglages.json"), "utf8"));
+const storyboard = JSON.parse(readFileSync(path.join(epSrc, "storyboard.json"), "utf8"));
+
+const voixDir = path.join(epPublic, "voix");
+const voixFiles = existsSync(voixDir) ? readdirSync(voixDir) : [];
+const AUDIO_EXT = /\.(mp3|wav|m4a|aac|flac)$/i;
+
+// Accepte « LF-001_01_intro.mp3 », « S01.mp3 », « 01.wav »… : le premier nombre après le code épisode.
+const numeroDe = (file) => {
+  const sansEp = file.replace(EP, "");
+  const m = sansEp.match(/(?:^|[_\-\s])S?(\d{1,2})(?=[_\-\s.])/i);
+  return m ? Number(m[1]) : null;
+};
+
+const ffprobe = (file) => {
+  try {
+    const out = execFileSync(
+      "ffprobe",
+      ["-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", file],
+      { encoding: "utf8" },
+    );
+    return Number(out.trim());
+  } catch {
+    console.warn(`  ! ffprobe n'a pas pu lire ${file}`);
+    return null;
+  }
+};
+
+const { amorceSec, respirationSec } = config.voix;
+let t = 0;
+const sequences = storyboard.sequences.map((seq, i) => {
+  const n = Number(seq.seq_id.replace(/\D/g, "")) || i + 1;
+  const fichier = voixFiles.find((f) => AUDIO_EXT.test(f) && numeroDe(f) === n) ?? null;
+  const audioSec = fichier ? ffprobe(path.join(voixDir, fichier)) : null;
+  const dureeSec = audioSec
+    ? Math.round((amorceSec + audioSec + respirationSec) * 100) / 100
+    : seq.estimated_sec;
+  const entree = {
+    seq_id: seq.seq_id,
+    debutSec: Math.round(t * 100) / 100,
+    dureeSec,
+    origine: audioSec ? "audio" : "estimation",
+    audio: fichier ? `episodes/${EP}/voix/${fichier}` : null,
+    audioSec,
+  };
+  t += dureeSec;
+  return entree;
+});
+
+// Médias déposés (photos) : listés pour que le rendu sache s'il doit afficher la photo ou un cadre vide.
+const mediasDir = path.join(epPublic, "medias");
+const medias = existsSync(mediasDir) ? readdirSync(mediasDir).filter((f) => !f.startsWith(".")) : [];
+const musique = existsSync(epPublic)
+  ? (readdirSync(epPublic).find((f) => /^musique\.(mp3|wav|m4a)$/i.test(f)) ?? null)
+  : null;
+
+const calage = {
+  episode: EP,
+  genere: "par scripts/calage.mjs, ne pas éditer à la main",
+  totalSec: Math.round(t * 100) / 100,
+  sequences,
+  medias,
+  musique: musique ? `episodes/${EP}/${musique}` : null,
+};
+
+// Sous-titres SRT : chaque séquence découpée en blocs de deux lignes, au prorata des caractères.
+const srtTime = (s) => {
+  const ms = Math.round(s * 1000);
+  const p = (v, l = 2) => String(v).padStart(l, "0");
+  return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`;
+};
+const blocs = (brut, max) => {
+  // Espaces insécables : « 5 000 », « 60 % », « 440 M$ » ne sont jamais coupés.
+  const texte = brut.replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0").replace(/ (?=(%|M\$|Md\$)(\s|$|[.,;:]))/g, "\u00a0");
+  const phrases = texte.match(/[^.:;!?]+[.:;!?]*\s*/g) ?? [texte];
+  const out = [];
+  for (const ph of phrases) {
+    let cur = "";
+    for (const mot of ph.trim().split(/\s+/)) {
+      if ((cur + " " + mot).trim().length > max && cur) {
+        out.push(cur.trim());
+        cur = mot;
+      } else cur = (cur + " " + mot).trim();
+    }
+    if (cur) out.push(cur.trim());
+  }
+  return out;
+};
+let srt = "";
+let k = 1;
+storyboard.sequences.forEach((seq, i) => {
+  const c = sequences[i];
+  const parole = c.audioSec ?? Math.max(1, c.dureeSec - respirationSec);
+  const debut = c.audioSec ? amorceSec : 0;
+  const parts = blocs(seq.subtitle_text, config.sousTitres.caracteresParBloc);
+  const total = parts.reduce((s, p) => s + p.length, 0);
+  let cur = debut;
+  c.sousTitres = parts.map((texte) => {
+    const d = (texte.length / total) * parole;
+    const bloc = { debutSec: Math.round(cur * 100) / 100, finSec: Math.round((cur + d) * 100) / 100, texte };
+    srt += `${k++}\n${srtTime(c.debutSec + cur)} --> ${srtTime(c.debutSec + cur + d)}\n${texte}\n\n`;
+    cur += d;
+    return bloc;
+  });
+});
+writeFileSync(path.join(epSrc, "calage.json"), JSON.stringify(calage, null, 2) + "\n");
+mkdirSync(path.join(root, "out"), { recursive: true });
+writeFileSync(path.join(root, "out", `${EP}.srt`), srt);
+
+const avecVoix = sequences.filter((s) => s.origine === "audio").length;
+console.log(
+  `${EP} : ${sequences.length} séquences, ${calage.totalSec.toFixed(1)} s ` +
+    `(${avecVoix} calées sur la voix, ${sequences.length - avecVoix} sur l'estimation). ` +
+    `Médias : ${medias.length}. Sous-titres : out/${EP}.srt`,
+);

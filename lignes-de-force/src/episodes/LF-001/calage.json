@@ -1,0 +1,334 @@
+{
+  "episode": "LF-001",
+  "genere": "par scripts/calage.mjs, ne pas éditer à la main",
+  "totalSec": 152,
+  "sequences": [
+    {
+      "seq_id": "S01",
+      "debutSec": 0,
+      "dureeSec": 10,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 1.7,
+          "texte": "5 000 milliards de dollars."
+        },
+        {
+          "debutSec": 1.7,
+          "finSec": 6.61,
+          "texte": "C'est le marché que Morgan Stanley prête aux robots humanoïdes en 2050, chaîne"
+        },
+        {
+          "debutSec": 6.61,
+          "finSec": 9.45,
+          "texte": "d'approvisionnement et maintenance comprises."
+        }
+      ]
+    },
+    {
+      "seq_id": "S02",
+      "debutSec": 10,
+      "dureeSec": 7,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 4.15,
+          "texte": "La même étude anticipe plus d'un milliard de machines en service."
+        },
+        {
+          "debutSec": 4.15,
+          "finSec": 6.45,
+          "texte": "Une projection, pas une observation."
+        }
+      ]
+    },
+    {
+      "seq_id": "S03",
+      "debutSec": 17,
+      "dureeSec": 15,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 2.91,
+          "texte": "Le point de départ est plus modeste."
+        },
+        {
+          "debutSec": 2.91,
+          "finSec": 9.44,
+          "texte": "En 2025, les ventes mondiales d'humanoïdes représentaient environ 440 millions de"
+        },
+        {
+          "debutSec": 9.44,
+          "finSec": 10.98,
+          "texte": "dollars, selon IDC."
+        },
+        {
+          "debutSec": 10.98,
+          "finSec": 13.08,
+          "texte": "Un périmètre plus étroit :"
+        },
+        {
+          "debutSec": 13.08,
+          "finSec": 14.45,
+          "texte": "les robots seuls."
+        }
+      ]
+    },
+    {
+      "seq_id": "S04",
+      "debutSec": 32,
+      "dureeSec": 11,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 7.21,
+          "texte": "En 2025, entre 13 000 et près de 18 000 humanoïdes ont été livrés dans le monde,"
+        },
+        {
+          "debutSec": 7.21,
+          "finSec": 10.45,
+          "texte": "selon que l'on retient Omdia ou IDC."
+        }
+      ]
+    },
+    {
+      "seq_id": "S05",
+      "debutSec": 43,
+      "dureeSec": 11,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 5.86,
+          "texte": "Dans le décompte d'Omdia, près de huit sur dix venaient de trois constructeurs"
+        },
+        {
+          "debutSec": 5.86,
+          "finSec": 6.54,
+          "texte": "chinois :"
+        },
+        {
+          "debutSec": 6.54,
+          "finSec": 8.5,
+          "texte": "AgiBot, Unitree et UBTech."
+        },
+        {
+          "debutSec": 8.5,
+          "finSec": 10.45,
+          "texte": "Les volumes sont en Chine."
+        }
+      ]
+    },
+    {
+      "seq_id": "S06",
+      "debutSec": 54,
+      "dureeSec": 13,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 4.77,
+          "texte": "Mais compter les robots assemblés ne dit pas où se capte la valeur."
+        },
+        {
+          "debutSec": 4.77,
+          "finSec": 7.97,
+          "texte": "Pour le savoir, il faut descendre la chaîne :"
+        },
+        {
+          "debutSec": 7.97,
+          "finSec": 12.45,
+          "texte": "12 couches, des matières premières jusqu'au constructeur final."
+        }
+      ]
+    },
+    {
+      "seq_id": "S07",
+      "debutSec": 67,
+      "dureeSec": 11,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 6.44,
+          "texte": "Un humanoïde repose sur 20 à 40 actionneurs principaux, et jusqu'à 50 de plus dans"
+        },
+        {
+          "debutSec": 6.44,
+          "finSec": 7.23,
+          "texte": "les mains."
+        },
+        {
+          "debutSec": 7.23,
+          "finSec": 10.45,
+          "texte": "Autant de pièces de mécanique à produire."
+        }
+      ]
+    },
+    {
+      "seq_id": "S08",
+      "debutSec": 78,
+      "dureeSec": 20,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 6.09,
+          "texte": "Dans le coût matériel d'un humanoïde, les actionneurs, moteurs, réducteurs et vis à"
+        },
+        {
+          "debutSec": 6.09,
+          "finSec": 8.29,
+          "texte": "rouleaux, pèsent de 40 à 60 %."
+        },
+        {
+          "debutSec": 8.29,
+          "finSec": 14.02,
+          "texte": "Ce sont des pièces d'usinage de très haute précision, longtemps tenues par des"
+        },
+        {
+          "debutSec": 14.02,
+          "finSec": 16,
+          "texte": "Japonais et des Européens :"
+        },
+        {
+          "debutSec": 16,
+          "finSec": 19.45,
+          "texte": "Harmonic Drive, Nabtesco, SKF, THK, Schaeffler."
+        }
+      ]
+    },
+    {
+      "seq_id": "S09",
+      "debutSec": 98,
+      "dureeSec": 13,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 6.7,
+          "texte": "En juillet 2026, SKF a signé un accord avec le chinois Leaderdrive et détiendra 60 %"
+        },
+        {
+          "debutSec": 6.7,
+          "finSec": 8.22,
+          "texte": "de la coentreprise."
+        },
+        {
+          "debutSec": 8.22,
+          "finSec": 12.45,
+          "texte": "Le savoir-faire européen rejoint les volumes chinois."
+        }
+      ]
+    },
+    {
+      "seq_id": "S10",
+      "debutSec": 111,
+      "dureeSec": 16,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 1.31,
+          "texte": "Deuxième goulot :"
+        },
+        {
+          "debutSec": 1.31,
+          "finSec": 2.15,
+          "texte": "la matière."
+        },
+        {
+          "debutSec": 2.15,
+          "finSec": 6.84,
+          "texte": "Les moteurs des actionneurs utilisent des aimants permanents."
+        },
+        {
+          "debutSec": 6.84,
+          "finSec": 13.3,
+          "texte": "Or, en 2024, la Chine a fabriqué 94 % des aimants permanents frittés, selon l'Agence"
+        },
+        {
+          "debutSec": 13.3,
+          "finSec": 15.45,
+          "texte": "internationale de l'énergie."
+        }
+      ]
+    },
+    {
+      "seq_id": "S11",
+      "debutSec": 127,
+      "dureeSec": 19,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 5.14,
+          "texte": "La valeur se loge moins dans l'assemblage que dans les contraintes :"
+        },
+        {
+          "debutSec": 5.14,
+          "finSec": 10.51,
+          "texte": "les pièces difficiles à usiner, et les matières difficiles à remplacer."
+        },
+        {
+          "debutSec": 10.51,
+          "finSec": 16.86,
+          "texte": "Ceux qui les contrôlent prélèvent une part de chaque robot vendu, quelle que soit la"
+        },
+        {
+          "debutSec": 16.86,
+          "finSec": 18.45,
+          "texte": "marque qui l'emporte."
+        }
+      ]
+    },
+    {
+      "seq_id": "S12",
+      "debutSec": 146,
+      "dureeSec": 6,
+      "origine": "estimation",
+      "audio": null,
+      "audioSec": null,
+      "sousTitres": [
+        {
+          "debutSec": 0,
+          "finSec": 1.25,
+          "texte": "Lignes de force."
+        },
+        {
+          "debutSec": 1.25,
+          "finSec": 5.45,
+          "texte": "Chaque chiffre a sa source, détaillée dans le dossier."
+        }
+      ]
+    }
+  ],
+  "medias": [],
+  "musique": null
+}

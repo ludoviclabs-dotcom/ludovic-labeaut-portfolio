@@ -1,0 +1,135 @@
+{
+  "episode": "LF-001_robotique-humanoide",
+  "titre": "Robotique humanoïde : où se capte la valeur, de 2026 à 2050",
+  "serie": "Lignes de force",
+  "pilier": "C · Chaînes de valeur",
+  "domaine": "ROBO",
+  "version": "v3",
+  "langue": "FR",
+  "format_maitre": "16x9",
+  "statut": "Script v3 du 8 décembre 2026 : option B de Ludo (S10 aimants par robot supprimée), 12 séquences, ton v2 validé. Feu vert pour générer S01 seule, dès que le clone vocal de Ludo existe sur le compte ElevenLabs.",
+  "duree_estimee_sec": 152,
+  "convention_tts": "Balises <break time=\"Xs\" /> pour les pauses (modèles ElevenLabs qui les acceptent). Nombres et années écrits en toutes lettres dans tts_text. Les alias de prononciation (LF-001_prononciation.pls) sont déjà appliqués dans tts_text ; subtitle_text et le script gardent la graphie exacte.",
+  "sequences": [
+    {
+      "seq_id": "S01",
+      "tts_text": "Cinq mille milliards de dollars. <break time=\"0.6s\" /> C'est le marché que Morgane Stanlé prête aux robots humanoïdes en deux mille cinquante, chaîne d'approvisionnement et maintenance comprises.",
+      "subtitle_text": "5 000 milliards de dollars. C'est le marché que Morgan Stanley prête aux robots humanoïdes en 2050, chaîne d'approvisionnement et maintenance comprises.",
+      "kpi_display": "5 000 Md$ · Marché potentiel des humanoïdes en 2050",
+      "source_citation": "Morgan Stanley Research, 14 mai 2025 [P-LF001-01]",
+      "visual_type": "kpi_plein_ecran",
+      "asset_ref": "Gabarit KPI (fond sombre, chiffre ocre) ; données repo portfolio public/dossiers/robotique-humanoide/donnees/projections.json",
+      "estimated_sec": 10
+    },
+    {
+      "seq_id": "S02",
+      "tts_text": "La même étude anticipe plus d'un milliard de machines en service. <break time=\"0.5s\" /> Une projection, pas une observation.",
+      "subtitle_text": "La même étude anticipe plus d'un milliard de machines en service. Une projection, pas une observation.",
+      "kpi_display": "> 1 milliard · d'humanoïdes en service en 2050, selon la projection",
+      "source_citation": "Morgan Stanley Research, 14 mai 2025 [P-LF001-02]",
+      "visual_type": "kpi_plein_ecran",
+      "asset_ref": "Gabarit KPI ; faits.json (id parc_2050)",
+      "estimated_sec": 7
+    },
+    {
+      "seq_id": "S03",
+      "tts_text": "Le point de départ est plus modeste. <break time=\"0.4s\" /> En deux mille vingt-cinq, les ventes mondiales d'humanoïdes représentaient environ quatre cent quarante millions de dollars, selon i dé cé. <break time=\"0.4s\" /> Un périmètre plus étroit : les robots seuls.",
+      "subtitle_text": "Le point de départ est plus modeste. En 2025, les ventes mondiales d'humanoïdes représentaient environ 440 millions de dollars, selon IDC. Un périmètre plus étroit : les robots seuls.",
+      "kpi_display": "≈ 440 M$ · Ventes mondiales d'humanoïdes en 2025 (robots seuls)",
+      "source_citation": "IDC, communiqué du 9 février 2026 [P-LF001-03]",
+      "visual_type": "graphique_anime",
+      "asset_ref": "Courbe de trajectoire 2024-2050 ; deux points seulement : 2025 (P-LF001-03) et 2050 (P-LF001-01), aucune valeur intermédiaire",
+      "estimated_sec": 15
+    },
+    {
+      "seq_id": "S04",
+      "tts_text": "En deux mille vingt-cinq, entre treize mille et près de dix-huit mille humanoïdes ont été livrés dans le monde, selon que l'on retient Omdiya ou i dé cé.",
+      "subtitle_text": "En 2025, entre 13 000 et près de 18 000 humanoïdes ont été livrés dans le monde, selon que l'on retient Omdia ou IDC.",
+      "kpi_display": "13 000 – 18 000 · humanoïdes livrés dans le monde en 2025",
+      "source_citation": "Omdia, janvier 2026 · IDC, 9 février 2026 [P-LF001-04]",
+      "visual_type": "kpi_plein_ecran",
+      "asset_ref": "Gabarit KPI ; P-LF001-04 (deux repères Omdia et IDC sous le chiffre)",
+      "estimated_sec": 11
+    },
+    {
+      "seq_id": "S05",
+      "tts_text": "Dans le décompte d'Omdiya, près de huit sur dix venaient de trois constructeurs chinois : Adji-bott, Iouni-tri et Iou-bi-tèk. <break time=\"0.5s\" /> Les volumes sont en Chine.",
+      "subtitle_text": "Dans le décompte d'Omdia, près de huit sur dix venaient de trois constructeurs chinois : AgiBot, Unitree et UBTech. Les volumes sont en Chine.",
+      "kpi_display": "≈ 8 sur 10 · livrés par AgiBot, Unitree et UBTech (décompte Omdia)",
+      "source_citation": "Omdia, janvier 2026 · calcul L-Labs [P-LF001-05]",
+      "visual_type": "graphique_anime",
+      "asset_ref": "Barres horizontales construites à partir de P-LF001-05 (AgiBot 5 168, Unitree 4 200, UBTech 1 000, autres ≈ 2 600)",
+      "estimated_sec": 11
+    },
+    {
+      "seq_id": "S06",
+      "tts_text": "Mais compter les robots assemblés ne dit pas où se capte la valeur. <break time=\"0.6s\" /> Pour le savoir, il faut descendre la chaîne : douze couches, des matières premières jusqu'au constructeur final.",
+      "subtitle_text": "Mais compter les robots assemblés ne dit pas où se capte la valeur. Pour le savoir, il faut descendre la chaîne : 12 couches, des matières premières jusqu'au constructeur final.",
+      "kpi_display": null,
+      "source_citation": null,
+      "visual_type": "schema_chaine_valeur",
+      "asset_ref": "Schéma des 12 couches ; repo portfolio public/dossiers/robotique-humanoide/donnees/couches.json (grille d'analyse L-Labs, pas un chiffre)",
+      "estimated_sec": 13
+    },
+    {
+      "seq_id": "S07",
+      "tts_text": "Un humanoïde repose sur vingt à quarante actionneurs principaux, et jusqu'à cinquante de plus dans les mains. <break time=\"0.4s\" /> Autant de pièces de mécanique à produire.",
+      "subtitle_text": "Un humanoïde repose sur 20 à 40 actionneurs principaux, et jusqu'à 50 de plus dans les mains. Autant de pièces de mécanique à produire.",
+      "kpi_display": "20 – 40 · actionneurs principaux, + jusqu'à 50 dans les mains (ex. : Optimus Gen 3)",
+      "source_citation": "McKinsey, 17 avril 2026 [P-LF001-06]",
+      "visual_type": "schema_silhouette",
+      "asset_ref": "Silhouette schématique d'humanoïde au trait (à dessiner, zones de bom.json : articulations, mains, cerveau, tête, structure)",
+      "estimated_sec": 11
+    },
+    {
+      "seq_id": "S08",
+      "tts_text": "Dans le coût matériel d'un humanoïde, les actionneurs, moteurs, réducteurs et vis à rouleaux, pèsent de quarante à soixante pour cent. <break time=\"0.4s\" /> Ce sont des pièces d'usinage de très haute précision, longtemps tenues par des Japonais et des Européens : Armonik Draïve, Nabtèsko, èsse ka èffe, té ache ka, Chèfleur.",
+      "subtitle_text": "Dans le coût matériel d'un humanoïde, les actionneurs, moteurs, réducteurs et vis à rouleaux, pèsent de 40 à 60 %. Ce sont des pièces d'usinage de très haute précision, longtemps tenues par des Japonais et des Européens : Harmonic Drive, Nabtesco, SKF, THK, Schaeffler.",
+      "kpi_display": "40 – 60 % · du coût matériel d'un humanoïde : actionneurs",
+      "source_citation": "McKinsey, 17 avril 2026 [P-LF001-08]",
+      "visual_type": "kpi_plus_photo",
+      "asset_ref": "registre:ROBO-01 (EXT_ROBO_pexels_34207359.jpg, bras robot industriel, Photo : Freek Wolsink / Pexels) ; liste d'acteurs de goulots.json",
+      "estimated_sec": 20
+    },
+    {
+      "seq_id": "S09",
+      "tts_text": "En juillet deux mille vingt-six, èsse ka èffe a signé un accord avec le chinois Lideur-draïve et détiendra soixante pour cent de la coentreprise. <break time=\"0.5s\" /> Le savoir-faire européen rejoint les volumes chinois.",
+      "subtitle_text": "En juillet 2026, SKF a signé un accord avec le chinois Leaderdrive et détiendra 60 % de la coentreprise. Le savoir-faire européen rejoint les volumes chinois.",
+      "kpi_display": "60 % · part de SKF dans la coentreprise avec Leaderdrive (accord signé, juillet 2026)",
+      "source_citation": "SKF, communiqué du 2 juillet 2026 [P-LF001-09]",
+      "visual_type": "schema_chaine_valeur",
+      "asset_ref": "Zoom sur les couches 8 et 9 du schéma (couches.json) ; logos exclus",
+      "estimated_sec": 13
+    },
+    {
+      "seq_id": "S10",
+      "tts_text": "Deuxième goulot : la matière. <break time=\"0.4s\" /> Les moteurs des actionneurs utilisent des aimants permanents. <break time=\"0.4s\" /> Or, en deux mille vingt-quatre, la Chine a fabriqué quatre-vingt-quatorze pour cent des aimants permanents frittés, selon l'Agence internationale de l'énergie. <break time=\"0.6s\" />",
+      "subtitle_text": "Deuxième goulot : la matière. Les moteurs des actionneurs utilisent des aimants permanents. Or, en 2024, la Chine a fabriqué 94 % des aimants permanents frittés, selon l'Agence internationale de l'énergie.",
+      "kpi_display": "94 % · des aimants permanents frittés fabriqués en Chine en 2024",
+      "source_citation": "AIE, avril 2026 [P-LF001-11]",
+      "visual_type": "graphique_anime",
+      "asset_ref": "Schéma des 12 couches (couche 1 allumée) ; barre de part mondiale construite à partir de P-LF001-11",
+      "estimated_sec": 16
+    },
+    {
+      "seq_id": "S11",
+      "tts_text": "La valeur se loge moins dans l'assemblage que dans les contraintes : <break time=\"0.4s\" /> les pièces difficiles à usiner, et les matières difficiles à remplacer. <break time=\"0.5s\" /> Ceux qui les contrôlent prélèvent une part de chaque robot vendu, quelle que soit la marque qui l'emporte.",
+      "subtitle_text": "La valeur se loge moins dans l'assemblage que dans les contraintes : les pièces difficiles à usiner, et les matières difficiles à remplacer. Ceux qui les contrôlent prélèvent une part de chaque robot vendu, quelle que soit la marque qui l'emporte.",
+      "kpi_display": null,
+      "source_citation": null,
+      "visual_type": "schema_chaine_valeur",
+      "asset_ref": "Schéma des 12 couches (couches.json)",
+      "estimated_sec": 19
+    },
+    {
+      "seq_id": "S12",
+      "tts_text": "Lignes de force. <break time=\"0.4s\" /> Chaque chiffre a sa source, détaillée dans le dossier.",
+      "subtitle_text": "Lignes de force. Chaque chiffre a sa source, détaillée dans le dossier.",
+      "kpi_display": null,
+      "source_citation": null,
+      "visual_type": "plan_texte",
+      "asset_ref": "Carton de fin : titre de la série, lien vers le dossier robotique-humanoide du portfolio, liste des sources",
+      "estimated_sec": 6
+    }
+  ]
+}

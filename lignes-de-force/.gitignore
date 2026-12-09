@@ -1,0 +1,10 @@
+node_modules
+.DS_Store
+.env
+out
+# Voix off et photos : déposées en local, pas versionnées
+public/episodes/*/voix/*
+!public/episodes/*/voix/.gitkeep
+public/episodes/*/medias/*
+!public/episodes/*/medias/.gitkeep
+public/episodes/*/musique.*
