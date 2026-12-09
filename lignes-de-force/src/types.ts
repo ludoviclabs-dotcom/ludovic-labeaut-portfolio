@@ -60,6 +60,7 @@ export type ReglageScene =
   | {
       scene: "barres";
       titre: string;
+      note?: string;
       barres: { nom: string; valeur: number; affichage: string; accent: boolean }[];
     }
   | {

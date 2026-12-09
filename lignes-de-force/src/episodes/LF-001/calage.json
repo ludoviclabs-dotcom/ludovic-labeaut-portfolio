@@ -168,16 +168,16 @@
       "sousTitres": [
         {
           "debutSec": 0,
-          "finSec": 6.44,
-          "texte": "Un humanoïde repose sur 20 à 40 actionneurs principaux, et jusqu'à 50 de plus dans"
+          "finSec": 6.24,
+          "texte": "Un humanoïde repose sur 20 à 40 actionneurs principaux, et une cinquantaine de plus"
         },
         {
-          "debutSec": 6.44,
-          "finSec": 7.23,
-          "texte": "les mains."
+          "debutSec": 6.24,
+          "finSec": 7.37,
+          "texte": "dans les mains."
         },
         {
-          "debutSec": 7.23,
+          "debutSec": 7.37,
           "finSec": 10.45,
           "texte": "Autant de pièces de mécanique à produire."
         }

@@ -81,6 +81,11 @@ export const ScBarres: React.FC<{ seq: Sequence; r: R }> = ({ seq, r }) => {
             );
           })}
           <div style={{ borderTop: `1px solid ${C.line}` }} />
+          {r.note ? (
+            <div style={{ fontFamily: SANS, fontSize: 16 * u, color: C.inkFaint, marginTop: 14 * u, opacity: prog(frame, 60, 20) }}>
+              {r.note}
+            </div>
+          ) : null}
         </div>
       }
     />

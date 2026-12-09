@@ -4,10 +4,10 @@
   "serie": "Lignes de force",
   "pilier": "C · Chaînes de valeur",
   "domaine": "ROBO",
-  "version": "v3",
+  "version": "v4",
   "langue": "FR",
   "format_maitre": "16x9",
-  "statut": "Script v3 du 8 décembre 2026 : option B de Ludo (S10 aimants par robot supprimée), 12 séquences, ton v2 validé. Feu vert pour générer S01 seule, dès que le clone vocal de Ludo existe sur le compte ElevenLabs.",
+  "statut": "Script v4 du 9 décembre 2026 : arbitrages de Ludo sur le contrôle final des sources (titre et total Omdia 13 318, note Unitree > 5 500, « une cinquantaine » d'actionneurs dans les mains en S07). 12 séquences, ton v2 validé. S01 déjà générée (v3, texte inchangé) ; S02-S12 en attente de l'écoute de S01.",
   "duree_estimee_sec": 152,
   "convention_tts": "Balises <break time=\"Xs\" /> pour les pauses (modèles ElevenLabs qui les acceptent). Nombres et années écrits en toutes lettres dans tts_text. Les alias de prononciation (LF-001_prononciation.pls) sont déjà appliqués dans tts_text ; subtitle_text et le script gardent la graphie exacte.",
   "sequences": [
@@ -48,17 +48,17 @@
       "kpi_display": "13 000 – 18 000 · humanoïdes livrés dans le monde en 2025",
       "source_citation": "Omdia, janvier 2026 · IDC, 9 février 2026 [P-LF001-04]",
       "visual_type": "kpi_plein_ecran",
-      "asset_ref": "Gabarit KPI ; P-LF001-04 (deux repères Omdia et IDC sous le chiffre)",
+      "asset_ref": "Gabarit KPI ; P-LF001-04 (deux repères sous le chiffre : « Omdia 13 318 » et « IDC près de 18 000 »)",
       "estimated_sec": 11
     },
     {
       "seq_id": "S05",
       "tts_text": "Dans le décompte d'Omdiya, près de huit sur dix venaient de trois constructeurs chinois : Adji-bott, Iouni-tri et Iou-bi-tèk. <break time=\"0.5s\" /> Les volumes sont en Chine.",
       "subtitle_text": "Dans le décompte d'Omdia, près de huit sur dix venaient de trois constructeurs chinois : AgiBot, Unitree et UBTech. Les volumes sont en Chine.",
-      "kpi_display": "≈ 8 sur 10 · livrés par AgiBot, Unitree et UBTech (décompte Omdia)",
+      "kpi_display": "≈ 8 sur 10 · livrés par AgiBot, Unitree et UBTech (décompte Omdia, 13 318 unités)",
       "source_citation": "Omdia, janvier 2026 · calcul L-Labs [P-LF001-05]",
       "visual_type": "graphique_anime",
-      "asset_ref": "Barres horizontales construites à partir de P-LF001-05 (AgiBot 5 168, Unitree 4 200, UBTech 1 000, autres ≈ 2 600)",
+      "asset_ref": "Barres horizontales construites à partir de P-LF001-05 (AgiBot 5 168, Unitree 4 200, UBTech 1 000, autres 2 950 ; total 13 318). Note de bas d'écran en petit corps sous la barre Unitree : « Unitree déclare plus de 5 500 livraisons »",
       "estimated_sec": 11
     },
     {
@@ -73,9 +73,9 @@
     },
     {
       "seq_id": "S07",
-      "tts_text": "Un humanoïde repose sur vingt à quarante actionneurs principaux, et jusqu'à cinquante de plus dans les mains. <break time=\"0.4s\" /> Autant de pièces de mécanique à produire.",
-      "subtitle_text": "Un humanoïde repose sur 20 à 40 actionneurs principaux, et jusqu'à 50 de plus dans les mains. Autant de pièces de mécanique à produire.",
-      "kpi_display": "20 – 40 · actionneurs principaux, + jusqu'à 50 dans les mains (ex. : Optimus Gen 3)",
+      "tts_text": "Un humanoïde repose sur vingt à quarante actionneurs principaux, et une cinquantaine de plus dans les mains. <break time=\"0.4s\" /> Autant de pièces de mécanique à produire.",
+      "subtitle_text": "Un humanoïde repose sur 20 à 40 actionneurs principaux, et une cinquantaine de plus dans les mains. Autant de pièces de mécanique à produire.",
+      "kpi_display": "20 – 40 · actionneurs principaux, + une cinquantaine dans les mains (ex. : Optimus Gen 3)",
       "source_citation": "McKinsey, 17 avril 2026 [P-LF001-06]",
       "visual_type": "schema_silhouette",
       "asset_ref": "Silhouette schématique d'humanoïde au trait (à dessiner, zones de bom.json : articulations, mains, cerveau, tête, structure)",

@@ -41,12 +41,13 @@ const scenes: Record<string, ReglageScene> = {
   // P-LF001-05 (Omdia, livraisons 2025).
   S05: {
     scene: "barres",
-    titre: "Livraisons 2025 · décompte Omdia",
+    titre: "Livraisons 2025 · décompte Omdia, total 13 318",
+    note: "Unitree déclare plus de 5 500 livraisons (communiqué de l'entreprise, non retenu dans le total Omdia)",
     barres: [
       { nom: "AgiBot", valeur: 5168, affichage: "5 168", accent: true },
       { nom: "Unitree", valeur: 4200, affichage: "4 200", accent: true },
       { nom: "UBTech", valeur: 1000, affichage: "1 000", accent: true },
-      { nom: "Autres", valeur: 2600, affichage: "≈ 2 600", accent: false },
+      { nom: "Autres", valeur: 2950, affichage: "2 950", accent: false },
     ],
   },
   S06: { scene: "chaine", allumees: [], ordreApparition: true },
