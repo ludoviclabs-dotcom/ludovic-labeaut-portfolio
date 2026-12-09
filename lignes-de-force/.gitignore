@@ -8,3 +8,4 @@ public/episodes/*/voix/*
 public/episodes/*/medias/*
 !public/episodes/*/medias/.gitkeep
 public/episodes/*/musique.*
+sources.local.json

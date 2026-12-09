@@ -5,17 +5,19 @@
 //
 // Usage : node scripts/calage.mjs [LF-001]
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { buildPublic, sourcesEpisode } from "./chemins.mjs";
 
 const EP = process.argv[2] ?? "LF-001";
 const root = path.resolve(import.meta.dirname, "..");
 const epSrc = path.join(root, "src", "episodes", EP);
+const sources = sourcesEpisode(EP);
 const epPublic = path.join(root, "public", "episodes", EP);
 const config = JSON.parse(readFileSync(path.join(root, "src", "reglages.json"), "utf8"));
 const storyboard = JSON.parse(readFileSync(path.join(epSrc, "storyboard.json"), "utf8"));
 
-const voixDir = path.join(epPublic, "voix");
+const voixDir = sources.voix;
 const voixFiles = existsSync(voixDir) ? readdirSync(voixDir) : [];
 const AUDIO_EXT = /\.(mp3|wav|m4a|aac|flac)$/i;
 
@@ -61,12 +63,31 @@ const sequences = storyboard.sequences.map((seq, i) => {
   return entree;
 });
 
-// Médias déposés (photos) : listés pour que le rendu sache s'il doit afficher la photo ou un cadre vide.
-const mediasDir = path.join(epPublic, "medias");
-const medias = existsSync(mediasDir) ? readdirSync(mediasDir).filter((f) => !f.startsWith(".")) : [];
+// Photos attendues par l'épisode (medias.json), cherchées dans les dossiers déclarés.
+const attendus = JSON.parse(readFileSync(path.join(epSrc, "medias.json"), "utf8"));
+const trouves = {};
+for (const nom of attendus) {
+  const dir = sources.medias.find((d) => d && existsSync(path.join(d, nom)));
+  if (dir) trouves[nom] = path.join(dir, nom);
+}
+const medias = Object.keys(trouves);
 const musique = existsSync(epPublic)
   ? (readdirSync(epPublic).find((f) => /^musique\.(mp3|wav|m4a)$/i.test(f)) ?? null)
   : null;
+
+// Dossier public temporaire de Remotion : vidé puis rempli des seuls fichiers utiles. Les originaux
+// restent dans leurs dossiers (02 - Voix off, Banque de médias) : aucune copie ailleurs.
+rmSync(buildPublic, { recursive: true, force: true });
+const buildEp = path.join(buildPublic, "episodes", EP);
+mkdirSync(path.join(buildEp, "voix"), { recursive: true });
+mkdirSync(path.join(buildEp, "medias"), { recursive: true });
+cpSync(path.join(root, "public", "fonts"), path.join(buildPublic, "fonts"), { recursive: true });
+for (const s of sequences) {
+  if (s.audio) copyFileSync(path.join(voixDir, path.basename(s.audio)), path.join(buildPublic, s.audio));
+}
+for (const [nom, src] of Object.entries(trouves)) copyFileSync(src, path.join(buildEp, "medias", nom));
+if (musique) copyFileSync(path.join(epPublic, musique), path.join(buildEp, musique));
+const ignores = voixFiles.filter((f) => AUDIO_EXT.test(f) && numeroDe(f) === null);
 
 const calage = {
   episode: EP,
@@ -122,6 +143,9 @@ mkdirSync(path.join(root, "out"), { recursive: true });
 writeFileSync(path.join(root, "out", `${EP}.srt`), srt);
 
 const avecVoix = sequences.filter((s) => s.origine === "audio").length;
+console.log(`Sources (${sources.origine}) : voix ${voixDir}`);
+if (ignores.length) console.warn(`  ! Sans numéro de séquence, ignorés : ${ignores.join(", ")} (renommer en ${EP}_01_….mp3)`);
+for (const nom of attendus) if (!trouves[nom]) console.warn(`  ! Photo attendue introuvable : ${nom}`);
 console.log(
   `${EP} : ${sequences.length} séquences, ${calage.totalSec.toFixed(1)} s ` +
     `(${avecVoix} calées sur la voix, ${sequences.length - avecVoix} sur l'estimation). ` +

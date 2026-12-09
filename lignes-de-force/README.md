@@ -19,26 +19,44 @@ node scripts/render.mjs LF-001 16x9   # un seul format
 Sans voix off, le rendu reste possible : chaque séquence garde la durée estimée du storyboard
 (`estimated_sec`, 152 s pour LF-001) et le fichier sort avec le suffixe `_muet`.
 
-## Déposer la voix off
+## Où sont les fichiers (Dropbox = source de vérité)
 
-1. Copier les fichiers ElevenLabs dans `public/episodes/LF-001/voix/`, un par séquence. Le numéro
-   de séquence est lu dans le nom : `LF-001_01_intro.mp3`, `S01.mp3` ou `01.wav` conviennent.
-2. Lancer `npm run calage` (fait aussi par `dev` et `render`). Le script mesure chaque fichier avec
-   ffprobe et cale la séquence sur la voix : 0,25 s d'amorce, la voix, puis 0,55 s de respiration
-   (réglables dans `src/reglages.json`). Les séquences sans fichier gardent leur estimation : on peut
-   donc monter au fil des prises.
-3. Le calage écrit `src/episodes/LF-001/calage.json` (à ne pas éditer) et `out/LF-001.srt`, des
-   sous-titres calés sur la même timeline, à joindre sur YouTube.
+Le projet ne duplique rien dans Dropbox. Il lit les originaux là où ils sont rangés :
 
-Les fichiers audio et les photos ne sont pas versionnés (voir `.gitignore`).
+| Quoi | Dossier Dropbox (sous « 100 - projet vidéo ») |
+| --- | --- |
+| Voix off (.mp3), lue seulement | `03 - Épisodes/LF-001_robotique-humanoide/02 - Voix off` |
+| Photos, lues seulement | `02 - Banque de médias/01 - Photos/ROBO - Robotique` |
+| Sous-titres (.srt) déposés au rendu final | `03 - Épisodes/LF-001_robotique-humanoide/05 - Sous-titres` |
+| Vidéos (.mp4) déposées au rendu final | `03 - Épisodes/LF-001_robotique-humanoide/06 - Exports` |
+
+Mise en place, une fois par machine : copier `sources.exemple.json` en `sources.local.json` (non
+versionné) et ajuster `racine` au chemin local du Dropbox.
+
+À chaque `npm run dev` ou `npm run render`, `scripts/calage.mjs` :
+
+1. lit la voix off dans `02 - Voix off`. Le numéro de séquence est pris dans le nom du fichier :
+   `LF-001_01_intro.mp3`, `LF-001_02_….mp3`, etc. Un fichier sans numéro (par exemple
+   « New tts node.mp3 ») est ignoré avec un avertissement ;
+2. mesure chaque prise avec ffprobe et cale la séquence sur sa durée réelle : 0,25 s d'amorce, la
+   voix, 0,55 s de respiration (`src/reglages.json`). Une séquence sans prise garde sa durée estimée ;
+3. assemble le dossier public temporaire de Remotion (`<dossier temporaire du système>/lignes-de-force/public`,
+   hors Dropbox et hors repo, vidé à chaque fois) avec les polices et les seuls fichiers utiles. C'est
+   la seule copie, et elle est jetable ;
+4. écrit `src/episodes/LF-001/calage.json` (à ne pas éditer) et `out/LF-001.srt`.
+
+`npm run render` rend les formats dans `out/`. Quand les 12 prises sont là, il copie les `.mp4`
+dans `06 - Exports` et le `.srt` dans `05 - Sous-titres` ; un aperçu incomplet (suffixe `_muet`)
+reste dans `out/`.
+
+Sans `sources.local.json`, le projet lit `public/episodes/LF-001/voix/` et `medias/` du repo.
+
+Les photos attendues par l'épisode sont listées dans `src/episodes/LF-001/medias.json`. S08 attend
+`EXT_ROBO_pexels_34207359.jpg` (registre ROBO-01, crédit affiché à l'écran) ; tant qu'elle manque,
+un cadre indique le fichier attendu.
 
 Musique d'ambiance facultative : `public/episodes/LF-001/musique.mp3`, jouée sous la voix au volume
 `musique.volume` de `src/reglages.json`.
-
-## Photos
-
-S08 attend `public/episodes/LF-001/medias/EXT_ROBO_pexels_34207359.jpg` (registre ROBO-01, crédit
-affiché à l'écran). Tant qu'elle manque, un cadre indique le fichier attendu.
 
 ## Mastering
 

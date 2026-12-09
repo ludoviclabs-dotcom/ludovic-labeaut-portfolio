@@ -2,6 +2,7 @@ import type { Calage, Couche, Episode, ReglageScene, Storyboard } from "../../ty
 import { decouperSource } from "../../ui/texte";
 import calage from "./calage.json";
 import couches from "./couches.json";
+import medias from "./medias.json";
 import storyboard from "./storyboard.json";
 
 // LF-001 · Robotique humanoïde. Le texte, les chiffres et les sources viennent du storyboard v3 ;
@@ -52,7 +53,7 @@ const scenes: Record<string, ReglageScene> = {
   S07: { scene: "silhouette", mention: "Schéma indicatif" },
   S08: {
     scene: "photo",
-    fichier: "EXT_ROBO_pexels_34207359.jpg",
+    fichier: medias[0],
     description: "bras robot industriel (ROBO-01)",
     credit: "Photo : Freek Wolsink / Pexels",
     acteurs: ["Harmonic Drive", "Nabtesco", "SKF", "THK", "Schaeffler"],

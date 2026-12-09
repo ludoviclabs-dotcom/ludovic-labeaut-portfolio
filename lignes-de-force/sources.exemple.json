@@ -1,0 +1,12 @@
+{
+  "_lisezmoi": "Copier ce fichier en sources.local.json (non versionné) et ajuster « racine » au Dropbox de la machine. Les chemins des épisodes sont relatifs à la racine.",
+  "racine": "C:/Users/Ludo/Dropbox/100 - projet vidéo",
+  "episodes": {
+    "LF-001": {
+      "voix": "03 - Épisodes/LF-001_robotique-humanoide/02 - Voix off",
+      "medias": ["02 - Banque de médias/01 - Photos/ROBO - Robotique"],
+      "sousTitres": "03 - Épisodes/LF-001_robotique-humanoide/05 - Sous-titres",
+      "exports": "03 - Épisodes/LF-001_robotique-humanoide/06 - Exports"
+    }
+  }
+}
