@@ -37,7 +37,14 @@ const scenes: Record<string, ReglageScene> = {
     ],
     avertissement: "Échelle logarithmique. Deux sources, deux périmètres : aucune valeur intermédiaire.",
   },
-  S04: { scene: "kpi" },
+  // P-LF001-04 : deux repères concordants, Omdia et IDC, affichés sous la source.
+  S04: {
+    scene: "kpi",
+    reperes: [
+      { libelle: "Omdia, janvier 2026 · total 13 318", valeur: "13 318" },
+      { libelle: "IDC, 9 février 2026 · près de 18 000", valeur: "≈ 18 000" },
+    ],
+  },
   // P-LF001-05 (Omdia, livraisons 2025).
   S05: {
     scene: "barres",

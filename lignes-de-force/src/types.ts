@@ -49,7 +49,7 @@ export type Couche = {
 
 // Réglages d'une scène, propres à chaque épisode (données des graphiques, couches à allumer…).
 export type ReglageScene =
-  | { scene: "kpi" }
+  | { scene: "kpi"; reperes?: { libelle: string; valeur: string }[] }
   | {
       scene: "trajectoire";
       points: { annee: number; valeur: number; etiquette: string; perimetre: string }[];

@@ -40,7 +40,7 @@ const Scene: React.FC<{ ep: Ep; seq: Seq }> = ({ ep, seq }) => {
     case "carton":
       return <ScCarton sb={ep.storyboard} r={r} />;
     default:
-      return <ScKpi seq={seq} />;
+      return <ScKpi seq={seq} r={r.scene === "kpi" ? r : undefined} />;
   }
 };
 
