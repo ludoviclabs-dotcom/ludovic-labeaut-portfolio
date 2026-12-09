@@ -1,4 +1,4 @@
-import type { Calage, Couche, Episode, ReglageScene, Storyboard } from "../../types";
+import type { Calage, Couche, Episode, Extras, ReglageScene, Storyboard } from "../../types";
 import { decouperSource } from "../../ui/texte";
 import calage from "./calage.json";
 import couches from "./couches.json";
@@ -23,8 +23,23 @@ const sources = [...parSource].map(([texte, fiches]) =>
   fiches.length ? `${texte} · ${fiches.join(", ")}` : texte,
 );
 
-const scenes: Record<string, ReglageScene> = {
-  S01: { scene: "kpi" },
+// Photos d'ambiance (registre photos-libres : ROBO-10, ROBO-04, ROBO-08). Industrielles, donc toujours
+// créditées et marquées « illustration » : elles ne prouvent rien.
+const FOND = {
+  atelier: { fichier: medias[1], credit: "Photo : Simon Kadula / Unsplash" },
+  laboratoire: { fichier: medias[2], credit: "Photo : Pavel Danilyuk / Pexels" },
+  chaine: { fichier: medias[3], credit: "Photo : Lilian Do Khac / Unsplash" },
+};
+
+const scenes: Record<string, ReglageScene & Extras> = {
+  S01: {
+    scene: "kpi",
+    fond: FOND.atelier,
+    preuve: {
+      extrait: "likely to reach $5 trillion by 2050",
+      source: "Morgan Stanley Research · « Humanoids: A $5 Trillion Market »",
+    },
+  },
   S02: { scene: "kpi" },
   // P-LF001-03 (IDC, 2025, robots seuls) et P-LF001-01 (Morgan Stanley, 2050, chaîne comprise).
   S03: {
@@ -39,11 +54,15 @@ const scenes: Record<string, ReglageScene> = {
   },
   // P-LF001-04 : deux repères concordants, Omdia et IDC, affichés sous la source.
   S04: {
-    scene: "kpi",
-    reperes: [
-      { libelle: "Omdia, janvier 2026 · total 13 318", valeur: "13 318" },
-      { libelle: "IDC, 9 février 2026 · près de 18 000", valeur: "≈ 18 000" },
+    scene: "fourchette",
+    titre: "Humanoïdes livrés dans le monde en 2025",
+    unite: "unités",
+    axe: { max: 20000, pas: 5000 },
+    points: [
+      { label: "Omdia", valeur: 13318, affichage: "13 318", detail: "Omdia, janvier 2026 · total du décompte" },
+      { label: "IDC", valeur: 18000, affichage: "≈ 18 000", detail: "IDC, 9 février 2026 · « près de 18 000 »" },
     ],
+    mention: "Écart de mesure entre cabinets, affiché tel quel.",
   },
   // P-LF001-05 (Omdia, livraisons 2025).
   S05: {
@@ -58,7 +77,14 @@ const scenes: Record<string, ReglageScene> = {
     ],
   },
   S06: { scene: "chaine", allumees: [], ordreApparition: true },
-  S07: { scene: "silhouette", mention: "Schéma indicatif" },
+  S07: {
+    scene: "silhouette",
+    mention: "Schéma indicatif",
+    preuve: {
+      extrait: "50 additional actuators in its Gen 3 hands",
+      source: "McKinsey, 17 avril 2026 · exemple Tesla Optimus",
+    },
+  },
   S08: {
     scene: "photo",
     fichier: medias[0],
@@ -66,7 +92,20 @@ const scenes: Record<string, ReglageScene> = {
     credit: "Photo : Freek Wolsink / Pexels",
     acteurs: ["Harmonic Drive", "Nabtesco", "SKF", "THK", "Schaeffler"],
   },
-  S09: { scene: "chaine", allumees: [8, 9], ordreApparition: false, avecKpi: true },
+  // P-LF001-09 : « SKF will hold a 60% majority stake ». Le reste du capital n'est pas précisé.
+  S09: {
+    scene: "part",
+    titre: "Capital de la coentreprise · accord signé le 2 juillet 2026",
+    part: 60,
+    etiquette: "SKF · 60 %",
+    reste: "reste du capital : non précisé",
+    couche: 9,
+    fond: FOND.laboratoire,
+    preuve: {
+      extrait: "SKF will hold a 60% majority stake",
+      source: "SKF, communiqué du 2 juillet 2026",
+    },
+  },
   // P-LF001-11 (AIE, avril 2026).
   S10: {
     scene: "part",
@@ -76,7 +115,7 @@ const scenes: Record<string, ReglageScene> = {
     reste: "reste du monde",
     couche: 1,
   },
-  S11: { scene: "chaine", allumees: [1, 8, 9], ordreApparition: false },
+  S11: { scene: "chaine", allumees: [1, 8, 9], ordreApparition: false, fond: FOND.chaine },
   S12: {
     scene: "carton",
     lien: "l-labs-portfolio.vercel.app/dossiers/robotique-humanoide",

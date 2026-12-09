@@ -3,6 +3,7 @@ import { useCurrentFrame } from "remotion";
 import { montee, prog } from "../anim";
 import { useLayout } from "../layout";
 import { C, NUM, SANS, SERIF } from "../theme";
+import { CartePreuve } from "./preuve";
 import { decouperKpi, decouperSource, insecable } from "./texte";
 
 // Bloc signature : grand chiffre ocre, libellé, filet, puis la source juste dessous.
@@ -69,6 +70,7 @@ export const Kpi: React.FC<{
         }}
       />
       {s ? <LigneSource texte={s.texte} fiche={s.fiche} p={pSource} /> : null}
+      <CartePreuve />
     </div>
   );
 };

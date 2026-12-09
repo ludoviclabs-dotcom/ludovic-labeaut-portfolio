@@ -4,6 +4,7 @@ import { AbsoluteFill, interpolate, Sequence, Series, staticFile, useCurrentFram
 import { EPISODES } from "./episodes";
 import reglages from "./reglages.json";
 import { ScBarres } from "./scenes/ScBarres";
+import { ScFourchette } from "./scenes/ScFourchette";
 import { ScCarton } from "./scenes/ScCarton";
 import { ScChaine } from "./scenes/ScChaine";
 import { ScKpi } from "./scenes/ScKpi";
@@ -14,6 +15,8 @@ import { ScTrajectoire } from "./scenes/ScTrajectoire";
 import { C } from "./theme";
 import type { Episode as Ep, Sequence as Seq } from "./types";
 import { Cadre } from "./ui/Cadre";
+import { Fond } from "./ui/Fond";
+import { PreuveCtx } from "./ui/preuve";
 import { SousTitres } from "./ui/SousTitres";
 import { Zone } from "./ui/Zone";
 
@@ -33,6 +36,8 @@ const Scene: React.FC<{ ep: Ep; seq: Seq }> = ({ ep, seq }) => {
       return <ScChaine seq={seq} r={r} couches={ep.couches} />;
     case "part":
       return <ScPart seq={seq} r={r} couches={ep.couches} />;
+    case "fourchette":
+      return <ScFourchette seq={seq} r={r} />;
     case "silhouette":
       return <ScSilhouette seq={seq} r={r} />;
     case "photo":
@@ -74,24 +79,25 @@ export const Episode: React.FC<EpisodeProps> = ({ episode, sousTitres }) => {
   const amorce = Math.round(reglages.voix.amorceSec * fps);
   return (
     <AbsoluteFill style={{ background: C.bg }}>
-      <Cadre
-        serie={sb.serie}
-        pilier={sb.pilier}
-        episode={ep.id}
-        seqIndex={index}
-        seqTotal={sb.sequences.length}
-        titre={sb.titre}
-        progression={frame / durationInFrames}
-      />
       <Series>
         {sb.sequences.map((seq, i) => {
           const c = ep.calage.sequences[i];
+          const reglage = ep.scenes[seq.seq_id];
           return (
             <Series.Sequence key={seq.seq_id} durationInFrames={durees[i]} name={`${seq.seq_id} · ${seq.visual_type}`}>
               <Plan duree={durees[i]}>
-                <Zone sousTitres={sousTitres}>
-                  <Scene ep={ep} seq={seq} />
-                </Zone>
+                {reglage?.fond ? (
+                  <Fond
+                    fond={reglage.fond}
+                    episode={ep.id}
+                    disponible={ep.calage.medias.includes(reglage.fond.fichier)}
+                  />
+                ) : null}
+                <PreuveCtx.Provider value={reglage?.preuve}>
+                  <Zone sousTitres={sousTitres}>
+                    <Scene ep={ep} seq={seq} />
+                  </Zone>
+                </PreuveCtx.Provider>
               </Plan>
               {sousTitres ? <SousTitres blocs={c.sousTitres} /> : null}
               {c.audio ? (
@@ -103,6 +109,15 @@ export const Episode: React.FC<EpisodeProps> = ({ episode, sousTitres }) => {
           );
         })}
       </Series>
+      <Cadre
+        serie={sb.serie}
+        pilier={sb.pilier}
+        episode={ep.id}
+        seqIndex={index}
+        seqTotal={sb.sequences.length}
+        titre={sb.titre}
+        progression={frame / durationInFrames}
+      />
       {ep.calage.musique ? <Audio src={staticFile(ep.calage.musique)} volume={reglages.musique.volume} /> : null}
     </AbsoluteFill>
   );

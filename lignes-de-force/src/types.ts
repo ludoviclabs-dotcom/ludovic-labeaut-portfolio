@@ -75,15 +75,29 @@ export type ReglageScene =
   | { scene: "silhouette"; mention: string }
   | { scene: "photo"; fichier: string; credit: string; description: string; acteurs: string[] }
   | {
+      scene: "fourchette";
+      titre: string;
+      unite: string;
+      axe: { max: number; pas: number };
+      points: { label: string; valeur: number; affichage: string; detail: string }[];
+      mention: string;
+    }
+  | {
       scene: "carton";
       lien: string;
       sources: string[];
     };
+
+// Habillages facultatifs de n'importe quelle scène : photo d'ambiance en fond et carte-preuve
+// (extrait exact de la source, tel qu'il figure dans la fiche preuve).
+export type Fond = { fichier: string; credit: string };
+export type Preuve = { extrait: string; source: string };
+export type Extras = { fond?: Fond; preuve?: Preuve };
 
 export type Episode = {
   id: string;
   storyboard: Storyboard;
   calage: Calage;
   couches: Couche[];
-  scenes: Record<string, ReglageScene>;
+  scenes: Record<string, ReglageScene & Extras>;
 };
