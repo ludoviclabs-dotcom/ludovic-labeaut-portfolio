@@ -121,13 +121,55 @@ const blocs = (brut, max) => {
   }
   return out;
 };
+// Regroupe les blocs trop brefs pour être lus (< dureeMinSec) avec un voisin de la même séquence :
+// fusion simple si le texte tient dans un bloc, sinon les deux blocs sont recoupés à parts égales.
+// Le texte n'est jamais modifié, seulement redécoupé ; le calage reste au prorata des caractères.
+const DUREE_MIN = config.sousTitres.dureeMinSec ?? 1.2;
+const couperEnDeux = (texte) => {
+  const mots = texte.split(" ");
+  let meilleur = null;
+  for (let i = 1; i < mots.length; i++) {
+    const a = mots.slice(0, i).join(" ");
+    const b = mots.slice(i).join(" ");
+    const ecart = Math.abs(a.length - b.length);
+    if (!meilleur || ecart < meilleur.ecart) meilleur = { a, b, ecart };
+  }
+  return meilleur ? [meilleur.a, meilleur.b] : null;
+};
+const regrouper = (parts, parole, max) => {
+  const out = [...parts];
+  const tenaces = new Set();
+  for (let garde = 0; garde < 100 && out.length > 1; garde++) {
+    const total = out.reduce((s, p) => s + p.length, 0);
+    const duree = (p) => (p.length / total) * parole;
+    const i = out.findIndex((p) => duree(p) < DUREE_MIN && !tenaces.has(p));
+    if (i < 0) break;
+    const voisins = [i - 1, i + 1].filter((j) => j >= 0 && j < out.length);
+    const joindre = (j) => (j < i ? `${out[j]} ${out[i]}` : `${out[i]} ${out[j]}`);
+    const fusion = voisins
+      .map((j) => ({ j, texte: joindre(j) }))
+      .filter((f) => f.texte.length <= max)
+      .sort((x, y) => x.texte.length - y.texte.length)[0];
+    if (fusion) {
+      out.splice(Math.min(i, fusion.j), 2, fusion.texte);
+      continue;
+    }
+    const j = [...voisins].sort((x, y) => out[x].length - out[y].length)[0];
+    const moities = couperEnDeux(joindre(j));
+    if (moities && moities.every((m) => m.length <= max && duree(m) >= DUREE_MIN)) {
+      out.splice(Math.min(i, j), 2, ...moities);
+    } else tenaces.add(out[i]);
+  }
+  return out;
+};
 let srt = "";
 let k = 1;
 storyboard.sequences.forEach((seq, i) => {
   const c = sequences[i];
   const parole = c.audioSec ?? Math.max(1, c.dureeSec - respirationSec);
   const debut = c.audioSec ? amorceSec : 0;
-  const parts = blocs(seq.subtitle_text, config.sousTitres.caracteresParBloc);
+  const max = config.sousTitres.caracteresParBloc;
+  const parts = regrouper(blocs(seq.subtitle_text, max), parole, max);
   const total = parts.reduce((s, p) => s + p.length, 0);
   let cur = debut;
   c.sousTitres = parts.map((texte) => {

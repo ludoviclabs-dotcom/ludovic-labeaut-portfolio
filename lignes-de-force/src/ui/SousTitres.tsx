@@ -1,6 +1,6 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { useLayout } from "../layout";
+import { useBandeau, useLayout } from "../layout";
 import { C, SANS } from "../theme";
 import type { BlocSousTitre } from "../types";
 
@@ -9,17 +9,17 @@ export const SousTitres: React.FC<{ blocs: BlocSousTitre[] }> = ({ blocs }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { u, marge, format } = useLayout();
+  const bandeau = useBandeau();
   const t = frame / fps;
   const bloc = blocs.find((b) => t >= b.debutSec && t < b.finSec);
   if (!bloc) return null;
-  const bas = (format === "vertical" ? 330 : format === "carre" ? 150 : 140) * u;
   return (
     <div
       style={{
         position: "absolute",
         left: marge,
         right: marge,
-        bottom: bas,
+        bottom: bandeau.bas,
         display: "flex",
         justifyContent: "center",
       }}
@@ -28,13 +28,13 @@ export const SousTitres: React.FC<{ blocs: BlocSousTitre[] }> = ({ blocs }) => {
         style={{
           fontFamily: SANS,
           fontWeight: 500,
-          fontSize: (format === "paysage" ? 34 : 40) * u,
-          lineHeight: 1.35,
+          fontSize: bandeau.taille,
+          lineHeight: bandeau.interligne,
           color: C.ink,
           background: "rgba(11, 12, 14, 0.82)",
-          padding: `${10 * u}px ${20 * u}px`,
+          padding: `${bandeau.padding}px ${20 * u}px`,
           textAlign: "center",
-          maxWidth: (format === "paysage" ? 1300 : 900) * u,
+          maxWidth: format === "paysage" ? 1300 * u : undefined,
         }}
       >
         {bloc.texte}

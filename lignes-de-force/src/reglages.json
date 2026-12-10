@@ -8,11 +8,16 @@
   "musique": {
     "volume": 0.08
   },
+  "audio": {
+    "loudnorm": { "I": -14, "TP": -1, "LRA": 11 },
+    "debitAac": "192k"
+  },
   "transitions": {
     "entreeImages": 12,
     "sortieImages": 8
   },
   "sousTitres": {
-    "caracteresParBloc": 84
+    "caracteresParBloc": 84,
+    "dureeMinSec": 1.2
   }
 }
