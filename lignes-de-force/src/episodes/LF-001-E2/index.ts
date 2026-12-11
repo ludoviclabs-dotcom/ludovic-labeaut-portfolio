@@ -5,8 +5,8 @@ import storyboard from "./storyboard.json";
 
 // LF-001-E2 · Robots humanoïdes, épisode 2 : Le cerveau (storyboard V2 du 11 décembre 2026).
 // Le texte, les chiffres et les sources viennent du storyboard et des fiches preuve P-LF001-13 à -19.
-// Aucune photo de presse n'est encore déposée (domaines bloqués) : les séquences concernées utilisent
-// des schémas, tableaux et visuels libres générés par script, tous légendés comme illustrations.
+// Photos et schémas officiels (Anthropic, Nvidia, GXO / Agility, BMW) téléchargés par scripts/visuels-e2/photos.mjs ;
+// visuels libres générés par script (scripts/visuels-e2/generer.mjs). Tout est légendé et crédité.
 const brut = storyboard as unknown as Storyboard;
 
 // Accroches d'écran raccourcies pour tenir dans la colonne du chiffre (le texte de la source reste celui du storyboard).
