@@ -20,7 +20,7 @@ conf.episodes ??= {};
 
 const EPISODES = {
   "LF-001-E1": { dossier: "LF-001-E1_la-matiere", sequences: 11, medias: ["02 - Banque de médias/01 - Photos/ROBO - Robotique"] },
-  "LF-001-E2": { dossier: "LF-001-E2_le-cerveau", sequences: 13, medias: [] },
+  "LF-001-E2": { dossier: "LF-001-E2_le-cerveau", sequences: 13, medias: ["02 - Banque de médias/01 - Photos/ROBO - Robotique"] },
   "LF-001-E3": { dossier: "LF-001-E3_l-equation", sequences: 14, medias: [] },
 };
 
@@ -28,6 +28,17 @@ const PLANCHES_E1 = [
   "EXT_ROBO_brevet_US8467903B2_fig1.png",
   "EXT_ROBO_brevet_US2906143A_planche1.png",
   "EXT_ROBO_brevet_US2683379A_planche1.png",
+];
+
+// Visuels de l'épisode 2 : couches de la carte KiCad (scripts/visuels-e2/pcb.mjs) et clips MuJoCo
+// (scripts/visuels-e2/simulations.py), générés par script dans la banque de médias ROBO.
+const MEDIAS_E2 = [
+  "EXT_ROBO_kicad_video_FCu.svg",
+  "EXT_ROBO_kicad_video_In1Cu.svg",
+  "EXT_ROBO_kicad_video_In2Cu.svg",
+  "EXT_ROBO_kicad_video_BCu.svg",
+  "EXT_ROBO_mujoco_aloha_bimanuel.mp4",
+  "EXT_ROBO_mujoco_apollo_humanoide.mp4",
 ];
 
 let erreurs = 0;
@@ -66,6 +77,10 @@ for (const [code, e] of Object.entries(EPISODES)) {
     const liste = JSON.parse(readFileSync(fMedias, "utf8"));
     const manquants = PLANCHES_E1.filter((m) => !liste.includes(m));
     if (manquants.length) writeFileSync(fMedias, JSON.stringify([...liste, ...manquants], null, 2) + "\n");
+  } else if (code === "LF-001-E2") {
+    // Couches identiques à celles de l'épisode 1 ; médias générés ajoutés à la liste.
+    if (!existsSync(path.join(dossierEp, "couches.json"))) copyFileSync(path.join(modele, "couches.json"), path.join(dossierEp, "couches.json"));
+    writeFileSync(path.join(dossierEp, "medias.json"), JSON.stringify(MEDIAS_E2, null, 2) + "\n");
   } else if (!existsSync(path.join(dossierEp, "medias.json"))) writeFileSync(path.join(dossierEp, "medias.json"), "[]\n");
   console.log(`${code} : storyboard copié (${sb.sequences.length} séquences), voix ${path.resolve(conf.racine, conf.episodes[code].voix)}`);
 }

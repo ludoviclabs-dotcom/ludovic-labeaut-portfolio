@@ -88,12 +88,50 @@ export type ReglageScene =
       sources: string[];
     }
   | {
+      scene: "schema";
+      // Colonnes de blocs reliées par des flèches ; une colonne s'allume au bloc de sous-titres « ligne ».
+      colonnes: { noeuds: { nom: string; detail?: string }[]; ligne?: number; accent?: boolean }[];
+      retour?: { libelle: string; ligne?: number };
+      mention?: { texte: string; ligne: number };
+      clip?: Media;
+    }
+  | {
+      scene: "matrice";
+      titre?: string;
+      colonnes: string[];
+      lignes: { cellules: string[]; ligne?: number }[];
+      mention?: string;
+    }
+  | {
+      scene: "couches";
+      // Couches de cuivre en SVG, empilées en vue éclatée ; « ligne » = bloc où la couche s'allume.
+      couches: { fichier: string; nom: string; ligne?: number }[];
+      ratio: number;
+      legende: string;
+      mention?: { texte: string; ligne: number };
+    }
+  | {
+      scene: "media";
+      media: Media;
+      colonne?: { titre: string; lignes: { texte: string; ligne?: number }[] };
+    }
+  | {
       scene: "brevet";
       planches: Planche[];
       mention?: string;
       // Noms affichés en étiquettes (sans logo), à partir du bloc de sous-titres « ligne ».
       acteurs?: { noms: string[]; ligne: number };
     };
+
+// Image ou clip vidéo encadré, toujours légendé et crédité (« illustration » quand il ne prouve rien).
+export type Media = {
+  fichier: string;
+  type: "image" | "video";
+  legende: string;
+  credit: string;
+  // Durée d'une boucle du clip, en secondes.
+  dureeSec?: number;
+};
 
 // Planche de brevet (document public), affichée en négatif : fond #0b0c0e, trait blanc cassé.
 // Coordonnées en pixels de l'image d'origine. « ligne » = index du bloc de sous-titres de la
