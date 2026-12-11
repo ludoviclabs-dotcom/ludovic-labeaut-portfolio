@@ -4,6 +4,7 @@ import { AbsoluteFill, interpolate, Sequence, Series, staticFile, useCurrentFram
 import { EPISODES } from "./episodes";
 import reglages from "./reglages.json";
 import { ScBarres } from "./scenes/ScBarres";
+import { ScBrevet } from "./scenes/ScBrevet";
 import { ScFourchette } from "./scenes/ScFourchette";
 import { ScCarton } from "./scenes/ScCarton";
 import { ScChaine } from "./scenes/ScChaine";
@@ -44,6 +45,10 @@ const Scene: React.FC<{ ep: Ep; seq: Seq }> = ({ ep, seq }) => {
       return <ScPhoto seq={seq} r={r} episode={ep.id} disponible={ep.calage.medias.includes(r.fichier)} />;
     case "carton":
       return <ScCarton sb={ep.storyboard} r={r} />;
+    case "brevet": {
+      const c = ep.calage.sequences.find((x) => x.seq_id === seq.seq_id);
+      return <ScBrevet seq={seq} r={r} blocs={c?.sousTitres ?? []} episode={ep.id} medias={ep.calage.medias} />;
+    }
     default:
       return <ScKpi seq={seq} r={r.scene === "kpi" ? r : undefined} />;
   }

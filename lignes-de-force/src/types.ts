@@ -86,7 +86,29 @@ export type ReglageScene =
       scene: "carton";
       lien: string;
       sources: string[];
+    }
+  | {
+      scene: "brevet";
+      planches: Planche[];
+      mention?: string;
+      // Noms affichés en étiquettes (sans logo), à partir du bloc de sous-titres « ligne ».
+      acteurs?: { noms: string[]; ligne: number };
     };
+
+// Planche de brevet (document public), affichée en négatif : fond #0b0c0e, trait blanc cassé.
+// Coordonnées en pixels de l'image d'origine. « ligne » = index du bloc de sous-titres de la
+// séquence (une ligne de subtitle_lines = un bloc) à partir duquel l'élément apparaît.
+export type Planche = {
+  fichier: string;
+  largeur: number;
+  hauteur: number;
+  reference: string;
+  credit: string;
+  vue: [number, number, number, number];
+  zoom?: [number, number, number, number];
+  depuisLigne?: number;
+  reperes: { x: number; y: number; r: number; ligne?: number }[];
+};
 
 // Habillages facultatifs de n'importe quelle scène : photo d'ambiance en fond et carte-preuve
 // (extrait exact de la source, tel qu'il figure dans la fiche preuve).

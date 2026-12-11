@@ -45,6 +45,34 @@ const FOND = {
   laboratoire: { fichier: medias[2], credit: "Photo : Pavel Danilyuk / Pexels" },
 };
 
+// Planches de brevet : documents publics de l'USPTO, téléchargés depuis Google Patents le 11 décembre
+// 2026 (registre : visuels/LF-001-E1/registre-planches-brevet.csv dans les fichiers du projet).
+// Fichiers d'origine, non retouchés, rangés dans la banque de médias ROBO ; le négatif et les
+// repères ocre sont posés au rendu (scenes/ScBrevet.tsx).
+const PLANCHES = {
+  humanoide: {
+    fichier: "EXT_ROBO_brevet_US8467903B2_fig1.png",
+    largeur: 2140,
+    hauteur: 2832,
+    reference: "Brevet US 8 467 903 B2 · GM et NASA, 2013 · « Tendon driven finger actuation system », fig. 1",
+    credit: "Document public USPTO, via Google Patents · illustration, sans valeur de preuve chiffrée",
+  },
+  reducteurHarmonique: {
+    fichier: "EXT_ROBO_brevet_US2906143A_planche1.png",
+    largeur: 2320,
+    hauteur: 3408,
+    reference: "Brevet US 2 906 143 · C. W. Musser, 1959 · « Strain wave gearing », fig. 4",
+    credit: "Réducteur harmonique · document public USPTO, via Google Patents",
+  },
+  visRouleaux: {
+    fichier: "EXT_ROBO_brevet_US2683379A_planche1.png",
+    largeur: 2320,
+    hauteur: 3408,
+    reference: "Brevet US 2 683 379 · C. B. Strandgren, 1954 · « Screw-threaded mechanism », fig. 1",
+    credit: "Vis à rouleaux satellites · document public USPTO, via Google Patents",
+  },
+};
+
 const scenes: Record<string, ReglageScene & Extras> = {
   // S01 : carte-preuve (extrait de la note), puis second repère « > 1 milliard » [P-LF001-02].
   S01: {
@@ -92,17 +120,67 @@ const scenes: Record<string, ReglageScene & Extras> = {
   },
   // S06 : dézoom vers le schéma des 12 couches, couche 12 (constructeurs) allumée.
   S06: { scene: "chaine", allumees: [12], ordreApparition: false },
+  // S07 : planche de brevet d'un humanoïde à mains à tendons (US 8 467 903 B2, GM et NASA, fig. 1), en
+  // négatif. Articulations principales en ocre à « 20 à 40 actionneurs », mains à « cinquantaine ».
+  // Les repères montrent où sont les articulations : ils ne comptent rien (le chiffre vient de P-LF001-06).
   S07: {
-    scene: "silhouette",
-    mention: "Schéma indicatif",
+    scene: "brevet",
+    planches: [
+      {
+        ...PLANCHES.humanoide,
+        vue: [30, 90, 2080, 1400],
+        zoom: [70, 110, 2000, 1380],
+        reperes: [
+          { x: 1130, y: 520, r: 42, ligne: 4 },
+          { x: 826, y: 658, r: 48, ligne: 4 },
+          { x: 1450, y: 680, r: 48, ligne: 4 },
+          { x: 750, y: 1030, r: 48, ligne: 4 },
+          { x: 1470, y: 1000, r: 48, ligne: 4 },
+          { x: 577, y: 1214, r: 38, ligne: 4 },
+          { x: 1580, y: 1080, r: 36, ligne: 4 },
+          { x: 1112, y: 1198, r: 48, ligne: 4 },
+          { x: 445, y: 1305, r: 105, ligne: 5 },
+          { x: 1690, y: 1200, r: 115, ligne: 5 },
+        ],
+      },
+    ],
     preuve: {
       extrait: "50 additional actuators in its Gen 3 hands",
       source: "McKinsey, 17 avril 2026 · exemple Tesla Optimus",
     },
   },
-  // S08 : la photo générique de bras industriel est abandonnée (storyboard) ; les planches de brevet
-  // ne sont pas encore capturées. En attendant, le chiffre seul (P-LF001-08).
-  S08: { scene: "kpi" },
+  // S08 : planches du réducteur à onde de déformation (Musser, 1959) puis de la vis à rouleaux
+  // satellites (Strandgren, 1954), en négatif, zones d'engrènement en ocre. Liste des acteurs sans
+  // logo au dernier bloc (couche 9, qualitatif). Le chiffre reste celui de P-LF001-08.
+  S08: {
+    scene: "brevet",
+    planches: [
+      {
+        ...PLANCHES.reducteurHarmonique,
+        vue: [830, 1400, 1400, 920],
+        zoom: [1000, 1505, 1040, 684],
+        reperes: [
+          { x: 1540, y: 1685, r: 75, ligne: 1 },
+          { x: 1530, y: 2060, r: 75, ligne: 1 },
+        ],
+      },
+      {
+        ...PLANCHES.visRouleaux,
+        depuisLigne: 3,
+        vue: [290, 750, 880, 1010],
+        zoom: [330, 800, 800, 918],
+        reperes: [
+          { x: 562, y: 1110, r: 70, ligne: 4 },
+          { x: 562, y: 1300, r: 70, ligne: 4 },
+          { x: 562, y: 1490, r: 70, ligne: 4 },
+          { x: 962, y: 1110, r: 70, ligne: 4 },
+          { x: 962, y: 1300, r: 70, ligne: 4 },
+          { x: 962, y: 1490, r: 70, ligne: 4 },
+        ],
+      },
+    ],
+    acteurs: { noms: ["Harmonic Drive", "Nabtesco", "THK", "Schaeffler", "SKF"], ligne: 6 },
+  },
   // P-LF001-09 : « SKF will hold a 60% majority stake ». Le reste du capital n'est pas précisé.
   S09: {
     scene: "part",

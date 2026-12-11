@@ -24,6 +24,12 @@ const EPISODES = {
   "LF-001-E3": { dossier: "LF-001-E3_l-equation", sequences: 14, medias: [] },
 };
 
+const PLANCHES_E1 = [
+  "EXT_ROBO_brevet_US8467903B2_fig1.png",
+  "EXT_ROBO_brevet_US2906143A_planche1.png",
+  "EXT_ROBO_brevet_US2683379A_planche1.png",
+];
+
 let erreurs = 0;
 for (const [code, e] of Object.entries(EPISODES)) {
   const base = `03 - Épisodes/${e.dossier}`;
@@ -55,6 +61,11 @@ for (const [code, e] of Object.entries(EPISODES)) {
   const modele = path.join(root, "src", "episodes", "LF-001");
   if (code === "LF-001-E1") {
     for (const f of ["couches.json", "medias.json"]) if (!existsSync(path.join(dossierEp, f))) copyFileSync(path.join(modele, f), path.join(dossierEp, f));
+    // Planches de brevet de S07 et S08 (banque de médias ROBO) : ajoutées à medias.json si elles y manquent.
+    const fMedias = path.join(dossierEp, "medias.json");
+    const liste = JSON.parse(readFileSync(fMedias, "utf8"));
+    const manquants = PLANCHES_E1.filter((m) => !liste.includes(m));
+    if (manquants.length) writeFileSync(fMedias, JSON.stringify([...liste, ...manquants], null, 2) + "\n");
   } else if (!existsSync(path.join(dossierEp, "medias.json"))) writeFileSync(path.join(dossierEp, "medias.json"), "[]\n");
   console.log(`${code} : storyboard copié (${sb.sequences.length} séquences), voix ${path.resolve(conf.racine, conf.episodes[code].voix)}`);
 }

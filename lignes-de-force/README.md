@@ -106,6 +106,10 @@ node scripts/render.mjs LF-001-E1 16x9       # brouillon 16:9, son à −14 LUFS
   l'ancien découpage automatique de `subtitle_text` s'applique.
 - **Exports** : `declarer-sources.mjs` ne déclare aucun dossier d'exports, donc `render.mjs` laisse les `.mp4` dans
   `out/` ; il faut ajouter `exports` à la main dans `sources.local.json` pour les livrer dans « 06 - Exports ».
+- **Planches de brevet** (scène `brevet`, `src/scenes/ScBrevet.tsx`) : S07 et S08 de LF-001-E1 montrent des planches de
+  brevet US (documents publics, via Google Patents), passées en négatif au rendu (fond #0b0c0e, trait blanc cassé)
+  avec des repères ocre qui s'allument au bloc de sous-titres indiqué (`ligne`). Les fichiers d'origine, non
+  retouchés, vont dans la banque de médias ROBO ; `declarer-sources.mjs` les ajoute à `medias.json`.
 - Seul LF-001-E1 est monté (`src/episodes/LF-001-E1/index.ts`) ; E2 et E3 n'ont que leur storyboard, pour le calage
   et les sous-titres.
 
