@@ -11,16 +11,36 @@ const brut = storyboard as unknown as Storyboard;
 
 // Accroches d'écran raccourcies pour tenir dans la colonne du chiffre (la source reste celle du storyboard).
 const KPI: Record<string, Partial<Sequence>> = {
+  S03: {
+    source_citation:
+      "Agility, 15 sept. 2026 · Figure, 17 juil. 2025 · Unitree, pages G1 et H2 · Apptronik, page Apollo [P-LF001-20, P-LF001-21, P-LF001-22, P-LF001-23]",
+  },
   S08: { kpi_display: "20 000 $ · ou 499 $/mois, NEO en accès anticipé, livraisons annoncées en 2026" },
-  S06: { kpi_display: "< 10 $/h · coût d'exploitation d'un robot au début des années 2030 (estimation)" },
+  S06: {
+    kpi_display: "< 10 $/h · coût d'exploitation d'un robot au début des années 2030 (estimation)",
+    source_citation: "William Blair, 26 mai 2026 · BLS, 9 septembre 2026 [P-LF001-25, P-LF001-26]",
+  },
   S11: {
     kpi_display:
       "94 % · des aimants frittés fabriqués en Chine (2024) ; ≈ 8 humanoïdes sur 10 livrés par trois constructeurs chinois (Omdia, 2025)",
+    source_citation: "AIE, avril 2026 · Omdia, janvier 2026 [P-LF001-11, P-LF001-05]",
   },
 };
+// Espaces insécables dans les dates des sources (« 9 septembre 2026 ») et devant « Apollo ».
+const MOIS = "janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|janv\\.|févr\\.|juil\\.|sept\\.";
+const nb = (t: string | null) =>
+  t === null
+    ? t
+    : t
+        .replace(new RegExp(`(\\d) (?=(${MOIS})(?![a-zé]))`, "g"), "$1\u00a0")
+        .replace(new RegExp(`(${MOIS}) (?=\\d{4})`, "g"), "$1\u00a0")
+        .replace("page Apollo", "page\u00a0Apollo");
 const sb: Storyboard = {
   ...brut,
-  sequences: brut.sequences.map((s) => (KPI[s.seq_id] ? { ...s, ...KPI[s.seq_id] } : s)),
+  sequences: brut.sequences.map((s0) => {
+    const s = KPI[s0.seq_id] ? { ...s0, ...KPI[s0.seq_id] } : s0;
+    return { ...s, source_citation: nb(s.source_citation) };
+  }),
 };
 
 // Carton de fin : une ligne par source, avec les fiches preuve qui la citent.
@@ -29,6 +49,8 @@ for (const seq of sb.sequences) {
   if (!seq.source_citation || /^Rappel/.test(seq.source_citation)) continue;
   const fiches = [...seq.source_citation.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]);
   const texte = seq.source_citation.replace(/\s*\[[^\]]+\]/g, "").trim();
+  // Même fiche déjà citée par une autre séquence (S08 et S09 pour NEO) : une seule ligne de source.
+  if (fiches.length && [...parSource.values()].some((v) => fiches.every((f) => v.includes(f)))) continue;
   const vues = parSource.get(texte) ?? [];
   for (const f of fiches) if (!vues.includes(f)) vues.push(f);
   parSource.set(texte, vues);

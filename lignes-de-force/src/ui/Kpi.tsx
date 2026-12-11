@@ -95,7 +95,7 @@ export const LigneSource: React.FC<{ texte: string; fiche: string | null; p: num
       <span style={{ color: C.inkFaint }}>Source · </span>
       {texte}
       {fiche ? (
-        <span style={{ ...NUM, color: C.inkFaint, marginLeft: 14 * u, fontSize: 17 * u }}>
+        <span style={{ ...NUM, color: C.inkFaint, marginLeft: 14 * u, fontSize: 17 * u, whiteSpace: "nowrap" }}>
           {fiche}
         </span>
       ) : null}
