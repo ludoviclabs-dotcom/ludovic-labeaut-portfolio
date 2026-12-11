@@ -101,6 +101,8 @@ export type ReglageScene =
       colonnes: string[];
       lignes: { cellules: string[]; ligne?: number }[];
       mention?: string;
+      // Fond sombre semi-opaque derrière le tableau (utile sur une photo d'ambiance).
+      panneau?: boolean;
     }
   | {
       scene: "couches";
@@ -155,7 +157,7 @@ export type Planche = {
 
 // Habillages facultatifs de n'importe quelle scène : photo d'ambiance en fond et carte-preuve
 // (extrait exact de la source, tel qu'il figure dans la fiche preuve).
-export type Fond = { fichier: string; credit: string };
+export type Fond = { fichier: string; credit: string; assombrir?: number };
 export type Preuve = { extrait: string; source: string };
 export type Extras = { fond?: Fond; preuve?: Preuve };
 

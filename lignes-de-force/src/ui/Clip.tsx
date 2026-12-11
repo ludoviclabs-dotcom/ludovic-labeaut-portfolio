@@ -41,7 +41,7 @@ export const Clip: React.FC<{
           media.grille ? (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", width: "100%", height: "100%" }}>
               {media.grille.map((f) => (
-                <Img key={f} src={staticFile(`episodes/${episode}/medias/${f}`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <Img key={f} src={staticFile(`episodes/${episode}/medias/${f}`)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.9)" }} />
               ))}
             </div>
           ) : media.type === "video" ? (

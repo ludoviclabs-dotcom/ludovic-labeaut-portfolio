@@ -142,7 +142,7 @@ const scenes: Record<string, ReglageScene & Extras> = {
     allumees: [2, 11],
     ordreApparition: false,
     avecKpi: true,
-    fond: { fichier: "EXT_ROBO_nvidia_jetson-thor.png", credit: "Module Jetson Thor · Nvidia, communiqué du 25 août 2025 (licence à vérifier)" },
+    fond: { fichier: "EXT_ROBO_nvidia_jetson-thor.png", credit: "Module Jetson Thor · Nvidia, communiqué du 25 août 2025 (licence à vérifier)", assombrir: 0.15 },
   },
   // S08 : lecture éditoriale L-Labs, sans chiffre (secteur ↔ déclencheur).
   S08: {
@@ -161,6 +161,7 @@ const scenes: Record<string, ReglageScene & Extras> = {
   // S09 : P-LF001-16 et P-LF001-17. Aucun montant chiffré pour Mercedes (fourchette qualitative du storyboard).
   S09: {
     scene: "matrice",
+    panneau: true,
     fond: { fichier: "EXT_ROBO_gxo_digit-site.jpeg", credit: "Digit sur un site GXO · Agility Robotics / GXO (licence à vérifier)" },
     titre: "Premiers terrains : constructeur, industriel, poste testé, statut",
     colonnes: ["Constructeur", "Industriel", "Poste testé", "Statut"],
@@ -200,7 +201,7 @@ const scenes: Record<string, ReglageScene & Extras> = {
     colonne: {
       titre: "Repères",
       lignes: [
-        { texte: "Figure 03 : successeur, séquençage de pièces en logistique, annoncé le 25 juin 2026" },
+        { texte: "Figure 03 : successeur, séquençage de pièces en logistique, annoncé le 25\u00a0juin\u00a02026" },
         { texte: "MES : système d'exécution de la production (pilotage d'atelier)" },
       ],
     },

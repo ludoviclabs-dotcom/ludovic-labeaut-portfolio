@@ -34,6 +34,7 @@ export const Fond: React.FC<{ fond: FondT; episode: string; disponible: boolean 
           }}
         />
         <AbsoluteFill style={{ background: degrade }} />
+        {fond.assombrir ? <AbsoluteFill style={{ background: `rgba(11, 12, 14, ${fond.assombrir})` }} /> : null}
       </AbsoluteFill>
       <div
         style={{

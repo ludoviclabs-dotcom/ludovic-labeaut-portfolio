@@ -22,7 +22,13 @@ export const ScMatrice: React.FC<{ seq: Sequence; r: R; blocs: BlocSousTitre[] }
   const grille = n === 1 ? "1fr" : n > 3 ? "0.95fr 0.62fr 0.95fr 1.5fr" : `${n > 2 ? "1.1fr" : "0.9fr"} repeat(${n - 1}, 1fr)`;
   const taille = (n > 3 ? 21 : 25) * u * (format === "carre" ? 0.9 : 1);
   const table = (
-    <div style={{ width: "100%" }}>
+    <div
+      style={{
+        width: "100%",
+        boxSizing: "border-box",
+        ...(r.panneau ? { background: "rgba(11, 12, 14, 0.76)", padding: `${26 * u}px ${30 * u}px`, border: `1px solid ${C.line}` } : {}),
+      }}
+    >
       {r.titre ? (
         <div style={{ ...KICKER, fontSize: 15 * u, color: C.inkSoft, marginBottom: 20 * u, opacity: prog(frame, 4, 16) }}>
           {r.titre}
