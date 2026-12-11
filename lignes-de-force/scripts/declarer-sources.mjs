@@ -39,6 +39,16 @@ const MEDIAS_E2 = [
   "EXT_ROBO_kicad_video_BCu.svg",
   "EXT_ROBO_mujoco_aloha_bimanuel.mp4",
   "EXT_ROBO_mujoco_apollo_humanoide.mp4",
+  // Photos et schémas officiels (Anthropic, Nvidia, GXO / Agility Robotics, BMW Group PressClub) :
+  // téléchargés par scripts/visuels-e2/photos.mjs, jamais versionnés.
+  "EXT_ROBO_anthropic_appareils-diode.png",
+  "EXT_ROBO_anthropic_carte-ronde_L1-face.png",
+  "EXT_ROBO_anthropic_carte-ronde_L2-interne1.png",
+  "EXT_ROBO_anthropic_carte-ronde_L3-interne2.png",
+  "EXT_ROBO_anthropic_carte-ronde_L4-dos.png",
+  "EXT_ROBO_nvidia_jetson-thor.png",
+  "EXT_ROBO_gxo_digit-site.jpeg",
+  "EXT_ROBO_bmw_figure03-spartanburg.jpg",
 ];
 
 let erreurs = 0;

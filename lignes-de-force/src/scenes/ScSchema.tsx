@@ -69,10 +69,10 @@ export const ScSchema: React.FC<{ seq: Sequence; r: R; blocs: BlocSousTitre[]; e
                       ...montee(on, 12 * u),
                       border: `1px solid ${c.accent ? C.ocre : C.lineStrong}`,
                       background: c.accent ? C.ocreFaint : "rgba(244, 241, 234, 0.03)",
-                      padding: `${22 * u}px ${24 * u}px`,
+                      padding: `${22 * u}px ${(r.colonnes.length >= 3 ? 16 : 24) * u}px`,
                     }}
                   >
-                    <div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 38 * u, lineHeight: 1.1, color: c.accent ? C.ocre : C.ink }}>
+                    <div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: (r.colonnes.length >= 3 ? 32 : 38) * u, lineHeight: 1.1, color: c.accent ? C.ocre : C.ink }}>
                       {n.nom}
                     </div>
                     {n.detail ? (

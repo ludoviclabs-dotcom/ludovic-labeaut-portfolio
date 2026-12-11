@@ -21,7 +21,7 @@ export const Clip: React.FC<{
   const style: React.CSSProperties = {
     width: "100%",
     height: "100%",
-    objectFit: media.type === "video" ? "cover" : "contain",
+    objectFit: media.type === "video" || media.ratio ? "cover" : "contain",
     // Les clips de simulation sont ramenés à la charte ; les dessins vectoriels gardent leurs couleurs.
     filter: media.type === "video" ? "grayscale(0.55) sepia(0.28) brightness(0.82) contrast(1.08)" : undefined,
   };
@@ -38,7 +38,13 @@ export const Clip: React.FC<{
         }}
       >
         {disponible ? (
-          media.type === "video" ? (
+          media.grille ? (
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", width: "100%", height: "100%" }}>
+              {media.grille.map((f) => (
+                <Img key={f} src={staticFile(`episodes/${episode}/medias/${f}`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              ))}
+            </div>
+          ) : media.type === "video" ? (
             <Loop durationInFrames={Math.round((media.dureeSec ?? 9) * fps)}>
               <OffthreadVideo src={src} muted style={style} />
             </Loop>

@@ -114,6 +114,7 @@ export type ReglageScene =
       scene: "media";
       media: Media;
       colonne?: { titre: string; lignes: { texte: string; ligne?: number }[] };
+      mention?: { texte: string; ligne: number };
     }
   | {
       scene: "brevet";
@@ -131,6 +132,10 @@ export type Media = {
   credit: string;
   // Durée d'une boucle du clip, en secondes.
   dureeSec?: number;
+  // Rapport largeur / hauteur du cadre (par défaut : 16/9 pour un clip, 2,85 pour un dessin).
+  ratio?: number;
+  // Quatre fichiers montrés en grille 2 × 2 (les mêmes bords, sans espace) à la place de « fichier ».
+  grille?: string[];
 };
 
 // Planche de brevet (document public), affichée en négatif : fond #0b0c0e, trait blanc cassé.
