@@ -88,6 +88,27 @@ Copier `src/episodes/LF-001/` sous le nouveau code, remplacer `storyboard.json`,
 `public/episodes/<code>/voix/`. Les compositions `<code>-16x9`, `-1x1` et `-9x16` apparaissent
 d'elles-mêmes.
 
+## Épisodes V2 : La matière, Le cerveau, L'équation
+
+`LF-001-E1`, `LF-001-E2` et `LF-001-E3` sont les trois épisodes de la V2 (storyboards du 11 décembre 2026,
+voix « Ludo », une prise par séquence). Le gabarit est le même ; seules changent ces étapes :
+
+```bash
+node scripts/declarer-sources.mjs            # sources.local.json + copie des storyboards depuis « 01 - Script et découpage »
+node scripts/calage.mjs LF-001-E1            # calage.json + out/LF-001-E1_la-matiere_V2_FR.srt
+node scripts/deposer-srt.mjs LF-001-E1 LF-001-E2 LF-001-E3   # .srt dans « 05 - Sous-titres »
+node scripts/render.mjs LF-001-E1 16x9       # brouillon 16:9, son à −14 LUFS / −1 dBTP, reste dans out/
+```
+
+- **Sous-titres** : si le storyboard porte `subtitle_lines`, chaque ligne devient un bloc, sans recoupe
+  (`scripts/soustitres.mjs`). Le minutage suit la voix mesurée : poids des mots d'après le `tts_text` (donc « 13 318 »
+  pèse comme sa forme parlée), silences des balises `<break>` retirés du temps de parole. Sans `subtitle_lines`,
+  l'ancien découpage automatique de `subtitle_text` s'applique.
+- **Exports** : `declarer-sources.mjs` ne déclare aucun dossier d'exports, donc `render.mjs` laisse les `.mp4` dans
+  `out/` ; il faut ajouter `exports` à la main dans `sources.local.json` pour les livrer dans « 06 - Exports ».
+- Seul LF-001-E1 est monté (`src/episodes/LF-001-E1/index.ts`) ; E2 et E3 n'ont que leur storyboard, pour le calage
+  et les sous-titres.
+
 ## Rendu dans un conteneur sans Chrome téléchargeable
 
 Indiquer un navigateur déjà installé : `REMOTION_BROWSER=/chemin/vers/chrome-headless-shell npm run render`.

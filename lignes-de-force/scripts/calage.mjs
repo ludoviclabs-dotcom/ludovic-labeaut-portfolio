@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { buildPublic, sourcesEpisode } from "./chemins.mjs";
+import { blocsDepuisLignes } from "./soustitres.mjs";
 
 const EP = process.argv[2] ?? "LF-001";
 const root = path.resolve(import.meta.dirname, "..");
@@ -164,10 +165,21 @@ const regrouper = (parts, parole, max) => {
 };
 let srt = "";
 let k = 1;
+// Si le storyboard porte subtitle_lines (coupures | validées), chaque ligne devient un bloc tel quel
+// (scripts/soustitres.mjs) ; sinon, repli sur le découpage automatique de subtitle_text ci-dessus.
+let blocsAuto = 0;
 storyboard.sequences.forEach((seq, i) => {
   const c = sequences[i];
   const parole = c.audioSec ?? Math.max(1, c.dureeSec - respirationSec);
   const debut = c.audioSec ? amorceSec : 0;
+  if (seq.subtitle_lines?.length) {
+    c.sousTitres = blocsDepuisLignes(seq, parole, debut, config.sousTitres.dureeMinSec ?? 1.2);
+    for (const b of c.sousTitres) {
+      srt += `${k++}\n${srtTime(c.debutSec + b.debutSec)} --> ${srtTime(c.debutSec + b.finSec)}\n${b.texte}\n\n`;
+    }
+    return;
+  }
+  blocsAuto++;
   const max = config.sousTitres.caracteresParBloc;
   const parts = regrouper(blocs(seq.subtitle_text, max), parole, max);
   const total = parts.reduce((s, p) => s + p.length, 0);
@@ -183,6 +195,19 @@ storyboard.sequences.forEach((seq, i) => {
 writeFileSync(path.join(epSrc, "calage.json"), JSON.stringify(calage, null, 2) + "\n");
 mkdirSync(path.join(root, "out"), { recursive: true });
 writeFileSync(path.join(root, "out", `${EP}.srt`), srt);
+// Copie nommée comme les exports de la série (LF-<num>_<sujet>_v<version>_<langue>.srt), prête à déposer
+// dans « 05 - Sous-titres ».
+const sujetSrt = (storyboard.episode ?? EP).replace(`${EP}_`, "");
+const nomSrt = `${EP}_${sujetSrt}_${storyboard.version}_${storyboard.langue}.srt`;
+writeFileSync(path.join(root, "out", nomSrt), srt);
+{
+  const cues = storyboard.sequences.flatMap((_, i) => sequences[i].sousTitres.map((b) => b.finSec - b.debutSec));
+  const courts = cues.filter((d) => d < (config.sousTitres.dureeMinSec ?? 1.2) - 0.01).length;
+  console.log(
+    `Sous-titres : ${cues.length} blocs (${blocsAuto ? `${blocsAuto} séquences en découpage automatique, ` : "tous issus de subtitle_lines, "}` +
+      `durée ${Math.min(...cues).toFixed(1)}–${Math.max(...cues).toFixed(1)} s, ${courts} sous ${config.sousTitres.dureeMinSec ?? 1.2} s) → out/${nomSrt}`,
+  );
+}
 
 const avecVoix = sequences.filter((s) => s.origine === "audio").length;
 console.log(`Sources (${sources.origine}) : voix ${voixDir}`);
