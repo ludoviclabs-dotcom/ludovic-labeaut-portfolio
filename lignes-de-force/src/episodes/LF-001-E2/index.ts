@@ -5,8 +5,8 @@ import storyboard from "./storyboard.json";
 
 // LF-001-E2 · Robots humanoïdes, épisode 2 : Le cerveau (storyboard V2 du 11 décembre 2026).
 // Le texte, les chiffres et les sources viennent du storyboard et des fiches preuve P-LF001-13 à -19.
-// Photos et schémas officiels (Anthropic, Nvidia, GXO / Agility, BMW) téléchargés par scripts/visuels-e2/photos.mjs ;
-// visuels libres générés par script (scripts/visuels-e2/generer.mjs). Tout est légendé et crédité.
+// Aucune photo de presse (retirées le 11 décembre 2026, conditions d'usage restrictives) : visuels libres
+// générés par script (scripts/visuels-e2/generer.mjs), légendés et crédités.
 const brut = storyboard as unknown as Storyboard;
 
 // Accroches d'écran raccourcies pour tenir dans la colonne du chiffre (le texte de la source reste celui du storyboard).
@@ -35,7 +35,7 @@ for (const seq of sb.sequences) {
 }
 const sources = [...parSource].map(([texte, fiches]) => (fiches.length ? `${texte} · ${fiches.join(", ")}` : texte));
 
-// Visuels libres générés par script (scripts/visuels-e2) : à vérifier dans le registre de licences.
+// Visuels libres générés par script (scripts/visuels-e2) ; licences dans le registre de licences.
 const CLIP_ALOHA: Media = {
   fichier: "EXT_ROBO_mujoco_aloha_bimanuel.mp4",
   type: "video",
@@ -50,6 +50,16 @@ const CLIP_APOLLO: Media = {
   legende: "Simulation MuJoCo d'un humanoïde (Apptronik Apollo) · illustration",
   credit: "Modèle : Apptronik, MuJoCo Menagerie (Apache-2.0) · MuJoCo (Apache-2.0)",
 };
+
+const COUCHES_PCB = [
+  { fichier: "EXT_ROBO_kicad_video_FCu.svg", nom: "Face supérieure" },
+  { fichier: "EXT_ROBO_kicad_video_In1Cu.svg", nom: "Plan interne 1" },
+  { fichier: "EXT_ROBO_kicad_video_In2Cu.svg", nom: "Plan interne 2" },
+  { fichier: "EXT_ROBO_kicad_video_BCu.svg", nom: "Face inférieure" },
+];
+const RATIO_PCB = 316.039 / 110.68;
+// Libellé exact exigé par la licence CC BY-SA 4.0 des fichiers de démonstration de KiCad.
+const CREDIT_KICAD = "Dessin d'après la carte de démonstration « video » de KiCad (CC BY-SA 4.0), modifié";
 
 const scenes: Record<string, ReglageScene & Extras> = {
   // S01 : pont depuis l'épisode 1, couches 9 et 1 en rappel puis couche 11 (logiciel et modèles).
@@ -78,41 +88,24 @@ const scenes: Record<string, ReglageScene & Extras> = {
       { nom: "Fable 5.1", valeur: 27.6, affichage: "27,6 %", accent: false },
     ],
   },
-  // S04 : photo officielle des trois appareils (Anthropic), liste calée sur la voix.
+  // S04 : les trois appareils en trois lignes (calées sur la voix), sans photo.
   S04: {
-    scene: "media",
-    media: {
-      fichier: "EXT_ROBO_anthropic_appareils-diode.png",
-      type: "image",
-      ratio: 1.5,
-      legende: "Les trois appareils conçus avec Claude Fable 5.2 et Diode Computers · photo officielle",
-      credit: "Anthropic, 9 novembre 2026 · conditions d'usage à vérifier · [P-LF001-14]",
-    },
-    colonne: {
-      titre: "Trois appareils demandés à Claude Fable 5.2",
-      lignes: [
-        { texte: "Un hub vocal", ligne: 3 },
-        { texte: "Un haut-parleur de conférence", ligne: 3 },
-        { texte: "Un animal virtuel de poche", ligne: 4 },
-      ],
-    },
+    scene: "matrice",
+    titre: "Trois appareils demandés à Claude Fable 5.2 · avec Diode Computers",
+    colonnes: ["Appareil"],
+    lignes: [
+      { cellules: ["Un hub vocal"], ligne: 3 },
+      { cellules: ["Un haut-parleur de conférence"], ligne: 3 },
+      { cellules: ["Un animal virtuel de poche"], ligne: 4 },
+    ],
+    mention: "Prototypes non certifiés · Anthropic, 9 novembre 2026 · [P-LF001-14]",
   },
-  // S05 : les quatre couches de cuivre d'une carte conçue par Claude (schémas publiés par Anthropic).
+  // S05 : quatre couches de cuivre d'une carte libre (KiCad), en vue éclatée ; mention des limites au mot « prototypes ».
   S05: {
-    scene: "media",
-    media: {
-      fichier: "EXT_ROBO_anthropic_carte-ronde_L1-face.png",
-      type: "image",
-      ratio: 16 / 9,
-      grille: [
-        "EXT_ROBO_anthropic_carte-ronde_L1-face.png",
-        "EXT_ROBO_anthropic_carte-ronde_L2-interne1.png",
-        "EXT_ROBO_anthropic_carte-ronde_L3-interne2.png",
-        "EXT_ROBO_anthropic_carte-ronde_L4-dos.png",
-      ],
-      legende: "Les quatre couches de cuivre d'une des cartes conçues par Claude · schémas publiés par Anthropic",
-      credit: "Anthropic, 9 novembre 2026 · conditions d'usage à vérifier · [P-LF001-14]",
-    },
+    scene: "couches",
+    couches: COUCHES_PCB.map((c, i) => ({ ...c, ligne: i === 0 ? 0 : undefined })),
+    ratio: RATIO_PCB,
+    legende: `${CREDIT_KICAD} · illustration : ce n'est pas une carte d'Anthropic ni de Diode`,
     mention: {
       texte: "Prototypes non validés, non testés pour la certification, non conçus pour la production de masse",
       ligne: 4,
@@ -136,13 +129,12 @@ const scenes: Record<string, ReglageScene & Extras> = {
       source: "Anthropic · Model Hardware Standard, 27 août 2026",
     },
   },
-  // S07 : retour au schéma des 12 couches, couches 2 (calcul) et 11 (modèles) allumées ; photo Nvidia en fond.
+  // S07 : retour au schéma des 12 couches, couches 2 (calcul) et 11 (modèles) allumées, sur fond uni.
   S07: {
     scene: "chaine",
     allumees: [2, 11],
     ordreApparition: false,
     avecKpi: true,
-    fond: { fichier: "EXT_ROBO_nvidia_jetson-thor.png", credit: "Module Jetson Thor · Nvidia, communiqué du 25 août 2025 (licence à vérifier)", assombrir: 0.15 },
   },
   // S08 : lecture éditoriale L-Labs, sans chiffre (secteur ↔ déclencheur).
   S08: {
@@ -161,8 +153,6 @@ const scenes: Record<string, ReglageScene & Extras> = {
   // S09 : P-LF001-16 et P-LF001-17. Aucun montant chiffré pour Mercedes (fourchette qualitative du storyboard).
   S09: {
     scene: "matrice",
-    panneau: true,
-    fond: { fichier: "EXT_ROBO_gxo_digit-site.jpeg", credit: "Digit sur un site GXO · Agility Robotics / GXO (licence à vérifier)" },
     titre: "Premiers terrains : constructeur, industriel, poste testé, statut",
     colonnes: ["Constructeur", "Industriel", "Poste testé", "Statut"],
     lignes: [
@@ -188,23 +178,13 @@ const scenes: Record<string, ReglageScene & Extras> = {
     mention:
       "Sources : GXO, communiqué du 27 juin 2024 · Mercedes-Benz Group, 18 mars 2025 · [P-LF001-16] [P-LF001-17]",
   },
-  // S10 : KPI à gauche, photo BMW du Figure 03 à droite, deux repères dessous (successeur et définition du MES).
+  // S10 : le chiffre, puis deux repères (successeur et définition du MES), sur fond uni.
   S10: {
-    scene: "media",
-    media: {
-      fichier: "EXT_ROBO_bmw_figure03-spartanburg.jpg",
-      type: "image",
-      ratio: 1.78,
-      legende: "Humanoïde Figure 03 dans l'usine BMW de Spartanburg · photo officielle",
-      credit: "BMW Group PressClub · conditions d'usage à vérifier",
-    },
-    colonne: {
-      titre: "Repères",
-      lignes: [
-        { texte: "Figure 03 : successeur, séquençage de pièces en logistique, annoncé le 25\u00a0juin\u00a02026" },
-        { texte: "MES : système d'exécution de la production (pilotage d'atelier)" },
-      ],
-    },
+    scene: "kpi",
+    reperes: [
+      { valeur: "Figure 03", libelle: "successeur · séquençage de pièces en logistique, annoncé le 25\u00a0juin\u00a02026" },
+      { valeur: "MES", libelle: "système d'exécution de la production (pilotage d'atelier)" },
+    ],
   },
   // S11 : comparatif, colonne « Aujourd'hui », à côté de la face supérieure d'une carte libre.
   S11: {
@@ -212,8 +192,8 @@ const scenes: Record<string, ReglageScene & Extras> = {
     media: {
       fichier: "EXT_ROBO_kicad_video_FCu.svg",
       type: "image",
-      legende: "Face supérieure d'une carte de démonstration libre (KiCad, « video »), dessinée par script · illustration",
-      credit: "Fichier source : projet KiCad, démonstration « video » (licence à vérifier)",
+      legende: "Face supérieure d'une carte de démonstration libre (KiCad, « video ») · illustration",
+      credit: CREDIT_KICAD,
     },
     colonne: {
       titre: "Aujourd'hui",

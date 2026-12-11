@@ -6,14 +6,14 @@ import storyboard from "./storyboard.json";
 // LF-001-E3 · Robots humanoïdes, épisode 3 : L'équation (storyboard V2 du 11 décembre 2026).
 // Le texte, les chiffres et les sources viennent du storyboard et des fiches preuve P-LF001-20 à -27
 // (rappels : -05, -11, -13, -16 à -18). Les cases, tableaux et la carte sont des lectures éditoriales
-// sans chiffre propre ; les photos 1X sont créditées (conditions d'usage à vérifier).
+// sans chiffre propre ; aucune photo de presse (retirées le 11 décembre 2026).
 const brut = storyboard as unknown as Storyboard;
 
 // Accroches d'écran raccourcies pour tenir dans la colonne du chiffre (la source reste celle du storyboard).
 const KPI: Record<string, Partial<Sequence>> = {
   S03: {
     source_citation:
-      "Agility, 15 sept. 2026 · Figure, 17 juil. 2025 · Unitree, pages G1 et H2 · Apptronik, page Apollo [P-LF001-20, P-LF001-21, P-LF001-22, P-LF001-23]",
+      "Agility, 15 sept. 2026 · Figure, 17 juil. 2025 · Unitree, fiches produit G1 et H2, capture du 11 déc. 2026 · Apptronik, communiqué du 23 août 2023 [P-LF001-20, P-LF001-21, P-LF001-22, P-LF001-23]",
   },
   S08: { kpi_display: "20 000 $ · ou 499 $/mois, NEO en accès anticipé, livraisons annoncées en 2026" },
   S06: {
@@ -33,8 +33,7 @@ const nb = (t: string | null) =>
     ? t
     : t
         .replace(new RegExp(`(\\d) (?=(${MOIS})(?![a-zé]))`, "g"), "$1\u00a0")
-        .replace(new RegExp(`(${MOIS}) (?=\\d{4})`, "g"), "$1\u00a0")
-        .replace("page Apollo", "page\u00a0Apollo");
+        .replace(new RegExp(`(${MOIS}) (?=\\d{4})`, "g"), "$1\u00a0");
 const sb: Storyboard = {
   ...brut,
   sequences: brut.sequences.map((s0) => {
@@ -91,7 +90,7 @@ const scenes: Record<string, ReglageScene & Extras> = {
       { cellules: ["Agility Robotics · Digit 5", "1 h 30", "par batterie"], ligne: 0 },
       { cellules: ["Unitree · G1", "≈ 2 h", "page produit"], ligne: 0 },
       { cellules: ["Unitree · H2", "≈ 3 h", "page produit"], ligne: 0 },
-      { cellules: ["Apptronik · Apollo", "4 h", "par batterie échangeable"], ligne: 0 },
+      { cellules: ["Apptronik · Apollo (2023)", "4 h", "par batterie échangeable"], ligne: 0 },
       { cellules: ["Figure · Figure 03", "5 h", "à performance maximale (batterie de 2,3 kWh)"], ligne: 1 },
     ],
   },
@@ -131,31 +130,13 @@ const scenes: Record<string, ReglageScene & Extras> = {
   },
   // S07 : salaire annuel chinois (P-LF001-27), en encart séparé, sans conversion horaire.
   S07: { scene: "kpi" },
-  // S08 : prix de NEO (P-LF001-24) à côté d'une photo officielle de 1X.
-  S08: {
-    scene: "media",
-    media: {
-      fichier: "EXT_ROBO_1x_neo-maison.jpg",
-      type: "image",
-      ratio: 16 / 9,
-      legende: "NEO, le robot domestique de 1X · photo officielle",
-      credit: "1X Technologies (1x.tech) · conditions d'usage à vérifier",
-    },
-  },
-  // S09 : extrait original du communiqué (P-LF001-24), à côté d'une seconde photo officielle.
+  // S08 : le prix de NEO (P-LF001-24), chiffre plein écran sur fond uni.
+  S08: { scene: "kpi" },
+  // S09 : extrait original du communiqué (P-LF001-24), en carte de citation.
   S09: {
-    scene: "media",
-    media: {
-      fichier: "EXT_ROBO_1x_neo-cuisine.jpg",
-      type: "image",
-      ratio: 16 / 9,
-      legende: "NEO dans une cuisine · photo officielle",
-      credit: "1X Technologies (1x.tech) · communiqué du 27 octobre 2025 · conditions d'usage à vérifier · [P-LF001-24]",
-    },
-    colonne: {
-      titre: "Extrait original · 1X, 27 octobre 2025",
-      lignes: [{ texte: "« owners can schedule a 1X Expert to guide it through unknown tasks »", ligne: 0 }],
-    },
+    scene: "cases",
+    titre: "Extrait original · 1X, 27 octobre 2025",
+    cases: [{ titre: "« owners can schedule a 1X Expert to guide it through unknown tasks »", etat: "actif", ligne: 0 }],
   },
   // S10 : « Scénario · au conditionnel », colonne de gauche (trajectoire favorable), sans chiffre.
   S10: {
