@@ -21,7 +21,7 @@ conf.episodes ??= {};
 const EPISODES = {
   "LF-001-E1": { dossier: "LF-001-E1_la-matiere", sequences: 11, medias: ["02 - Banque de médias/01 - Photos/ROBO - Robotique"] },
   "LF-001-E2": { dossier: "LF-001-E2_le-cerveau", sequences: 13, medias: ["02 - Banque de médias/01 - Photos/ROBO - Robotique"] },
-  "LF-001-E3": { dossier: "LF-001-E3_l-equation", sequences: 14, medias: [] },
+  "LF-001-E3": { dossier: "LF-001-E3_l-equation", sequences: 14, medias: ["02 - Banque de médias/01 - Photos/ROBO - Robotique"] },
 };
 
 const PLANCHES_E1 = [
@@ -49,6 +49,14 @@ const MEDIAS_E2 = [
   "EXT_ROBO_nvidia_jetson-thor.png",
   "EXT_ROBO_gxo_digit-site.jpeg",
   "EXT_ROBO_bmw_figure03-spartanburg.jpg",
+];
+
+// Visuels de l'épisode 3 : photos 1X (scripts/visuels-e3/photos.mjs) et carte Natural Earth
+// (scripts/visuels-e3/carte.mjs), dans la banque de médias ROBO.
+const MEDIAS_E3 = [
+  "EXT_ROBO_1x_neo-maison.jpg",
+  "EXT_ROBO_1x_neo-cuisine.jpg",
+  "EXT_ROBO_naturalearth_carte-chine-europe-usa.svg",
 ];
 
 let erreurs = 0;
@@ -91,6 +99,9 @@ for (const [code, e] of Object.entries(EPISODES)) {
     // Couches identiques à celles de l'épisode 1 ; médias générés ajoutés à la liste.
     if (!existsSync(path.join(dossierEp, "couches.json"))) copyFileSync(path.join(modele, "couches.json"), path.join(dossierEp, "couches.json"));
     writeFileSync(path.join(dossierEp, "medias.json"), JSON.stringify(MEDIAS_E2, null, 2) + "\n");
+  } else if (code === "LF-001-E3") {
+    if (!existsSync(path.join(dossierEp, "couches.json"))) copyFileSync(path.join(modele, "couches.json"), path.join(dossierEp, "couches.json"));
+    writeFileSync(path.join(dossierEp, "medias.json"), JSON.stringify(MEDIAS_E3, null, 2) + "\n");
   } else if (!existsSync(path.join(dossierEp, "medias.json"))) writeFileSync(path.join(dossierEp, "medias.json"), "[]\n");
   console.log(`${code} : storyboard copié (${sb.sequences.length} séquences), voix ${path.resolve(conf.racine, conf.episodes[code].voix)}`);
 }

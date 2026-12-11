@@ -6,6 +6,7 @@ import reglages from "./reglages.json";
 import { ScBarres } from "./scenes/ScBarres";
 import { ScBrevet } from "./scenes/ScBrevet";
 import { ScFourchette } from "./scenes/ScFourchette";
+import { ScCases } from "./scenes/ScCases";
 import { ScCouches } from "./scenes/ScCouches";
 import { ScMatrice } from "./scenes/ScMatrice";
 import { ScMedia } from "./scenes/ScMedia";
@@ -50,12 +51,14 @@ const Scene: React.FC<{ ep: Ep; seq: Seq }> = ({ ep, seq }) => {
     case "carton":
       return <ScCarton sb={ep.storyboard} r={r} />;
     case "schema":
+    case "cases":
     case "matrice":
     case "couches":
     case "media": {
       const c = ep.calage.sequences.find((x) => x.seq_id === seq.seq_id);
       const blocs = c?.sousTitres ?? [];
       if (r.scene === "schema") return <ScSchema seq={seq} r={r} blocs={blocs} episode={ep.id} medias={ep.calage.medias} />;
+      if (r.scene === "cases") return <ScCases seq={seq} r={r} blocs={blocs} />;
       if (r.scene === "matrice") return <ScMatrice seq={seq} r={r} blocs={blocs} />;
       if (r.scene === "couches") return <ScCouches seq={seq} r={r} blocs={blocs} episode={ep.id} medias={ep.calage.medias} />;
       return <ScMedia seq={seq} r={r} blocs={blocs} episode={ep.id} medias={ep.calage.medias} />;

@@ -105,6 +105,18 @@ export type ReglageScene =
       panneau?: boolean;
     }
   | {
+      scene: "cases";
+      titre?: string;
+      cases: {
+        titre: string;
+        // « vide » : titre seul ; « acquis » : titre allumé d'un plan précédent ; « actif » : détails au fil de la voix.
+        etat: "vide" | "acquis" | "actif";
+        ligne?: number;
+        details?: { texte: string; ligne?: number }[];
+      }[];
+      mention?: string;
+    }
+  | {
       scene: "couches";
       // Couches de cuivre en SVG, empilées en vue éclatée ; « ligne » = bloc où la couche s'allume.
       couches: { fichier: string; nom: string; ligne?: number }[];
