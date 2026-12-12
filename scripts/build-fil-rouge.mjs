@@ -37,7 +37,8 @@ const ARROW = `<svg class="pj-cta__arrow" viewBox="0 0 16 16" aria-hidden="true"
 const files = new Map();
 async function open(file, empty = "") {
   if (!files.has(file)) {
-    const text = existsSync(file) ? await readFile(file, "utf8") : empty;
+    // Sous Windows, Git extrait en CRLF : sans cette normalisation, chaque fichier paraît périmé.
+    const text = existsSync(file) ? (await readFile(file, "utf8")).replace(/\r\n/g, "\n") : empty;
     files.set(file, { before: existsSync(file) ? text : null, after: text });
   }
   return files.get(file);
