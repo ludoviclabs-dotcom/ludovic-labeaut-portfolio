@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { CRTWrapper, SCREEN, screenLightAt, TV_H, TV_W } from "../act1/CRTWrapper";
-import { Prologue, prologueFraming, PUSH_IN_FROM } from "../act1/Prologue";
+import { Prologue, prologueBlur, prologueFraming, PUSH_IN_FROM } from "../act1/Prologue";
 import { PixelArtHighwayCanvas } from "../act1/PixelArtHighwayCanvas";
 import { TerminalText } from "../act1/TerminalText";
 import { TERMINAL_THEMES } from "../content";
@@ -102,6 +102,8 @@ export const RetroScene: React.FC = () => {
   const left = left0 + sx;
   const top = top0 + sy;
 
+  // Pendant le prologue, le téléviseur est à l'arrière-plan : la netteté est sur la main.
+  const dof = t < P.pullBackToSec ? prologueBlur(push, width, height) : 0;
   const lit = Math.min(1, 0.12 + screenLightAt(t));
   // Centre de l'écran dans l'image : la lueur de la pièce le suit pendant le travelling.
   const glowX = ((left0 + (SCREEN.x + SCREEN.w / 2) * s) / width) * 100;
@@ -121,7 +123,8 @@ export const RetroScene: React.FC = () => {
           top: 0,
           transformOrigin: "0 0",
           transform: `translate(${left}px, ${top}px) scale(${s})`,
-          filter: through > 0 ? `blur(${through * 10}px) brightness(${1 + through * 2})` : undefined,
+          // Le flou est donné en pixels de conception : la mise à l'échelle l'applique ensuite.
+          filter: through > 0 ? `blur(${through * 10}px) brightness(${1 + through * 2})` : dof > 0.05 ? `blur(${dof / s}px)` : undefined,
         }}
       >
         <CRTWrapper frame={frame} timeSec={t} glitch={g}>
@@ -129,7 +132,7 @@ export const RetroScene: React.FC = () => {
           <TerminalText timeSec={t} glitch={g} camera={{ s, left: left0, top: top0, width, height }} />
         </CRTWrapper>
       </div>
-      {t < P.pullBackToSec ? <Prologue t={t} frame={frame} push={push} light={screenLightAt(t)} /> : null}
+      {t < P.pullBackToSec ? <Prologue t={t} frame={frame} push={push} /> : null}
       {portrait ? <ThemeLowerThird t={t} /> : null}
     </AbsoluteFill>
   );
