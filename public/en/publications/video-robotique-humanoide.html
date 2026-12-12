@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Humanoid robots, in three episodes · Video series — Ludovic Labeaut</title>
+  <meta name="description" content="Three episodes tracing the humanoid robot supply chain upstream: the matter (actuators, precision engineering, rare earths), the brain (Vision-Language-Action models and the first industrial sites), then the economic equation, from total cost of ownership to the two possible trajectories to 2050. Every figure links to an evidence sheet.">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta property="og:type" content="video.other">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Humanoid robots, in three episodes · Lignes de force">
+  <meta property="og:description" content="Three episodes tracing the humanoid robot supply chain upstream: the matter (actuators, precision engineering, rare earths), the brain (Vision-Language-Action models and the first industrial sites), then the economic equation, from total cost of ownership to the two possible trajectories to 2050. Every figure links to an evidence sheet.">
+  <meta property="og:image" content="/videos/lignes-de-force/LF-001-E1-poster.webp">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="fr" href="https://l-labs-portfolio.vercel.app/publications/video-robotique-humanoide">
+  <link rel="alternate" hreflang="en" href="https://l-labs-portfolio.vercel.app/en/publications/video-robotique-humanoide">
+  <link rel="alternate" hreflang="x-default" href="https://l-labs-portfolio.vercel.app/publications/video-robotique-humanoide">
+  <script src="/assets/js/lang.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="stylesheet" href="/assets/css/video.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","name":"Robots humanoïdes, en trois épisodes · Épisode 1 : La matière","description":"5 000 milliards de dollars d'ici 2050 : c'est le marché que Morgan Stanley prête aux robots humanoïdes. Les comptes de 2025 racontent un autre ordre de grandeur. Cet épisode remonte la filière, de l'assembleur jusqu'aux matières premières, pour savoir où se forme la marge : actionneurs, mécanique de précision, aimants à base de terres rares.","thumbnailUrl":"https://l-labs-portfolio.vercel.app/videos/lignes-de-force/LF-001-E1-poster.webp","duration":"PT2M26S","inLanguage":"fr","contentUrl":"https://l-labs-portfolio.vercel.app/videos/lignes-de-force/LF-001-E1.mp4","url":"https://l-labs-portfolio.vercel.app/publications/video-robotique-humanoide#e1"},{"@type":"VideoObject","name":"Robots humanoïdes, en trois épisodes · Épisode 2 : Le cerveau","description":"Un humanoïde embarque des dizaines d'actionneurs. Reste à savoir ce qui décide du geste. Cet épisode suit les modèles Vision-Language-Action, leurs scores sur le banc RoboDojo d'Anthropic, les premiers appareils conçus avec un modèle, le Model Hardware Standard, puis les premiers sites où les robots entrent : GXO, Mercedes-Benz, BMW.","thumbnailUrl":"https://l-labs-portfolio.vercel.app/videos/lignes-de-force/LF-001-E2-poster.webp","duration":"PT3M0S","inLanguage":"fr","contentUrl":"https://l-labs-portfolio.vercel.app/videos/lignes-de-force/LF-001-E2.mp4","url":"https://l-labs-portfolio.vercel.app/publications/video-robotique-humanoide#e2"},{"@type":"VideoObject","name":"Robots humanoïdes, en trois épisodes · Épisode 3 : L'équation","description":"Entre un pilote et une flotte rentable, quatre obstacles physiques demeurent : la fiabilité, l'énergie, les mains et le calcul. Cet épisode compare le coût complet d'un robot à l'heure de travail américaine, regarde le salaire industriel chinois, le prix du robot domestique NEO de 1X, puis les deux trajectoires possibles d'ici 2035 à 2050.","thumbnailUrl":"https://l-labs-portfolio.vercel.app/videos/lignes-de-force/LF-001-E3-poster.webp","duration":"PT2M48S","inLanguage":"fr","contentUrl":"https://l-labs-portfolio.vercel.app/videos/lignes-de-force/LF-001-E3.mp4","url":"https://l-labs-portfolio.vercel.app/publications/video-robotique-humanoide#e3"}]}</script>
+</head>
+<body class="project vs" data-project="video" style="--hero-image: url(&quot;/images/dossiers/robotique-humanoide.webp&quot;)">
+  <header class="pj-top">
+    <a class="pj-back" href="/en/publications">← Publications</a>
+    <div class="pj-top__right">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/publications/video-robotique-humanoide" hreflang="fr" lang="fr" translate="no" aria-label="Français">FR</a>
+        <span class="lang-switch__sep" aria-hidden="true">/</span>
+        <a href="/en/publications/video-robotique-humanoide" hreflang="en" lang="en" translate="no" aria-label="English" aria-current="page">EN</a>
+      </nav>
+      <span class="pj-brand">Ludovic Labeaut</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="pj-hero vs-hero">
+      <div class="pj-hero__inner">
+        <div class="pj-hero__heading">
+          <p class="pj-hero__eyebrow">Video series · Robotics &amp; markets</p>
+          <h1 class="pj-hero__title vs-hero__title"><span class="vs-hero__serie">Lignes de force</span> Humanoid robots, in three episodes</h1>
+        </div>
+        <div class="pj-hero__summary">
+          <p class="pj-hero__lede">Three episodes tracing the humanoid robot supply chain upstream: the matter (actuators, precision engineering, rare earths), the brain (Vision-Language-Action models and the first industrial sites), then the economic equation, from total cost of ownership to the two possible trajectories to 2050. Every figure links to an evidence sheet.</p>
+          <ul class="pj-hero__axes" aria-label="The series at a glance">
+            <li>3 episodes</li>
+            <li>8 min 14 in total</li>
+            <li>French subtitles and transcript</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="vs-picker" aria-label="Episodes of the series">
+      <ol class="vs-picker__list">
+        <li>
+          <a class="vs-picker__item" href="#e1" data-goto="e1">
+            <span class="vs-picker__thumb"><img src="/videos/lignes-de-force/LF-001-E1-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="vs-picker__time">2 min 26</span></span>
+            <span class="vs-picker__num">Episode 1</span>
+            <span class="vs-picker__title">The matter</span>
+          </a>
+        </li>
+        <li>
+          <a class="vs-picker__item" href="#e2" data-goto="e2">
+            <span class="vs-picker__thumb"><img src="/videos/lignes-de-force/LF-001-E2-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="vs-picker__time">3 min 00</span></span>
+            <span class="vs-picker__num">Episode 2</span>
+            <span class="vs-picker__title">The brain</span>
+          </a>
+        </li>
+        <li>
+          <a class="vs-picker__item" href="#e3" data-goto="e3">
+            <span class="vs-picker__thumb"><img src="/videos/lignes-de-force/LF-001-E3-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="vs-picker__time">2 min 48</span></span>
+            <span class="vs-picker__num">Episode 3</span>
+            <span class="vs-picker__title">The equation</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="vs-episodes">
+      <article class="vs-episode" id="e1" data-episode="e1" aria-labelledby="e1-titre">
+        <header class="vs-episode__head">
+          <p class="vs-episode__eyebrow">Episode 1 of 3 · 2 min 26</p>
+          <h2 class="vs-episode__title" id="e1-titre">The matter</h2>
+          <p class="vs-episode__standfirst">$5 trillion by 2050: that is the market Morgan Stanley sees for humanoid robots. The 2025 accounts tell a different order of magnitude. This episode traces the supply chain upstream, from the assembler to raw materials, to find where the margin is made: actuators, precision engineering, rare-earth magnets.</p>
+        </header>
+        <div class="pj-demo vs-demo">
+          <div class="pj-player vs-player">
+            <video class="vs-video" controls playsinline preload="none" width="1920" height="1080"
+              poster="/videos/lignes-de-force/LF-001-E1-poster.webp" aria-label="Humanoid robots, in three episodes, episode 1: The matter (2 min 26, in French)">
+              <source src="/videos/lignes-de-force/LF-001-E1.mp4" type="video/mp4">
+              <track kind="captions" srclang="fr" label="Français" src="/videos/lignes-de-force/LF-001-E1.fr.vtt">
+              <a href="/videos/lignes-de-force/LF-001-E1.mp4">Download the episode (MP4)</a>
+            </video>
+          </div>
+          <nav class="pj-chapters" aria-labelledby="e1-chapitres">
+            <p id="e1-chapitres" class="pj-chapters__title">Chapters</p>
+            <ol class="pj-chapters__list">
+              <li>
+                <button class="pj-chapter" type="button" data-start="0">
+                  <span class="pj-chapter__num">01</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">The promise</span>
+                    <span class="pj-chapter__desc">$5 trillion by 2050</span>
+                  </span>
+                  <span class="pj-chapter__time">0:00</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="13.34">
+                  <span class="pj-chapter__num">02</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">The accounts</span>
+                    <span class="pj-chapter__desc">What the 2025 accounts say</span>
+                  </span>
+                  <span class="pj-chapter__time">0:13</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="32.58">
+                  <span class="pj-chapter__num">03</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Volumes</span>
+                    <span class="pj-chapter__desc">Research firms that diverge</span>
+                  </span>
+                  <span class="pj-chapter__time">0:32</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="47.96">
+                  <span class="pj-chapter__num">04</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Shipments</span>
+                    <span class="pj-chapter__desc">Three Chinese makers dominate</span>
+                  </span>
+                  <span class="pj-chapter__time">0:47</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="60.23">
+                  <span class="pj-chapter__num">05</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Supply chain</span>
+                    <span class="pj-chapter__desc">Up the supply chain: 12 layers</span>
+                  </span>
+                  <span class="pj-chapter__time">1:00</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="86.81">
+                  <span class="pj-chapter__num">06</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Actuators</span>
+                    <span class="pj-chapter__desc">A matter of precision engineering</span>
+                  </span>
+                  <span class="pj-chapter__time">1:26</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="111.16">
+                  <span class="pj-chapter__num">07</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">SKF</span>
+                    <span class="pj-chapter__desc">SKF and Leaderdrive: a joint venture in China</span>
+                  </span>
+                  <span class="pj-chapter__time">1:51</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="122.73">
+                  <span class="pj-chapter__num">08</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Rare earths</span>
+                    <span class="pj-chapter__desc">Magnets and rare earths</span>
+                  </span>
+                  <span class="pj-chapter__time">2:02</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ol>
+          </nav>
+        </div>
+        <div class="vs-tools">
+          <p class="vs-tools__note">French subtitles: <abbr title="closed captions">CC</abbr> button in the player. The voice-over is synthetic.</p>
+        </div>
+        <div class="vs-blocks">
+          <details class="vs-block vs-tr">
+            <summary><span>Transcript (in French)</span><b>8 chapters</b></summary>
+            <p class="vs-block__intro">The voice-over text, identical to the subtitles, with the figures and sources shown on screen. A timestamp starts playback at that passage.</p>
+            <section class="vs-tr__part" aria-labelledby="e1-tr-1">
+              <h3 class="vs-tr__head" id="e1-tr-1"><button class="vs-seek" type="button" data-start="0"><span class="vs-seek__time">0:00</span><span class="visually-hidden"> : play from this passage, </span></button><span>$5 trillion by 2050</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">5 000 milliards de dollars. C’est le marché que Morgan Stanley prête aux robots humanoïdes d’ici 2050, chaîne d’approvisionnement et maintenance comprises, avec plus d’un milliard de machines en service.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">5 000 Md$ · Marché potentiel des humanoïdes en 2050, chaîne et maintenance comprises</span><span class="vs-tr__src" translate="no">Source : Morgan Stanley Research, 14 mai 2025 [P-LF001-01, P-LF001-02]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e1-tr-2">
+              <h3 class="vs-tr__head" id="e1-tr-2"><button class="vs-seek" type="button" data-start="13.34"><span class="vs-seek__time">0:13</span><span class="visually-hidden"> : play from this passage, </span></button><span>What the 2025 accounts say</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Et les vidéos de démonstration entretiennent l’idée que la bascule a déjà eu lieu. Or, les comptes de 2025 décrivent un tout autre ordre de grandeur. Selon le cabinet IDC, les ventes mondiales d’humanoïdes ont atteint environ 440 millions de dollars, robots seuls, sans services ni maintenance.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">&gt; 1 milliard · d’humanoïdes en service en 2050, selon la projection</span><span class="vs-tr__src" translate="no">Source : Morgan Stanley Research, 14 mai 2025 [P-LF001-02]</span></li>
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">≈ 440 M$ · Ventes mondiales d’humanoïdes en 2025 (robots seuls)</span><span class="vs-tr__src" translate="no">Source : IDC, communiqué du 9 février 2026 [P-LF001-03]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e1-tr-3">
+              <h3 class="vs-tr__head" id="e1-tr-3"><button class="vs-seek" type="button" data-start="32.58"><span class="vs-seek__time">0:32</span><span class="visually-hidden"> : play from this passage, </span></button><span>Research firms that diverge</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Côté volumes, les cabinets divergent : Omdia recense 13 318 machines livrées, IDC près de 18 000. Sur un marché aussi jeune, chacun trace encore à sa façon la frontière entre un robot expédié et un robot en service.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">13 318 – ≈ 18 000 · humanoïdes livrés dans le monde en 2025</span><span class="vs-tr__src" translate="no">Source : Omdia, janvier 2026 · IDC, 9 février 2026 [P-LF001-04]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e1-tr-4">
+              <h3 class="vs-tr__head" id="e1-tr-4"><button class="vs-seek" type="button" data-start="47.96"><span class="vs-seek__time">0:47</span><span class="visually-hidden"> : play from this passage, </span></button><span>Three Chinese makers dominate</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Ce marché balbutiant a pourtant déjà une géographie. Dans le décompte d’Omdia, près de huit humanoïdes sur dix sortent des usines de trois constructeurs chinois : AgiBot, Unitree et UBTech.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">≈ 8 sur 10 · livrés par AgiBot, Unitree et UBTech (décompte Omdia, 13 318 unités)</span><span class="vs-tr__src" translate="no">Source : Omdia, janvier 2026 · calcul L-Labs [P-LF001-05]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e1-tr-5">
+              <h3 class="vs-tr__head" id="e1-tr-5"><button class="vs-seek" type="button" data-start="60.23"><span class="vs-seek__time">1:00</span><span class="visually-hidden"> : play from this passage, </span></button><span>Up the supply chain: 12 layers</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Si la Chine tient déjà l’assemblage, reste à savoir où se forme la marge : chez la marque qui défile sur scène, ou plus loin dans la filière. Pour le savoir, il faut remonter la filière, du constructeur jusqu’aux matières premières : 12 couches, dans la grille de Lignes de force. Selon McKinsey, un humanoïde embarque 20 à 40 actionneurs principaux, plus une cinquantaine rien que dans les mains, comme sur la troisième génération d’Optimus, chez Tesla.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">20 – 40 · actionneurs principaux, + une cinquantaine dans les mains (ex. : Optimus Gen 3)</span><span class="vs-tr__src" translate="no">Source : McKinsey, 17 avril 2026 [P-LF001-06]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e1-tr-6">
+              <h3 class="vs-tr__head" id="e1-tr-6"><button class="vs-seek" type="button" data-start="86.81"><span class="vs-seek__time">1:26</span><span class="visually-hidden"> : play from this passage, </span></button><span>A matter of precision engineering</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Moteurs, réducteurs harmoniques ou cycloïdes, vis à rouleaux : ces actionneurs représentent 40 à 60 % du coût matériel du robot. Leur fabrication relève de la mécanique de précision, où une tolérance mal tenue se paie en jeu et en usure. Ce savoir-faire est longtemps resté japonais et européen : Harmonic Drive, Nabtesco, THK, Schaeffler ou SKF.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">40 – 60 % · du coût matériel d’un humanoïde : actionneurs</span><span class="vs-tr__src" translate="no">Source : McKinsey, 17 avril 2026 [P-LF001-08]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e1-tr-7">
+              <h3 class="vs-tr__head" id="e1-tr-7"><button class="vs-seek" type="button" data-start="111.16"><span class="vs-seek__time">1:51</span><span class="visually-hidden"> : play from this passage, </span></button><span>SKF and Leaderdrive: a joint venture in China</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Or, le 2 juillet 2026, le suédois SKF a annoncé une coentreprise en Chine avec Leaderdrive, dont il détiendra 60 %, pour se rapprocher des volumes chinois.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">60 % · part de SKF dans la coentreprise avec Leaderdrive (accord signé le 2 juillet 2026)</span><span class="vs-tr__src" translate="no">Source : SKF, communiqué du 2 juillet 2026 [P-LF001-09]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e1-tr-8">
+              <h3 class="vs-tr__head" id="e1-tr-8"><button class="vs-seek" type="button" data-start="122.73"><span class="vs-seek__time">2:02</span><span class="visually-hidden"> : play from this passage, </span></button><span>Magnets and rare earths</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Plus en amont, la filière bute sur la matière. Ces moteurs embarquent des aimants permanents à base de terres rares, qui délivrent un couple élevé dans un volume réduit. Or, selon l’Agence internationale de l’énergie, la Chine a fabriqué en 2024 94 % des aimants permanents frittés du monde. C’était Lignes de force. La suite porte sur ce qui pilote le geste.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">94 % · des aimants permanents frittés fabriqués en Chine en 2024</span><span class="vs-tr__src" translate="no">Source : AIE, Rare Earth Elements: Pathways to secure and diversified supply chains, avril 2026 [P-LF001-11]</span></li>
+              </ul>
+            </section>
+          </details>
+          <details class="vs-block">
+            <summary><span>Sources</span><b>7</b></summary>
+            <p class="vs-block__intro">Every figure links to an evidence sheet (P-LF001-…). The detailed figures are in <a href="/en/dossiers/robotique-humanoide">the interactive dossier</a> (in French).</p>
+            <ul class="vs-list">
+              <li>Morgan Stanley Research, 14 May 2025 <span class="vs-fiche" translate="no">P-LF001-01, P-LF001-02</span></li>
+              <li>IDC, press release, 9 February 2026 <span class="vs-fiche" translate="no">P-LF001-03</span></li>
+              <li>Omdia, January 2026 and IDC, 9 February 2026 <span class="vs-fiche" translate="no">P-LF001-04</span></li>
+              <li>Omdia, January 2026, L-Labs calculation <span class="vs-fiche" translate="no">P-LF001-05</span></li>
+              <li>McKinsey, 17 April 2026 <span class="vs-fiche" translate="no">P-LF001-06, P-LF001-08</span></li>
+              <li>SKF, press release, 2 July 2026 <span class="vs-fiche" translate="no">P-LF001-09</span></li>
+              <li>International Energy Agency, Rare Earth Elements: Pathways to secure and diversified supply chains, April 2026 <span class="vs-fiche" translate="no">P-LF001-11</span></li>
+            </ul>
+          </details>
+          <details class="vs-block">
+            <summary><span>Credits and licences</span><b>3</b></summary>
+            <ul class="vs-list">
+              <li>Patent drawings (US 8,467,903 B2, US 2,906,143 A, US 2,683,379 A): public documents of the United States Patent and Trademark Office (USPTO), served by Google Patents. They illustrate and prove no figure.</li>
+              <li>Background photo: Pavel Danilyuk / Pexels (Pexels licence).</li>
+              <li>Charts, diagrams and graphics: L-Labs.</li>
+            </ul>
+          </details>
+        </div>
+        <nav class="vs-pager" aria-label="Adjacent episodes">
+          <span></span>
+          <a class="vs-pager__link vs-pager__link--next" href="#e2" data-goto="e2"><span>Next episode</span><b>The brain</b></a>
+        </nav>
+      </article>
+      <article class="vs-episode" id="e2" data-episode="e2" aria-labelledby="e2-titre">
+        <header class="vs-episode__head">
+          <p class="vs-episode__eyebrow">Episode 2 of 3 · 3 min 00</p>
+          <h2 class="vs-episode__title" id="e2-titre">The brain</h2>
+          <p class="vs-episode__standfirst">A humanoid carries dozens of actuators. What decides each movement is another question. This episode follows Vision-Language-Action models, their scores on Anthropic’s RoboDojo benchmark, the first devices designed with a model, the Model Hardware Standard, then the first sites robots are entering: GXO, Mercedes-Benz, BMW.</p>
+        </header>
+        <div class="pj-demo vs-demo">
+          <div class="pj-player vs-player">
+            <video class="vs-video" controls playsinline preload="none" width="1920" height="1080"
+              poster="/videos/lignes-de-force/LF-001-E2-poster.webp" aria-label="Humanoid robots, in three episodes, episode 2: The brain (3 min 00, in French)">
+              <source src="/videos/lignes-de-force/LF-001-E2.mp4" type="video/mp4">
+              <track kind="captions" srclang="fr" label="Français" src="/videos/lignes-de-force/LF-001-E2.fr.vtt">
+              <a href="/videos/lignes-de-force/LF-001-E2.mp4">Download the episode (MP4)</a>
+            </video>
+          </div>
+          <nav class="pj-chapters" aria-labelledby="e2-chapitres">
+            <p id="e2-chapitres" class="pj-chapters__title">Chapters</p>
+            <ol class="pj-chapters__list">
+              <li>
+                <button class="pj-chapter" type="button" data-start="0">
+                  <span class="pj-chapter__num">01</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">The movement</span>
+                    <span class="pj-chapter__desc">From programmed movement to Vision-Language-Action models</span>
+                  </span>
+                  <span class="pj-chapter__time">0:00</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="19.94">
+                  <span class="pj-chapter__num">02</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">RoboDojo</span>
+                    <span class="pj-chapter__desc">64.9% success rate, measured by Anthropic</span>
+                  </span>
+                  <span class="pj-chapter__time">0:19</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="37.97">
+                  <span class="pj-chapter__num">03</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Diode</span>
+                    <span class="pj-chapter__desc">Three devices designed with Diode Computers</span>
+                  </span>
+                  <span class="pj-chapter__time">0:37</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="52.52">
+                  <span class="pj-chapter__num">04</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Boards</span>
+                    <span class="pj-chapter__desc">Ready to manufacture in under a day, according to Anthropic</span>
+                  </span>
+                  <span class="pj-chapter__time">0:52</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="70.73">
+                  <span class="pj-chapter__num">05</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">MHS</span>
+                    <span class="pj-chapter__desc">The Model Hardware Standard</span>
+                  </span>
+                  <span class="pj-chapter__time">1:10</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="88.2">
+                  <span class="pj-chapter__num">06</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Jetson Thor</span>
+                    <span class="pj-chapter__desc">Nvidia and the Jetson Thor</span>
+                  </span>
+                  <span class="pj-chapter__time">1:28</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="98.33">
+                  <span class="pj-chapter__num">07</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">First sites</span>
+                    <span class="pj-chapter__desc">Where robots will go first</span>
+                  </span>
+                  <span class="pj-chapter__time">1:38</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="115.8">
+                  <span class="pj-chapter__num">08</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">GXO, Mercedes</span>
+                    <span class="pj-chapter__desc">First deployments: GXO and Mercedes-Benz</span>
+                  </span>
+                  <span class="pj-chapter__time">1:55</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="136.99">
+                  <span class="pj-chapter__num">09</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">BMW</span>
+                    <span class="pj-chapter__desc">BMW and the MES</span>
+                  </span>
+                  <span class="pj-chapter__time">2:16</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="150">
+                  <span class="pj-chapter__num">10</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Engineers</span>
+                    <span class="pj-chapter__desc">The engineer’s job is shifting</span>
+                  </span>
+                  <span class="pj-chapter__time">2:30</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="161.76">
+                  <span class="pj-chapter__num">11</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Sim-to-Real</span>
+                    <span class="pj-chapter__desc">Sim-to-Real and emergency stops</span>
+                  </span>
+                  <span class="pj-chapter__time">2:41</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ol>
+          </nav>
+        </div>
+        <div class="vs-tools">
+          <p class="vs-tools__note">French subtitles: <abbr title="closed captions">CC</abbr> button in the player. The voice-over is synthetic.</p>
+        </div>
+        <div class="vs-blocks">
+          <details class="vs-block vs-tr">
+            <summary><span>Transcript (in French)</span><b>11 chapters</b></summary>
+            <p class="vs-block__intro">The voice-over text, identical to the subtitles, with the figures and sources shown on screen. A timestamp starts playback at that passage.</p>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-1">
+              <h3 class="vs-tr__head" id="e2-tr-1"><button class="vs-seek" type="button" data-start="0"><span class="vs-seek__time">0:00</span><span class="visually-hidden"> : play from this passage, </span></button><span>From programmed movement to Vision-Language-Action models</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Un humanoïde embarque des dizaines d’actionneurs, et la matière qui les fait tourner vient surtout de Chine. Reste ce qui décide du geste. Depuis des décennies, les robots industriels rejouent des trajectoires programmées au millimètre. Les modèles dits Vision-Language-Action, qui passent directement de l’image au mouvement, ajustent leur geste à chaque instant.</p>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-2">
+              <h3 class="vs-tr__head" id="e2-tr-2"><button class="vs-seek" type="button" data-start="19.94"><span class="vs-seek__time">0:19</span><span class="visually-hidden"> : play from this passage, </span></button><span>64.9% success rate, measured by Anthropic</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Sur le banc RoboDojo, un robot simulé à deux bras, Claude Fable 5.2, d’Anthropic, atteint un taux de réussite moyen de 64,9 %, plus du double de GPT-6 Astra, à 29,8 %. La mesure a été réalisée par Anthropic elle-même.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">64,9 % · taux de réussite moyen de Claude Fable 5.2 sur RoboDojo (robot simulé à deux bras)</span><span class="vs-tr__src" translate="no">Source : Anthropic, 9 novembre 2026 · tests internes [P-LF001-13]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-3">
+              <h3 class="vs-tr__head" id="e2-tr-3"><button class="vs-seek" type="button" data-start="37.97"><span class="vs-seek__time">0:37</span><span class="visually-hidden"> : play from this passage, </span></button><span>Three devices designed with Diode Computers</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Ces modèles commencent aussi à concevoir du matériel. Avec la société Diode Computers, Anthropic a demandé à Fable 5.2 trois appareils électroniques : un hub vocal, un haut-parleur de conférence et un animal virtuel de poche.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__src" translate="no">Source : Anthropic, 9 novembre 2026 [P-LF001-14]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-4">
+              <h3 class="vs-tr__head" id="e2-tr-4"><button class="vs-seek" type="button" data-start="52.52"><span class="vs-seek__time">0:52</span><span class="visually-hidden"> : play from this passage, </span></button><span>Ready to manufacture in under a day, according to Anthropic</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Spécifications, composants, circuits imprimés à quatre couches, boîtiers et logiciel : selon Anthropic, chaque carte était prête à fabriquer en moins d’une journée, et les trois appareils ont fonctionné sans retouche électrique. Ce sont encore des prototypes, ni certifiés ni conçus pour la grande série.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">&lt; 1 jour · par carte ; 3 appareils, circuits 4 couches, boîtiers et logiciel</span><span class="vs-tr__src" translate="no">Source : Anthropic, 9 novembre 2026 [P-LF001-14]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-5">
+              <h3 class="vs-tr__head" id="e2-tr-5"><button class="vs-seek" type="button" data-start="70.73"><span class="vs-seek__time">1:10</span><span class="visually-hidden"> : play from this passage, </span></button><span>The Model Hardware Standard</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Encore faut-il que ces modèles sachent parler aux machines. Fin août 2026, Anthropic a dévoilé en préversion le Model Hardware Standard, qui décrit chaque appareil dans un format commun, limites de sécurité comprises, et permet de figer une procédure réussie dans un script déterministe.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">MHS · Model Hardware Standard, préversion du 27 août 2026</span><span class="vs-tr__src" translate="no">Source : Anthropic, 27 août 2026 [P-LF001-15]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-6">
+              <h3 class="vs-tr__head" id="e2-tr-6"><button class="vs-seek" type="button" data-start="88.2"><span class="vs-seek__time">1:28</span><span class="visually-hidden"> : play from this passage, </span></button><span>Nvidia and the Jetson Thor</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Nvidia, de son côté, vend depuis août 2025 son ordinateur embarqué Jetson Thor, dont Figure et Agility Robotics comptent parmi les premiers utilisateurs.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">Jetson Thor · disponible depuis le 25 août 2025 · premiers utilisateurs : Agility Robotics, Boston Dynamics, Figure…</span><span class="vs-tr__src" translate="no">Source : Nvidia, communiqué du 25 août 2025 [P-LF001-19]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-7">
+              <h3 class="vs-tr__head" id="e2-tr-7"><button class="vs-seek" type="button" data-start="98.33"><span class="vs-seek__time">1:38</span><span class="visually-hidden"> : play from this passage, </span></button><span>Where robots will go first</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Où ces robots entreront-ils d’abord ? Vraisemblablement dans des sites conçus pour des humains, aux tâches pénibles et répétitives : les entrepôts, l’assemblage automobile, les salles blanches des semi-conducteurs, les chambres froides de l’agroalimentaire, et les laboratoires qui tournent jour et nuit.</p>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-8">
+              <h3 class="vs-tr__head" id="e2-tr-8"><button class="vs-seek" type="button" data-start="115.8"><span class="vs-seek__time">1:55</span><span class="visually-hidden"> : play from this passage, </span></button><span>First deployments: GXO and Mercedes-Benz</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Les premiers terrains existent déjà. En 2024, le logisticien GXO a pris en location des robots Digit d’Agility Robotics, dans ce qu’il présente comme le premier déploiement commercial d’humanoïdes. En 2025, Mercedes-Benz a investi dans Apptronik pour tester son robot Apollo à Berlin.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__src" translate="no">Source : GXO, communiqué du 27 juin 2024 [P-LF001-16] · Mercedes-Benz Group, 18 mars 2025 [P-LF001-17]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-9">
+              <h3 class="vs-tr__head" id="e2-tr-9"><button class="vs-seek" type="button" data-start="136.99"><span class="vs-seek__time">2:16</span><span class="visually-hidden"> : play from this passage, </span></button><span>BMW and the MES</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Et selon BMW, le Figure 02 a participé, à Spartanburg, à la production de plus de 30 000 X3. Reste à brancher chaque robot sur le MES, le système qui pilote l’atelier, sans ralentir la cadence.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">&gt; 30 000 · BMW X3 produits avec la participation du Figure 02 (Spartanburg, une dizaine de mois)</span><span class="vs-tr__src" translate="no">Source : BMW Group, communiqué du 25 juin 2026 [P-LF001-18]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-10">
+              <h3 class="vs-tr__head" id="e2-tr-10"><button class="vs-seek" type="button" data-start="150"><span class="vs-seek__time">2:30</span><span class="visually-hidden"> : play from this passage, </span></button><span>The engineer’s job is shifting</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Le métier d’ingénieur se déplace avec eux. Quand un modèle route une carte en moins d’une journée, l’ingénieur fixe les contraintes thermiques, électromagnétiques et de fabrication, puis audite le résultat.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">&lt; 1 jour · par carte, rappel Anthropic × Diode</span><span class="vs-tr__src" translate="no">Source : Anthropic, 9 novembre 2026 [P-LF001-14]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e2-tr-11">
+              <h3 class="vs-tr__head" id="e2-tr-11"><button class="vs-seek" type="button" data-start="161.76"><span class="vs-seek__time">2:41</span><span class="visually-hidden"> : play from this passage, </span></button><span>Sim-to-Real and emergency stops</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">En robotique, la compétence qui monte est le passage de la simulation au réel, le Sim-to-Real : des jumeaux numériques fidèles, la chasse aux cas limites, et des arrêts d’urgence qui fonctionnent indépendamment de l’IA. C’était Lignes de force. La suite porte sur ce que coûte vraiment un humanoïde.</p>
+            </section>
+          </details>
+          <details class="vs-block">
+            <summary><span>Sources</span><b>6</b></summary>
+            <p class="vs-block__intro">Every figure links to an evidence sheet (P-LF001-…). The detailed figures are in <a href="/en/dossiers/robotique-humanoide">the interactive dossier</a> (in French).</p>
+            <ul class="vs-list">
+              <li>Anthropic, 9 November 2026, internal tests <span class="vs-fiche" translate="no">P-LF001-13, P-LF001-14</span></li>
+              <li>Anthropic, Model Hardware Standard, 27 August 2026 <span class="vs-fiche" translate="no">P-LF001-15</span></li>
+              <li>Nvidia, press release, 25 August 2025 <span class="vs-fiche" translate="no">P-LF001-19</span></li>
+              <li>GXO, press release, 27 June 2024 <span class="vs-fiche" translate="no">P-LF001-16</span></li>
+              <li>Mercedes-Benz Group, 18 March 2025 <span class="vs-fiche" translate="no">P-LF001-17</span></li>
+              <li>BMW Group, press release, 25 June 2026 <span class="vs-fiche" translate="no">P-LF001-18</span></li>
+            </ul>
+          </details>
+          <details class="vs-block">
+            <summary><span>Credits and licences</span><b>3</b></summary>
+            <ul class="vs-list">
+              <li>Drawing based on KiCad’s “video” demo board (CC BY-SA 4.0), modified. Source: <a href="https://gitlab.com/kicad/code/kicad" rel="noopener">gitlab.com/kicad/code/kicad</a> (demos/video folder). This drawing is itself published under the same licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener">creativecommons.org/licenses/by-sa/4.0/deed.fr</a>. It is not an Anthropic or Diode board.</li>
+              <li>Simulations: MuJoCo (Google DeepMind), Apache-2.0 licence, <a href="https://github.com/google-deepmind/mujoco" rel="noopener">github.com/google-deepmind/mujoco</a>. Models from MuJoCo Menagerie (<a href="https://github.com/google-deepmind/mujoco_menagerie" rel="noopener">github.com/google-deepmind/mujoco_menagerie</a>): ALOHA, © 2023 Trossen Robotics, BSD-3-Clause licence; Apptronik Apollo, Apache-2.0 licence (<a href="http://www.apache.org/licenses/LICENSE-2.0" rel="noopener">www.apache.org/licenses/LICENSE-2.0</a>). Illustrative kinematic poses, not the RoboDojo benchmark.</li>
+              <li>Charts, diagrams and graphics: L-Labs.</li>
+            </ul>
+            <p class="vs-block__note"><b>BSD-3-Clause licence of the ALOHA model</b></p>
+            <p class="vs-licence" lang="en" translate="no">© 2023 Trossen Robotics. All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met: 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer. 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution. 3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
+          </details>
+        </div>
+        <nav class="vs-pager" aria-label="Adjacent episodes">
+          <a class="vs-pager__link vs-pager__link--prev" href="#e1" data-goto="e1"><span>Previous episode</span><b>The matter</b></a>
+          <a class="vs-pager__link vs-pager__link--next" href="#e3" data-goto="e3"><span>Next episode</span><b>The equation</b></a>
+        </nav>
+      </article>
+      <article class="vs-episode" id="e3" data-episode="e3" aria-labelledby="e3-titre">
+        <header class="vs-episode__head">
+          <p class="vs-episode__eyebrow">Episode 3 of 3 · 2 min 48</p>
+          <h2 class="vs-episode__title" id="e3-titre">The equation</h2>
+          <p class="vs-episode__standfirst">Between a pilot and a profitable fleet, four physical obstacles remain: reliability, energy, hands and compute. This episode compares a robot’s total cost of ownership with an hour of American labour, looks at Chinese manufacturing wages and the price of 1X’s NEO home robot, then at the two possible trajectories from 2035 to 2050.</p>
+        </header>
+        <div class="pj-demo vs-demo">
+          <div class="pj-player vs-player">
+            <video class="vs-video" controls playsinline preload="none" width="1920" height="1080"
+              poster="/videos/lignes-de-force/LF-001-E3-poster.webp" aria-label="Humanoid robots, in three episodes, episode 3: The equation (2 min 48, in French)">
+              <source src="/videos/lignes-de-force/LF-001-E3.mp4" type="video/mp4">
+              <track kind="captions" srclang="fr" label="Français" src="/videos/lignes-de-force/LF-001-E3.fr.vtt">
+              <a href="/videos/lignes-de-force/LF-001-E3.mp4">Download the episode (MP4)</a>
+            </video>
+          </div>
+          <nav class="pj-chapters" aria-labelledby="e3-chapitres">
+            <p id="e3-chapitres" class="pj-chapters__title">Chapters</p>
+            <ol class="pj-chapters__list">
+              <li>
+                <button class="pj-chapter" type="button" data-start="0">
+                  <span class="pj-chapter__num">01</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Reliability</span>
+                    <span class="pj-chapter__desc">Four physical obstacles, reliability first</span>
+                  </span>
+                  <span class="pj-chapter__time">0:00</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="18.46">
+                  <span class="pj-chapter__num">02</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Energy, hands</span>
+                    <span class="pj-chapter__desc">Energy, hands and compute</span>
+                  </span>
+                  <span class="pj-chapter__time">0:18</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="36.83">
+                  <span class="pj-chapter__num">03</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Total cost</span>
+                    <span class="pj-chapter__desc">The robot’s total cost against an hour of labour</span>
+                  </span>
+                  <span class="pj-chapter__time">0:36</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="59.32">
+                  <span class="pj-chapter__num">04</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">China</span>
+                    <span class="pj-chapter__desc">Wages in Chinese manufacturing</span>
+                  </span>
+                  <span class="pj-chapter__time">0:59</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="71.22">
+                  <span class="pj-chapter__num">05</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">NEO</span>
+                    <span class="pj-chapter__desc">The price, and the expert who guides the robot</span>
+                  </span>
+                  <span class="pj-chapter__time">1:11</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="94.84">
+                  <span class="pj-chapter__num">06</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Trajectory 1</span>
+                    <span class="pj-chapter__desc">In the conditional: volumes bring costs down</span>
+                  </span>
+                  <span class="pj-chapter__time">1:34</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="119.05">
+                  <span class="pj-chapter__num">07</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Trajectory 2</span>
+                    <span class="pj-chapter__desc">Dependence</span>
+                  </span>
+                  <span class="pj-chapter__time">1:59</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="pj-chapter" type="button" data-start="135.92">
+                  <span class="pj-chapter__num">08</span>
+                  <span class="pj-chapter__text">
+                    <span class="pj-chapter__label">Fleets</span>
+                    <span class="pj-chapter__desc">Connected fleets and the balance of power</span>
+                  </span>
+                  <span class="pj-chapter__time">2:15</span>
+                  <span class="pj-chapter__bar" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ol>
+          </nav>
+        </div>
+        <div class="vs-tools">
+          <p class="vs-tools__note">French subtitles: <abbr title="closed captions">CC</abbr> button in the player. The voice-over is synthetic.</p>
+        </div>
+        <div class="vs-blocks">
+          <details class="vs-block vs-tr">
+            <summary><span>Transcript (in French)</span><b>8 chapters</b></summary>
+            <p class="vs-block__intro">The voice-over text, identical to the subtitles, with the figures and sources shown on screen. A timestamp starts playback at that passage.</p>
+            <section class="vs-tr__part" aria-labelledby="e3-tr-1">
+              <h3 class="vs-tr__head" id="e3-tr-1"><button class="vs-seek" type="button" data-start="0"><span class="vs-seek__time">0:00</span><span class="visually-hidden"> : play from this passage, </span></button><span>Four physical obstacles, reliability first</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Des robots pilotés par des modèles entrent déjà dans quelques usines. Entre un pilote et une flotte rentable, quatre obstacles physiques demeurent. La fiabilité d’abord : 65 % de réussite sur un banc simulé reste loin de ce qu’exige une ligne de production, où chaque geste raté coûte une pièce ou un arrêt.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">Rappel : 64,9 % · RoboDojo, robot simulé, tests Anthropic</span><span class="vs-tr__src" translate="no">Source : Anthropic, 9 novembre 2026 [P-LF001-13]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e3-tr-2">
+              <h3 class="vs-tr__head" id="e3-tr-2"><button class="vs-seek" type="button" data-start="18.46"><span class="vs-seek__time">0:18</span><span class="visually-hidden"> : play from this passage, </span></button><span>Energy, hands and compute</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">L’énergie ensuite : selon les constructeurs, l’autonomie va d’une heure et demie à cinq heures. Les mains, truffées de micro-moteurs, s’usent vite face aux chocs et à l’abrasion. Le calcul enfin doit rester à bord, car un aller-retour par le cloud arrive trop tard pour rattraper un bipède qui perd l’équilibre.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">1 h 30 – 5 h · autonomie annoncée par les constructeurs</span><span class="vs-tr__src" translate="no">Source : Agility, 15 sept. 2026 · Figure, 17 juil. 2025 · Unitree, fiches produit G1 et H2, capture du 11 déc. 2026 · Apptronik, communiqué du 23 août 2023 [P-LF001-20, P-LF001-21, P-LF001-22, P-LF001-23]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e3-tr-3">
+              <h3 class="vs-tr__head" id="e3-tr-3"><button class="vs-seek" type="button" data-start="36.83"><span class="vs-seek__time">0:36</span><span class="visually-hidden"> : play from this passage, </span></button><span>The robot’s total cost against an hour of labour</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Pour un directeur d’usine, tout se ramène à une comparaison de coûts horaires. Côté robot, il faut raisonner en coût complet : achat ou location, énergie, maintenance. Les analystes de William Blair estiment qu’il pourrait passer sous 10 dollars de l’heure au début des années 2030. En face, une heure de travail dans l’industrie américaine coûte 48,62 dollars à l’employeur.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">&lt; 10 $/h · coût d’exploitation d’un robot au début des années 2030 (estimation) · 48,62 $/h · coût employeur, industrie américaine, juin 2026</span><span class="vs-tr__src" translate="no">Source : William Blair, 26 mai 2026 · BLS, 9 septembre 2026 [P-LF001-25, P-LF001-26]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e3-tr-4">
+              <h3 class="vs-tr__head" id="e3-tr-4"><button class="vs-seek" type="button" data-start="59.32"><span class="vs-seek__time">0:59</span><span class="visually-hidden"> : play from this passage, </span></button><span>Wages in Chinese manufacturing</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">En Chine, un salarié de l’industrie gagne entre 76 000 et près de 114 000 yuans par an, soit plusieurs fois moins qu’aux États-Unis. Le calcul bascule donc d’abord là où le travail coûte cher.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">76 055 – 113 594 ¥/an · salaire annuel moyen dans l’industrie manufacturière chinoise, 2025 (unités privées / non privées)</span><span class="vs-tr__src" translate="no">Source : Bureau national des statistiques de Chine, 16 mai 2026 [P-LF001-27]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e3-tr-5">
+              <h3 class="vs-tr__head" id="e3-tr-5"><button class="vs-seek" type="button" data-start="71.22"><span class="vs-seek__time">1:11</span><span class="visually-hidden"> : play from this passage, </span></button><span>The price, and the expert who guides the robot</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Reste le robot domestique, déjà en précommande. La société 1X vend son humanoïde NEO 20 000 dollars, ou 499 dollars par mois, et annonçait ses premières livraisons pour 2026. Mais pour toute tâche qu’il ne connaît pas encore, 1X prévoit qu’un de ses experts le guide. À court terme, l’autonomie réelle d’un humanoïde au milieu d’une famille reste à démontrer.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">20 000 $ · ou 499 $/mois, NEO en accès anticipé, livraisons annoncées en 2026</span><span class="vs-tr__src" translate="no">Source : 1X, communiqué du 27 octobre 2025 [P-LF001-24]</span></li>
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__src" translate="no">Source : 1X, 27 octobre 2025 [P-LF001-24]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e3-tr-6">
+              <h3 class="vs-tr__head" id="e3-tr-6"><button class="vs-seek" type="button" data-start="94.84"><span class="vs-seek__time">1:34</span><span class="visually-hidden"> : play from this passage, </span></button><span>In the conditional: volumes bring costs down</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">D’ici 2035 à 2050, deux trajectoires restent ouvertes. Dans la première, les volumes font baisser les coûts et les modèles gagnent en fiabilité. Au Japon, en Corée du Sud ou en Europe, où la population active vieillit, ces robots reprendraient les postes les plus pénibles. Et dans les laboratoires, reliés par des standards communs, des bancs automatisés enchaîneraient les expériences jour et nuit.</p>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e3-tr-7">
+              <h3 class="vs-tr__head" id="e3-tr-7"><button class="vs-seek" type="button" data-start="119.05"><span class="vs-seek__time">1:59</span><span class="visually-hidden"> : play from this passage, </span></button><span>Dependence</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">La seconde trajectoire est moins confortable. La Chine fabrique 94 % des aimants frittés et assemble l’essentiel des humanoïdes, tandis que les puces et les modèles de pointe sont conçus aux États-Unis : l’Europe se retrouverait prise entre les deux.</p>
+              <ul class="vs-tr__screen" lang="fr" aria-label="On screen">
+                <li><span class="vs-tr__label">On screen</span><span class="vs-tr__fig" translate="no">94 % · des aimants frittés fabriqués en Chine (2024) ; ≈ 8 humanoïdes sur 10 livrés par trois constructeurs chinois (Omdia, 2025)</span><span class="vs-tr__src" translate="no">Source : AIE, avril 2026 · Omdia, janvier 2026 [P-LF001-11, P-LF001-05]</span></li>
+              </ul>
+            </section>
+            <section class="vs-tr__part" aria-labelledby="e3-tr-8">
+              <h3 class="vs-tr__head" id="e3-tr-8"><button class="vs-seek" type="button" data-start="135.92"><span class="vs-seek__time">2:15</span><span class="visually-hidden"> : play from this passage, </span></button><span>Connected fleets and the balance of power</span></h3>
+              <p class="vs-tr__text" lang="fr" translate="no">Enfin, des flottes reliées au même modèle exposeraient des chaînes logistiques entières à une mise à jour défaillante ou à une cyberattaque. Au fond, la robotique humanoïde rejoue un rapport de force que toute l’industrie connaît. Les modèles progressent vite, mais chaque robot reste fait de moteurs, de réducteurs et d’aimants qu’il faut extraire, usiner et assembler quelque part. Quelle que soit la marque qui s’imposera, une part de la valeur ira à ceux qui tiennent ces goulots. C’était Lignes de force. Chaque chiffre et sa source sont détaillés dans le dossier.</p>
+            </section>
+          </details>
+          <details class="vs-block">
+            <summary><span>Sources</span><b>6</b></summary>
+            <p class="vs-block__intro">Every figure links to an evidence sheet (P-LF001-…). The detailed figures are in <a href="/en/dossiers/robotique-humanoide">the interactive dossier</a> (in French).</p>
+            <ul class="vs-list">
+              <li>Anthropic, 9 November 2026 <span class="vs-fiche" translate="no">P-LF001-13</span></li>
+              <li>Runtimes announced by manufacturers : Agility, 15 September 2026 <span class="vs-fiche" translate="no">P-LF001-20</span>; Figure, 17 July 2025 <span class="vs-fiche" translate="no">P-LF001-21</span>; Unitree, G1 and H2 product pages, captured 11 December 2026 <span class="vs-fiche" translate="no">P-LF001-22</span>; Apptronik, press release, 23 August 2023 (2023 Apollo) <span class="vs-fiche" translate="no">P-LF001-23</span></li>
+              <li>William Blair, 26 May 2026 and BLS, 9 September 2026 <span class="vs-fiche" translate="no">P-LF001-25, P-LF001-26</span></li>
+              <li>National Bureau of Statistics of China, 16 May 2026 <span class="vs-fiche" translate="no">P-LF001-27</span></li>
+              <li>1X, press release, 27 October 2025 <span class="vs-fiche" translate="no">P-LF001-24</span></li>
+              <li>International Energy Agency, April 2026 <span class="vs-fiche" translate="no">P-LF001-11</span>; Omdia, January 2026 <span class="vs-fiche" translate="no">P-LF001-05</span></li>
+            </ul>
+            <p class="vs-block__note">The robot hourly cost below 10 dollars in the early 2030s is an estimate by William Blair, not a measurement. The trajectories at the end of the episode are an editorial reading in the conditional, without figures.</p>
+          </details>
+          <details class="vs-block">
+            <summary><span>Credits and licences</span><b>2</b></summary>
+            <ul class="vs-list">
+              <li>Base map: Natural Earth (public domain), <a href="https://www.naturalearthdata.com" rel="noopener">www.naturalearthdata.com</a>. Schematic map, for illustration.</li>
+              <li>Charts, tables and graphics: L-Labs.</li>
+            </ul>
+          </details>
+        </div>
+        <nav class="vs-pager" aria-label="Adjacent episodes">
+          <a class="vs-pager__link vs-pager__link--prev" href="#e2" data-goto="e2"><span>Previous episode</span><b>The brain</b></a>
+          <a class="vs-pager__link vs-pager__link--next" href="/en/dossiers/robotique-humanoide"><span>Go further</span><b>The interactive dossier (in French)</b></a>
+        </nav>
+      </article>
+    </div>
+
+    <section class="pj-cta-row vs-foot">
+      <p class="pj-note">LF-001 · December 2026. The voice-over is synthetic.</p>
+      <a class="pj-cta" href="/en/dossiers/robotique-humanoide">
+        Explore the interactive dossier<span class="visually-hidden"> (in French): Humanoid robotics, where value is captured, 2026 to 2050</span> <svg class="pj-cta__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <script src="/assets/js/video.js" defer></script>
+</body>
+</html>

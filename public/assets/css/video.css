@@ -1,0 +1,539 @@
+/*
+ * Séries vidéo « Lignes de force » (/publications/video-…), en complément de project.css :
+ * même barre, même en-tête et même lecteur à chapitres que les pages projets.
+ * Sans JavaScript, tous les épisodes s'affichent l'un sous l'autre ; avec, un seul à la fois
+ * (/assets/js/video.js). Aucune vidéo n'est téléchargée avant le clic sur « lecture ».
+ */
+
+body[data-project="video"] {
+  --accent: #e2c27d; /* or de la charte « Lignes de force », repris dans l'habillage des épisodes */
+  --accent-soft: rgba(226, 194, 125, 0.42);
+  --surface: #111317;
+  --hero-position: center 40%;
+}
+
+.vs abbr[title] { text-decoration: none; }
+
+/* ---------- En-tête : titre de série plus sobre que le nom d'un projet ---------- */
+
+.vs-hero__title {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+
+.vs-hero__serie {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  text-shadow: none;
+}
+
+/* ---------- Choix de l'épisode ---------- */
+
+.vs-picker {
+  max-width: calc(1320px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(0.5rem, 1.5vw, 1rem) var(--gutter) 0;
+}
+
+.vs-picker__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-picker__item {
+  display: grid;
+  grid-template-columns: minmax(7rem, 42%) 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 0.9rem;
+  align-items: start;
+  height: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.vs-picker__item:hover { color: var(--ink); border-color: rgba(244, 241, 234, 0.3); }
+
+.vs-picker__item[aria-current="true"] {
+  border-color: var(--accent-soft);
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.vs-picker__item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.vs-picker__thumb {
+  position: relative;
+  grid-row: 1 / -1;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0d0e11;
+}
+
+.vs-picker__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vs-picker__time {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.3rem;
+  padding: 0.1rem 0.35rem;
+  background: rgba(11, 12, 14, 0.85);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.vs-picker__num {
+  align-self: end;
+  padding-top: 0.1rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.vs-picker__item[aria-current="true"] .vs-picker__num { color: var(--accent); }
+
+.vs-picker__title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* ---------- Un épisode ---------- */
+
+.vs-episode {
+  scroll-margin-top: 1rem;
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* Sans JavaScript, les épisodes se suivent, séparés d'un filet. */
+html:not(.js) .vs-episode + .vs-episode {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.vs-episode__head {
+  max-width: calc(1320px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(1rem, 2vw, 1.4rem);
+}
+
+.vs-episode__eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.vs-episode__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.vs-episode__title:focus { outline: none; }
+
+.vs-episode__standfirst {
+  max-width: 72ch;
+  margin: 0.8rem 0 0;
+  font-size: 1rem;
+  color: var(--ink-dim);
+  text-wrap: pretty;
+}
+
+/* Grands écrans : titre à gauche, chapô à droite, pour garder le lecteur haut dans la page. */
+@media (min-width: 1000px) {
+  .vs-episode__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 62ch);
+    grid-template-rows: auto auto;
+    align-items: end;
+    column-gap: 4rem;
+  }
+
+  .vs-episode__eyebrow { grid-column: 1; }
+  .vs-episode__title { grid-column: 1; }
+
+  .vs-episode__standfirst {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.vs-demo { padding-top: 0; }
+
+.vs-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0b0c0e;
+}
+
+/* Sous-titres natifs : lisibles sur l'habillage sombre, sans masquer la ligne de source. */
+.vs-video::cue {
+  background: rgba(11, 12, 14, 0.78);
+  color: #f4f1ea;
+  font-family: var(--sans);
+  line-height: 1.35;
+}
+
+/* Lecteur YouTube : poster du site, iframe chargée au clic seulement. */
+.vs-poster,
+.vs-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.vs-yt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: rgba(11, 12, 14, 0.25);
+}
+
+.vs-yt .pj-play__icon {
+  box-sizing: content-box;
+  padding: 1.15rem 1.05rem 1.15rem 1.35rem;
+  border: 1px solid rgba(244, 241, 234, 0.6);
+  border-radius: 50%;
+  background-clip: padding-box;
+}
+
+.vs-yt__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.vs-yt__note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  background: linear-gradient(0deg, rgba(11, 12, 14, 0.85), rgba(11, 12, 14, 0));
+}
+
+.vs-yt:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+/* ---------- Sous le lecteur ---------- */
+
+.vs-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  max-width: calc(1320px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0.9rem var(--gutter) 0;
+}
+
+.vs-tools__note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+.vs-tools__link {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.5em;
+}
+
+.vs-blocks {
+  max-width: calc(1320px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.25rem) var(--gutter) 0;
+}
+
+.vs-block {
+  border-top: 1px solid var(--line);
+}
+
+.vs-block:last-child { border-bottom: 1px solid var(--line); }
+
+.vs-block summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-height: 44px;
+  padding: 0.95rem 0.2rem;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  transition: color 0.3s var(--ease);
+}
+
+.vs-block summary::-webkit-details-marker { display: none; }
+
+.vs-block summary:hover { color: var(--ink); }
+
+.vs-block summary b {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--ink-faint);
+}
+
+.vs-block summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--accent);
+  transition: transform 0.4s var(--ease);
+}
+
+.vs-block[open] summary::after { transform: rotate(45deg); }
+
+.vs-block summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.vs-block__intro,
+.vs-block__note {
+  max-width: 78ch;
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
+.vs-block__note { margin-top: 1rem; }
+.vs-block__note b { color: var(--ink-dim); font-weight: 600; }
+
+.vs-block a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.vs-list {
+  max-width: 88ch;
+  margin: 0 0 1.4rem;
+  padding: 0 0 0 1.1rem;
+  font-size: 0.92rem;
+  color: rgba(244, 241, 234, 0.88);
+}
+
+.vs-list li + li { margin-top: 0.45rem; }
+.vs-list li::marker { color: var(--accent); }
+
+.vs-fiche {
+  display: inline-block;
+  margin-left: 0.15rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--line);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.vs-licence {
+  max-width: 100ch;
+  margin: 0 0 1.4rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+/* Transcription : horodatage et intitulé du chapitre, le texte, puis ce qui s'affiche à l'écran. */
+.vs-tr__part {
+  max-width: 78ch;
+  padding: 0 0 1.4rem;
+}
+
+.vs-tr__head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.vs-seek {
+  flex: none;
+  min-width: 44px;
+  min-height: 32px;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--accent);
+  font: 500 0.78rem/1.6 var(--sans);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
+.vs-seek:hover { border-color: var(--accent-soft); background: rgba(226, 194, 125, 0.08); }
+
+.vs-seek:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.vs-tr__text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(244, 241, 234, 0.9);
+}
+
+.vs-tr__screen {
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-tr__screen li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0 0.5rem 0.8rem;
+  border-left: 2px solid var(--accent-soft);
+}
+
+.vs-tr__screen li + li { margin-top: 0.4rem; }
+
+.vs-tr__label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.vs-tr__fig {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.vs-tr__src {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+/* ---------- Épisode précédent / suivant ---------- */
+
+.vs-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: calc(1320px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2rem) var(--gutter) 0;
+}
+
+.vs-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-height: 44px;
+  color: var(--ink-dim);
+  text-decoration: none;
+}
+
+.vs-pager__link span {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.vs-pager__link b {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.vs-pager__link--prev b::before { content: "← "; color: var(--accent); }
+.vs-pager__link--next { margin-left: auto; text-align: right; }
+.vs-pager__link--next b::after { content: " →"; color: var(--accent); }
+.vs-pager__link:hover b { color: var(--accent); }
+
+.vs-pager__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.vs-foot { padding-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+/* Petit écran : les trois épisodes tiennent sur une ligne, sans vignette. */
+@media (max-width: 640px) {
+  .vs-picker__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .vs-picker__item { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.55rem 0.6rem 0.65rem; }
+  .vs-picker__thumb { display: none; }
+  .vs-picker__num { font-size: 0.58rem; letter-spacing: 0.14em; }
+  .vs-picker__title { font-size: 1.05rem; }
+}

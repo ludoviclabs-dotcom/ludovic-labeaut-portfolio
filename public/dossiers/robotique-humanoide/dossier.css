@@ -54,8 +54,33 @@ body {
   color: #f4f1ea;
 }
 
+.dz-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+/* Lien vers la série vidéo tirée du dossier : discret, à l'or de la charte. */
+.dz-bar .dz-bar__video {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #e2c27d;
+}
+
+.dz-bar .dz-bar__video::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: 0.3rem solid transparent;
+  border-inline-start: 0.48rem solid currentColor;
+}
+
+.dz-bar .dz-bar__video:hover { color: #f4f1ea; }
+
 @media (max-width: 640px) {
   .dz-bar__name { display: none; }
+  .dz-bar__kind { display: none; }
 }
 
 /* ---------- Variables attendues par le tableau de bord ---------- */

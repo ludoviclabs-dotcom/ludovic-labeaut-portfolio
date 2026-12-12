@@ -1,0 +1,165 @@
+{
+  "$comment": "Série vidéo LF-001. Source unique de la page /publications/video-robotique-humanoide et de sa carte sur /publications. Après modification : npm run videos, npm run articles -- --index, npm run en. Les sous-titres validés sont dans lf-001/<épisode>.fr.srt ; les fichiers médias sont produits par npm run videos:encode (voir README).",
+  "slug": "video-robotique-humanoide",
+  "code": "LF-001",
+  "serie": "Lignes de force",
+  "title": "Robots humanoïdes, en trois épisodes",
+  "block": "Robotique & marchés",
+  "standfirst": "Trois épisodes pour remonter la filière des robots humanoïdes : la matière (actionneurs, mécanique de précision, terres rares), le cerveau (modèles Vision-Language-Action et premiers sites industriels), puis l'équation économique, du coût complet aux deux trajectoires possibles d'ici 2050. Chaque chiffre renvoie à une fiche de preuve.",
+  "date": "Décembre 2026",
+  "voice": "La voix off est une synthèse vocale.",
+  "dossier": { "href": "/dossiers/robotique-humanoide", "label": "Robotique humanoïde : où se capte la valeur, de 2026 à 2050" },
+  "mediaDir": "/videos/lignes-de-force",
+  "hero": "/images/dossiers/robotique-humanoide.webp",
+  "episodes": [
+    {
+      "id": "e1",
+      "code": "LF-001-E1",
+      "num": 1,
+      "title": "La matière",
+      "duration": 146.2,
+      "source": "LF-001-E1_la-matiere_V2_FR_16x9.mp4",
+      "posterAt": 5.5,
+      "media": { "type": "file" },
+      "youtube": "",
+      "standfirst": "5 000 milliards de dollars d'ici 2050 : c'est le marché que Morgan Stanley prête aux robots humanoïdes. Les comptes de 2025 racontent un autre ordre de grandeur. Cet épisode remonte la filière, de l'assembleur jusqu'aux matières premières, pour savoir où se forme la marge : actionneurs, mécanique de précision, aimants à base de terres rares.",
+      "chapters": [
+        { "start": 0, "label": "La promesse", "desc": "5 000 milliards de dollars d'ici 2050" },
+        { "start": 13.34, "label": "Les comptes", "desc": "Ce que disent les comptes de 2025" },
+        { "start": 32.58, "label": "Volumes", "desc": "Des cabinets qui divergent" },
+        { "start": 47.96, "label": "Livraisons", "desc": "Trois constructeurs chinois dominent" },
+        { "start": 60.23, "label": "La filière", "desc": "Remonter la filière : 12 couches" },
+        { "start": 86.81, "label": "Actionneurs", "desc": "Une affaire de mécanique de précision" },
+        { "start": 111.16, "label": "SKF", "desc": "SKF et Leaderdrive : une coentreprise en Chine" },
+        { "start": 122.73, "label": "Terres rares", "desc": "Aimants et terres rares" }
+      ],
+      "ecran": [
+        { "at": 0, "texte": "5 000 Md$ · Marché potentiel des humanoïdes en 2050, chaîne et maintenance comprises", "source": "Morgan Stanley Research, 14 mai 2025 [P-LF001-01, P-LF001-02]" },
+        { "at": 13.34, "texte": "> 1 milliard · d'humanoïdes en service en 2050, selon la projection", "source": "Morgan Stanley Research, 14 mai 2025 [P-LF001-02]" },
+        { "at": 18.27, "texte": "≈ 440 M$ · Ventes mondiales d'humanoïdes en 2025 (robots seuls)", "source": "IDC, communiqué du 9 février 2026 [P-LF001-03]" },
+        { "at": 32.58, "texte": "13 318 – ≈ 18 000 · humanoïdes livrés dans le monde en 2025", "source": "Omdia, janvier 2026 · IDC, 9 février 2026 [P-LF001-04]" },
+        { "at": 47.96, "texte": "≈ 8 sur 10 · livrés par AgiBot, Unitree et UBTech (décompte Omdia, 13 318 unités)", "source": "Omdia, janvier 2026 · calcul L-Labs [P-LF001-05]" },
+        { "at": 69.57, "texte": "20 – 40 · actionneurs principaux, + une cinquantaine dans les mains (ex. : Optimus Gen 3)", "source": "McKinsey, 17 avril 2026 [P-LF001-06]" },
+        { "at": 86.81, "texte": "40 – 60 % · du coût matériel d'un humanoïde : actionneurs", "source": "McKinsey, 17 avril 2026 [P-LF001-08]" },
+        { "at": 111.16, "texte": "60 % · part de SKF dans la coentreprise avec Leaderdrive (accord signé le 2 juillet 2026)", "source": "SKF, communiqué du 2 juillet 2026 [P-LF001-09]" },
+        { "at": 122.73, "texte": "94 % · des aimants permanents frittés fabriqués en Chine en 2024", "source": "AIE, Rare Earth Elements: Pathways to secure and diversified supply chains, avril 2026 [P-LF001-11]" }
+      ],
+      "sources": [
+        "Morgan Stanley Research, 14 mai 2025 [P-LF001-01, P-LF001-02]",
+        "IDC, communiqué du 9 février 2026 [P-LF001-03]",
+        "Omdia, janvier 2026, et IDC, 9 février 2026 [P-LF001-04]",
+        "Omdia, janvier 2026, calcul L-Labs [P-LF001-05]",
+        "McKinsey, 17 avril 2026 [P-LF001-06, P-LF001-08]",
+        "SKF, communiqué du 2 juillet 2026 [P-LF001-09]",
+        "Agence internationale de l'énergie, Rare Earth Elements: Pathways to secure and diversified supply chains, avril 2026 [P-LF001-11]"
+      ],
+      "sourcesNote": "",
+      "credits": [
+        "Planches de brevet (US 8 467 903 B2, US 2 906 143 A, US 2 683 379 A) : documents publics de l'Office américain des brevets (USPTO), servis par Google Patents. Elles illustrent et ne prouvent aucun chiffre.",
+        "Photo d'ambiance : Pavel Danilyuk / Pexels (licence Pexels).",
+        "Graphiques, schémas et habillage : L-Labs."
+      ],
+      "licences": []
+    },
+    {
+      "id": "e2",
+      "code": "LF-001-E2",
+      "num": 2,
+      "title": "Le cerveau",
+      "duration": 180.1,
+      "source": "LF-001-E2_le-cerveau_V2_FR_16x9.mp4",
+      "posterAt": 60,
+      "media": { "type": "file" },
+      "youtube": "",
+      "standfirst": "Un humanoïde embarque des dizaines d'actionneurs. Reste à savoir ce qui décide du geste. Cet épisode suit les modèles Vision-Language-Action, leurs scores sur le banc RoboDojo d'Anthropic, les premiers appareils conçus avec un modèle, le Model Hardware Standard, puis les premiers sites où les robots entrent : GXO, Mercedes-Benz, BMW.",
+      "chapters": [
+        { "start": 0, "label": "Le geste", "desc": "Du geste programmé aux modèles Vision-Language-Action" },
+        { "start": 19.94, "label": "RoboDojo", "desc": "64,9 % de réussite, mesure d'Anthropic" },
+        { "start": 37.97, "label": "Diode", "desc": "Trois appareils conçus avec Diode Computers" },
+        { "start": 52.52, "label": "Cartes", "desc": "Prêtes à fabriquer en moins d'une journée, selon Anthropic" },
+        { "start": 70.73, "label": "MHS", "desc": "Le Model Hardware Standard" },
+        { "start": 88.2, "label": "Jetson Thor", "desc": "Nvidia et le Jetson Thor" },
+        { "start": 98.33, "label": "Premiers sites", "desc": "Où les robots entreront d'abord" },
+        { "start": 115.8, "label": "GXO, Mercedes", "desc": "Premiers terrains : GXO et Mercedes-Benz" },
+        { "start": 136.99, "label": "BMW", "desc": "BMW et le MES" },
+        { "start": 150, "label": "Ingénieurs", "desc": "Le métier d'ingénieur se déplace" },
+        { "start": 161.76, "label": "Sim-to-Real", "desc": "Sim-to-Real et arrêts d'urgence" }
+      ],
+      "ecran": [
+        { "at": 19.94, "texte": "64,9 % · taux de réussite moyen de Claude Fable 5.2 sur RoboDojo (robot simulé à deux bras)", "source": "Anthropic, 9 novembre 2026 · tests internes [P-LF001-13]" },
+        { "at": 37.97, "texte": "", "source": "Anthropic, 9 novembre 2026 [P-LF001-14]" },
+        { "at": 52.52, "texte": "< 1 jour · par carte ; 3 appareils, circuits 4 couches, boîtiers et logiciel", "source": "Anthropic, 9 novembre 2026 [P-LF001-14]" },
+        { "at": 70.73, "texte": "MHS · Model Hardware Standard, préversion du 27 août 2026", "source": "Anthropic, 27 août 2026 [P-LF001-15]" },
+        { "at": 88.2, "texte": "Jetson Thor · disponible depuis le 25 août 2025 · premiers utilisateurs : Agility Robotics, Boston Dynamics, Figure…", "source": "Nvidia, communiqué du 25 août 2025 [P-LF001-19]" },
+        { "at": 115.8, "texte": "", "source": "GXO, communiqué du 27 juin 2024 [P-LF001-16] · Mercedes-Benz Group, 18 mars 2025 [P-LF001-17]" },
+        { "at": 136.99, "texte": "> 30 000 · BMW X3 produits avec la participation du Figure 02 (Spartanburg, une dizaine de mois)", "source": "BMW Group, communiqué du 25 juin 2026 [P-LF001-18]" },
+        { "at": 150, "texte": "< 1 jour · par carte, rappel Anthropic × Diode", "source": "Anthropic, 9 novembre 2026 [P-LF001-14]" }
+      ],
+      "sources": [
+        "Anthropic, 9 novembre 2026, tests internes [P-LF001-13, P-LF001-14]",
+        "Anthropic, Model Hardware Standard, 27 août 2026 [P-LF001-15]",
+        "Nvidia, communiqué du 25 août 2025 [P-LF001-19]",
+        "GXO, communiqué du 27 juin 2024 [P-LF001-16]",
+        "Mercedes-Benz Group, 18 mars 2025 [P-LF001-17]",
+        "BMW Group, communiqué du 25 juin 2026 [P-LF001-18]"
+      ],
+      "sourcesNote": "",
+      "credits": [
+        "Dessin d'après la carte de démonstration « video » de KiCad (CC BY-SA 4.0), modifié. Source : https://gitlab.com/kicad/code/kicad (dossier demos/video). Ce dessin est lui-même publié sous la même licence : https://creativecommons.org/licenses/by-sa/4.0/deed.fr. Ce n'est pas une carte d'Anthropic ni de Diode.",
+        "Simulations : MuJoCo (Google DeepMind), licence Apache-2.0, https://github.com/google-deepmind/mujoco. Modèles tirés de MuJoCo Menagerie (https://github.com/google-deepmind/mujoco_menagerie) : ALOHA, © 2023 Trossen Robotics, licence BSD-3-Clause ; Apptronik Apollo, licence Apache-2.0 (http://www.apache.org/licenses/LICENSE-2.0). Poses cinématiques d'illustration, pas le banc RoboDojo.",
+        "Graphiques, schémas et habillage : L-Labs."
+      ],
+      "licences": [
+        {
+          "title": "Licence BSD-3-Clause du modèle ALOHA",
+          "text": "© 2023 Trossen Robotics. All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met: 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer. 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution. 3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "code": "LF-001-E3",
+      "num": 3,
+      "title": "L'équation",
+      "duration": 167.9,
+      "source": "LF-001-E3_l-equation_V2_FR_16x9.mp4",
+      "posterAt": 78,
+      "media": { "type": "file" },
+      "youtube": "",
+      "standfirst": "Entre un pilote et une flotte rentable, quatre obstacles physiques demeurent : la fiabilité, l'énergie, les mains et le calcul. Cet épisode compare le coût complet d'un robot à l'heure de travail américaine, regarde le salaire industriel chinois, le prix du robot domestique NEO de 1X, puis les deux trajectoires possibles d'ici 2035 à 2050.",
+      "chapters": [
+        { "start": 0, "label": "Fiabilité", "desc": "Quatre obstacles physiques, la fiabilité d'abord" },
+        { "start": 18.46, "label": "Énergie, mains", "desc": "Énergie, mains et calcul" },
+        { "start": 36.83, "label": "Coût complet", "desc": "Le coût complet du robot face à l'heure de travail" },
+        { "start": 59.32, "label": "Chine", "desc": "Le salaire dans l'industrie chinoise" },
+        { "start": 71.22, "label": "NEO", "desc": "Le prix et l'expert qui guide le robot" },
+        { "start": 94.84, "label": "Trajectoire 1", "desc": "Au conditionnel : les volumes font baisser les coûts" },
+        { "start": 119.05, "label": "Trajectoire 2", "desc": "La dépendance" },
+        { "start": 135.92, "label": "Flottes", "desc": "Flottes reliées et rapport de force" }
+      ],
+      "ecran": [
+        { "at": 8.65, "texte": "Rappel : 64,9 % · RoboDojo, robot simulé, tests Anthropic", "source": "Anthropic, 9 novembre 2026 [P-LF001-13]" },
+        { "at": 18.46, "texte": "1 h 30 – 5 h · autonomie annoncée par les constructeurs", "source": "Agility, 15 sept. 2026 · Figure, 17 juil. 2025 · Unitree, fiches produit G1 et H2, capture du 11 déc. 2026 · Apptronik, communiqué du 23 août 2023 [P-LF001-20, P-LF001-21, P-LF001-22, P-LF001-23]" },
+        { "at": 46.31, "texte": "< 10 $/h · coût d'exploitation d'un robot au début des années 2030 (estimation) · 48,62 $/h · coût employeur, industrie américaine, juin 2026", "source": "William Blair, 26 mai 2026 · BLS, 9 septembre 2026 [P-LF001-25, P-LF001-26]" },
+        { "at": 59.32, "texte": "76 055 – 113 594 ¥/an · salaire annuel moyen dans l'industrie manufacturière chinoise, 2025 (unités privées / non privées)", "source": "Bureau national des statistiques de Chine, 16 mai 2026 [P-LF001-27]" },
+        { "at": 71.22, "texte": "20 000 $ · ou 499 $/mois, NEO en accès anticipé, livraisons annoncées en 2026", "source": "1X, communiqué du 27 octobre 2025 [P-LF001-24]" },
+        { "at": 84.61, "texte": "", "source": "1X, 27 octobre 2025 [P-LF001-24]" },
+        { "at": 119.05, "texte": "94 % · des aimants frittés fabriqués en Chine (2024) ; ≈ 8 humanoïdes sur 10 livrés par trois constructeurs chinois (Omdia, 2025)", "source": "AIE, avril 2026 · Omdia, janvier 2026 [P-LF001-11, P-LF001-05]" }
+      ],
+      "sources": [
+        "Anthropic, 9 novembre 2026 [P-LF001-13]",
+        "Autonomies annoncées par les constructeurs : Agility, 15 septembre 2026 [P-LF001-20] ; Figure, 17 juillet 2025 [P-LF001-21] ; Unitree, fiches produit G1 et H2, captures du 11 décembre 2026 [P-LF001-22] ; Apptronik, communiqué du 23 août 2023 (Apollo de 2023) [P-LF001-23]",
+        "William Blair, 26 mai 2026, et BLS, 9 septembre 2026 [P-LF001-25, P-LF001-26]",
+        "Bureau national des statistiques de Chine, 16 mai 2026 [P-LF001-27]",
+        "1X, communiqué du 27 octobre 2025 [P-LF001-24]",
+        "Agence internationale de l'énergie, avril 2026 [P-LF001-11] ; Omdia, janvier 2026 [P-LF001-05]"
+      ],
+      "sourcesNote": "Le coût horaire d'un robot sous 10 dollars au début des années 2030 est une estimation de William Blair, pas une mesure. Les trajectoires de la fin de l'épisode sont une lecture éditoriale au conditionnel, sans chiffre.",
+      "credits": [
+        "Fond de carte : Natural Earth (domaine public), https://www.naturalearthdata.com. Carte schématique, illustration.",
+        "Graphiques, tableaux et habillage : L-Labs."
+      ],
+      "licences": []
+    }
+  ]
+}
