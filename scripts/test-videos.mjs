@@ -20,6 +20,8 @@ import { loadSeries, seriesPage, toVtt } from "./videos.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = path.join(ROOT, "public");
+/** Texte d'un fichier en fins de ligne LF, comme le produisent les générateurs (Git extrait en CRLF sous Windows). */
+const lire = (file) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 
 let failures = 0;
 let passes = 0;
@@ -54,7 +56,7 @@ const all = loadSeries();
 check(all.length > 0, "au moins une série dans data/videos/");
 for (const serie of all) {
   const page = path.join(PUBLIC, "publications", `${serie.slug}.html`);
-  check(existsSync(page) && readFileSync(page, "utf8") === seriesPage(serie), `${serie.code} : page à jour (npm run videos)`);
+  check(existsSync(page) && lire(page) === seriesPage(serie), `${serie.code} : page à jour (npm run videos)`);
   const enPage = path.join(PUBLIC, "en", "publications", `${serie.slug}.html`);
   check(existsSync(enPage), `${serie.code} : page anglaise générée (npm run en)`);
   if (existsSync(enPage)) {
@@ -78,7 +80,7 @@ for (const serie of all) {
       }
     }
     check(existsSync(f(ep.files.poster)), `${ep.code} : poster présent`);
-    check(existsSync(f(ep.files.vtt)) && readFileSync(f(ep.files.vtt), "utf8") === toVtt(ep.cues), `${ep.code} : sous-titres .vtt identiques aux .srt validés`);
+    check(existsSync(f(ep.files.vtt)) && lire(f(ep.files.vtt)) === toVtt(ep.cues), `${ep.code} : sous-titres .vtt identiques aux .srt validés`);
     check(ep.chapters.every((c) => c.start >= 0 && c.start < ep.duration), `${ep.code} : chapitres dans la durée`);
     check((ep.ecran ?? []).every((e) => e.at >= 0 && e.at < ep.duration && e.source), `${ep.code} : chiffres à l'écran datés et sourcés`);
   }
