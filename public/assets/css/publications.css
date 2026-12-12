@@ -1054,6 +1054,119 @@ html:not(.js) .dossier__media--photo .dossier__cover::after { opacity: 1; }
 .cover__grid .cover__axis { stroke: rgba(244, 241, 234, 0.28); }
 .cover__grid .cover__karman { stroke: rgba(226, 194, 125, 0.55); stroke-dasharray: 4 5; }
 
+/* ---------- Séries vidéo : une carte compacte, texte à gauche et épisodes à droite ---------- */
+
+.vserie {
+  --pad: clamp(1.15rem, 2.2vw, 1.75rem);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+}
+
+.vserie__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: var(--pad);
+  border-right: 1px solid var(--line);
+}
+
+.vserie__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin: auto 0 0;
+  padding-top: 0.4rem;
+}
+
+.vserie__meta {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.vserie__meta a {
+  color: var(--ink-dim);
+  text-decoration-color: var(--gold-soft);
+  text-underline-offset: 0.2em;
+}
+
+.vserie__meta a:hover { color: var(--ink); }
+
+.vserie__eps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: calc(var(--pad) * 0.6) var(--pad);
+  list-style: none;
+}
+
+.vserie__eps li + li { border-top: 1px solid var(--line); }
+
+.vserie__ep {
+  display: grid;
+  grid-template-columns: clamp(7rem, 30%, 10.5rem) minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  color: var(--ink-dim);
+  text-decoration: none;
+}
+
+.vserie__thumb {
+  grid-row: 1 / -1;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.vserie__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.vserie__num {
+  align-self: end;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.vserie__title {
+  grid-column: 2;
+  align-self: start;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  transition: color 0.3s;
+}
+
+.vserie__time {
+  grid-column: 3;
+  grid-row: 1 / -1;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.vserie__ep:hover .vserie__title { color: var(--gold); }
+.vserie__ep:hover .vserie__thumb img { transform: scale(1.04); }
+
+@media (max-width: 899px) {
+  .vserie { grid-template-columns: 1fr; }
+  .vserie__intro { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
 /* ---------- Strate 2 : séries, manifeste collant à gauche et index des articles à droite ---------- */
 
 .serie {
@@ -1457,6 +1570,21 @@ html:not(.js) .dossier__media--photo .dossier__cover::after { opacity: 1; }
   }
 
   .toc ol { grid-template-columns: 1fr; }
+}
+
+/* Cinq formats (Vidéos comprises) : la barre reste sur une ligne jusqu'aux écrans de 360 px. */
+@media (max-width: 459px) {
+  .cmd__inner { gap: 0.45rem; }
+  .cmd__formats { gap: 0.45rem; }
+  .cmd .tab,
+  .cmd .cmd__themes { font-size: 0.74rem; }
+}
+
+@media (max-width: 379px) {
+  .cmd__inner,
+  .cmd__formats { gap: 0.32rem; }
+  .cmd .tab,
+  .cmd .cmd__themes { font-size: 0.7rem; }
 }
 
 @media (max-width: 519px) {

@@ -1,0 +1,253 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:02.770
+Un humanoïde embarque des dizaines d'actionneurs,
+
+2
+00:00:02.770 --> 00:00:05.450
+et la matière qui les fait tourner vient surtout de Chine.
+
+3
+00:00:05.850 --> 00:00:07.150
+Reste ce qui décide du geste.
+
+4
+00:00:07.550 --> 00:00:10.300
+Depuis des décennies, les robots industriels rejouent
+
+5
+00:00:10.300 --> 00:00:12.460
+des trajectoires programmées au millimètre.
+
+6
+00:00:13.260 --> 00:00:15.290
+Les modèles dits Vision-Language-Action,
+
+7
+00:00:15.290 --> 00:00:17.660
+qui passent directement de l'image au mouvement,
+
+8
+00:00:17.660 --> 00:00:19.390
+ajustent leur geste à chaque instant.
+
+9
+00:00:20.190 --> 00:00:23.300
+Sur le banc RoboDojo, un robot simulé à deux bras,
+
+10
+00:00:23.300 --> 00:00:26.060
+Claude Fable 5.2, d'Anthropic,
+
+11
+00:00:26.060 --> 00:00:30.710
+atteint un taux de réussite moyen de 64,9 %,
+
+12
+00:00:30.710 --> 00:00:34.580
+plus du double de GPT-6 Astra, à 29,8 %.
+
+13
+00:00:34.580 --> 00:00:37.420
+La mesure a été réalisée par Anthropic elle-même.
+
+14
+00:00:38.220 --> 00:00:41.170
+Ces modèles commencent aussi à concevoir du matériel.
+
+15
+00:00:41.570 --> 00:00:43.490
+Avec la société Diode Computers,
+
+16
+00:00:43.490 --> 00:00:47.950
+Anthropic a demandé à Fable 5.2 trois appareils électroniques :
+
+17
+00:00:47.950 --> 00:00:50.390
+un hub vocal, un haut-parleur de conférence
+
+18
+00:00:50.390 --> 00:00:51.970
+et un animal virtuel de poche.
+
+19
+00:00:52.770 --> 00:00:56.730
+Spécifications, composants, circuits imprimés à quatre couches,
+
+20
+00:00:56.730 --> 00:00:59.270
+boîtiers et logiciel : selon Anthropic,
+
+21
+00:00:59.270 --> 00:01:02.600
+chaque carte était prête à fabriquer en moins d'une journée,
+
+22
+00:01:02.600 --> 00:01:06.090
+et les trois appareils ont fonctionné sans retouche électrique.
+
+23
+00:01:06.090 --> 00:01:07.860
+Ce sont encore des prototypes,
+
+24
+00:01:07.860 --> 00:01:10.180
+ni certifiés ni conçus pour la grande série.
+
+25
+00:01:10.980 --> 00:01:14.050
+Encore faut-il que ces modèles sachent parler aux machines.
+
+26
+00:01:14.450 --> 00:01:17.920
+Fin août 2026, Anthropic a dévoilé en préversion
+
+27
+00:01:17.920 --> 00:01:19.520
+le Model Hardware Standard,
+
+28
+00:01:19.520 --> 00:01:22.240
+qui décrit chaque appareil dans un format commun,
+
+29
+00:01:22.240 --> 00:01:24.020
+limites de sécurité comprises,
+
+30
+00:01:24.020 --> 00:01:26.150
+et permet de figer une procédure réussie
+
+31
+00:01:26.150 --> 00:01:27.650
+dans un script déterministe.
+
+32
+00:01:28.450 --> 00:01:31.710
+Nvidia, de son côté, vend depuis août 2025
+
+33
+00:01:31.710 --> 00:01:33.820
+son ordinateur embarqué Jetson Thor,
+
+34
+00:01:33.820 --> 00:01:35.520
+dont Figure et Agility Robotics
+
+35
+00:01:35.520 --> 00:01:37.780
+comptent parmi les premiers utilisateurs.
+
+36
+00:01:38.580 --> 00:01:40.400
+Où ces robots entreront-ils d'abord ?
+
+37
+00:01:40.800 --> 00:01:43.920
+Vraisemblablement dans des sites conçus pour des humains,
+
+38
+00:01:43.920 --> 00:01:46.050
+aux tâches pénibles et répétitives :
+
+39
+00:01:46.050 --> 00:01:48.340
+les entrepôts, l'assemblage automobile,
+
+40
+00:01:48.340 --> 00:01:50.610
+les salles blanches des semi-conducteurs,
+
+41
+00:01:50.610 --> 00:01:52.940
+les chambres froides de l'agroalimentaire,
+
+42
+00:01:52.940 --> 00:01:55.250
+et les laboratoires qui tournent jour et nuit.
+
+43
+00:01:56.050 --> 00:01:58.350
+Les premiers terrains existent déjà.
+
+44
+00:01:58.750 --> 00:02:03.900
+En 2024, le logisticien GXO a pris en location des robots Digit
+
+45
+00:02:03.900 --> 00:02:06.610
+d'Agility Robotics, dans ce qu'il présente
+
+46
+00:02:06.610 --> 00:02:10.020
+comme le premier déploiement commercial d'humanoïdes.
+
+47
+00:02:10.020 --> 00:02:14.140
+En 2025, Mercedes-Benz a investi dans Apptronik
+
+48
+00:02:14.140 --> 00:02:16.440
+pour tester son robot Apollo à Berlin.
+
+49
+00:02:17.240 --> 00:02:20.700
+Et selon BMW, le Figure 02 a participé, à Spartanburg,
+
+50
+00:02:20.700 --> 00:02:23.090
+à la production de plus de 30 000 X3.
+
+51
+00:02:23.490 --> 00:02:25.980
+Reste à brancher chaque robot sur le MES,
+
+52
+00:02:25.980 --> 00:02:29.450
+le système qui pilote l'atelier, sans ralentir la cadence.
+
+53
+00:02:30.250 --> 00:02:32.290
+Le métier d'ingénieur se déplace avec eux.
+
+54
+00:02:32.690 --> 00:02:35.470
+Quand un modèle route une carte en moins d'une journée,
+
+55
+00:02:35.470 --> 00:02:37.890
+l'ingénieur fixe les contraintes thermiques,
+
+56
+00:02:37.890 --> 00:02:40.010
+électromagnétiques et de fabrication,
+
+57
+00:02:40.010 --> 00:02:41.210
+puis audite le résultat.
+
+58
+00:02:42.010 --> 00:02:44.180
+En robotique, la compétence qui monte
+
+59
+00:02:44.180 --> 00:02:47.450
+est le passage de la simulation au réel, le Sim-to-Real :
+
+60
+00:02:47.450 --> 00:02:50.880
+des jumeaux numériques fidèles, la chasse aux cas limites,
+
+61
+00:02:50.880 --> 00:02:54.320
+et des arrêts d'urgence qui fonctionnent indépendamment de l'IA.
+
+62
+00:02:55.120 --> 00:02:56.320
+C'était Lignes de force.
+
+63
+00:02:56.720 --> 00:02:59.490
+La suite porte sur ce que coûte vraiment un humanoïde.

@@ -16,8 +16,10 @@
  *   et une navigation entre les articles de la série.
  * - Les dossiers interactifs (DOSSIERS) sont des pages autonomes de public/dossiers/ :
  *   la page /publications les présente en tête, le premier en vedette.
+ * - Les séries vidéo (data/videos/*.json, scripts/videos.mjs) ont leur page dans public/publications/,
+ *   réécrite ici avec les notes, et une carte compacte sous les dossiers interactifs.
  * - La page /publications (public/publications/index.html) est régénérée à partir des notes :
- *   dossiers interactifs, puis séries, puis notes rangées par thème (BLOCKS).
+ *   dossiers interactifs, séries vidéo, séries de fond, puis notes rangées par thème (BLOCKS).
  *
  * Les fichiers sont d'abord générés dans .cache/publications-en-cours, puis remplacent
  * public/publications/ seulement si tout a réussi.
@@ -32,6 +34,7 @@ import { SITE_URL } from "./site.mjs";
 import { carteEspace } from "../engine/espace/carte.ts";
 import { loadCorpus } from "../engine/espace/load.ts";
 import { applyCarte } from "./build-carte-ormuz.mjs";
+import { loadSeries, buildVideos, duree } from "./videos.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "public", "publications");
@@ -561,6 +564,9 @@ ${nav}
   return withBar(page, a.slug);
 }
 
+// Séries vidéo : lues dans data/videos/*.json (même source que leur page, écrite par scripts/videos.mjs).
+const VIDEOS = loadSeries();
+
 const ARROW = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
 const PDF_ICON = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg>`;
 
@@ -808,6 +814,35 @@ function dossierCard(d, featured, intro) {
           </article>`;
 }
 
+/**
+ * Carte compacte d'une série vidéo : texte à gauche, épisodes (vignette, titre, durée) à droite.
+ * Chaque épisode compte comme une publication dans les filtres (data-item), comme les articles d'une série.
+ */
+function videoCard(v, intro) {
+  const theme = slugify(v.block);
+  return `          <article class="vserie spot" data-theme="${theme}" data-reveal aria-labelledby="video-${slugify(v.code)}">
+            <div class="vserie__intro">
+              <p class="dossier__flags"><span class="flag flag--live">Série vidéo</span><span class="flag">${v.episodes.length} épisodes · ${duree(v.total)}</span></p>
+              <p class="dossier__theme"><b>${escapeHtml(v.block)}</b>${intro ? `<span>${escapeHtml(intro)}</span>` : ""}</p>
+              <h3 id="video-${slugify(v.code)}" class="dossier__title"><a href="${v.href}">${escapeHtml(v.title)}</a></h3>
+              <p class="dossier__standfirst">${escapeHtml(v.standfirst)}</p>
+              <p class="vserie__foot"><a class="cta" href="${v.href}">Regarder la série ${ARROW}</a><span class="vserie__meta">Sous-titres et transcription · <a href="${v.dossier.href}" hreflang="fr">le dossier interactif</a></span></p>
+            </div>
+            <ol class="vserie__eps" aria-label="Épisodes">
+${v.episodes
+  .map(
+    (ep) => `              <li data-item><a class="vserie__ep" href="${v.href}#${ep.id}">
+                <span class="vserie__thumb"><img src="${ep.files.poster}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                <span class="vserie__num">Épisode ${ep.num}</span>
+                <span class="vserie__title">${escapeHtml(ep.title)}</span>
+                <span class="vserie__time">${duree(ep.duration)}</span>
+              </a></li>`,
+  )
+  .join("\n")}
+            </ol>
+          </article>`;
+}
+
 /** Carte d'une note autonome, rangée sous son thème. */
 function noteCard(n) {
   const kicker = n.kicker && n.kicker !== n.block ? n.kicker : KICKERS[n.num];
@@ -839,16 +874,21 @@ function indexPage(notes) {
     .sort((a, b) => byOrder(a.serie.block, b.serie.block));
   const standalone = notes.filter((n) => !n.serie);
   const groups = order.map((id) => ({ id, list: standalone.filter((n) => n.block === id) })).filter((g) => g.list.length);
-  const themes = order.filter((id) => dossiers.some((d) => d.block === id) || notes.some((n) => n.block === id));
+  const videos = [...VIDEOS].sort((a, b) => byOrder(a.block, b.block));
+  const themes = order.filter((id) => dossiers.some((d) => d.block === id) || videos.some((v) => v.block === id) || notes.some((n) => n.block === id));
   const articles = series.reduce((sum, s) => sum + s.list.length, 0);
-  const total = dossiers.length + notes.length;
+  const episodes = videos.reduce((sum, v) => sum + v.episodes.length, 0);
+  const total = dossiers.length + notes.length + episodes;
 
   const dossierWord = ["", "un", "deux", "trois", "quatre", "cinq"][DOSSIERS.length] ?? String(DOSSIERS.length);
   const dossierCount = `${dossierWord} dossier${DOSSIERS.length > 1 ? "s" : ""} interactif${DOSSIERS.length > 1 ? "s" : ""}`;
 
   const stat = (n, href, one, many) => `<li><a href="${href}"><b>${n}</b><span>${n > 1 ? many : one}</span></a></li>`;
   const tab = (id, label, n) => `<button type="button" class="tab" data-filter-format="${id}" aria-pressed="${id === "all"}"><span>${label}</span><sup>${n}</sup></button>`;
-  const themeCount = (id) => dossiers.filter((d) => d.block === id).length + notes.filter((n) => n.block === id).length;
+  const themeCount = (id) =>
+    dossiers.filter((d) => d.block === id).length +
+    videos.filter((v) => v.block === id).reduce((sum, v) => sum + v.episodes.length, 0) +
+    notes.filter((n) => n.block === id).length;
   const themeRow = (id, i) =>
     `<li><button type="button" class="themes__item" data-filter-theme="${slugify(id)}" aria-pressed="false"><span class="themes__num">${String(i + 1).padStart(2, "0")}</span><span class="themes__name">${escapeHtml(id)}</span><span class="themes__count">${themeCount(id)}</span></button></li>`;
   const rail = (id, label) => `<span data-rail-label="${id}">${label}</span>`;
@@ -896,7 +936,7 @@ ${body}
       <div class="hero__text">
         <p class="hero__eyebrow" data-reveal>06 / 06 · Publications</p>
         <h1 id="titre" class="hero__title" data-reveal>Lignes de force</h1>
-        <p class="hero__lede" data-reveal>Notes d'analyse, séries de fond et dossiers interactifs : géopolitique, géoéconomie, banques centrales, defense-tech, IA, robotique, quantique, nutraceutique et espace. Chaque publication est sourcée et datée ; les notes se téléchargent en PDF.</p>
+        <p class="hero__lede" data-reveal>Notes d'analyse, séries de fond, dossiers interactifs et séries vidéo : géopolitique, géoéconomie, banques centrales, defense-tech, IA, robotique, quantique, nutraceutique et espace. Chaque publication est sourcée et datée ; les notes se téléchargent en PDF.</p>
       </div>
       <figure class="hero__frame" data-reveal aria-hidden="true"><img src="/images/publications/bibliotheque.webp" alt="" width="2226" height="1600" decoding="async" fetchpriority="high"></figure>
       <ul class="hero__stats" role="list" data-reveal>
@@ -914,6 +954,7 @@ ${body}
           ${[
             tab("all", "Tout", total),
             tab("dossiers", "Dossiers", dossiers.length),
+            ...(episodes ? [tab("videos", "Vidéos", episodes)] : []),
             tab("series", "Séries", articles),
             tab("notes", "Notes", standalone.length),
           ].join("\n          ")}
@@ -939,6 +980,12 @@ ${[
     "Dossiers interactifs",
     count(dossiers.length, "dossier", "dossiers"),
     dossiers.length ? `        <div class="bento">\n${dossiers.map((d, i) => dossierCard(d, i === 0, intro(d.block))).join("\n")}\n        </div>` : "",
+  ),
+  strate(
+    "videos",
+    "Séries vidéo",
+    `${count(videos.length, "série", "séries")} · ${count(episodes, "épisode", "épisodes")}`,
+    videos.map((v) => videoCard(v, intro(v.block))).join("\n"),
   ),
   strate(
     "series",
@@ -1094,6 +1141,8 @@ async function main() {
   await rename(STAGING, OUT);
   // La figure 2 de la note n° 01 est une carte générée (scripts/build-carte-ormuz.mjs), pas le schéma rédigé.
   if (await applyCarte()) console.log("Figure 2 de la note n° 01 : carte des routes d'export appliquée.");
+  // Les pages des séries vidéo vivent aussi dans public/publications/ : elles sont réécrites ici.
+  for (const v of await buildVideos()) console.log(`  vidéo  ${v.code.padEnd(13)} ${v.href}`);
 
   for (const n of notes) console.log(`  ${n.num}  ${n.block.padEnd(13)} /publications/${n.slug}`);
   console.log(`\n${notes.length} note(s) publiée(s) depuis ${SOURCE}`);

@@ -63,6 +63,10 @@ scripts/photos-libres.json   photos Unsplash / DVIDS avec auteur et licence
 scripts/import-articles.mjs  publication des notes depuis Dropbox « Articles rédigés »
 scripts/import-quantique.mjs dossier quantique : déballe la publication Claude Design (npm run quantique)
 scripts/import-nutraceutique.mjs  Atlas Nutraceutique : copie corrigée de l'Atlas (npm run nutraceutique)
+scripts/videos.mjs           séries vidéo : page de série et sous-titres .vtt (npm run videos)
+scripts/encode-videos.mjs    séries vidéo : MP4 web et posters, avec ffmpeg (npm run videos:encode)
+scripts/test-videos.mjs      tests des séries vidéo, fichiers et navigateur (npm run test:videos)
+data/videos/                 séries vidéo : <série>.json (source unique) et <série>/<épisode>.fr.srt
 scripts/build-en.mjs         génération des pages anglaises à partir de i18n/en/*.json
 i18n/en/                     traductions anglaises, page par page
 video/                       vidéo de présentation (Remotion), hors du site publié : voir video/README.md
@@ -131,7 +135,8 @@ Pour régénérer seulement la page `/publications` (mise en page, textes de `BL
 `DOSSIERS`), sans le dossier Dropbox : `npm run articles -- --index`. Le script relit alors les notes
 déjà publiées dans `public/publications/` et ne touche pas à leurs pages. Lancer ensuite `npm run en`.
 
-La page `/publications` est organisée en trois strates, par ordre d'impact :
+La page `/publications` est organisée en trois strates, par ordre d'impact (plus les séries vidéo, voir
+plus bas, dans une strate compacte sous les dossiers) :
 
 1. **Dossiers interactifs**, en tête : le premier de `DOSSIERS` en vedette sur toute la largeur, les
    suivants côte à côte. Chaque carte porte sa couverture dessinée en code, ses chiffres clés (celui
@@ -195,6 +200,37 @@ Trois formats de publication alimentent la page :
   des chiffres de Nutri&Co, état des points encore ouverts). Le fichier Dropbox n'est pas modifié : après
   une nouvelle version de l'Atlas, relancer le script ; s'il s'arrête sur une correction dont le texte a
   changé, relire le passage et adapter `EDITS`. `dossier.css` (à la main) porte les retouches de mise en page.
+
+## Séries vidéo
+
+Les épisodes vidéo « Lignes de force » sont publiés sur `/publications/<slug>` (une page par série) et
+présentés sur `/publications` par une carte compacte, sous les dossiers interactifs, avec l'onglet
+« Vidéos » de la barre d'index. Première série : `/publications/video-robotique-humanoide` (LF-001,
+trois épisodes), reliée au dossier `/dossiers/robotique-humanoide` (lien « En vidéo » de sa barre).
+
+- **Source unique** : `data/videos/<série>.json` (titres, durées, chapitres, chiffres et sources affichés à
+  l'écran, sources, crédits et licences) et les sous-titres validés `data/videos/<série>/<épisode>.fr.srt`.
+- **Lecteur** : `<video>` natif servi par le site, sans service tiers ni cookie, `preload="none"` (rien
+  n'est téléchargé avant la lecture), piste de sous-titres français activable (bouton CC). Chapitres
+  cliquables, transcription horodatée par chapitre, un épisode à la fois (`#e1`, `#e2`…), tout reste
+  lisible sans JavaScript. Style : `assets/css/project.css` + `assets/css/video.css` ; script : `assets/js/video.js`.
+- **YouTube** : champ `youtube` d'un épisode (vide tant que l'épisode n'est pas en ligne) : un lien
+  « Voir sur YouTube » apparaît sous le lecteur. Pour une série hébergée sur YouTube, `"media": { "type":
+  "youtube", "id": "<identifiant>" }` remplace le fichier : le lecteur youtube-nocookie n'est chargé qu'au clic.
+- **Version anglaise** : générée par `npm run en` ; la transcription et les chiffres à l'écran restent en
+  français (l'audio l'est), marqués `lang="fr"`.
+
+```bash
+npm run videos:encode -- "C:\Projects\lf-v2\lignes-de-force\out"   # MP4 web + posters (ffmpeg, une fois par export)
+npm run videos            # page de série et .vtt
+npm run articles -- --index && npm run en
+npm run test:videos
+```
+
+`videos:encode` lit les exports finaux nommés dans le champ `source` et écrit `public/videos/<dossier>/`
+(H.264 CRF 28 réglé pour les images fixes, AAC 128 kb/s, `-movflags +faststart`) ; un fichier déjà présent
+n'est pas réencodé sans `--force`. Les exports 16:9 de LF-001 passent de 51 à 28,7 Mo.
+`npm run articles` (import complet) réécrit aussi les pages des séries vidéo.
 
 ## Modifier un texte ou un lien
 
