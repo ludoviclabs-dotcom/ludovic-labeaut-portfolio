@@ -34,7 +34,8 @@
     "build": "npm run assets && remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "publish-site": "node scripts/publish-site.mjs"
+    "publish-site": "node scripts/publish-site.mjs",
+    "publish-opening": "node scripts/publish-opening.mjs"
   },
   "allowScripts": {
     "esbuild": false
