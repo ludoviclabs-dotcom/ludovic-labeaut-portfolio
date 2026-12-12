@@ -219,7 +219,7 @@ ${transcript(ep)}
           </details>
           <details class="vs-block">
             <summary><span>Sources</span><b>${ep.sources.length}</b></summary>
-            <p class="vs-block__intro">Chaque chiffre renvoie à une fiche de preuve (P-LF001-…). Les chiffres détaillés sont dans <a href="${serie.dossier.href}">le dossier interactif</a>.</p>
+            <p class="vs-block__intro">Chaque chiffre renvoie à une fiche de preuve (P-LF001-…). Les chiffres détaillés sont dans <a href="${serie.dossier.href}" hreflang="fr">le dossier interactif</a>.</p>
             <ul class="vs-list">
 ${ep.sources.map((s) => `              <li>${fiches(s)}</li>`).join("\n")}
             </ul>${ep.sourcesNote ? `\n            <p class="vs-block__note">${text(ep.sourcesNote)}</p>` : ""}
@@ -239,7 +239,7 @@ ${ep.credits.map((c) => `              <li>${linked(c)}</li>`).join("\n")}
         </div>
         <nav class="vs-pager" aria-label="Épisodes voisins">
           ${prev ? `<a class="vs-pager__link vs-pager__link--prev" href="#${prev.id}" data-goto="${prev.id}"><span>Épisode précédent</span><b>${text(prev.title)}</b></a>` : "<span></span>"}
-          ${next ? `<a class="vs-pager__link vs-pager__link--next" href="#${next.id}" data-goto="${next.id}"><span>Épisode suivant</span><b>${text(next.title)}</b></a>` : `<a class="vs-pager__link vs-pager__link--next" href="${serie.dossier.href}"><span>Aller plus loin</span><b>Le dossier interactif</b></a>`}
+          ${next ? `<a class="vs-pager__link vs-pager__link--next" href="#${next.id}" data-goto="${next.id}"><span>Épisode suivant</span><b>${text(next.title)}</b></a>` : `<a class="vs-pager__link vs-pager__link--next" href="${serie.dossier.href}" hreflang="fr"><span>Aller plus loin</span><b>Le dossier interactif</b></a>`}
         </nav>
       </article>`;
 }
@@ -340,7 +340,7 @@ ${serie.episodes.map((ep, i) => episode(serie, ep, i)).join("\n")}
 
     <section class="pj-cta-row vs-foot">
       <p class="pj-note">${text(serie.code)} · ${text(serie.date)}. ${text(serie.voice)}</p>
-      <a class="pj-cta" href="${serie.dossier.href}">
+      <a class="pj-cta" href="${serie.dossier.href}" hreflang="fr">
         Explorer le dossier interactif<span class="visually-hidden"> : ${text(serie.dossier.label)}</span>
         <svg class="pj-cta__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
       </a>

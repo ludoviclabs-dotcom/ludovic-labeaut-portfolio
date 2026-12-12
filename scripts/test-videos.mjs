@@ -2,7 +2,7 @@
 /**
  * Tests des séries vidéo (npm run test:videos).
  *
- * 1. Fichiers : page de série à jour (npm run videos), page anglaise générée, MP4 / poster / .vtt
+ * 1. Fichiers : page de série à jour (npm run videos), page anglaise générée sans lien mort, MP4 / poster / .vtt
  *    présents, MP4 à démarrage immédiat (moov avant mdat), sous-titres .vtt identiques aux .srt validés,
  *    chapitres et chiffres « à l'écran » dans la durée de l'épisode, carte et onglet sur /publications.
  * 2. Navigateur (si Playwright est disponible) : aucun octet de vidéo avant la lecture, un seul épisode
@@ -55,7 +55,14 @@ check(all.length > 0, "au moins une série dans data/videos/");
 for (const serie of all) {
   const page = path.join(PUBLIC, "publications", `${serie.slug}.html`);
   check(existsSync(page) && readFileSync(page, "utf8") === seriesPage(serie), `${serie.code} : page à jour (npm run videos)`);
-  check(existsSync(path.join(PUBLIC, "en", "publications", `${serie.slug}.html`)), `${serie.code} : page anglaise générée (npm run en)`);
+  const enPage = path.join(PUBLIC, "en", "publications", `${serie.slug}.html`);
+  check(existsSync(enPage), `${serie.code} : page anglaise générée (npm run en)`);
+  if (existsSync(enPage)) {
+    const missing = [...readFileSync(enPage, "utf8").matchAll(/href="(\/[^"#?]*)/g)]
+      .map((m) => m[1])
+      .filter((h) => !h.startsWith("//") && ![h, `${h}.html`, path.join(h, "index.html")].some((c) => existsSync(path.join(PUBLIC, c))));
+    check(missing.length === 0, `${serie.code} : liens internes de la page anglaise tous servis`, [...new Set(missing)].join(", "));
+  }
   const index = readFileSync(path.join(PUBLIC, "publications", "index.html"), "utf8");
   check(index.includes(`href="${serie.href}"`) && index.includes('data-filter-format="videos"'), `${serie.code} : carte et onglet « Vidéos » sur /publications`);
   for (const ep of serie.episodes) {
