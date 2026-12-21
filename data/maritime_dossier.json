@@ -1,0 +1,89 @@
+{
+  "description": "Manifeste du dossier Commerce maritime pour le front-end : en-tête, périmètre, catalogue des figures, libellés et jeux de données. Les textes des chapitres résident dans data/maritime_chapters.json ; les valeurs chiffrées viennent exclusivement des CSV.",
+  "route": "/dossiers/commerce-maritime",
+  "surtitre": "Dossier · Commerce maritime",
+  "titre": "Des détroits aux bilans : l'artère invisible du commerce mondial",
+  "chapo": "Fret, matières premières, ports, armateurs, ruptures technologiques et coût carbone : ce que les données publiques établissent sur l'économie maritime mondiale.",
+  "description_seo": "Dossier en six chapitres sur le commerce maritime : données financières, flux mondiaux, infrastructures et détroits, acteurs majeurs, innovation et M&A, impact écologique et scandales.",
+  "perimetre": [
+    { "code": "Asie_Est", "libelle": "Asie de l'Est" },
+    { "code": "Europe", "libelle": "Union européenne" },
+    { "code": "Amerique_Nord", "libelle": "Amérique du Nord" },
+    { "code": "Moyen_Orient", "libelle": "Moyen-Orient & Golfe" },
+    { "code": "Monde", "libelle": "Monde" }
+  ],
+  "divergences": "data/maritime_divergences.csv",
+  "figures": [
+    {
+      "id": "1.1",
+      "composant": "FreightCycleComparator",
+      "titre": "Cycles financiers et indices de fret (2019-2026)",
+      "type": "comparateur",
+      "type_libelle": "Comparateur d'indices",
+      "fichier": "maritime_economy.csv",
+      "chapo": "Évolution comparée des taux de fret (conteneurs, vrac sec, pétroliers) et des marges opérationnelles des armateurs."
+    },
+    {
+      "id": "2.1",
+      "composant": "MaritimeFlowSankey",
+      "titre": "Grands flux maritimes par catégorie de cargaison",
+      "type": "sankey",
+      "type_libelle": "Diagramme de flux",
+      "fichier": "maritime_flows.csv",
+      "chapo": "Répartition en tonnes-milles et en volume : hydrocarbures, vrac sec (minerai, charbon, céréales), GNL et conteneurs."
+    },
+    {
+      "id": "3.1",
+      "composant": "ChokepointsWorldMap",
+      "titre": "Routes stratégiques, ports majeurs et goulets d'étranglement",
+      "type": "carte_d3",
+      "type_libelle": "Carte vectorielle interactive",
+      "fichier": "maritime_infrastructures.csv",
+      "chapo": "Projection d3-geo des principaux ports (EVP/tonnage) et des détroits critiques (Suez, Panama, Malacca, Ormuz, Bab el-Mandeb)."
+    },
+    {
+      "id": "4.1",
+      "composant": "CarrierDirectory",
+      "titre": "Concentration des armateurs et alliances maritimes",
+      "type": "repertoire",
+      "type_libelle": "Répertoire filtrable",
+      "fichier": "maritime_actors.csv",
+      "filtre": "publier_v1",
+      "chapo": "Parts de marché en capacité (EVP), taille de flotte, alliances et intégration verticale logistique."
+    },
+    {
+      "id": "5.1",
+      "composant": "InnovationDealsTimeline",
+      "titre": "Innovations industrielles, IA et opérations M&A",
+      "type": "frise",
+      "type_libelle": "Frise double piste",
+      "fichier": "maritime_innovation_ma.csv",
+      "chapo": "Deux pistes parallèles : ruptures techniques (IA, propulsion décarbonée, ports autonomes) et consolidations (JV, rachats, partenariats)."
+    },
+    {
+      "id": "6.1",
+      "composant": "EmissionsScandalsMatrix",
+      "titre": "Trajectoire carbone, régulation et dossiers sensibles",
+      "type": "matrice",
+      "type_libelle": "Tableau de bord ESG & incidents",
+      "fichier": "maritime_esg_scandals.csv",
+      "chapo": "Émissions GES, conformité OMI / EU ETS et recensement sourcé des scandales (dégazage, pavillons de complaisance, démantèlement)."
+    }
+  ],
+  "jeux_de_donnees": {
+    "maritime_economy.csv": "Données financières et indices de fret",
+    "maritime_flows.csv": "Flux de matières premières et conteneurs",
+    "maritime_infrastructures.csv": "Ports, flottes et détroits",
+    "maritime_actors.csv": "Armateurs et alliances",
+    "maritime_innovation_ma.csv": "Innovation, IA et M&A",
+    "maritime_esg_scandals.csv": "Émissions, régulations et scandales",
+    "maritime_glossary.json": "Glossaire maritime",
+    "sources_registry.json": "Registre unifié des sources",
+    "maritime_divergences.csv": "Divergences arbitrées"
+  },
+  "methodologie": {
+    "titre": "Ce que le dossier affirme, et sur quelle preuve",
+    "chapo": "Chaque chiffre renvoie à une source datée du registre. Les estimations non recoupées portent le marqueur † (« à vérifier »).",
+    "divergences": "Lorsque deux organismes (ex. CNUCED vs Clarksons) publient des périmètres différents, les valeurs sont affichées côte à côte sans moyenne artificielle."
+  }
+}

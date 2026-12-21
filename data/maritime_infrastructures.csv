@@ -1,0 +1,11 @@
+type_entite,nom,pays_ou_zone,lat,lon,capacite_evp_ou_transit,unite,risque_principal,source_id,statut
+Port,Shanghai,Chine,31.23,121.47,49.16,M_EVP_an,Congestion & typhons,LLOYDS-TOP100-PORTS,to_verify
+Port,Singapour,Singapour,1.26,103.82,39.01,M_EVP_an,Goulet de Malacca,LLOYDS-TOP100-PORTS,to_verify
+Port,Ningbo-Zhoushan,Chine,29.87,121.55,35.30,M_EVP_an,Congestion industrielle,LLOYDS-TOP100-PORTS,to_verify
+Port,Rotterdam,Pays-Bas,51.92,4.48,13.45,M_EVP_an,Transition energetique & hinterland,LLOYDS-TOP100-PORTS,to_verify
+Port,Anvers-Bruges,Belgique,51.26,4.40,12.53,M_EVP_an,Saturation terminaux,LLOYDS-TOP100-PORTS,to_verify
+Detroit,Canal de Suez,Egypte,30.58,32.27,12,pct_commerce_mondial,Crise mer Rouge & blocages,IMF-PORTWATCH,to_verify
+Detroit,Canal de Panama,Panama,9.08,-79.68,5,pct_commerce_mondial,Secheresse lac Gatun,IMF-PORTWATCH,to_verify
+Detroit,Detroit de Malacca,Asie du Sud-Est,2.50,101.20,25,pct_commerce_mondial,Saturation & piraterie,IMF-PORTWATCH,to_verify
+Detroit,Detroit d'Ormuz,Golfe Persique,26.56,56.25,20,pct_petrole_mondial,Tensions militaires,IMF-PORTWATCH,to_verify
+Detroit,Bab el-Mandeb,Mer Rouge,12.58,43.33,12,pct_commerce_mondial,Attaques armees,IMF-PORTWATCH,to_verify

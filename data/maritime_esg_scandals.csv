@@ -1,0 +1,7 @@
+volet,annee,entite_ou_zone,indicateur_ou_fait,valeur_ou_sanction,cadre_reglementaire,source_id,statut
+Emissions,2024,Monde,Part du transport maritime dans les GES mondiaux,2.9 pct,OMI GHG Strategy,IMO-GHG4,to_verify
+Regulation,2024-2026,Union europeenne,Montee en charge EU ETS maritime (40% -> 70% -> 100%),100 pct en 2026,Directive EU ETS,EU-ETS-MARITIME,verified
+Regulation,2025,Union europeenne,Reduction intensite GES carburants (FuelEU Maritime),-2 pct des 2025,Reglement FuelEU,EU-ETS-MARITIME,verified
+Scandale,2024,"Asie du Sud (Alang, Chattogram, Gadani)",Part de la flotte demantelee par echouage (beaching),> 70 pct du tonnage,Convention de Hong Kong / UE SRR,SHIPBREAKING-NGO,to_verify
+Scandale,2024,Eaux internationales,Essor de la flotte fantome petroliere sans assurance occidentale,> 600 navires estimes,Sanctions G7 / OMI,EMSA-EMTER,to_verify
+Scandale,2024,Ports europeens & mondiaux,Controverse sur les rejets acides des scrubbers en boucle ouverte,Restrictions portuaires,MARPOL Annexe VI,EMSA-EMTER,to_verify

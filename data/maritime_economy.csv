@@ -1,0 +1,8 @@
+periode,famille,indicateur,valeur,unite,source_id,date_coupure,statut
+2024,poids_commerce,Part du maritime dans le commerce mondial (volume),80,pct_min,UNCTAD-RMT-2025,2024-12-31,to_verify
+2024,poids_commerce,Part du maritime dans le commerce mondial (valeur),70,pct_min,UNCTAD-RMT-2025,2024-12-31,to_verify
+2024,flotte_mondiale,Capacite totale de la flotte marchande mondiale,2350,M_DWT,UNCTAD-RMT-2025,2024-12-31,to_verify
+2021,indices_fret,Indice conteneurs spot (SCFI moyenne annuelle),3792,points,UNCTAD-RMT-2025,2021-12-31,to_verify
+2023,indices_fret,Indice conteneurs spot (SCFI moyenne annuelle),1006,points,UNCTAD-RMT-2025,2023-12-31,to_verify
+2024,indices_fret,Indice conteneurs spot (SCFI pic crise mer Rouge),3734,points,UNCTAD-RMT-2025,2024-07-05,to_verify
+2024,indices_fret,Baltic Dry Index (moyenne annuelle),1755,points,CLARKSONS-SIN,2024-12-31,to_verify

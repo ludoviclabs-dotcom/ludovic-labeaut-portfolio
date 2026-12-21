@@ -1,0 +1,3 @@
+code,sujet,source_a,valeur_a,source_b,valeur_b,arbitrage_dossier,statut
+DM1,Part des GES mondiaux,IMO-GHG4,2.89 pct (2018),UNCTAD-RMT-2025,Env. 3 pct (est. recente),Afficher les deux perimetres sans moyenne,to_verify
+DM2,Taille de la flotte fantome,EMSA-EMTER,A_VERIFIER,CLARKSONS-SIN,A_VERIFIER,"Preciser le critere retenu (age, assurance, AIS)",to_verify

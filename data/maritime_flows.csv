@@ -1,0 +1,8 @@
+categorie_fret,produit,bassin_origine,bassin_destination,volume_mt,part_mondiale_pct,source_id,date_coupure,statut
+Vrac_sec,Minerai de fer,Australie & Bresil,Asie de l'Est (Chine),1620,13.1,UNCTAD-RMT-2025,2024-12-31,to_verify
+Vrac_sec,Charbon,Indonesie & Australie,Asie (Chine & Inde),1340,10.9,UNCTAD-RMT-2025,2024-12-31,to_verify
+Vrac_sec,Cereales,Ameriques & Mer Noire,Asie & MENA,550,4.5,UNCTAD-RMT-2025,2024-12-31,to_verify
+Vrac_liquide,Petrole brut,Moyen-Orient & Ameriques,Asie & Europe,1850,15.0,UNCTAD-RMT-2025,2024-12-31,to_verify
+Vrac_liquide,Produits raffines & chimie,Moyen-Orient & USA,Europe & Asie,1120,9.1,UNCTAD-RMT-2025,2024-12-31,to_verify
+Vrac_liquide,GNL,"USA, Qatar & Australie",Asie & Europe,410,3.3,UNCTAD-RMT-2025,2024-12-31,to_verify
+Conteneurs,Biens manufactures,Asie de l'Est,Europe & Amerique du Nord,2100,17.0,UNCTAD-RMT-2025,2024-12-31,to_verify

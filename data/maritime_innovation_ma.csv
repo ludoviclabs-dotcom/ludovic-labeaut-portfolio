@@ -1,0 +1,6 @@
+date,piste,type_operation,acteurs,technologie_ou_cible,montant_m_usd,statut_deploiement,source_id,statut
+2022-08,M_and_A,Acquisition,Maersk -> LF Logistics,Logistique contractuelle Asie,3600,Finalise,CMA-MAERSK-AR,to_verify
+2024-02,M_and_A,Acquisition,CMA CGM -> Bollore Logistics,Commission de transport mondiale,5250,Finalise,CMA-MAERSK-AR,to_verify
+2024-01,Innovation,Propulsion,Maersk,Porte-conteneurs bi-carburant methanol vert (Ane Maersk),A_VERIFIER,En service,CMA-MAERSK-AR,to_verify
+2025-02,M_and_A,Alliance,Maersk & Hapag-Lloyd,Lancement reseau hub-and-spoke Gemini Cooperation,0,Actif,CMA-MAERSK-AR,to_verify
+2025-06,Innovation,IA_Routage,Armateurs majeurs & startups,Routage meteo IA et jumeaux numeriques de flotte,A_VERIFIER,Deploiement,CLARKSONS-SIN,to_verify
