@@ -14,7 +14,9 @@
       "categorie": "Finance",
       "definition_courte": "Prix du transport maritime négocié au jour le jour pour un voyage ponctuel, hors contrat annuel.",
       "explication": "Contrairement aux contrats long terme qui lissent les coûts sur 6 à 12 mois, les taux spot réagissent immédiatement aux congestions portuaires, aux chocs géopolitiques et aux déséquilibres saisonniers entre offre de navires et demande.",
-      "source_ids": ["UNCTAD-RMT-2025"]
+      "source_ids": [
+        "UNCTAD-RMT-2025"
+      ]
     },
     {
       "id": "vrac-sec",
@@ -23,7 +25,9 @@
       "categorie": "Flux",
       "definition_courte": "Marchandises solides transportées directement dans les cales du navire sans emballage ni conteneur.",
       "explication": "Le vrac sec regroupe les matières premières majeures (minerai de fer, charbon, céréales) et les vracs mineurs (bauxite, engrais, ciment, acier). Il représente la plus grande part du commerce maritime mondial en tonnage.",
-      "source_ids": ["UNCTAD-RMT-2025"]
+      "source_ids": [
+        "UNCTAD-RMT-2025"
+      ]
     },
     {
       "id": "gnl",
@@ -32,7 +36,10 @@
       "categorie": "Énergie & Propulsion",
       "definition_courte": "Gaz naturel refroidi à −162 °C pour réduire son volume d'environ 600 fois et permettre son transport par méthanier.",
       "explication": "Le GNL est à la fois une cargaison stratégique (alternative aux gazoducs) et un carburant de transition pour les navires bi-carburant, qui réduit les oxydes de soufre et de particules mais reste exposé aux fuites de méthane (methane slip).",
-      "source_ids": ["CLARKSONS-SIN", "IMO-GHG4"]
+      "source_ids": [
+        "CLARKSONS-SIN",
+        "IMO-GHG4"
+      ]
     },
     {
       "id": "tonne-mille",
@@ -41,7 +48,10 @@
       "categorie": "Flux",
       "definition_courte": "Unité de mesure combinant le poids d'une cargaison (en tonnes) et la distance parcourue (en milles marins).",
       "explication": "La tonne-mille reflète mieux la demande réelle de capacité navale que le tonnage brut : un détour de 3 500 milles autour du cap de Bonne-Espérance augmente fortement les tonnes-milles et mobilise davantage de navires à volume constant.",
-      "source_ids": ["UNCTAD-RMT-2025", "IMF-PORTWATCH"]
+      "source_ids": [
+        "UNCTAD-RMT-2025",
+        "IMF-PORTWATCH"
+      ]
     },
     {
       "id": "evp",
@@ -50,7 +60,10 @@
       "categorie": "Infrastructures",
       "definition_courte": "Unité standard correspondant à un conteneur intermodal de 20 pieds de long (environ 6,1 mètres).",
       "explication": "L'EVP sert à mesurer la capacité des porte-conteneurs (les plus grands dépassent 24 000 EVP) et le trafic annuel des terminaux portuaires. Un conteneur standard de 40 pieds compte pour 2 EVP.",
-      "source_ids": ["ALPHALINER-TOP100", "LLOYDS-TOP100-PORTS"]
+      "source_ids": [
+        "ALPHALINER-TOP100-2026",
+        "LLOYDS-TOP100-PORTS-2026"
+      ]
     },
     {
       "id": "alliance-maritime",
@@ -59,7 +72,10 @@
       "categorie": "Acteurs",
       "definition_courte": "Accord opérationnel entre armateurs concurrents pour partager des navires et des créneaux sur les grandes routes océaniques.",
       "explication": "Les alliances permettent de rentabiliser des méga-porte-conteneurs tout en offrant des départs hebdomadaires fréquents. Chaque membre reste commercialement indépendant pour fixer ses tarifs, sous surveillance des autorités de concurrence.",
-      "source_ids": ["ALPHALINER-TOP100", "CMA-MAERSK-AR"]
+      "source_ids": [
+        "HAPAG-GEMINI-2025",
+        "UPPLY-ALLIANCES-2025"
+      ]
     },
     {
       "id": "omi",
@@ -68,7 +84,9 @@
       "categorie": "Régulation",
       "definition_courte": "Institution spécialisée des Nations unies chargée de la sécurité maritime et de la prévention de la pollution par les navires.",
       "explication": "Basée à Londres, l'OMI édicte les conventions internationales (SOLAS, MARPOL) et pilote la stratégie de réduction des gaz à effet de serre du secteur, avec une cible de neutralité carbone autour de 2050.",
-      "source_ids": ["IMO-GHG4"]
+      "source_ids": [
+        "IMO-STRATEGY-2023"
+      ]
     },
     {
       "id": "cii",
@@ -77,7 +95,9 @@
       "categorie": "ESG & Régulation",
       "definition_courte": "Note annuelle de A à E attribuée par l'OMI à chaque navire selon ses émissions de CO₂ par capacité et distance parcourue.",
       "explication": "En vigueur depuis 2023 pour les navires de plus de 5 000 tonnes de jauge brute, le CII impose un plan d'action correctif aux navires notés D trois années de suite ou E une seule année.",
-      "source_ids": ["IMO-GHG4"]
+      "source_ids": [
+        "IMO-CII-MARPOL"
+      ]
     },
     {
       "id": "eu-ets",
@@ -86,7 +106,9 @@
       "categorie": "ESG & Régulation",
       "definition_courte": "Marché carbone européen obligeant les armateurs à acheter des quotas pour couvrir leurs émissions lors des escales dans l'UE.",
       "explication": "Intégré au maritime depuis 2024 de façon progressive (40 % des émissions couvertes en 2024, 70 % en 2025, 100 % à partir de 2026), l'EU ETS couvre 100 % des trajets intra-européens et 50 % des trajets reliant l'UE à un pays tiers.",
-      "source_ids": ["EU-ETS-MARITIME"]
+      "source_ids": [
+        "EU-ETS-MARITIME"
+      ]
     },
     {
       "id": "scrubber",
@@ -95,7 +117,9 @@
       "categorie": "ESG & Technique",
       "definition_courte": "Dispositif installé sur la cheminée d'un navire pour filtrer les oxydes de soufre et continuer à brûler du fioul lourd.",
       "explication": "Les scrubbers en boucle ouverte utilisent l'eau de mer pour laver les gaz d'échappement puis rejettent les eaux acides et chargées en métaux lourds en mer, ce qui pousse plusieurs ports et États à les restreindre.",
-      "source_ids": ["EMSA-EMTER", "IMO-GHG4"]
+      "source_ids": [
+        "EMSA-EMTER-2025"
+      ]
     },
     {
       "id": "dwt",
@@ -104,7 +128,10 @@
       "categorie": "Infrastructures",
       "definition_courte": "Masse maximale qu'un navire peut transporter en sécurité, incluant cargaison, carburant, eau et équipage.",
       "explication": "Exprimé en tonnes métriques, le port en lourd est l'unité de référence pour comparer la taille des flottes de vraquiers et de pétroliers, là où l'EVP est utilisé pour les porte-conteneurs.",
-      "source_ids": ["UNCTAD-RMT-2025", "CLARKSONS-SIN"]
+      "source_ids": [
+        "UNCTAD-RMT-2025",
+        "CLARKSONS-SIN"
+      ]
     },
     {
       "id": "bdi",
@@ -113,7 +140,10 @@
       "categorie": "Finance",
       "definition_courte": "Indice de référence publié à Londres mesurant le coût moyen d'affrètement des navires de vrac sec.",
       "explication": "Souvent observé comme indicateur avancé de l'activité industrielle mondiale, le BDI agrège les taux d'affrètement des vraquiers Capesize, Panamax et Supramax sur les grandes routes de matières premières.",
-      "source_ids": ["UNCTAD-RMT-2025"]
+      "source_ids": [
+        "BALTIC-EXCHANGE-BDI",
+        "UNCTAD-RMT-2025"
+      ]
     },
     {
       "id": "chokepoint",
@@ -122,7 +152,9 @@
       "categorie": "Géopolitique",
       "definition_courte": "Détroit ou canal étroit par lequel transite une part critique du commerce mondial, sans itinéraire alternatif court.",
       "explication": "Suez, Panama, Malacca, Ormuz et Bab el-Mandeb concentrent la vulnérabilité physique du commerce mondial face aux conflits armés, aux blocages accidentels et aux aléas climatiques.",
-      "source_ids": ["IMF-PORTWATCH"]
+      "source_ids": [
+        "IMF-PORTWATCH"
+      ]
     },
     {
       "id": "flotte-fantome",
@@ -131,7 +163,10 @@
       "categorie": "ESG & Géopolitique",
       "definition_courte": "Ensemble de navires anciens opérant avec des structures opaques, sans assurance occidentale, pour contourner des sanctions.",
       "explication": "Souvent immatriculés sous pavillons de complaisance et pratiquant des transbordements en mer avec transpondeur AIS coupé, ces pétroliers accroissent fortement les risques de marée noire et d'accident sans indemnisation.",
-      "source_ids": ["EMSA-EMTER", "ITF-FOC"]
+      "source_ids": [
+        "KSE-SHADOW-2026",
+        "LEXISNEXIS-SHADOW-2026"
+      ]
     },
     {
       "id": "beaching",
@@ -140,7 +175,9 @@
       "categorie": "ESG & Scandales",
       "definition_courte": "Pratique consistant à échouer un navire en fin de vie sur une plage à marée haute pour le découper à main nue.",
       "explication": "Concentré en Inde (Alang), au Bangladesh (Chattogram) et au Pakistan (Gadani), le beaching expose les travailleurs et les écosystèmes côtiers à l'amiante, aux métaux lourds et aux résidus d'hydrocarbures.",
-      "source_ids": ["SHIPBREAKING-NGO"]
+      "source_ids": [
+        "SHIPBREAKING-NGO-2025"
+      ]
     }
   ]
 }

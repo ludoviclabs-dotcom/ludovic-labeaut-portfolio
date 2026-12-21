@@ -1,11 +1,23 @@
-type_entite,nom,pays_ou_zone,lat,lon,capacite_evp_ou_transit,unite,risque_principal,source_id,statut
-Port,Shanghai,Chine,31.23,121.47,49.16,M_EVP_an,Congestion & typhons,LLOYDS-TOP100-PORTS,to_verify
-Port,Singapour,Singapour,1.26,103.82,39.01,M_EVP_an,Goulet de Malacca,LLOYDS-TOP100-PORTS,to_verify
-Port,Ningbo-Zhoushan,Chine,29.87,121.55,35.30,M_EVP_an,Congestion industrielle,LLOYDS-TOP100-PORTS,to_verify
-Port,Rotterdam,Pays-Bas,51.92,4.48,13.45,M_EVP_an,Transition energetique & hinterland,LLOYDS-TOP100-PORTS,to_verify
-Port,Anvers-Bruges,Belgique,51.26,4.40,12.53,M_EVP_an,Saturation terminaux,LLOYDS-TOP100-PORTS,to_verify
-Detroit,Canal de Suez,Egypte,30.58,32.27,12,pct_commerce_mondial,Crise mer Rouge & blocages,IMF-PORTWATCH,to_verify
-Detroit,Canal de Panama,Panama,9.08,-79.68,5,pct_commerce_mondial,Secheresse lac Gatun,IMF-PORTWATCH,to_verify
-Detroit,Detroit de Malacca,Asie du Sud-Est,2.50,101.20,25,pct_commerce_mondial,Saturation & piraterie,IMF-PORTWATCH,to_verify
-Detroit,Detroit d'Ormuz,Golfe Persique,26.56,56.25,20,pct_petrole_mondial,Tensions militaires,IMF-PORTWATCH,to_verify
-Detroit,Bab el-Mandeb,Mer Rouge,12.58,43.33,12,pct_commerce_mondial,Attaques armees,IMF-PORTWATCH,to_verify
+type_entite,nom,pays_ou_zone,lat,lon,capacite_evp_ou_transit,unite,risque_principal,source_id,date_coupure,statut
+port,Shanghai,Chine,31.2304,121.4737,55.06,M_EVP_an,Tensions commerciales et droits de douane ; congestion saisonniere,CHINA-MOT-PORTS-2025,2025-12-31,to_verify
+port,Singapour,Singapour,1.2644,103.8220,44.66,M_EVP_an,Congestion de transbordement (~90 pct) liee aux detournements en mer Rouge,MOT-SG-2026,2025-12-31,to_verify
+port,Ningbo-Zhoushan,Chine,29.8683,121.5440,43.87,M_EVP_an,Exposition aux typhons et aux tensions commerciales sino-americaines,CHINA-MOT-PORTS-2025,2025-12-31,to_verify
+port,Shenzhen,Chine,22.5431,114.0579,35.41,M_EVP_an,Dependance aux exportations manufacturieres vers les Etats-Unis et l'UE,CHINA-MOT-PORTS-2025,2025-12-31,to_verify
+port,Qingdao,Chine,36.0671,120.3826,32.89,M_EVP_an,Ralentissement industriel nord-chinois et pression sur les couts energetiques,CHINA-MOT-PORTS-2025,2025-12-31,to_verify
+port,Guangzhou,Chine,23.1291,113.2644,27.68,M_EVP_an,Concurrence intra-delta de la riviere des Perles et surcapacite regionale,CHINA-MOT-PORTS-2025,2025-12-31,to_verify
+port,Busan,Coree du Sud,35.1028,129.0403,24.88,M_EVP_an,Recomposition des alliances maritimes et dependance au transbordement nord-asiatique,BIGGO-BPA-2026,2025-12-31,to_verify
+port,Tianjin,Chine,39.0042,117.7100,24.03,M_EVP_an,Dependance au bassin industriel Pekin-Tianjin et risques meteorologiques hivernaux,CHINA-MOT-PORTS-2025,2025-12-31,to_verify
+port,Dubai (Jebel Ali),Emirats arabes unis,25.0112,55.0612,15.536,M_EVP_an,Proximite immediate du detroit d'Ormuz et conflits regionaux au Moyen-Orient,PORTNEWS-JEBELALI-2026,2025-12-31,to_verify
+port,Port Klang,Malaisie,3.0005,101.3928,15.14,M_EVP_an,Saturation des terminaux de transbordement sur le detroit de Malacca,56OK-PORTS-2026,2025-12-31,to_verify
+port,Rotterdam,Pays-Bas,51.9244,4.4777,14.2,M_EVP_an,Congestion hinterland ; greves ; recul industriel europeen et transition energetique,ROTTERDAM-AR-2025,2025-12-31,to_verify
+port,Anvers-Bruges,Belgique,51.2602,4.3997,13.6,M_EVP_an,Congestion des terminaux ; mouvements sociaux et recomposition des alliances,ANTWERP-BRUGES-2025,2025-12-31,to_verify
+detroit,Canal de Suez,Egypte,30.5852,32.2654,4.9,mb_j,Detournement massif vers le cap de Bonne-Esperance lie a l'insecurite en mer Rouge,EIA-CHOKEPOINTS-2026,2025-06-30,to_verify
+detroit,Canal de Suez,Egypte,30.5852,32.2654,13.5,pct_commerce_mondial_centre_12_15,Detournement massif vers le cap de Bonne-Esperance (-59 pct de fret en 2025 vs 2023),UPSTOX-CHOKEPOINTS-2026,2026-03-03,to_verify
+detroit,Canal de Panama,Panama,9.1167,-79.7667,2.3,mb_j,Stress hydrique et baisse du niveau du lac Gatun limitant les tirants d'eau,EIA-CHOKEPOINTS-2026,2025-06-30,to_verify
+detroit,Canal de Panama,Panama,9.1167,-79.7667,5,pct_commerce_mondial,Secheresses recurrentes et restrictions de transits quotidiens,UPSTOX-CHOKEPOINTS-2026,2026-03-03,to_verify
+detroit,Detroit de Malacca,Malaisie ; Indonesie ; Singapour,1.5167,102.6667,23.2,mb_j,Congestion extreme ; piraterie residuelle et tensions geopolitiques en mer de Chine meridionale,EIA-CHOKEPOINTS-2026,2025-06-30,to_verify
+detroit,Detroit de Malacca,Malaisie ; Indonesie ; Singapour,1.5167,102.6667,3310,Mt_an,Congestion extreme (~234 navires/jour en 2025) et goulet energetique de l'Asie de l'Est,VSB-PORTWATCH-2026,2025-12-31,to_verify
+detroit,Detroit d'Ormuz,Golfe Persique ; Golfe d'Oman,26.3000,56.8667,20.9,mb_j,Conflit militaire en 2026 (chute de 92 pct des transits AIS mars-sept 2026) et primes d'assurance guerre,EIA-CHOKEPOINTS-2026,2025-06-30,to_verify
+detroit,Detroit d'Ormuz,Golfe Persique ; Golfe d'Oman,26.3000,56.8667,25,pct_petrole_maritime,Conflit militaire en 2026 ; quasi-arret du trafic commercial et absence d'alternative maritime,IMF-PORTWATCH,2026-12-13,to_verify
+detroit,Detroit de Bab el-Mandeb,Yemen ; Djibouti ; Erythree,12.7833,43.3500,4.2,mb_j,Attaques armees contre les navires marchands et cout prohibitif des assurances guerre,EIA-CHOKEPOINTS-2026,2025-06-30,to_verify
+detroit,Detroit de Bab el-Mandeb,Yemen ; Djibouti ; Erythree,12.7833,43.3500,26,transits_jour,Attaques en mer Rouge (-64 pct de fret en 2025 vs 2023 ; moyenne 7j au 13 dec 2026),ELESTRECHO-PORTWATCH-2026,2026-12-13,to_verify

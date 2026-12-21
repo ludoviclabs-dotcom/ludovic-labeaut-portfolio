@@ -6,40 +6,55 @@
   "chapo": "Fret, matières premières, ports, armateurs, ruptures technologiques et coût carbone : ce que les données publiques établissent sur l'économie maritime mondiale.",
   "description_seo": "Dossier en six chapitres sur le commerce maritime : données financières, flux mondiaux, infrastructures et détroits, acteurs majeurs, innovation et M&A, impact écologique et scandales.",
   "perimetre": [
-    { "code": "Asie_Est", "libelle": "Asie de l'Est" },
-    { "code": "Europe", "libelle": "Union européenne" },
-    { "code": "Amerique_Nord", "libelle": "Amérique du Nord" },
-    { "code": "Moyen_Orient", "libelle": "Moyen-Orient & Golfe" },
-    { "code": "Monde", "libelle": "Monde" }
+    {
+      "code": "Asie_Est",
+      "libelle": "Asie de l'Est"
+    },
+    {
+      "code": "Europe",
+      "libelle": "Union européenne"
+    },
+    {
+      "code": "Amerique_Nord",
+      "libelle": "Amérique du Nord"
+    },
+    {
+      "code": "Moyen_Orient",
+      "libelle": "Moyen-Orient & Golfe"
+    },
+    {
+      "code": "Monde",
+      "libelle": "Monde"
+    }
   ],
   "divergences": "data/maritime_divergences.csv",
   "figures": [
     {
       "id": "1.1",
-      "composant": "FreightCycleComparator",
-      "titre": "Cycles financiers et indices de fret (2019-2026)",
-      "type": "comparateur",
-      "type_libelle": "Comparateur d'indices",
+      "composant": "DrewryWciAnnual",
+      "titre": "Drewry World Container Index — moyennes annuelles",
+      "type": "courbe",
+      "type_libelle": "Série annuelle vérifiée",
       "fichier": "maritime_economy.csv",
-      "chapo": "Évolution comparée des taux de fret (conteneurs, vrac sec, pétroliers) et des marges opérationnelles des armateurs."
+      "chapo": "Moyennes annuelles du fret conteneurisé en USD par conteneur de 40 pieds. Les pics et les relevés ponctuels sont exclus."
     },
     {
       "id": "2.1",
-      "composant": "MaritimeFlowSankey",
+      "composant": "MaritimeFlowsTable",
       "titre": "Grands flux maritimes par catégorie de cargaison",
-      "type": "sankey",
-      "type_libelle": "Diagramme de flux",
+      "type": "tableau",
+      "type_libelle": "Tableau qualitatif des bassins",
       "fichier": "maritime_flows.csv",
-      "chapo": "Répartition en tonnes-milles et en volume : hydrocarbures, vrac sec (minerai, charbon, céréales), GNL et conteneurs."
+      "chapo": "Principaux bassins cités par marchandise, sans estimation du volume entre régions."
     },
     {
       "id": "3.1",
-      "composant": "ChokepointsWorldMap",
-      "titre": "Routes stratégiques, ports majeurs et goulets d'étranglement",
-      "type": "carte_d3",
-      "type_libelle": "Carte vectorielle interactive",
+      "composant": "MaritimeInfrastructureTables",
+      "titre": "Trafic des ports et mesures des passages maritimes",
+      "type": "tableau",
+      "type_libelle": "Tableaux par unité",
       "fichier": "maritime_infrastructures.csv",
-      "chapo": "Projection d3-geo des principaux ports (EVP/tonnage) et des détroits critiques (Suez, Panama, Malacca, Ormuz, Bab el-Mandeb)."
+      "chapo": "Trafic portuaire en millions d’EVP ; mesures des canaux et détroits présentées séparément par unité."
     },
     {
       "id": "4.1",
@@ -78,8 +93,8 @@
     "maritime_innovation_ma.csv": "Innovation, IA et M&A",
     "maritime_esg_scandals.csv": "Émissions, régulations et scandales",
     "maritime_glossary.json": "Glossaire maritime",
-    "sources_registry.json": "Registre unifié des sources",
-    "maritime_divergences.csv": "Divergences arbitrées"
+    "maritime_divergences.csv": "Divergences arbitrées",
+    "maritime_sources_registry.json": "Registre des sources maritimes"
   },
   "methodologie": {
     "titre": "Ce que le dossier affirme, et sur quelle preuve",

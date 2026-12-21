@@ -14,7 +14,7 @@
       "data/maritime_innovation_ma.csv",
       "data/maritime_esg_scandals.csv",
       "data/maritime_glossary.json",
-      "data/sources_registry.json"
+      "data/maritime_sources_registry.json"
     ],
     "balises": {
       "{{term:id|texte}}": "Premier emploi, dans le chapitre, d'un terme du glossaire.",
@@ -58,21 +58,35 @@
           "id": 1,
           "titre_court": "Part du maritime dans le commerce",
           "texte": "Ordres de grandeur CNUCED (Review of Maritime Transport) : > 80 % en volume et > 70 % en valeur. À recouper sur l'édition la plus récente du rapport.",
-          "source_ids": ["UNCTAD-RMT-2025"],
+          "source_ids": [
+            "UNCTAD-RMT-2025"
+          ],
           "statut": "to_verify"
         },
         {
           "id": 2,
           "titre_court": "Cyclicité offre/demande",
           "texte": "Cadrage économique du dossier : inertie des chantiers navals (délai de livraison 24 à 36 mois) face à la volatilité des taux spot.",
-          "source_ids": ["CLARKSONS-SIN"],
+          "source_ids": [
+            "CLARKSONS-SIN"
+          ],
           "statut": "editorial"
         },
         {
           "id": 3,
           "titre_court": "Résultats 2021-2024 des armateurs",
           "texte": "Séries EBIT et marges à consolider dans maritime_economy.csv à partir des rapports annuels Maersk, CMA CGM et Hapag-Lloyd.",
-          "source_ids": ["CMA-MAERSK-AR"],
+          "source_ids": [
+            "MAERSK-AR-2025",
+            "CMACGM-AR-2021",
+            "LOGUPDATE-CMACGM-2022",
+            "CMACGM-AR-2023",
+            "CMACGM-AR-2024",
+            "HAPAG-AR-2021",
+            "HAPAG-AR-2022",
+            "HAPAG-AR-2023",
+            "HAPAG-AR-2024"
+          ],
           "statut": "to_verify"
         }
       ],
@@ -109,14 +123,19 @@
           "id": 1,
           "titre_court": "Structure des cargaisons",
           "texte": "Ventilation en millions de tonnes (vrac sec, pétrole/gaz, conteneurs) à renseigner dans maritime_flows.csv depuis la CNUCED.",
-          "source_ids": ["UNCTAD-RMT-2025"],
+          "source_ids": [
+            "UNCTAD-RMT-2025"
+          ],
           "statut": "to_verify"
         },
         {
           "id": 2,
           "titre_court": "Effet tonnes-milles",
           "texte": "Indicateur combinant tonnage et distance ; particulièrement sensible aux détournements géopolitiques (mer Rouge, sanctions).",
-          "source_ids": ["UNCTAD-RMT-2025", "IMF-PORTWATCH"],
+          "source_ids": [
+            "UNCTAD-RMT-2025",
+            "IMF-PORTWATCH"
+          ],
           "statut": "to_verify"
         }
       ],
@@ -152,14 +171,24 @@
           "id": 1,
           "titre_court": "Classement des ports",
           "texte": "Volumes annuels en millions d'EVP à renseigner dans maritime_infrastructures.csv d'après Lloyd's List One Hundred Ports.",
-          "source_ids": ["LLOYDS-TOP100-PORTS"],
+          "source_ids": [
+            "LLOYDS-TOP100-PORTS-2026",
+            "CHINA-MOT-PORTS-2025",
+            "SHENZHEN-MOT-2025-12",
+            "MOT-SG-2026",
+            "ROTTERDAM-AR-2025",
+            "ANTWERP-BRUGES-2025"
+          ],
           "statut": "to_verify"
         },
         {
           "id": 2,
           "titre_court": "Trafic des détroits",
           "texte": "Part du commerce mondial et nombre de transits quotidiens suivis via IMF PortWatch.",
-          "source_ids": ["IMF-PORTWATCH", "UNCTAD-RMT-2025"],
+          "source_ids": [
+            "IMF-PORTWATCH",
+            "UNCTAD-RMT-2025"
+          ],
           "statut": "to_verify"
         }
       ],
@@ -195,14 +224,22 @@
           "id": 1,
           "titre_court": "Parts de marché EVP",
           "texte": "Capacité active et parts de marché à relever dans maritime_actors.csv à partir d'Alphaliner Top 100.",
-          "source_ids": ["ALPHALINER-TOP100"],
+          "source_ids": [
+            "ELESTRECHO-ALPHALINER-2026",
+            "ALPHALINER-TOP100-2026"
+          ],
           "statut": "to_verify"
         },
         {
           "id": 2,
           "titre_court": "Alliances et intégration",
           "texte": "Recomposition des alliances (Gemini, Ocean Alliance, Premier Alliance) et stratégie logistique issues des rapports annuels.",
-          "source_ids": ["CMA-MAERSK-AR"],
+          "source_ids": [
+            "HAPAG-GEMINI-2025",
+            "UPPLY-ALLIANCES-2025",
+            "MAERSK-LF-2022",
+            "BOLLORE-URD-2024"
+          ],
           "statut": "to_verify"
         }
       ],
@@ -238,14 +275,20 @@
           "id": 1,
           "titre_court": "Carnet de commandes décarboné",
           "texte": "Part des navires commandés prêts pour le GNL, le méthanol ou l'ammoniac à renseigner dans maritime_innovation_ma.csv (Clarksons).",
-          "source_ids": ["CLARKSONS-SIN"],
+          "source_ids": [
+            "CLARKSONS-SIN"
+          ],
           "statut": "to_verify"
         },
         {
           "id": 2,
           "titre_court": "Opérations M&A et JV",
           "texte": "Dates, montants et contreparties des acquisitions et coentreprises à vérifier sur communiqués et rapports annuels.",
-          "source_ids": ["CMA-MAERSK-AR"],
+          "source_ids": [
+            "MAERSK-LF-2022",
+            "BOLLORE-URD-2024",
+            "JEUNEMARINE-CMACGM-TTE-2025"
+          ],
           "statut": "to_verify"
         }
       ],
@@ -281,21 +324,35 @@
           "id": 1,
           "titre_court": "Part des GES mondiaux",
           "texte": "Estimation de l'OMI (Fourth IMO GHG Study et mises à jour) autour de 2,8 à 3 % des émissions anthropiques mondiales. À recouper.",
-          "source_ids": ["IMO-GHG4"],
+          "source_ids": [
+            "IMO-GHG4"
+          ],
           "statut": "to_verify"
         },
         {
           "id": 2,
           "titre_court": "Cadre OMI et Union européenne",
           "texte": "Calendrier EU ETS maritime (40 % / 70 % / 100 % des émissions couvertes) et seuils FuelEU Maritime.",
-          "source_ids": ["EU-ETS-MARITIME", "IMO-GHG4"],
+          "source_ids": [
+            "EU-ETS-MARITIME",
+            "FUELEU-MARITIME",
+            "IMO-CII-MARPOL",
+            "IMO-STRATEGY-2023"
+          ],
           "statut": "to_verify"
         },
         {
           "id": 3,
           "titre_court": "Démantèlement et pavillons",
           "texte": "Données annuelles sur le beaching (NGO Shipbreaking Platform), pollutions (EMSA) et droits des marins (ITF).",
-          "source_ids": ["SHIPBREAKING-NGO", "EMSA-EMTER", "ITF-FOC"],
+          "source_ids": [
+            "SHIPBREAKING-NGO-2025",
+            "EMSA-EMTER-2025",
+            "EMSA-CLEANSEANET-2026",
+            "ITF-FOC-2026",
+            "KSE-SHADOW-2026",
+            "LEXISNEXIS-SHADOW-2026"
+          ],
           "statut": "to_verify"
         }
       ],

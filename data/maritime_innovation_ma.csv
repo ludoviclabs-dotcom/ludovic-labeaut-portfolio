@@ -1,6 +1,15 @@
-date,piste,type_operation,acteurs,technologie_ou_cible,montant_m_usd,statut_deploiement,source_id,statut
-2022-08,M_and_A,Acquisition,Maersk -> LF Logistics,Logistique contractuelle Asie,3600,Finalise,CMA-MAERSK-AR,to_verify
-2024-02,M_and_A,Acquisition,CMA CGM -> Bollore Logistics,Commission de transport mondiale,5250,Finalise,CMA-MAERSK-AR,to_verify
-2024-01,Innovation,Propulsion,Maersk,Porte-conteneurs bi-carburant methanol vert (Ane Maersk),A_VERIFIER,En service,CMA-MAERSK-AR,to_verify
-2025-02,M_and_A,Alliance,Maersk & Hapag-Lloyd,Lancement reseau hub-and-spoke Gemini Cooperation,0,Actif,CMA-MAERSK-AR,to_verify
-2025-06,Innovation,IA_Routage,Armateurs majeurs & startups,Routage meteo IA et jumeaux numeriques de flotte,A_VERIFIER,Deploiement,CLARKSONS-SIN,to_verify
+date,piste,type_operation,acteurs,technologie_ou_cible,montant_m_usd,statut_deploiement,source_id,date_coupure,statut
+2022-08-31,M_and_A,acquisition_logistique,Maersk ; Li & Fung ; Temasek,LF Logistics Holdings Limited (logistique contractuelle Asie),3600,finalise,MAERSK-LF-2022,2022-08-31,to_verify
+2022-12-21,M_and_A,acquisition_logistique,MSC ; Bollore SE,Bollore Africa Logistics (terminaux portuaires et logistique Afrique),A_VERIFIER,finalise,BOLLORE-URD-2024,2024-12-31,to_verify
+2023-08-01,M_and_A,acquisition_terminaux,Hapag-Lloyd ; SM SAAM,Activites terminaux portuaires et logistique de SM SAAM (Ameriques),1000,finalise,HAPAG-SAAM-2023,2023-08-01,to_verify
+2024-02-29,M_and_A,acquisition_logistique,CMA CGM ; Bollore SE,Bollore Logistics (commission de transport et logistique mondiale),A_VERIFIER,finalise,BOLLORE-URD-2024,2024-12-31,to_verify
+2025-02-01,M_and_A,alliance_operationnelle,Maersk ; Hapag-Lloyd,Gemini Cooperation (reseau Est-Ouest hub-and-spoke ~290 navires / 3.4 M EVP),A_VERIFIER,en_exploitation,HAPAG-GEMINI-2025,2025-02-01,to_verify
+2025-07-23,M_and_A,joint_venture_carburants,CMA CGM ; TotalEnergies,Coentreprise soutage GNL (installations et navire avitailleur en Europe),A_VERIFIER,soumis_approbation,JEUNEMARINE-CMACGM-TTE-2025,2025-07-23,to_verify
+2026-03-09,M_and_A,projet_fusion,Hapag-Lloyd ; ZIM,Projet de rapprochement / fusion Hapag-Lloyd et ZIM,A_VERIFIER,en_cours_approbation,ZIM-AR-2025,2026-03-09,to_verify
+2023-09-14,Innovation,propulsion_methanol,Maersk,Laura Maersk (1er porte-conteneurs 2 100 EVP bi-carburant methanol vert),A_VERIFIER,en_exploitation,MAERSK-LAURA-2023,2023-09-14,to_verify
+2024-03-13,Innovation,propulsion_velique,Cargill ; BAR Technologies ; Mitsubishi Corp.,Pyxis Ocean (voiles rigides WindWings ; economie estimee ~14 pct / 3 t carburant par jour),A_VERIFIER,en_exploitation,CARGILL-PYXIS-2024,2024-03-13,to_verify
+2024-03-15,Innovation,propulsion_ammoniac,Fortescue ; MPA Singapour ; DNV,Fortescue Green Pioneer (1er essai mondial en mer bi-carburant ammoniac/diesel),A_VERIFIER,pilote_valide,MPA-FORTESCUE-2024,2024-03-15,to_verify
+2024-07-18,Innovation,ia_operations,CMA CGM ; Google Cloud,Partenariat strategique IA (optimisation shipping ; logistique et centre TANGRAM),A_VERIFIER,en_deploiement,GOOGLE-CMACGM-2024,2024-07-18,to_verify
+2025-04-06,Innovation,ia_generative,CMA CGM ; Mistral AI,Mistral AI Factory (solutions IA sur mesure shipping ; logistique et relation client),A_VERIFIER,en_deploiement,CMACGM-MISTRAL-2025,2025-04-06,to_verify
+2025-12-31,Innovation,port_automatise,MPA Singapour ; PSA,Tuas Port (terminal automatise aRMG + AGV ; 80 pct remblayage Phase 2 acheve),A_VERIFIER,en_exploitation_et_extension,MPA-AR-2025,2025-12-31,to_verify
+2026-08-12,Innovation,port_automatise,APM Terminals (Maersk),Maasvlakte II Rotterdam (manutention et transport horizontal automatises),A_VERIFIER,en_exploitation,GETTRANSPORT-AUTO-2026,2026-08-01,to_verify
